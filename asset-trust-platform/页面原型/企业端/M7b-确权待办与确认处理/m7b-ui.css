@@ -45,7 +45,7 @@
 .m7b-ui .cfm-balance{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .m7b-ui .cfm-balance b{font-size:var(--fs-16);font-variant-numeric:tabular-nums}
 .m7b-ui .basic-trade>.card-head h3{font-size:var(--fs-20)}
-.m7b-ui .basic-trade .card-sec .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-6);padding-top:var(--sp-4)}
+.m7b-ui .basic-trade .card-sec .facts{grid-template-columns:minmax(0,1fr);gap:var(--sp-5) var(--sp-6);padding-top:var(--sp-4)}
 .m7b-ui .basic-trade .card-sec+.card-sec{border-top:1px solid var(--border-strong)}
 
 /* Data at submission remains a single ordered group. Cards stay in document
@@ -58,6 +58,9 @@
 .m7b-ui .snapshot-group .facts{grid-template-columns:minmax(0,1fr);gap:var(--sp-3) var(--sp-6);padding-block:var(--sp-4)}
 @container facts (min-width:600px){
   .m7b-ui .snapshot-group .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Current data and submission data use the available card width, including
+     when the desktop sidebar returns just above the narrow-screen breakpoint. */
+  .m7b-ui .basic-trade .card-sec .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container facts (min-width:900px){
   .m7b-ui .snapshot-group .facts.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -108,7 +111,7 @@
   .m7b-ui .receivable-summary .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
-  .m7b-ui .receivable-summary .meta,.m7b-ui .basic-trade .card-sec .facts{grid-template-columns:minmax(0,1fr)}
+  .m7b-ui .receivable-summary .meta{grid-template-columns:minmax(0,1fr)}
   .m7b-ui .snapshot-group .detail-group-h{grid-template-columns:minmax(0,1fr)}
   .m7b-ui .snapshot-group .detail-group-h .btn-link{grid-column:1;grid-row:3;justify-self:start;text-align:left;margin:0}
   .m7b-ui .receivable-summary .status-grid>div{display:block;border-top:0}
