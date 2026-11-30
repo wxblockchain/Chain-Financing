@@ -27,7 +27,7 @@
     return {id:id, cat:'pending', at:at, read:read,
       t:['收到新的确权申请','New confirmation request received'],
       b:[creditor+' 就发票 '+inv+'（应收账款编号 '+ar+'，金额 '+amt+' USD）向贵企业发起确权申请，申请编号 '+app+'。贵企业在这笔业务中是债务人，请核对后确认或驳回。',
-         creditor+' has submitted a confirmation request to your company for invoice '+inv+' (receivable '+ar+', amount '+amt+' USD). Request number: '+app+'. Your company is the debtor in this transaction. Please review it and confirm or reject.'],
+         creditor+' has submitted a confirmation request to your company for main invoice '+inv+' (receivable '+ar+', amount '+amt+' USD). Request number: '+app+'. Your company is the debtor in this transaction. Please review it and confirm or reject.'],
       ref:appRef(app, inv), go:{key:'m7b-'+app}};
   }
   /* M7a-NT02 确权申请已到期关闭（业务办理进度，发给债权人企业）→ M7a 申请详情（只能查看） */
@@ -36,7 +36,7 @@
     return {id:id, cat:'progress', at:at, read:read,
       t:['确权申请已到期关闭','Confirmation request closed on expiry'],
       b:['贵企业就发票 '+inv+'（应收账款编号 '+ar+'）发起的确权申请 '+app+' 在'+stage+'期间，因应收账款已到期，已自动关闭。贵企业在这笔业务中是债权人。该应收账款已到期，不能再发起确权申请。',
-         'Confirmation request '+app+' submitted by your company for invoice '+inv+' (receivable '+ar+') was closed automatically while '+en+', because the receivable has passed its due date. Your company is the creditor in this transaction. A new confirmation request cannot be submitted for this receivable.'],
+         'Confirmation request '+app+' submitted by your company for main invoice '+inv+' (receivable '+ar+') was closed automatically while '+en+', because the receivable has passed its due date. Your company is the creditor in this transaction. A new confirmation request cannot be submitted for this receivable.'],
       ref:appRef(app, inv), go:{key:'m7a-'+app}};
   }
   /* M7a-NT03 待确认的确权申请已到期关闭（业务办理进度，发给债务人企业）→ M7b 申请详情（只能查看） */
@@ -44,7 +44,7 @@
     return {id:id, cat:'progress', at:at, read:read, done:true,
       t:['待确认的确权申请已到期关闭','Pending confirmation request closed on expiry'],
       b:[creditor+' 就发票 '+inv+'（应收账款编号 '+ar+'）发给贵企业的确权申请 '+app+'，因应收账款已到期，已自动关闭。贵企业在这笔业务中是债务人，无需再处理。',
-         'Confirmation request '+app+' sent to your company by '+creditor+' for invoice '+inv+' (receivable '+ar+') was closed automatically because the receivable has passed its due date. Your company is the debtor in this transaction; no further action is needed.'],
+         'Confirmation request '+app+' sent to your company by '+creditor+' for main invoice '+inv+' (receivable '+ar+') was closed automatically because the receivable has passed its due date. Your company is the debtor in this transaction; no further action is needed.'],
       ref:appRef(app, inv), go:{key:'m7b-'+app}};
   }
   /* M7b-NT01 确权申请已被债务人确认（业务办理进度，发给债权人企业）→ M7a 申请详情 */
@@ -75,8 +75,8 @@
   function m9a(id, app, debtor, inv, ar, at, read){
     return {id:id, cat:'progress', at:at, read:read,
       t:['运营审核已通过','Operations review approved'],
-      b:['贵企业就内销发票 '+inv+'（应收账款编号 '+ar+'）向 '+debtor+' 发起的确权申请 '+app+' 已通过运营审核，审核通过的资料已上链存证。贵企业在这笔业务中是债权人。详情可在申请详情中查看。',
-         'Confirmation request '+app+' submitted by your company to '+debtor+' for invoice '+inv+' (receivable '+ar+') has been approved by operations, and the approved records have been recorded on chain. Your company is the creditor in this transaction. You can view the details in the request details.'],
+      b:['贵企业就主发票 '+inv+'（应收账款编号 '+ar+'）向 '+debtor+' 发起的确权申请 '+app+' 已通过运营审核，审核通过的资料已上链存证。贵企业在这笔业务中是债权人。详情可在申请详情中查看。',
+         'Confirmation request '+app+' submitted by your company to '+debtor+' for main invoice '+inv+' (receivable '+ar+') has been approved by operations, and the approved records have been recorded on chain. Your company is the creditor in this transaction. You can view the details in the request details.'],
       ref:appRef(app, inv), go:{key:'m7a-'+app}};
   }
   /* M9-NT03 运营审核上链失败（运营告警，全体运营）→ M9 申请详情；失败原因按原文，申请仍为待运营审核 */
@@ -85,16 +85,16 @@
     if(typeof reason==='string') reason=[reason, reason];
     return {id:id, cat:'alert', at:at, read:read,
       t:['运营审核上链失败','Review on-chain recording failed'],
-      b:['债权人 Carloha Holding 的内销发票 '+inv+'（应收账款编号 '+ar+'，确权申请 '+app+'）第 '+attempt+' 次审核提交上链失败，原因：'+reason[0]+'。这笔申请尚未审核通过，仍为待运营审核，请查看后重新审核通过。',
-         'On-chain recording for review submission '+attempt+' of creditor Carloha Holding\'s invoice '+inv+' (receivable '+ar+', confirmation request '+app+') failed. Reason: '+reason[1]+'. The request has not been approved and is still pending operations review. Please review it and approve again.'],
+      b:['债权人 Carloha Holding 的主发票 '+inv+'（应收账款编号 '+ar+'，确权申请 '+app+'）第 '+attempt+' 次审核提交上链失败，原因：'+reason[0]+'。这笔申请尚未审核通过，仍为待运营审核，请查看后重新审核通过。',
+         'On-chain recording for review submission '+attempt+' of creditor Carloha Holding\'s main invoice '+inv+' (receivable '+ar+', confirmation request '+app+') failed. Reason: '+reason[1]+'. The request has not been approved and is still pending operations review. Please review it and approve again.'],
       ref:appRef(app, inv), go:{key:'m9-'+app}};
   }
   /* M8-NT01 新的风控预警（运营告警，全体运营）→ M8 预警详情。只有阻断、预警等级发消息；标题与正文随等级。
      规则名称随界面语言（英文名按 M8 03 册“规则与等级的英文名称”）；预警编号、主体名称、单据编号、VIN 按原值。
      比较对象、差异摘要、关联应收账款按 M8 预警详情的演示数据，取预警生成时的值。 */
   var RULE = {'RK-01':['VIN 重复','Duplicate VIN'], 'RK-36':['核心资料变更','Core data changed'], 'RK-03':['发票金额与车辆明细不一致','Invoice amount does not match vehicle details'],
-    'RK-10':['回款风险','Repayment risk'], 'RK-14':['内销收款主体不一致','Repayment parties mismatch'],
-    'RK-16':['外销单价低于内采单价','Export price below domestic price'], 'RK-20':['外采付款主体不一致','Purchase payment parties mismatch'],
+    'RK-10':['回款风险','Repayment risk'], 'RK-14':['主发票收款主体不一致','Main invoice receipt parties mismatch'],
+    'RK-16':['外销单价低于主发票单价','Export price below main invoice price'], 'RK-20':['外采付款主体不一致','Purchase payment parties mismatch'],
     'RK-26':['BL 信息与外部数据不一致','B/L information differs from external data']};
   function m8(id, w, lv, rk, obj, diff, recv, at, read){
     var R = RULE[rk], block = lv==='block';
@@ -131,7 +131,7 @@
     PL:['保单','Insurance policies','保单信息（M13）','Policy information (M13)'],
     PM:['收付款','Payments & receipts','资金收付（M14）','Payments & receipts (M14)'],
     PC:['外采合同','Purchase contracts','合同信息（M4）','Contracts (M4)'],
-    DI:['内销发票','Domestic invoices','应收账款（M3）','Receivables (M3)']};
+    DI:['主发票','Main invoices','应收账款（M3）','Receivables (M3)']};
   function m15(id, code, reason, failAt, lastOk, read){
     var I = IFACE[code];
     return {id:id, cat:'alert', at:failAt, read:read,
