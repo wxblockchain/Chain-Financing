@@ -246,8 +246,6 @@ TP.addCopy({
 "债权人钱包地址": "Creditor wallet address",
 "车辆明细": "Vehicle details",
 "文件指纹": "File fingerprints",
-"3 辆 ·": "3 vehicles ·",
-"通过 · 提交时间": "Approved · submitted at",
 "复制上链凭证": "Copy on-chain proof",
 "复制哈希值": "Copy hash",
 "复制签名地址": "Copy signing address",
@@ -305,7 +303,6 @@ TP.addCopy({
 "收款登记 TRX-DEMO-1102 付款方 Lagos Auto Trading Ltd，与主合同买方 Carloha Nigeria 不一致": "Payer Lagos Auto Trading Ltd on receipt TRX-DEMO-1102 differs from main contract buyer Carloha Nigeria",
 "应收账款信息、主发票与附件、主合同摘要、车辆清单、回款": "Receivable information, main invoice and attachments, main contract summary, vehicle list, collections",
 "· 预警 · 主发票收款主体不一致（RK-14）· 收款登记 TRX-DEMO-1102 付款方 Lagos Auto Trading Ltd，与主合同买方 Carloha Nigeria 不一致 · 已处理 · 核实无风险": "· Warning · Main invoice receipt party mismatch (RK-14) · Payer Lagos Auto Trading Ltd on receipt TRX-DEMO-1102 differs from main contract buyer Carloha Nigeria · Processed · Verified – no risk",
-"· 主发票单价各": "· main invoice unit price each",
 "主合同附件（缺失）": "Main contract attachments (missing)",
 "资料不齐全或无效：主合同附件（缺失）": "Data incomplete or invalid: main contract attachments (missing)",
 "ERP 再次提供的主发票金额 47,500.00 USD，与原资料 48,000.00 USD 不同": "Main invoice amount provided again by the ERP is 47,500.00 USD, different from the original 48,000.00 USD",
@@ -315,5 +312,13 @@ TP.addCopy({
 "币种 · 全部": "Currency · All",
 "币种 · USD": "Currency · USD",
 "币种 · NGN": "Currency · NGN",
-"应收账款金额": "Receivable amount"
+"应收账款金额": "Receivable amount",
+"账期（主发票）": "Payment term (main invoice)",
+"车辆数量": "Number of vehicles",
+"3 辆": "3 vehicles",
+"车辆明细（VIN · 主发票单价）": "Vehicle details (VIN · main invoice unit price)",
+"债务人确认结论": "Debtor confirmation result",
+"债务人确认时间": "Debtor confirmed at",
+"运营审核结论": "Operations review result",
+"审核提交时间": "Review submitted at"
 });
