@@ -248,8 +248,9 @@
 /* M11 UI: explicit module dimensions; A39–A41 baseline consumers retain their values. */
 :root[data-module="ops-fx"]{
   --fx-dialog-w:720px;
-  --fx-history-min:1120px; --fx-history-min-en:1152px;
-  --fx-col-rate:184px; --fx-col-time:128px; --fx-col-state:144px; --fx-col-by:144px;
+  --fx-history-min:1152px; --fx-history-min-en:1152px; /* 九列一列一字段：1440 px 完整展示，较窄时表内滚动 */
+  --fx-col-id:144px; --fx-col-rate:164px; --fx-col-time:112px; --fx-col-state:112px;
+  --fx-col-change:88px; --fx-col-by:128px;
 }
 
 /* M10: list scanning column; no other module values change. */

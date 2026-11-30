@@ -66,6 +66,19 @@
 [data-module="ops-fx"]:has(#fx-updated:not([hidden]),#fx-first-done:not([hidden])) .toast{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-border);display:flex;align-items:center;gap:var(--sp-2)}
 [data-module="ops-fx"]:has(#fx-updated:not([hidden]),#fx-first-done:not([hidden])) .toast::before{content:'✓';font-weight:600}
 
+/* Two currency pairs: one card per pair, stacked; history switches pair above a one-field-per-column table. */
+[data-module="ops-fx"] .fx-current-title{margin-top:0}
+[data-module="ops-fx"] .fx-pairs{display:grid;gap:var(--sp-4)}
+[data-module="ops-fx"] .fx-pair>.card-head{gap:var(--sp-2) var(--sp-3);flex-wrap:wrap}
+[data-module="ops-fx"] .fx-pair>.card-head h3{font-variant-numeric:tabular-nums}
+[data-module="ops-fx"] .fx-pair>.inline-empty{border-top:0;padding-block:var(--sp-2) var(--sp-5)}
+[data-module="ops-fx"] .fx-history-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-3);margin:var(--sp-6) 0 var(--sp-3)}
+[data-module="ops-fx"] .fx-history-head .fx-history-title{margin:0}
+[data-module="ops-fx"] .fx-records>.inline-empty{border-top:0}
+[data-module="ops-fx"] .fx-pair-field .role-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-module="ops-fx"] .fx-pair-field .choice-card b{display:block;font-variant-numeric:tabular-nums}
+[data-module="ops-fx"] .fx-review-grid>.fx-pair-row{grid-column:1/-1}
+
 @media(max-width:1280px){
  [data-module="ops-fx"] .fx-summary .asset-sum{grid-template-columns:minmax(0,1fr);gap:var(--sp-5)}
 }
