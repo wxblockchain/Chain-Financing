@@ -1,0 +1,60 @@
+/* M7a only — reuse shared tokens, facts, tables and focus treatment. */
+
+/* Original-currency principal remains primary; USD collected/outstanding form a pair. */
+[data-module="enterprise-claims"] .receivable-summary .meta.claim-receivable-meta{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+[data-module="enterprise-claims"] .claim-receivable-meta>.claim-collection{
+  border-top:1px solid var(--row-line);
+  padding-top:var(--sp-3);
+}
+[data-module="enterprise-claims"] .claim-collection .money{
+  font-size:var(--fs-16);
+  font-weight:500;
+}
+
+/* Keep document identity first, then original amount / USD amount / term in one row.
+   Each item retains its own label; long payment terms and attachments span the card. */
+[data-module="enterprise-claims"] .facts.claim-document-facts>.claim-original{
+  grid-column:1;
+  border-top:1px solid var(--row-line);
+}
+@container facts (min-width:640px){
+  [data-module="enterprise-claims"] :is(.basic-trade,.claim-snapshot) .facts.claim-document-facts{
+    grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+  [data-module="enterprise-claims"] .facts.claim-document-facts>div{grid-column:span 3}
+  [data-module="enterprise-claims"] .facts.claim-document-facts>.claim-original{grid-column:1 / span 2}
+  [data-module="enterprise-claims"] .facts.claim-document-facts>:is(.claim-converted,.claim-term){grid-column:span 2}
+  [data-module="enterprise-claims"] .facts.claim-document-facts>.wide{grid-column:1 / -1}
+}
+
+/* Seven separate result columns: keep identity in sight while reading long reasons. */
+[data-module="enterprise-claims"] .claim-result-card .tbl{
+  table-layout:fixed;
+  min-width:1060px;
+}
+[data-module="enterprise-claims"] .claim-result-card .tbl :is(th,td){padding-inline:var(--sp-2)}
+[data-module="enterprise-claims"] .claim-result-card .tbl th:nth-child(1){width:140px}
+[data-module="enterprise-claims"] .claim-result-card .tbl th:nth-child(2){width:116px}
+[data-module="enterprise-claims"] .claim-result-card .tbl th:nth-child(3){width:160px}
+[data-module="enterprise-claims"] .claim-result-card .tbl th:nth-child(4){width:104px}
+[data-module="enterprise-claims"] .claim-result-card .tbl th:nth-child(5){width:140px}
+[data-module="enterprise-claims"] .claim-result-card .tbl th:nth-child(6){width:160px}
+[data-module="enterprise-claims"] .claim-result-card .tbl th:nth-child(7){width:240px}
+[data-module="enterprise-claims"]:lang(en) .claim-result-card .tbl{min-width:1100px}
+[data-module="enterprise-claims"]:lang(en) .claim-result-card .tbl th:nth-child(1){width:132px}
+[data-module="enterprise-claims"]:lang(en) .claim-result-card .tbl th:nth-child(3){width:148px}
+[data-module="enterprise-claims"]:lang(en) .claim-result-card .tbl th:nth-child(4){width:120px}
+[data-module="enterprise-claims"]:lang(en) .claim-result-card .tbl th:nth-child(5){width:124px}
+[data-module="enterprise-claims"]:lang(en) .claim-result-card .tbl th:nth-child(6){width:204px}
+[data-module="enterprise-claims"]:lang(en) .claim-result-card .tbl th:nth-child(7){width:256px}
+[data-module="enterprise-claims"] .claim-result-card .tbl :is(th,td):first-child{
+  position:sticky;left:0;z-index:1;background:var(--card);box-shadow:inset -1px 0 var(--border);
+}
+[data-module="enterprise-claims"] .claim-result-card .tbl th:first-child{background:var(--card-2)}
+[data-module="enterprise-claims"] .claim-result-card .tbl tr:hover td:first-child{background:var(--row-hover)}
+[data-module="enterprise-claims"] .claim-result-card .tbl :is(th,td):nth-child(3),
+[data-module="enterprise-claims"] .claim-result-card .tbl :is(th,td):last-child{
+  white-space:normal;overflow-wrap:anywhere;
+}
