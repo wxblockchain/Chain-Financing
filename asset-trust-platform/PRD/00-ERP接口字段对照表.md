@@ -159,7 +159,7 @@
 
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 主合同列表 F-M4-11／概要 7.1 | 主合同号 | ERP 直取 | DO | DO.contract_number | 一张已审核 DO 即一份主合同；缺合同号不进入本模块（M15 计未接收） | ✅ 有值 | V1.6 草稿经 PI.srcbillid 反查，已改为 DO 直取 |
+| 主合同列表 F-M4-11／概要 7.1 | 主合同号 | ERP 直取 | DO | DO.contract_number | 一张已审核 DO 即一份主合同；缺合同号不进入本模块（M15 不展示单据级的接收结果） | ✅ 有值 | V1.6 草稿经 PI.srcbillid 反查，已改为 DO 直取 |
 | 主合同详情 F-M4-12 · 7.1 概要 | 主合同订单编号 | ERP 直取 | DO | DO.billno | 辅助展示，不可点击；列表可按其查找 | ✅ 有值 | — |
 | 主合同列表 F-M4-11／概要 7.1 | 主合同日期 | ERP 直取 | DO | DO.contract_date | 合同日期；列表默认按此倒序，空值排最后；DO.bizdate 为订单日期，不使用 | ✅ 有值 | — |
 | 主合同列表 F-M4-11／概要 7.1 | 主合同卖方 | ERP 直取 | DO | DO.seller_name；DO.seller_id | 完整展示，不遮盖；筛选按 seller_id 区分 | ✅ 有值 | 11-30 新增：卖方、买方分两列 |
@@ -311,7 +311,7 @@
 | 物流节点进度 F-M5-02 | 入库记录（日期、出入库单号、类型） | ERP 直取 | IM | IM.bizdate；IM.billno；IM.biztype（A、I）；IM.vehicles.vin | 只有 A 采购入库（展示内销收货）、I 销售退库各生成一条；其他入库类型不生成 | ✅ 有值 | — |
 | 物流节点进度 F-M5-02 | 外销出库记录（日期、外销合同号） | ERP 直取 | IM＋SO＋WO | IM.bizdate（biztype=H）；IM.billno；SO.contractno／WO.contractno | 每条 H 销售出库一条，归到日期不晚于出库日的最近外销合同；无合同时展示 IM.billno | ✅ 有值 | — |
 | 出入库记录 F-M5-11 | 出入库单号 | ERP 直取 | IM | IM.billno | 原值展示，不可点击 | ✅ 有值 | — |
-| 出入库记录 F-M5-11 | 方向 | 平台计算 | IM | IM.biztype | 入库：A、C、E、F、I；出库：B、D、G、H、J、K、L；其他代码不采信并在 M15 计未接收 | ✅ 有值 | 已确认（11-24）：出入库方向按此划分 |
+| 出入库记录 F-M5-11 | 方向 | 平台计算 | IM | IM.biztype | 入库：A、C、E、F、I；出库：B、D、G、H、J、K、L；其他代码不采信（M15 不展示单据级的接收结果） | ✅ 有值 | 已确认（11-24）：出入库方向按此划分 |
 | 出入库记录 F-M5-11 | 出入库类型 | ERP 直取 | IM | IM.biztype | 代码转名称展示；A 展示“内销收货”、H 展示“外销出库”，其余按 ERP 类型名 | ✅ 有值 | ERP 只返回代码，代码与名称对照由平台维护 |
 | 出入库记录 F-M5-11 | 出入库日期 | ERP 直取 | IM | IM.bizdate | 按出入库日期从新到旧排列，同日按 auditdate | ✅ 有值 | — |
 | 价格链 F-M5-15 | 外采单价（原币） | 平台计算 | PI＋PO | 外采发票 PI.vehicles.amount＋PI.currency_number；无外采发票时 PO.vehicles.amount＋PO.currency_number | 取含本车最近一张外采发票的本车单价；无外采发票时取外采合同单价并标“合同价”；USD 时不另展示 | ✅ 有值 | 11-30 新增：原币与美元分两个字段；外采发票＝PI.srcbillid 指向 PO |
@@ -447,7 +447,7 @@
 | RK-21 外采付款金额高于外采形式发票金额 | 外采已付款金额；外采发票金额 | 平台计算 | PAY＋PI＋平台·M11 | PAY.amount（按 pi_id 归集）；PI.totalamount、currency_number | 按 M4 口径；本发票下已付款高于发票金额即提示 | ✅ 有值 | — |
 | RK-22 外采款项登记存疑 | 已交货车辆本发票单价合计；外采已付款金额 | 平台计算 | PI＋PO＋PAY＋平台·M11 | PI.vehicles.vin、amount；PO.vehicles.deliverydate；PAY.amount（按 pi_id 归集） | 已有外采交货日期车辆的本发票单价合计高于已付款即提示 | ✅ 有值 | — |
 | RK-23 基础交易货物流存疑 | 初始提单装船日期；外采交货日期 | 平台计算 | BL＋PO | BL.vehicles.vin、shipment_date（取最早）；PO.vehicles.deliverydate | 初始提单装船日期早于外采交货日期即触发 | ✅ 有值 | — |
-| RK-24 清关主体与主合同不一致 | 清关进口方、出口方；主合同买方、卖方 | 平台计算 | CC＋PI＋DO | CC.consignee_id/name、shipper_id/name、vehicles.vin；PI.vehicles.vin→srcbillid→DO.buyer_id/name、seller_id/name | 按车辆所在主合同比较，进口方≠买方或出口方≠卖方即提示 | ✅ 有值 | 已确认（11-30）：清关进口方、出口方按 ID 与主发票买方、卖方匹配 |
+| RK-24 清关主体与主发票不一致 | 清关进口方、出口方；该车所在主发票的主合同买方、卖方 | 平台计算 | CC＋PI＋DO | CC.consignee_id/name、shipper_id/name、vehicles.vin；PI.vehicles.vin→srcbillid→DO.buyer_id/name、seller_id/name | 按车辆所在主发票比较，按 ERP 企业标识匹配，进口方≠买方或出口方≠卖方即提示；进口方或出口方没有企业标识时不比较 | ✅ 有值 | 已确认（11-30）：清关进口方、出口方按 ID 与主发票买方、卖方匹配 |
 | RK-25 清关船名航次与提单不一致 | 清关单船名航次；提单船名航次 | 平台计算 | CC＋BL | CC.vesselname、voyageno、vehicles.vin；BL.vesselname、voyageno、vehicles.vin | 按 VIN 对应，与该车任何提单都不一致即提示 | ✅ 有值 | — |
 | RK-26 BL 信息与外部数据不一致 | 船公司、船名航次、装运港、卸货港、装船日期；外部航程跟踪值 | 外部数据 | BL＋EXT | BL.carrier、vesselname、voyageno、port_loading、port_discharge、shipment_date | 任一项与外部数据不一致即触发；外部数据无本提单或该项时不比较 | 🌐 外部数据 | 外部数据按 M12 口径取得，覆盖与准确性由研发核验 |
 | RK-28 车辆销售款未全部收回 | 外销收款合计；已出库车辆外销单价 | 平台计算 | REC＋SO＋WO＋IM＋平台·M11 | REC.entry.amountreceived（sourcebillid→SO/WO）；SO.deal_price；WO.vehicles.deal_price；IM.vehicles.vin（biztype＝H） | 只看已外销出库车辆，收款合计低于外销单价（合计）即提示 | ✅ 有值 | — |
@@ -565,8 +565,8 @@
 | 采信与分类 F-M14-01 | 收付记录的单位 | 平台计算 | PAY＋REC | PAY.id；REC.id＋REC.entry[].id | PAY 一张单据为一笔收付记录；REC 按收款明细行（entry）各为一笔，各有日期、金额、流水号 | ✅ 有值 | 已确认（11-30）：收款单每行明细为一笔收付记录 |
 | 采信与分类 F-M14-01 | 采信条件（已审核） | 平台计算 | PAY＋REC | PAY.auditor_id；REC.auditor_id；modifytime（增量） | auditor_id 有值视为已审核，只采信这类单据；按 modifytime 增量取得，内容变化后以新内容为准 | ✅ 有值 | 已确认（11-30）：审核人 auditor_id 有值即审核通过；不考虑物理删除 |
 | 采信与分类 F-M14-01 | 移除（反审核、作废） | 平台计算 | PAY＋REC | PAY.auditor_id；REC.auditor_id | auditor_id 由有值变为空时从本模块移除；不考虑物理删除 | ✅ 有值 | 已确认（11-30）：不考虑物理删除 |
-| 采信与分类 F-M14-01 | 未接收原因：无法判定收付类型 | 平台计算 | PAY＋PI＋REC | PAY.pi_id→PI.srcbillid；REC.sourcebillid | PAY.pi_id 为空、所指发票未取得或 srcbillid 不指向 DO/PO；REC.sourcebillid 为空，计入 M15 未接收 | ✅ 有值 | — |
-| 采信与分类 F-M14-01 | 未接收原因：缺少金额或币种 | 平台计算 | PAY＋REC | PAY.amount、currency_number；REC.entry.amountreceived、REC.currency_number | 任一为空时不进入本模块，计入 M15 未接收 | ✅ 有值 | — |
+| 采信与分类 F-M14-01 | 不进入本模块：无法判定收付类型 | 平台计算 | PAY＋PI＋REC | PAY.pi_id→PI.srcbillid；REC.sourcebillid | PAY.pi_id 为空、所指发票未取得或 srcbillid 不指向 DO/PO；REC.sourcebillid 为空，不进入本模块（M15 不展示单据级的接收结果） | ✅ 有值 | — |
+| 采信与分类 F-M14-01 | 不进入本模块：缺少金额或币种 | 平台计算 | PAY＋REC | PAY.amount、currency_number；REC.entry.amountreceived、REC.currency_number | 任一为空时不进入本模块（M15 不展示单据级的接收结果） | ✅ 有值 | — |
 | 列表 F-M14-02／详情概要 6.1 | 收付类型 | 平台计算 | PAY＋PI＋REC | PAY.pi_id→PI.id，PI.srcbillid→DO.id／PO.id；REC | pi_id 所指发票 srcbillid 指向 DO＝主发票收款，指向 PO＝外采付款；REC＝外销收款 | ✅ 有值 | 11-30 新增：类型名称为外采付款／主发票收款／外销收款；PI.biztype 取值未列枚举，不作判定依据 |
 | 列表 F-M14-02／详情概要 6.1 | 交易流水号 | ERP 直取 | PAY＋REC | PAY.txnno；REC.entry.txnno | 按原值展示；未提供展示“-”仍可进详情 | ✅ 有值 | — |
 | 列表 F-M14-02／详情概要 6.1 | 收付日期 | ERP 直取 | PAY＋REC | PAY.bizdate；REC.entry.receiveddate | 按原样展示，不做时区换算；默认按收付日期从新到旧排序 | ✅ 有值 | REC 表头 bizdate 不作收付日期 |
