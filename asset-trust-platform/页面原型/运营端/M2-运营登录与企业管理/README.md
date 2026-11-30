@@ -32,7 +32,7 @@ python3 _shared/export.py --source 运营端/M2-运营登录与企业管理/运�
 ## 页面与呈现要点
 
 - 菜单按 PRD F-OP-11 运营端菜单表：首页（不分组）→ 企业 → 审核（运营审核）→ 资产数据（6 项）→ 风控（风控预警、风控规则、三方数据源）→ 数据监控（监控概览、数据接入、数据推送）→ 平台配置（汇率管理），共 16 项（`_shared/menu.ops.js`）。本模块只落地“企业管理”和账号入口，其他菜单在仓库联看中打开对应模块。
-- 企业列表：十列，编号 / 企业名称 / 关联 ERP 企业 / 入驻进度 / 业务角色 / 注册国家／地区 / 登录邮箱 / 邀请时间 / 最近登录 / 操作；不展示认证状态和钱包。“未关联”用红色标签，比入驻进度醒目，两个状态列紧跟名称、1280 px 首屏可见。编号进入详情；三个下拉筛选（业务角色、入驻进度、是否关联 ERP 企业，选中即刷新）+ 关键字查找（回车或“查询”生效）；尚无企业时不显示筛选条。表格中文最小 1280 px、English 最小 1520 px，较窄时表内滚动，编号固定在左、操作列固定在右。
+- 企业列表：十列，编号 / 企业名称 / 关联 ERP 企业 / 入驻进度 / 业务角色 / 注册国家／地区 / 登录邮箱 / 邀请时间 / 最近登录 / 操作；不展示认证状态和钱包。“未关联”用红色标签，比入驻进度醒目，两个状态列紧跟名称、1280 px 首屏可见。编号进入详情；三个下拉筛选（业务角色、入驻进度五项、是否关联 ERP 企业，选中即刷新）+ 关键字查找（回车或“查询”生效）；尚无企业时不显示筛选条。表格中文最小 1280 px、English 最小 1520 px，较窄时表内滚动，编号固定在左、操作列固定在右。
 - 邀请企业：企业身份、联系人、业务角色与登录账号、关联 ERP 企业四张卡；不出现初始密码输入或展示；同名提醒为确认弹窗，重复企业身份在表单内指向已有企业。注册国家／地区为可查找的下拉，可输入中文或英文名称，只能从选项中选择（`invite-country-search`）。
 - 关联 ERP 企业：单选，候选只列可关联的企业，可查找、分页；查不到时说明可能尚未同步或已关联其他平台企业，并可到企业列表查找（`invite-erp-no-match`）。选中的 ERP 名称与企业名称、企业英文名称都不一致时弹出提示（`erp-name-mismatch`），继续后卡内提示保存后企业名称将改为 ERP 名称，保存确认列出名称修改前后。已关联时编辑页只展示当前关联与“取消关联”，与 ERP 名称一致的名称项只读；取消关联后名称不恢复。
 - 账号入口：顶栏为界面语言、消息入口（M10 定义）与账号入口（姓名、登录邮箱、运营管理员，账户设置 / 消息中心 / 退出登录）；消息中心不是菜单。首次登录改密只显示登录邮箱与退出。
@@ -54,7 +54,7 @@ python3 _shared/export.py --source 运营端/M2-运营登录与企业管理/运�
 | 找回密码（17） | `recover-email` 找回 · 输入邮箱；`recover-filled` 找回 · 已填写邮箱；`recover-email-invalid` 找回 · 邮箱格式不正确；`recover-send-fail` 找回 · 验证码发送失败；`recover-limit` 找回 · 发送次数已达上限；`recover-captcha` 找回 · 安全验证；`recover-captcha-fail` 找回 · 安全验证未通过；`recover-captcha-retry` 找回 · 连续 3 次未通过；`recover-captcha-cooldown` 找回 · 安全验证冷却中；`recover-captcha-load-fail` 找回 · 题目加载失败；`recover-code` 找回 · 输入验证码；`recover-code-invalid` 找回 · 验证码无效；`recover-locked` 找回 · 验证后账号锁定；`recover-password` 找回 · 设置新密码；`recover-ready` 找回 · 新密码已填写；`recover-password-error` 找回 · 与当前密码相同；`recover-stale` 找回 · 验证已失效 |
 | 企业列表（5） | `ent-list` 企业列表；`ent-list-added` 企业列表 · 新邀请已加入；`ent-empty` 企业列表 · 尚无企业；`ent-no-results` 企业列表 · 筛选无结果；`ent-list-fail` 企业列表 · 读取失败 |
 | 邀请企业（16） | `invite-empty` 邀请 · 空表单；`invite-country-search` 邀请 · 注册国家／地区查找；`invite-erp-empty` 邀请 · 暂无可关联的 ERP 企业；`invite-erp-no-match` 邀请 · 未找到可关联的 ERP 企业；`invite-ready` 邀请 · 资料已填写；`invite-error` 邀请 · 字段错误；`invite-email-format` 邀请 · 邮箱格式不正确；`invite-no-role` 邀请 · 未选业务角色；`invite-duplicate` 邀请 · 企业已被邀请；`invite-email-unavailable` 邀请 · 登录邮箱不可用；`invite-erp-conflict` 邀请 · ERP 企业已被关联；`invite-busy` 邀请 · 发送中；`invite-same-name` 邀请 · 同名提醒；`invite-erp-confirm` 邀请 · 确认关联 ERP 企业；`invite-sent` 邀请 · 已发出；`invite-mail-fail` 邀请 · 已建立但邮件未发出 |
-| 企业详情（18） | `d-initial` 详情 · 待首次改密（新邀请）；`d-wallet` 详情 · 待绑定钱包；`d-profile` 详情 · 待完善资料；`d-profile-linked` 详情 · 已补充关联 ERP 企业；`d-active` 详情 · 已完成入驻（单一角色）；`d-both` 详情 · 已完成入驻（两个角色）；`d-both-unlinked` 详情 · 已取消关联 ERP 企业；`d-creditor` 详情 · 已完成入驻（债权人）；`d-initial-early` 详情 · 待首次改密（较早邀请）；`d-onboarded-hk` 详情 · 已完成入驻（同名企业）；`d-part-fail` 详情 · 入驻资料读取失败；`d-file-fail` 详情 · 组织资料暂时无法打开；`d-active-saved` 详情 · 资料已保存；`d-role-added` 详情 · 业务角色已增加；`d-initial-resent` 详情 · 已重发邀请；`d-initial-mail-fail` 详情 · 邀请邮件未发出；`d-not-found` 详情 · 内容不存在或无权查看；`d-fail` 详情 · 读取失败 |
+| 企业详情（18） | `d-initial` 详情 · 待首次改密（新邀请）；`d-wallet` 详情 · 待绑定钱包；`d-profile` 详情 · 待完善企业信息；`d-profile-linked` 详情 · 已补充关联 ERP 企业；`d-active` 详情 · 已完成入驻（单一角色）；`d-both` 详情 · 已完成入驻（两个角色）；`d-both-unlinked` 详情 · 已取消关联 ERP 企业；`d-creditor` 详情 · 已完成入驻（债权人）；`d-initial-early` 详情 · 待首次改密（较早邀请）；`d-onboarded-hk` 详情 · 已完成入驻（同名企业）；`d-part-fail` 详情 · 入驻资料读取失败；`d-file-fail` 详情 · 组织资料暂时无法打开；`d-active-saved` 详情 · 资料已保存；`d-role-added` 详情 · 业务角色已增加；`d-initial-resent` 详情 · 已重发邀请；`d-initial-mail-fail` 详情 · 邀请邮件未发出；`d-not-found` 详情 · 内容不存在或无权查看；`d-fail` 详情 · 读取失败 |
 | 账号操作（2） | `resend-confirm` 重发邀请 · 确认；`resend-stale` 重发邀请 · 已完成首次改密 |
 | 增加业务角色（2） | `role-confirm` 增加业务角色 · 确认；`role-exists` 增加业务角色 · 角色已存在 |
 | 编辑企业资料（10） | `edit-ready` 编辑 · 已完成入驻（企业身份只读）；`edit-both-locked` 编辑 · 两项名称都与 ERP 名称一致；`edit-changed` 编辑 · 已修改待保存；`edit-pre` 编辑 · 入驻前（企业身份可更正）；`edit-erp` 编辑 · 补充关联 ERP 企业（名称将改为 ERP 名称）；`edit-error` 编辑 · 字段错误；`edit-fail` 编辑 · 保存失败；`edit-conflict` 编辑 · 资料已被他人修改；`edit-erp-unlink` 编辑 · 取消关联 ERP 企业；`edit-erp-blocked` 编辑 · 有处理中的确权申请不能取消 |
@@ -326,3 +326,16 @@ console / existing-system adaptation。同步远端 `317f7636`，衔接模块 `2
 - 候选列表与确认弹窗结构不变，笔数仍分主合同卖方、主合同买方两列，口径为主发票上的卖方和买方；演示候选数据不涉及只在其他单据出现的交易主体。
 
 核验（Playwright Chromium）：100 屏 × 中文 / English × 1280 / 1440 / 1920 px，无脚本错误、整页横向溢出、失效跳转目标或按钮／标签／表头裁切；English 下除演示业务值外无未翻译文案。离线单文件两种语言遍历无外部请求。
+
+## v1.24 入驻进度按 M1 三步顺序同步（WS-691）
+
+依据 M1 PRD `4b4537b`（WS-669）的三步入驻顺序和 M2 PRD `a9a5587f`（WS-691）：入驻进度改为五项，操作记录的入驻节点改为完成首次改密、提交个人信息、提交企业信息、绑定钱包。布局、组件与 100 屏数量不变。
+
+- 企业列表 4 个画面的入驻进度筛选改为五项：待首次改密、待完善个人信息、待完善企业信息、待绑定钱包、已完成入驻；“待完善资料”不再出现。
+- `d-wallet`（ENT-DEMO-005）仍为待绑定钱包，含义改为个人信息和企业信息都已提交、钱包未绑定：入驻资料卡展示资料提交时间、个人信息、企业补充信息和 2 份组织资料，钱包为“尚未绑定钱包”。
+- `d-profile`、`d-profile-linked`（ENT-DEMO-004）改为待完善企业信息：个人信息已提交，企业补充信息与组织资料分别说明尚未提交，钱包未绑定。列表中该企业的入驻进度同步。
+- 操作记录：原“提交入驻资料”改为“提交企业信息”，其前增加“提交个人信息”；9 个已完成入驻的详情画面把钱包绑定时间改到企业信息提交之后，“绑定钱包”排在最上方的入驻节点。其他记录与时间不变，12 个详情画面的记录数同步。
+- 本期未画“待完善个人信息”的企业详情；该状态只在筛选项出现，详情与待首次改密后的画面相同（个人信息、企业信息、钱包均未提交）。
+- `m2-copy.js` 增加新取值、说明和入驻节点的英文，删除已无画面使用的旧文案。共享规范 A10 与《进度与操作记录》同步新顺序。
+
+核验（Playwright Chromium）：企业列表、19 个相关详情与编辑画面 × 中文 / English × 1280 / 1920 px，无脚本错误、整页横向溢出；English 下除演示业务值外无未翻译文案。12 个详情画面的操作记录从新到旧排列、条数与标题一致。其他画面未改，未重新遍历。
