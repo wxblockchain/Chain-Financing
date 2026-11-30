@@ -15,7 +15,14 @@
 .fulfil-detail .pc-usd{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1)}
 .fulfil-detail .pc-usd .money .mono,
 .fulfil-detail .fulfil-panel .money .mono{font-family:var(--sans);font-variant-numeric:tabular-nums}
-.fulfil-detail .pc-orig{margin-top:var(--sp-1)}
+/* Original-currency value is its own labelled field under the USD value. */
+.fulfil-detail .pc-orig{margin-top:var(--sp-2);gap:var(--sp-1)}
+.fulfil-detail .pc-orig-label{font-size:var(--ui-field-label);color:var(--muted)}
+.fulfil-detail .pc-orig-val{color:var(--text)}
+.fulfil-detail .pc-orig-val .money{font-size:var(--fs-14)}
+.fulfil-detail .pc-reason{font-size:var(--fs-13);color:var(--muted)}
+/* Price-chain values used by the chain sit after the source-document prices. */
+.fulfil-detail .fulfil-panel .fulfil-derived{margin-top:var(--sp-4);border-top:1px solid var(--row-line)}
 .fulfil-detail .price-chain{row-gap:var(--sp-6)}
 .fulfil-detail .pc-arrow{height:calc(var(--fs-20) * 1.4);margin-top:calc(var(--ui-field-label) * 3.2 + var(--sp-1))}
 .fulfil-detail .fulfil-main>.detail-group{margin-top:var(--sp-6)}
