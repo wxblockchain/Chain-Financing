@@ -179,5 +179,6 @@ TP.addCopy({
 "所用汇率": "Rate used",
 "提单附件": "B/L attachments",
 "无可用汇率": "No rate available",
-"车辆保险金额（美元）": "Vehicle insured amount (USD)"
+"车辆保险金额（美元）": "Vehicle insured amount (USD)",
+"价格条款": "Price terms"
 });
