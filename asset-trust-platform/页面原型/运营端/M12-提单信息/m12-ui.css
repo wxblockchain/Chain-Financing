@@ -6,9 +6,7 @@
 .m12-ui .bl-list th.num{white-space:normal}
 .m12-ui .bl-list td{padding-block:var(--sp-4)}
 .m12-ui .bl-list .btn-link.mono{white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:left}
-.m12-ui .bl-list .route{display:flex;min-width:0}
-.m12-ui .bl-list .route-arrow{flex:none}
-.m12-ui .bl-list .route>.m12-name{flex:1 1 0}
+.m12-ui .bl-list col.bl-col-port{width:var(--bl-col-port)}
 .m12-ui .bl-list .m12-name{display:block;min-width:0;max-width:100%;margin:0}
 .m12-ui .m12-name>.name-clip{display:flex;width:100%;min-height:0;height:auto;border:0;border-radius:0;background:transparent;padding:0;font:inherit;color:var(--text);gap:0;text-align:left}
 .m12-ui .m12-name>.name-clip:hover{color:var(--accent);background:transparent}

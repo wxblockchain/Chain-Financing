@@ -190,7 +190,7 @@
   --param-table-min:860px; --param-input-w:200px; /* M8 风控参数三行与新值输入 */
   --bl-table-min:1104px; /* M12 十一列，中文 1440 px 完整展示；更窄时表内滚动 */
   --bl-table-min-en:1408px; /* 英文完整状态与长表头的阅读下限 */
-  --bl-col-no:132px; --bl-col-carrier:112px; --bl-col-voyage:120px; --bl-col-route:128px; --bl-col-date:100px;
+  --bl-col-no:132px; --bl-col-carrier:112px; --bl-col-voyage:120px; --bl-col-route:128px; --bl-col-port:88px; --bl-col-date:100px;
   --bl-col-count:56px; --bl-col-value:124px; --bl-col-customs:104px; --bl-col-warn:56px;
   --bl-vehicle-min:1100px;
   --bl-summary-alert-w:176px; --bl-track-time-w:240px; --bl-track-place-w:200px;
@@ -221,7 +221,7 @@
 
 /* M12 英文阅读宽度；仅本模块使用，其他模块无默认值变化。 */
 :root[data-module="ops-bills"]:lang(en){
-  --bl-col-no:140px; --bl-col-carrier:128px; --bl-col-voyage:140px; --bl-col-route:156px;
+  --bl-col-no:140px; --bl-col-carrier:128px; --bl-col-voyage:140px; --bl-col-route:156px; --bl-col-port:104px;
   --bl-col-date:112px; --bl-col-count:76px; --bl-col-value:140px; --bl-col-customs:148px; --bl-col-warn:72px;
   --bl-vehicle-min:1408px; --bl-customs-min:1200px; --bl-customs-count-w:144px;
   --bl-price-w:148px; --bl-usd-w:172px;
