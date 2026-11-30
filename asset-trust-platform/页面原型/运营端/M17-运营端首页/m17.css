@@ -1,235 +1,260 @@
-/* M17 / WS-685 · 2026-11-27 整页合并重构。
-   三个工作区：车辆经营、效率与盈利、应收与逾期；所有展示取值沿用既有样本。
-   只消费平台 token；仅本模块启用。 */
-.home-page .content-in{max-width:none;margin-inline:0}
-body:has(.home-page) .sidebar .nav{position:relative}
-.home-meta [data-zone],.home-stale [data-zone]{display:inline}
-.home-page small{font-size:var(--fs-12);font-weight:400;color:var(--muted)}
-.home-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);font-size:var(--fs-12);color:var(--muted)}
-.home-section{margin-top:var(--sp-6);min-width:0}
-.home-section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-3)}
-.home-section-head :is(h2,h3){font-size:var(--fs-13);font-weight:600}
-.home-section-head p{font-size:var(--fs-12);color:var(--muted)}
-.home-cell-sub{display:block;font-size:var(--fs-12);line-height:1.65;color:var(--muted);font-weight:400;margin-top:var(--sp-1);white-space:normal}
-.home-note{font-size:var(--fs-12);line-height:1.75;color:var(--muted);margin-top:var(--sp-3)}
-.home-trends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0}
-.home-trends>.card+.card{margin:0}
-.home-chart-body{padding:var(--sp-3) var(--sp-6) 0}
-.home-line-key{display:inline-block;width:20px;height:0;border-top:2px solid var(--chart-2);position:relative}
-.home-line-key:after{content:"";display:block;position:absolute;left:8px;top:-4px;width:6px;height:6px;border-radius:50%;background:var(--chart-2)}
-.home-plot-scroll{overflow-x:auto;overscroll-behavior-x:contain;padding:var(--sp-1) 0}
-.home-current-month{fill:var(--accent-soft)}
-.home-change-line{stroke:var(--chart-2);stroke-width:2;fill:none;stroke-linecap:round}
-.home-change-dot{fill:var(--chart-2);stroke:var(--card);stroke-width:1}
-.home-data{margin-top:var(--sp-3);border-top:1px solid var(--border);font-size:var(--fs-12)}
-.home-data summary{cursor:pointer;padding:var(--sp-3) var(--sp-1);color:var(--accent);width:fit-content}
-.home-page .home-data-table{width:100%;min-width:340px}
-.home-page .tbl .home-right{text-align:right;font-variant-numeric:tabular-nums}
-.home-analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-6);padding:0 var(--sp-6) var(--sp-5);align-items:start}
-.home-analysis-card{padding:0}
-.home-primary{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
-.home-primary>span{font-size:var(--fs-13);color:var(--muted)}
-.home-primary>strong{font-size:var(--fs-28);font-weight:600;font-variant-numeric:tabular-nums}
-.home-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);padding:0;margin:0}
-.home-page dt{font-size:var(--fs-12);color:var(--muted)}
-.home-page dd{margin:var(--sp-2) 0 0;font-weight:600;font-size:var(--fs-20);font-variant-numeric:tabular-nums}
-.home-loss{color:var(--danger)}
-.home-distribution-title{font-size:var(--fs-13);font-weight:500;margin:var(--sp-5) 0 var(--sp-4)}
-.home-ar-stats{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr;gap:var(--sp-5);padding:0 var(--sp-6) var(--sp-5);margin:0}
-.home-ar-body{padding:0 var(--card-pad) var(--card-pad)}
-.home-ar-svg{display:block;min-width:540px}
-.home-overdue-stats{display:flex;flex-wrap:wrap;gap:var(--sp-5) var(--sp-8);padding:0;margin:0}
-.home-page .tbl.home-overdue{width:100%;min-width:1100px;table-layout:fixed}
-.home-page .home-overdue th{white-space:normal;overflow-wrap:normal}
-.home-page .home-overdue th:first-child{width:128px}
-.home-page .home-overdue th:nth-child(2),.home-page .home-overdue th:nth-child(3){width:120px}
-.home-page .home-overdue th:nth-child(4),.home-page .home-overdue th:nth-child(8){width:140px;text-align:right}
-.home-page .home-overdue th:nth-child(7){width:80px;text-align:right}
-.home-page .home-overdue :is(td,th):last-child{width:152px}
-.home-page .home-overdue :is(td,th):first-child{position:sticky;left:0;background:var(--card);z-index:1;border-right:0}
-.home-page .home-overdue thead th:first-child{background:var(--card-2)}
-@media(max-width:1100px){.home-trends,.home-analysis{grid-template-columns:minmax(0,1fr)}.home-ar-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.home-ar-stats{grid-template-columns:minmax(0,1fr)}.home-section-head{display:block}.home-section-head p{margin-top:var(--sp-1)}}
-/* M17 状态画面（WS-685 交互接续）：首次加载、整页 / 单板块失败、刷新中、刷新失败与空资料。复用基线 .state、.note.red、.spinner，不新增 token。 */
-.home-page .spinner{display:inline-block;width:14px;height:14px;vertical-align:-3px;margin-right:var(--sp-2)}
-.home-page .btn .spinner{margin-right:0}
-.home-state .state{padding:var(--sp-7) var(--sp-6)}
-.home-page-state{margin-top:var(--sp-6)}
-.home-page-state .state{padding:var(--sp-9) var(--sp-6)}
-/* 页头不显示“首页”标题（用户 2026-11-25，标题保留给读屏）：数据更新时间与刷新同一行；刷新失败提示换到下一行整行。 */
-.home-head{align-items:center;margin-bottom:0}
-.home-head .home-meta{font-size:var(--fs-13)}
-.home-head .home-stale{flex-basis:100%;order:3;margin:0}
-.home-head+.home-section{margin-top:var(--sp-5)}
-.home-empty-list{padding:var(--sp-7) var(--sp-6);border-top:1px solid var(--border)}
 
-/* M17 趋势按月／按年（PRD 016a075e 7.1，默认按月）：复用基线 .seg 单选组，放在板块标题右侧与范围并列；应收账款趋势在其小标题行。
-   刷新时单个板块失败（PRD 317e877f 3.5）：该板块标题下方 .note.red 提示上次成功取数时间并可重试，板块数字保留。 */
-.home-section-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4)}
-.home-section-tools p{font-size:var(--fs-12);color:var(--muted)}
-.home-section-head:has(.home-section-tools){align-items:center}
-.home-ar-trend-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:var(--sp-5) 0 var(--sp-4)}
-.home-ar-trend-head .home-distribution-title{margin:0}
-.home-part-stale{margin-bottom:var(--sp-3);align-items:center}
-@media(max-width:600px){.home-section-tools{margin-top:var(--sp-2)}}
 
-.home-part-stale [data-zone]{display:inline}
 
-.home-axis-label{fill:var(--muted);font:500 var(--fs-12) var(--sans)}
-.home-page .c-tick{font-size:var(--fs-12)}
-.home-page .home-data summary{padding-block:var(--sp-3);min-height:var(--ctrl-h-sm)}
-.home-page .home-overdue th:nth-child(5){width:104px}
-.home-page .home-overdue th:nth-child(6){width:112px}
-:lang(en) .home-page .tbl.home-overdue{min-width:1134px}
-:lang(en) .home-page .home-overdue :is(td,th):last-child{width:190px}
-.home-page .home-overdue .tag{white-space:nowrap}
-.home-page .home-overdue tbody tr:hover :is(td:first-child,td:last-child){background:var(--row-hover)}
-.home-page .home-overdue tbody td{padding-block:var(--sp-4)}
-@media(min-width:901px){
-  .home-page .home-overdue :is(td,th):last-child{position:sticky;right:0;z-index:1;background:var(--card);border-left:1px solid var(--border)}
-  .home-page .home-overdue thead th:last-child{background:var(--card-2)}
+/* M17 首页 · 可视化统计看板（已确认稿入库；existing-system adaptation）。
+   2026-11-30 配色深化：沿用最新浅色稿，参照初版图形层次；不改指标、数据和图形坐标。
+   布局：数据更新条 → 12 栏网格：外采｜外销｜当年度同比 → 趋势（8）｜总体盈利（4） → 业务周期（4）｜应收账款（8） → 账款逾期（12）。 */
+:root{
+  --hx-profit:#7650B8; --hx-cycle:#A76510; --hx-raised:#087EA4; --hx-balance:#7650B8;
+  --hx-s1:var(--accent); --hx-s2:var(--chart-2);
+  --hx-loss:var(--danger); --hx-open:var(--danger); --hx-closed:var(--chart-2);
+  --hx-last:var(--control-border);
+  --hx-now:var(--accent-soft); --hx-live:var(--ok);
+  --hx-gap:var(--sp-4); --hx-radius:16px;
+  --hx-num:36px; --hx-num-mid:22px; --hx-num-sm:28px;
 }
+body:has(.hx) .sidebar .nav{position:relative}
+.hx .content-in{max-width:none;margin-inline:0}
+.hx small{font-size:var(--fs-12);font-weight:400;color:var(--muted)}
+.hx-defs{position:absolute;width:0;height:0;overflow:hidden}
+.hx-bar{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4);font-size:var(--fs-13);color:var(--muted)}
+.hx-bar [data-zone]{display:inline}
+.hx-bar-t{flex:1;min-width:0}
+.hx-live{width:8px;height:8px;border-radius:var(--radius-pill);background:var(--hx-live);box-shadow:0 0 0 4px color-mix(in srgb,var(--hx-live) 18%,transparent);flex:none}
+.hx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--hx-gap);align-items:stretch}
+.hx-card{background:linear-gradient(135deg,color-mix(in srgb,var(--hx-theme,var(--card)) 4%,var(--card)),var(--card) 45%);border:1px solid var(--border);border-radius:var(--hx-radius);padding:var(--sp-5) var(--sp-6) var(--sp-6);min-width:0;display:flex;flex-direction:column}
+.hx-span-12{grid-column:span 12}.hx-span-8{grid-column:span 8}.hx-span-4{grid-column:span 4}
+.hx-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.hx-head h2{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-16);font-weight:600;letter-spacing:.01em}
+.hx-desc{margin-top:2px;font-size:var(--fs-12);color:var(--faint)}
+.hx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3)}
+.hx-sub{font-size:var(--fs-13);font-weight:500;color:var(--muted);margin:var(--sp-5) 0 var(--sp-2)}
+.hx-note{margin-top:var(--sp-3);font-size:var(--fs-12);color:var(--muted)}
+.hx-cell-sub{display:block;font-size:var(--fs-12);color:var(--muted);font-weight:400;margin-top:2px}
+.hx-big{display:block;font-size:var(--hx-num);font-weight:500;line-height:1.1;letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.hx-big small{font-size:var(--fs-13);margin-left:2px}
+.hx-mid{display:block;font-size:var(--hx-num-mid);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:var(--sp-1)}
+.hx-num{font-size:var(--fs-24);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.hx-sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--hx-s1);flex:none}
+.is-s2 .hx-sw,.is-s2>.hx-head .hx-sw{background:var(--hx-s2)}
+.hx-sw.is-line{height:3px;border-radius:2px}
+.hx-sw.is-last{background:var(--hx-last)}.hx-sw.is-cur{background:var(--hx-s1)}
+.hx-fig-k{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-12);color:var(--muted)}
+.hx-fig-note{display:block;font-size:var(--fs-12);color:var(--muted);margin-top:var(--sp-1)}
+.hx-r{text-align:right}
+.hx-legend{display:flex;gap:var(--sp-5);font-size:var(--fs-12);color:var(--muted);margin-bottom:var(--sp-3)}
+.hx-legend span{display:inline-flex;align-items:center;gap:var(--sp-2)}
 
-/* Exact values and disclosures remain visible in each business card. */
-.home-summary-value{font-size:var(--fs-16);font-weight:600;color:var(--text);white-space:nowrap;line-height:1.3}
-.home-summary-sub{font-size:var(--fs-12);line-height:1.5;color:var(--muted);margin-top:var(--sp-1)}
+/* 主卡：大数字 + 累计走势面积线 + 本月 */
+.hx-kpi-sub{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);margin-top:var(--sp-2);font-size:var(--fs-13);color:var(--muted)}
+.hx-kpi-sub b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.hx-spark-wrap{margin-top:var(--sp-5);flex:1;display:flex;flex-direction:column;min-height:0}
+.hx-spark-wrap.is-tight{margin-top:var(--sp-3)}
+.hx-spark-cap{display:flex;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-12);color:var(--faint);margin-bottom:var(--sp-2);font-variant-numeric:tabular-nums}
+.hx-spark{display:block;width:100%;height:auto;flex:1;min-height:96px;overflow:visible}
+.is-tight .hx-spark{flex:none;height:56px;min-height:0}
+.hx-spark-area.is-s1{fill:url(#hxg-s1)}.hx-spark-area.is-s2{fill:url(#hxg-s2)}
+.hx-spark-line{fill:none;stroke-width:2;stroke-linejoin:round}
+.hx-spark-line.is-s1,.hx-spark-dot.is-s1{stroke:var(--hx-s1)}.hx-spark-line.is-s2,.hx-spark-dot.is-s2{stroke:var(--hx-s2)}
+.hx-spark-dot{fill:var(--card);stroke-width:2}
+.hx-spark-axis{display:flex;justify-content:space-between;margin-top:var(--sp-1);font-size:var(--fs-11);color:var(--faint)}
+.hx-month{margin:auto 0 0;padding-top:var(--sp-4);border-top:1px solid var(--border)}
+.hx-month>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap}
+.hx-month dt{font-size:var(--fs-12);color:var(--muted)}
+.hx-month dd{margin:0;font-size:var(--fs-13);color:var(--muted);font-variant-numeric:tabular-nums}
+.hx-month dd b{font-size:var(--fs-16);font-weight:600;color:var(--text)}
 
-/* Each composite uses one value axis, then a shorter percentage plot. */
-.home-comparison .card-head{padding:0 var(--sp-6);border:0}.home-comparison .card-head h3{font-size:var(--fs-13);font-weight:500}
-.home-comparison-scroll{overflow-x:auto;overscroll-behavior-x:contain}
-.home-comparison-plots{min-width:420px}
-.home-paired-bars,.home-paired-changes{display:block;overflow:visible}
-.home-bar-0{fill:var(--accent)}
-.home-bar-1{fill:var(--chart-2)}
-.home-change-heading{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-5);font-size:var(--fs-12);font-weight:500;color:var(--muted);margin:var(--sp-1) 0 var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--row-line)}
-.home-paired-line{fill:none;stroke-width:2;stroke-linecap:round}
-.home-paired-line.series-0{stroke:var(--accent)}
-.home-paired-line.series-1{stroke:var(--chart-2);stroke-dasharray:4 3}
-.home-paired-dot.series-0{fill:var(--accent)}
-.home-paired-dot.series-1{fill:var(--chart-2);stroke:var(--card);stroke-width:1}
-.home-rate-label{font-size:var(--fs-11)}
-.home-rate-label.series-0{fill:var(--accent)}
-.home-rate-label.series-1{fill:var(--muted)}
-.home-series-table{margin-bottom:var(--sp-4)}
-.home-series-table h4{font-size:var(--fs-13);font-weight:500;margin:var(--sp-3) 0 var(--sp-2)}
+/* 当年度对上年同期：每行一对横条，各行自有比例尺 */
+.hx-pairs{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-4)}
+.hx-pair-row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;grid-template-areas:"k bars v" "k bars chip";column-gap:var(--sp-3);row-gap:2px;align-items:center}
+.hx-pair-k{grid-area:k;font-size:var(--fs-13);color:var(--muted)}
+.hx-pair-k small{display:block;color:var(--faint)}
+.hx-pair-bars{grid-area:bars;display:grid;gap:3px}
+.hx-pair-bars i{display:block;height:8px;border-radius:3px;background:var(--hx-s1)}
+.hx-pair-bars .is-last{background:var(--hx-last)}
+.hx-pair-v{grid-area:v;text-align:right}
+.hx-pair-v b{display:block;font-size:var(--fs-20);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hx-pair-last{display:block;font-size:var(--fs-11);color:var(--faint);white-space:nowrap}
+.hx-pair-last b{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.hx-pair-row .hx-chip{grid-area:chip;justify-self:end}
+.hx-chip{display:inline-block;padding:1px 8px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent);font-size:var(--fs-12);white-space:nowrap;font-variant-numeric:tabular-nums}
 
-/* A small composition, never a procurement/sales completion indicator. */
-.home-overdue-summary{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-6);padding:var(--card-pad);flex-wrap:wrap}
-.home-overdue-composition{display:flex;align-items:center;gap:var(--sp-4);color:var(--muted);font-size:var(--fs-12)}
-.home-overdue-composition h3{font-size:var(--fs-13);font-weight:500;color:var(--text);margin-bottom:var(--sp-2)}
-.home-overdue-composition p{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-1)}
-.home-overdue-composition p strong{margin-left:auto;padding-left:var(--sp-3);font-variant-numeric:tabular-nums;font-weight:500;color:var(--text)}
-.home-donut{width:88px;height:88px;flex:none}
-.home-ring-track,.home-ring-ongoing,.home-ring-collected{fill:none;stroke-width:8}
-.home-ring-track{stroke:var(--border)}
-.home-ring-ongoing{stroke:var(--danger)}
-.home-ring-collected{stroke:var(--faint)}
-.home-ring-value{fill:var(--text);font:600 var(--fs-20) var(--sans)}
-.home-status-dot{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none}
-.home-status-dot.is-overdue{background:var(--danger)}
-@media(max-width:600px){
+/* 区间标尺：最低／最高两点 + 主值标记 */
+.hx-range{margin-top:var(--sp-4)}
+.hx-range-track{position:relative;display:block;height:10px;border-radius:var(--radius-pill);background:var(--gray-bg)}
+.hx-range-span{position:absolute;top:0;bottom:0;border-radius:inherit;background:color-mix(in srgb,var(--hx-s1) 28%,transparent)}
+.hx-range-zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--border-strong);transform:translateX(-50%)}
+.hx-range-dot{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--muted);transform:translate(-50%,-50%)}
+.hx-range-dot.is-loss{background:var(--hx-loss)}
+.hx-range-mark{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--hx-s1);box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--hx-s1);transform:translate(-50%,-50%)}
+.hx-range-l{position:relative;display:block;height:34px;font-size:var(--fs-11);color:var(--faint)}
+.hx-range-l>*{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
+.hx-range-l>span:first-child{transform:none}
+.hx-range-l>span:nth-child(2){transform:translateX(-100%)}
+.hx-range-l>b{top:20px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.hx-range-l .is-loss{color:var(--hx-loss)}
 
-  .home-overdue-summary{align-items:flex-start}
-  .home-section-tools{width:100%;justify-content:space-between}
-  .home-ar-trend-head>.seg{margin-left:auto}
-  .home-chart-body{padding-inline:var(--sp-3)}
+/* 分布直方图（SVG）：七档 + 主值标记线 */
+.hx-histo{display:block;width:100%;min-width:0;overflow:visible}
+.hx-bin-bar{fill:var(--hx-bin,var(--hx-s1))}
+.hx-bin-bar.is-loss{fill:var(--hx-loss)}
+.hx-tick.is-loss{fill:var(--hx-loss)}
+.hx-marker{stroke:var(--text);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.hx-marker-t{fill:var(--text);font-size:var(--fs-11);font-weight:600}
+
+/* 趋势卡 */
+.hx-tabs{display:inline-flex;gap:var(--sp-5);border-bottom:1px solid var(--border)}
+.hx-tabs button{padding:var(--sp-2) 0;margin-bottom:-1px;border-bottom:2px solid transparent;font-size:var(--fs-14);color:var(--muted)}
+.hx-tabs button:hover{color:var(--text)}
+.hx-tabs button[aria-selected="true"]{color:var(--text);font-weight:600;border-bottom-color:var(--accent)}
+.hx-figs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-3) var(--sp-7);margin-bottom:var(--sp-3)}
+.hx-fig{display:flex;flex-direction:column;gap:var(--sp-1)}
+.hx-fig+.hx-fig{padding-left:var(--sp-7);border-left:1px solid var(--border)}
+.hx-fig-when{margin-left:auto;font-size:var(--fs-12);color:var(--faint)}
+.hx-figs.is-compact{gap:var(--sp-3) var(--sp-5)}
+.hx-figs.is-compact .hx-num{font-size:var(--fs-20)}
+.hx-figs.is-compact .hx-fig+.hx-fig{padding-left:var(--sp-5)}
+.hx-plot{overflow-x:auto;overscroll-behavior-x:contain}
+.hx-cols,.hx-chg{display:block;min-width:560px;overflow:visible}
+.hx-ar{display:block;min-width:340px;overflow:visible}
+.hx-chg-k{font-size:var(--fs-11);color:var(--faint);letter-spacing:.04em;margin:var(--sp-2) 0 0}
+.hx-grid-line{stroke:var(--row-line);stroke-width:1}
+.hx-grid-line.is-zero{stroke:var(--border-strong);stroke-dasharray:3 3}
+.hx-tick{fill:var(--faint);font-size:var(--fs-11);font-variant-numeric:tabular-nums}
+.hx-val{fill:var(--text);font-size:var(--fs-11);font-weight:600;font-variant-numeric:tabular-nums}
+.hx-val.hx-s1-t{fill:var(--hx-s1)}.hx-val.hx-s2-t{fill:var(--text)}
+rect.hx-s1{fill:var(--hx-s1)}rect.hx-s2{fill:var(--hx-s2)}
+.hx-now{fill:var(--hx-now)}
+.hx-ln{stroke-width:2;stroke-linecap:round;fill:none}
+.hx-ln.hx-s1{stroke:var(--hx-s1)}.hx-ln.hx-s2{stroke:var(--hx-s2)}
+.hx-pt{stroke:var(--card);stroke-width:2}
+.hx-pt.hx-s1{fill:var(--hx-s1)}.hx-pt.hx-s2{fill:var(--hx-s2)}
+.hx-area{fill:url(#hxg-s2)}
+.hx-data{margin-top:var(--sp-3);border-top:1px solid var(--border);font-size:var(--fs-12)}
+.hx-data summary{cursor:pointer;padding:var(--sp-3) 0 0;color:var(--accent);width:fit-content}
+.hx-table{width:100%;min-width:520px;margin-top:var(--sp-3)}
+.hx .tbl .hx-r{text-align:right}
+
+/* 应收账款合并卡 */
+.hx-ar-body{display:grid;grid-template-columns:minmax(236px,.34fr) minmax(0,1fr);gap:var(--sp-6);flex:1}
+.hx-stack{display:flex;flex-direction:column;gap:var(--sp-5);padding-right:var(--sp-6);border-right:1px solid var(--border)}
+.hx-stack .hx-big{margin-top:var(--sp-1);font-size:var(--hx-num-sm)}
+.hx-tenor{display:grid;gap:var(--sp-3)}
+.hx-tenor-row{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;align-items:center;gap:var(--sp-3);font-size:var(--fs-12);color:var(--muted)}
+.hx-tenor-row b{font-size:var(--fs-16);font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hx-tenor-bar{height:8px;border-radius:var(--radius-pill);background:var(--gray-bg);overflow:hidden}
+.hx-tenor-bar i{display:block;height:100%;border-radius:inherit;background:var(--hx-s1)}
+.hx-tenor-row.is-actual .hx-tenor-bar i{background:var(--hx-s2)}
+.hx-ar-chart{min-width:0}
+.hx-ar-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--sp-3)}
+
+/* 账款逾期 */
+.hx-od-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-5) var(--sp-8);margin-bottom:var(--sp-5)}
+.hx-od-kpi{display:flex;gap:var(--sp-8);margin:0}
+.hx-od-kpi dt{font-size:var(--fs-12);color:var(--muted)}
+.hx-od-kpi dd{margin:var(--sp-2) 0 0}
+.hx-split{flex:1;min-width:260px;max-width:520px;margin-left:auto}
+.hx-split-bar{display:flex;gap:3px;height:12px}
+.hx-split-bar span{border-radius:3px}
+.hx-split-bar .is-open,.hx-split-k .is-open .hx-sw{background:var(--hx-open)}
+.hx-split-bar .is-closed,.hx-split-k .is-closed .hx-sw{background:var(--hx-closed)}
+.hx-split-k{display:flex;flex-wrap:wrap;gap:var(--sp-5);margin:var(--sp-3) 0 0;padding:0;list-style:none;font-size:var(--fs-13);color:var(--muted)}
+.hx-split-k li{display:inline-flex;align-items:center;gap:var(--sp-2)}
+.hx-split-k b{color:var(--text);font-variant-numeric:tabular-nums}
+.hx .tbl.hx-od{min-width:1180px}
+.hx .hx-od td{white-space:nowrap}
+.hx .hx-card>.tablewrap{margin:0 calc(-1 * var(--sp-6)) calc(-1 * var(--sp-6));border-top:1px solid var(--border)}
+.hx .hx-od :is(th,td):first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.hx .hx-od thead th:first-child{background:var(--card-2)}
+.hx-days{display:inline-grid;grid-template-columns:72px auto;align-items:center;gap:var(--sp-2)}
+.hx-days>span{white-space:nowrap}
+.hx-days i{display:block;height:6px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--hx-open) 70%,transparent)}
+.hx-days b{font-weight:600;font-variant-numeric:tabular-nums}
+
+@media(max-width:1250px){
+  .hx-span-8,.hx-span-4{grid-column:span 12}
+  .hx-hero{grid-column:span 6}
 }
-
-/* Reference-led business grouping: amount, vehicle count, then period rows. */
-.home-scale-amount{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;font-size:var(--fs-28);font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
-.home-scale-amount b{font-weight:inherit;white-space:nowrap}
-.home-scale-count{max-width:126px;padding-left:var(--sp-4);border-left:1px solid var(--border)}
-.home-scale-count>div{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;font-size:var(--fs-24);font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
-
-/* Frequency columns retain all seven ordered labels and their exact counts. */
-.home-histogram{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:var(--sp-1)}
-.home-histogram-inner{min-width:420px;position:relative}
-.home-histogram-grid{display:block;position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
-.home-bins{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp-2);padding-left:var(--sp-7)}
-.home-bin{min-width:0;text-align:center;font-variant-numeric:tabular-nums}
-.home-bin-plot{height:152px;position:relative}
-.home-bin-plot i{position:absolute;bottom:0;width:56%;max-width:36px;left:50%;transform:translateX(-50%);background:var(--accent);border-radius:2px 2px 0 0}
-.home-bin.is-loss .home-bin-plot i{background:var(--danger)}
-.home-bin-plot strong{position:absolute;left:0;right:0;font-size:var(--fs-13);font-weight:500;line-height:1.5;color:var(--text)}
-.home-bin>span{display:block;margin-top:var(--sp-3);font-size:var(--fs-12);line-height:1.6;color:var(--muted);white-space:pre-line}
-.home-bin.is-loss>span{color:var(--danger)}
-.home-ar-area path{fill:var(--chart-2);fill-opacity:.08}
-
-/* Three continuous workspaces; the six data-part targets stay independent. */
-.home-workspace{margin-top:var(--sp-6);background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);min-width:0}
-.home-workspace .card{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
-.home-workspace>.home-section,.home-analysis>.home-section{margin:0}
-.home-workspace-head{padding:var(--sp-5) var(--sp-6) var(--sp-4)}
-.home-workspace-head h2{font-size:var(--ui-section-title);font-weight:600}
-.home-vehicle [data-part="overview"]>.home-section-head{padding:var(--sp-5) var(--sp-6) 0;margin:0}
-.home-vehicle [data-part="overview"] h2{font-size:var(--ui-section-title)}
-.home-vehicle [data-part="trend"]{padding-top:var(--sp-4);border-top:1px solid var(--border)}
-.home-vehicle [data-part="trend"]>.home-section-head{padding:0 var(--sp-6);margin-bottom:var(--sp-5)}
-.home-section-tools{margin-left:auto}
-.home-business-heroes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-6);padding:var(--sp-4) var(--sp-6)}
-.home-business-hero{min-width:0}
-.home-business-hero+.home-business-hero{padding-left:var(--sp-6);border-left:1px solid var(--border)}
-.home-business-head h3{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-13);font-weight:500}
-.home-business-head i{width:8px;height:8px;background:var(--accent);border-radius:2px}
-.home-business-hero.is-sale .home-business-head i{background:var(--chart-2)}
-.home-business-scale{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:var(--sp-4);padding-top:var(--sp-3)}
-.home-business-scale p{font-size:var(--fs-12);color:var(--muted);margin-bottom:var(--sp-1)}
-.home-period-scroll{overflow-x:auto;overscroll-behavior-x:contain}
-.home-period-table{width:100%;min-width:900px;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.home-period-table .home-period-col{width:18%}
-.home-period-table .home-qty-col{width:13%}
-.home-period-table .home-money-col{width:28%}
-.home-period-table th,.home-period-table td{padding:var(--sp-2) var(--sp-3);text-align:right;vertical-align:top}
-.home-period-table thead th{background:var(--card-2);font-size:var(--fs-12);font-weight:400;color:var(--muted)}
-.home-period-table tbody th{font-size:var(--fs-13);font-weight:500}
-.home-period-table tbody th small{display:block;margin-top:var(--sp-1)}
-.home-period-table tbody tr{border-bottom:1px solid var(--row-line)}
-.home-period-table :is(th,td):first-child{position:sticky;left:0;background:var(--card);text-align:left;z-index:1}
-.home-period-table thead th:first-child{background:var(--card-2)}
-.home-parties-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-6);padding:var(--sp-3) var(--sp-6)}
-.home-business-party{display:flex;align-items:baseline;gap:var(--sp-3);font-size:var(--fs-12);color:var(--muted)}
-.home-business-party strong{display:inline-flex;align-items:baseline;gap:var(--sp-1);color:var(--text);font-size:var(--fs-14);font-weight:500;font-variant-numeric:tabular-nums}
-.home-business-party b{font-weight:inherit}
-.home-shared-legend{display:flex;flex-wrap:wrap;gap:var(--sp-5);font-size:var(--fs-12);color:var(--muted)}
-.home-shared-legend>span{display:inline-flex;align-items:center;gap:var(--sp-1)}
-.home-shared-line{width:16px;height:0;border-top:2px solid var(--accent)}
-.home-shared-line.is-sale{border-top-style:dashed;border-color:var(--chart-2)}
-.home-vehicle .home-comparison+.home-comparison{border-left:1px solid var(--row-line)}
-.home-efficiency-numbers{display:grid;grid-template-columns:1fr 1.5fr;gap:var(--sp-5);align-items:baseline;padding-bottom:var(--sp-4);border-bottom:1px solid var(--border)}
-.home-efficiency .home-analysis>.home-section+.home-section{padding-left:var(--sp-6);border-left:1px solid var(--row-line)}
-.home-efficiency .home-pair dt{font-size:var(--fs-12)}
-.home-efficiency .home-pair dd{font-size:var(--fs-20)}
-.home-receivables [data-part="ar"]>.home-section-head{margin:0;height:0}
-.home-receivables .home-ar-trend-head{margin:0 0 var(--sp-4)}
-.home-receivables [data-part="overdue"]{border-top:1px solid var(--border)}
-.home-receivables [data-part="overdue"]>.home-section-head{padding:var(--sp-4) var(--sp-6) 0;margin:0}
-.home-receivables .home-overdue-summary{padding-top:var(--sp-3);padding-bottom:var(--sp-4)}
-.home-workspace:not(:has([data-part])){display:none}
-.home-vehicle:has(.home-page-state){display:block;border:0;background:transparent}
-.home-vehicle:has(.home-page-state) .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg)}
-.home-section:has(>.home-state) .home-shared-legend{display:none}
-@media(max-width:1100px){
- .home-business-heroes{grid-template-columns:minmax(0,1fr)}
- .home-business-hero+.home-business-hero{padding-left:0;border-left:0;padding-top:var(--sp-4);border-top:1px solid var(--row-line)}
- .home-vehicle .home-comparison+.home-comparison{border-left:0;border-top:1px solid var(--row-line);padding-top:var(--sp-5)}
- .home-efficiency .home-analysis>.home-section+.home-section{padding-left:0;border-left:0;border-top:1px solid var(--border);padding-top:var(--sp-5)}
-}
-@media(max-width:700px){
- .home-business-scale{grid-template-columns:minmax(0,1fr)}
- .home-scale-count{max-width:none;padding-left:0;border-left:0;display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3)}
- .home-scale-count p{margin:0}
- .home-business-heroes{grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}
- .home-business-hero+.home-business-hero{padding:var(--sp-4) 0 0;border-left:0;border-top:1px solid var(--row-line)}
- .home-parties-row{gap:var(--sp-3)}
+@media(max-width:900px){
+  .hx-hero{grid-column:span 12}
+  .hx-ar-body{grid-template-columns:minmax(0,1fr)}
+  .hx-stack{padding-right:0;border-right:0;padding-bottom:var(--sp-5);border-bottom:1px solid var(--border)}
 }
 @media(max-width:600px){
- .home-shared-legend{margin-top:var(--sp-2)}
- .home-workspace-head,.home-vehicle [data-part="overview"]>.home-section-head{padding-inline:var(--sp-4)}
- .home-business-heroes,.home-parties-row,.home-vehicle [data-part="trend"]>.home-section-head{padding-inline:var(--sp-4)}
- .home-analysis{padding-inline:var(--sp-4)}
- .home-ar-stats,.home-ar-body,.home-overdue-summary{padding-inline:var(--sp-4)}
- .home-receivables [data-part="overdue"]>.home-section-head{padding-inline:var(--sp-4)}
- .home-efficiency-numbers{grid-template-columns:1fr 1.4fr;gap:var(--sp-3)}
- .home-business-party{flex-wrap:wrap;gap:var(--sp-1) var(--sp-2)}
+  :root{--hx-num:28px}
+  .hx-card{padding:var(--sp-4) var(--sp-4) var(--sp-5)}
+  .hx .hx-card>.tablewrap{margin:0 calc(-1 * var(--sp-4)) calc(-1 * var(--sp-5))}
+  .hx-fig+.hx-fig{padding-left:0;border-left:0}
+  .hx-fig-when{margin-left:0;width:100%}
+  .hx-pair-row{grid-template-columns:6em minmax(0,1fr) auto}
+  .hx-od-kpi{gap:var(--sp-6);flex-wrap:wrap;min-width:0}
 }
-@media(max-width:360px){.home-business-scale{grid-template-columns:minmax(0,1fr)}.home-scale-count{max-width:none;padding:0;border:0;display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3)}}
+
+
+/* 独立探索稿的图表色阶；浅色壳层与平台主色沿用共享定义。 */
+:root{
+  --hx-profit-1:#9B7ED0; --hx-profit-2:#8A6CC6; --hx-profit-3:#7958B8;
+  --hx-profit-4:#6845AA; --hx-profit-5:#573699; --hx-profit-6:#482783;
+  --hx-cycle-1:#B77D24; --hx-cycle-2:#AE701C; --hx-cycle-3:#A26516;
+  --hx-cycle-4:#925813; --hx-cycle-5:#824B13; --hx-cycle-6:#713F16; --hx-cycle-7:#603319;
+}
+.hx-hero.is-s1{--hx-theme:var(--hx-s1)}
+.hx-hero.is-s2{--hx-theme:var(--hx-s2)}
+.hx-card[aria-labelledby$="hx-pf-t"]{--hx-s1:var(--hx-profit);--hx-theme:var(--hx-profit)}
+.hx-card[aria-labelledby$="hx-cy-t"]{--hx-s1:var(--hx-cycle);--hx-theme:var(--hx-cycle)}
+.hx-card[aria-labelledby$="hx-ar-t"]{--hx-s1:var(--hx-raised);--hx-s2:var(--hx-balance);--hx-theme:var(--hx-raised)}
+.hx-card[aria-labelledby$="hx-od-t"]{--hx-theme:var(--hx-open)}
+.hx-card[aria-labelledby$="hx-ytd-t"]{--hx-theme:var(--accent)}
+.hx-hero .hx-big{color:var(--hx-theme)}
+.hx-card[aria-labelledby$="hx-pf-t"]>.hx-big{color:var(--hx-profit)}
+.hx-card[aria-labelledby$="hx-cy-t"]>.hx-big{color:var(--hx-cycle)}
+.hx-stack .hx-big{color:var(--hx-balance)}
+.hx-stack .hx-mid{color:var(--hx-raised)}
+.hx-head h2::before{content:"";width:4px;height:16px;border-radius:var(--radius-pill);background:var(--hx-theme,var(--accent));flex:none}
+.hx-hero .hx-head h2::before{display:none}
+.hx-pair-row.is-sales{--hx-s1:var(--chart-2)}
+.hx-pair-row .hx-chip{background:color-mix(in srgb,var(--hx-s1) 8%,var(--card));color:var(--text)}
+.hx-card[aria-labelledby$="hx-ytd-t"] .hx-sw.is-cur{background:linear-gradient(90deg,var(--accent) 0% 48%,var(--card) 48% 52%,var(--chart-2) 52% 100%)}
+.hx-card[aria-labelledby$="hx-ar-t"] .hx-area,.hx-card[aria-labelledby$="hx-ar-t"] .hx-spark-area{fill:url(#hxg-balance)}
+.hx-fig.is-s1 .hx-num{color:var(--hx-s1)}
+.hx-fig.is-s2 .hx-num{color:var(--hx-s2)}
+/* 色阶仅对应已标注的区间；亏损档维持风险红，不增设风险等级。 */
+.hx-bin-bar[data-bin="1"]{--hx-bin:var(--hx-profit-1)}
+.hx-bin-bar[data-bin="2"]{--hx-bin:var(--hx-profit-2)}
+.hx-bin-bar[data-bin="3"]{--hx-bin:var(--hx-profit-3)}
+.hx-bin-bar[data-bin="4"]{--hx-bin:var(--hx-profit-4)}
+.hx-bin-bar[data-bin="5"]{--hx-bin:var(--hx-profit-5)}
+.hx-bin-bar[data-bin="6"]{--hx-bin:var(--hx-profit-6)}
+.hx-card[aria-labelledby$="hx-cy-t"] .hx-bin-bar[data-bin="0"]{--hx-bin:var(--hx-cycle-1)}
+.hx-card[aria-labelledby$="hx-cy-t"] .hx-bin-bar[data-bin="1"]{--hx-bin:var(--hx-cycle-2)}
+.hx-card[aria-labelledby$="hx-cy-t"] .hx-bin-bar[data-bin="2"]{--hx-bin:var(--hx-cycle-3)}
+.hx-card[aria-labelledby$="hx-cy-t"] .hx-bin-bar[data-bin="3"]{--hx-bin:var(--hx-cycle-4)}
+.hx-card[aria-labelledby$="hx-cy-t"] .hx-bin-bar[data-bin="4"]{--hx-bin:var(--hx-cycle-5)}
+.hx-card[aria-labelledby$="hx-cy-t"] .hx-bin-bar[data-bin="5"]{--hx-bin:var(--hx-cycle-6)}
+.hx-card[aria-labelledby$="hx-cy-t"] .hx-bin-bar[data-bin="6"]{--hx-bin:var(--hx-cycle-7)}
+
+
+/* Existing static loading / failure / refresh states in the approved layout. */
+.hx-overview{display:contents}
+.hx-overview-values{grid-column:1/-1;margin:0}
+.hx-period-table{min-width:760px}
+.hx-period-table td:not(:first-child),.hx-period-table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.hx-period-table small,.home-summary-sub{display:block;color:var(--muted);font-size:var(--fs-12)}
+.hx .home-section-head{margin-bottom:0}
+.hx .home-meta{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--fs-12);color:var(--muted)}
+.hx .home-meta [data-zone],.hx .note [data-zone]{display:inline}
+.hx .home-meta [role="status"]{display:inline-flex;align-items:center;gap:var(--sp-2)}
+.hx .hx-bar{flex-wrap:wrap}
+.hx .home-stale{flex-basis:100%;order:3;margin:0}
+.hx .home-state{min-height:220px;display:grid;place-items:center}
+.hx .home-page-state,.hx-overview:has(>.home-state){display:block;grid-column:1/-1;border:1px solid var(--border);border-radius:var(--hx-radius);background:var(--card)}
+.hx .home-part-stale{margin:var(--sp-3) 0;flex-wrap:wrap}
+.hx .home-part-stale .grow{min-width:120px;overflow-wrap:anywhere}
+.hx .home-part-stale .btn{flex-shrink:0}
+.hx-empty-note{grid-column:1/-1}
+.hx-empty-list{text-align:center!important;color:var(--muted);padding:var(--sp-8)!important}
+.hx-split-bar{background:var(--border)}
+.hx-pair-v{min-width:0;overflow-wrap:anywhere}
+.hx-pair-bars{min-width:60px}
+.hx-card[aria-labelledby$="hx-ytd-t"]{container-type:inline-size}
+@container (max-width:380px){.hx-pair-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k v" "bars chip";row-gap:var(--sp-2)}.hx-pair-bars{max-width:120px}.hx-pair-last{white-space:normal}.hx-cell-sub{max-width:160px}}
