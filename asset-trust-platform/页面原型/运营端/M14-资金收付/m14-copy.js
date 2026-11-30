@@ -64,7 +64,7 @@ TP.addCopy({
 "收付双方与账户加载失败": "Parties and accounts failed to load",
 "凭证附件加载失败": "Vouchers failed to load",
 "主发票收款 · 默认（有关联预警）": "Main invoice receipt · Default (with related alerts)",
-"外采付款 · 一笔付多张发票": "Overseas purchase payment · Several invoices",
+"外采付款 · 默认": "Overseas purchase payment · Default",
 "关联发票尚未采信": "Related invoice not yet accepted",
 "关联预警加载失败": "Related alerts failed to load",
 "未找到该收付记录（从应收账款进入）": "Record not found (from receivables)",
