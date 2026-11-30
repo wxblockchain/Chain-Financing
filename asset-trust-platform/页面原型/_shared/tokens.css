@@ -186,7 +186,7 @@
   --alert-col-status:88px; --alert-col-time:112px;
   --rule-table-min:980px; /* M8 风控规则列表九列（首列序号），1280 px 中文视口不滚动；规则名与三项操作分别固定两侧 */
   --rule-col-seq:56px; --rule-col-rule:196px; --rule-col-cat:104px; --rule-col-level:80px; --rule-col-on:72px; --rule-col-n:72px;
-  --rule-col-last:120px; --rule-col-actions:168px;
+  --rule-col-last:112px; --rule-col-actions:168px;
   --param-table-min:860px; --param-input-w:200px; /* M8 风控参数三行与新值输入 */
   --bl-table-min:1104px; /* M12 十一列，中文 1440 px 完整展示；更窄时表内滚动 */
   --bl-table-min-en:1408px; /* 英文完整状态与长表头的阅读下限 */
@@ -236,13 +236,13 @@
 
 /* M8 UI: opt-in module dimensions; all other consumers retain their tokens. */
 :root[data-module="ops-risk"]{
-  --risk-alert-rule-w:240px; --risk-alert-level-w:96px;
-  --risk-search-w:480px; --risk-rule-table-min:1040px;
-  --risk-config-rule-w:240px; --risk-reading-max:88ch;
+  --risk-alert-rule-w:216px; --risk-alert-level-w:96px; --risk-alert-code-w:88px;
+  --risk-search-w:480px; --risk-rule-table-min:1140px;
+  --risk-config-rule-w:184px; --risk-config-code-w:80px; --risk-config-by-w:104px; --risk-reading-max:88ch;
 }
 :root[data-module="ops-risk"]:lang(en){
-  --risk-alert-rule-w:264px; --risk-alert-level-w:104px;
-  --risk-rule-table-min:1280px; --risk-config-rule-w:264px;
+  --risk-alert-rule-w:248px; --risk-alert-level-w:104px;
+  --risk-rule-table-min:1400px; --risk-config-rule-w:248px;
 }
 
 /* M11 UI: explicit module dimensions; A39–A41 baseline consumers retain their values. */

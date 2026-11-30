@@ -1947,7 +1947,7 @@ table.tbl.alert-list{min-width:var(--alert-table-min)}
 .alert-list col.alr-col-actions{width:var(--vehicle-col-actions)}
 .tbl.alert-list td.obj{white-space:normal;min-width:var(--alert-col-obj-min)}
 .tbl.alert-list td.obj .mono{white-space:nowrap}
-.tbl.alert-list td:nth-child(3){white-space:normal}
+.tbl.alert-list td:nth-child(4){white-space:normal}
 .tbl.alert-list tr.is-blocking>td:first-child{box-shadow:inset 3px 0 var(--danger)}
 .tag.level-block{font-weight:600}
 /* A52 预警详情（.alert-detail，与 A18 共用全宽、标题层级与明细表规则）：页头为规则名称 + 等级（停用时另加“规则已停用”），
@@ -1982,8 +1982,8 @@ table.tbl.rule-cfg-list{min-width:var(--rule-table-min)}
 .rule-cfg-list col.rc-col-last{width:var(--rule-col-last)}
 .rule-cfg-list col.rc-col-actions{width:var(--rule-col-actions)}
 .tbl.rule-cfg-list td.seq{color:var(--muted);font-variant-numeric:tabular-nums}
-.tbl.rule-cfg-list td:nth-child(2){white-space:normal}
-.tbl.rule-cfg-list td:nth-child(2) .btn-link{padding-inline:0;text-align:left;font-weight:500}
+.tbl.rule-cfg-list td:nth-child(3){white-space:normal}
+.tbl.rule-cfg-list td:nth-child(3) .btn-link{padding-inline:0;text-align:left;font-weight:500}
 :is(.rule-cfg-list,.param-list) .row-acts{display:flex;justify-content:flex-end;gap:var(--sp-3)}
 table.tbl.param-list{min-width:var(--param-table-min)}
 .rule-summary .status-grid{padding:var(--sp-2)}

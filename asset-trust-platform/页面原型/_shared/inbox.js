@@ -185,7 +185,7 @@
       m15('o08','BL','401 Unauthorized user=svc****01 key=sk_****7f3a','2026-11-24T10:05:00Z','2026-11-24T09:05:00Z',false),
       /* 已由其他运营管理员处理：前往后只能查看当前结果 */
       Object.assign(m8('o09','W-DEMO-0008','warn','RK-20',['外采合同 PO-DEMO-031 · 外采供应商','Purchase contract PO-DEMO-031 · Supplier'],
-        ['收款方 Demo Trading D Ltd','payee Demo Trading D Ltd'],
+        ['收款方 Demo T*** D*** Ltd','payee Demo T*** D*** Ltd'],
         ['AR-DEMO-0019','AR-DEMO-0019'],'2026-11-20T04:30:00Z',true), {done:true}),
       m7b03('o10','AP-DEMO-0024','INV-0019','AR-DEMO-0019','48,000.00','USD','2027-01-18','2026-11-10T09:30:00Z',false),
       /* AP-DEMO-0022 第 1 次审核提交上链超时（按失败处理），发送时申请仍为待运营审核；之后再次提交并上链成功（企业端 c06），

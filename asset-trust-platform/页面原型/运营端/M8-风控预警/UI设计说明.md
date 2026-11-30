@@ -32,11 +32,13 @@ existing-system adaptation｜运营端桌面控制台。基于执行时远端 `4
 
 | token | 中文 / 英文 | 用途 |
 | --- | --- | --- |
-| `--risk-alert-rule-w` | 240 / 264 px | 预警列表规则名列 |
+| `--risk-alert-rule-w` | 216 / 248 px | 预警列表规则名称列（2026-11-30 规则编号单独成列后收窄） |
+| `--risk-alert-code-w` | 88 px | 预警列表规则编号列 |
 | `--risk-alert-level-w` | 96 / 104 px | 等级列 |
 | `--risk-search-w` | 480 px | 查找区 flex 参考宽度，空间不足时折行 |
-| `--risk-rule-table-min` | 1040 / 1280 px | 规则表阅读下限，窄桌面仅表内横向滚动 |
-| `--risk-config-rule-w` | 240 / 264 px | 规则配置的名称列 |
+| `--risk-rule-table-min` | 1140 / 1400 px | 规则表阅读下限（含规则编号、最近调整人两列），中文 1440 px 完整展示，更窄时仅表内横向滚动 |
+| `--risk-config-rule-w` | 184 / 248 px | 规则配置的名称列 |
+| `--risk-config-code-w`、`--risk-config-by-w` | 80、104 px | 规则配置的规则编号列、最近调整人列 |
 | `--risk-reading-max` | 88ch | 规则说明及记录正文阅读宽度 |
 
 ## 画面覆盖
