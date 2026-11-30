@@ -1,5 +1,7 @@
 /* M15 数据监控 · 运营端 · 模块文案英文（接口返回的失败原因、单据号、企业名称等业务值不翻译） */
 TP.addCopy({
+"查看数值": "View values",
+"日期（UTC+1）": "Date (UTC+1)",
 "监控概览分区": "Monitoring overview sections",
 "内销发票号": "Domestic invoice no.",
 "提单 · 异常（含失败与未返回条数）": "Bills of lading · Failing (failures and count not returned)",
