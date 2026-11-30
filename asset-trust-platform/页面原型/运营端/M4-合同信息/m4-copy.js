@@ -100,7 +100,7 @@ TP.addCopy({
 "附件": "Attachments", "附件名称": "File name", "取得时间": "Received at",
 "内销合同附件": "Domestic contract files", "外采订单附件": "Purchase order files", "外销合同附件": "Export contract files",
 "1 份": "1 file", "2 份": "2 files",
-"1 笔": "1 record", "2 笔": "2 records",
+"1 笔": "1 record", "2 笔": "2 records", "3 笔": "3 records",
 "2 张": "2 invoices", "2 辆": "2 vehicles", "4 辆": "4 vehicles", "5 辆": "5 vehicles", "10 辆": "10 vehicles", "1 辆": "1 vehicle",
 "无法折算": "Cannot convert", "无法计算": "Cannot calculate", "附件未取得": "Attachment not received",
 "暂无内销合同": "No domestic sales contracts", "暂无外采合同": "No purchase contracts", "暂无外销合同": "No export sales contracts",

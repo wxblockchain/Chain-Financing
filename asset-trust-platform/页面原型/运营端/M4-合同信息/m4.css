@@ -54,10 +54,6 @@ html[data-module="ops-contracts"] {
   .contract-vehicles th:first-child { background: var(--card-2); }
   .contract-vehicles tr:hover td:first-child { background: var(--row-hover); }
   .contract-vehicles td:first-child .mono { white-space: nowrap; }
-  .contract-detail .purchase-invoice > .sub-h { flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
-  .contract-detail .purchase-invoice .invoice-ratio { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
-  .contract-detail .purchase-invoice > .sub-h > .mono { font-size: var(--fs-16); font-weight: 600; }
-  .contract-detail .purchase-invoice .pay-h { border-top: 1px solid var(--border); margin-top: var(--sp-4); padding-top: var(--sp-4); }
   .contract-detail .file-ref { display: inline-flex; max-width: 100%; align-items: flex-start; white-space: normal; }
   .contract-detail .file-ref > .i, .contract-detail .file-ref > .btn.icon { flex-shrink: 0; }
   .contract-detail .detail-table .file-ref .file-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; }
@@ -65,10 +61,6 @@ html[data-module="ops-contracts"] {
   .contract-detail :is(button, a, [tabindex="0"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .contract-detail [data-section]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-  @container facts (560px <= width < 900px) {
-    .contract-detail .purchase-invoice .facts.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .contract-detail .purchase-invoice .facts.cols-4 > div:nth-child(2):not(.wide) { border-top: 0; }
-  }
   @media (max-width: 1439px) {
     .contract-summary .asset-sum > div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
     .contract-summary .asset-sum .meta { padding-left: 0; border-left: 0; }
@@ -82,5 +74,10 @@ html[data-module="ops-contracts"] {
   }
 
   /* 收付合计旁的“按当前汇率”标记（PRD 42029246）：与金额留出间隔。 */
-  :is(.prog-values, .purchase-invoice) dd .money + .price-basis { margin-left: var(--sp-2); vertical-align: 1px; }
+  .prog-values dd .money + .price-basis { margin-left: var(--sp-2); vertical-align: 1px; }
+
+  /* 外采发票清单（2026-11-30 用户要求与内销发票清单同为表格）：从其他模块或车辆清单定位到的发票行加主色条并标“当前查看”。 */
+  .purchase-invoices .inv-no { display: flex; align-items: center; gap: var(--sp-2); white-space: nowrap; }
+  .purchase-invoices tr.is-located td { background: var(--accent-soft); }
+  .purchase-invoices tr.is-located td:first-child { box-shadow: inset 3px 0 var(--accent); }
 }
