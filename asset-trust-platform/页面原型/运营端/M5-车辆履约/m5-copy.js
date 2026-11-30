@@ -161,6 +161,7 @@ TP.addCopy({
 "内销发票日期": "Domestic invoice date",
 "清关单号": "Customs declaration No.",
 "物流记录": "Logistics records",
+"物流记录，由早到晚": "Logistics records, oldest first",
 "装船": "Shipped",
 "无外销合同": "No sales contract",
 "外销收款情况 · 无外销合同": "Collection · No sales contract",

@@ -2454,40 +2454,57 @@ table.tbl.fund-list{min-width:var(--fund-table-min)}
 /* A80 企业详情“关联 ERP 企业”卡：明细表（ERP 名称 / 标识 / 关联时间 / 关联人），未关联时一句说明。 */
 .erp-links .sub-empty{padding-top:var(--sp-4)}
 
-/* —— v1.42 M5 车辆履约按 PRD 4891c19 同步（WS-660）；v1.44 详情改为右侧时间线布局 —— */
-/* A81 车辆履约详情布局（v1.44）：概要卡左侧以当前物流节点为标题（24 px，下方日期与来源单据），右侧在库情况 / 关联预警；
-   其下左右两栏——左栏价格链与明细分区，右栏“物流节点进度”竖排时间线（复用 A11 .operation-log），最新一条在最上并高亮，
-   装船为最新时标“在途”，其余标“最新”；滚动时右栏吸附在顶栏下方，记录多时栏内滚动。≤ 1100 px 右栏移到概要下方。 */
-:root{--fulfil-rail-w:360px}
-@media(max-width:1439px){:root{--fulfil-rail-w:300px}}
+/* —— v1.42 M5 车辆履约按 PRD 4891c19 同步（WS-660）；v1.44 右侧时间线；v1.45 整页上下排列、物流进度横向（2026-11-30 用户裁定） —— */
+/* A81 车辆履约详情布局（v1.45）：页面自上而下为概要 → 物流节点进度 → 价格链 → 明细五分区，各占整行，不再分左右栏。
+   概要首行四项横排（当前物流节点 / 所属应收账款 / 在库情况 / 关联预警，竖线分隔），其下车辆属性。
+   物流节点进度为横向进度条：由早到晚自左向右，最新一条在最右端，主色圆点加光圈、节点名主色并标“最新”（装船为“在途”）。
+   记录超出卡片宽度时条内横向滚动，打开画面即显示最新一端（m5 页内脚本），向左滚动查看更早记录。 */
+:root{--fulfil-step-min:128px}
 .fulfil-summary .fulfil-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-4);margin-top:var(--sp-1)}
 .fulfil-now-node{font-size:var(--fs-24);font-weight:650;line-height:1.3;letter-spacing:-.015em;color:var(--text)}
 .fulfil-now-node.is-ok{color:var(--ok)}
 .fulfil-now-node.is-none{font-size:var(--fs-20);color:var(--muted)}
 .fulfil-now-meta{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp-1);font-size:var(--fs-14);color:var(--muted)}
 .fulfil-now-meta .btn-link{padding:0;font-weight:500}
-.fulfil-summary .fulfil-now+.meta{margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--row-line)}
-.fulfil-layout{display:grid;grid-template-columns:minmax(0,1fr) var(--fulfil-rail-w);gap:var(--sp-4) var(--sp-6);align-items:start;margin-top:var(--sp-4)}
-.fulfil-main{grid-column:1;grid-row:1;min-width:0;container:fulfil-main / inline-size}
+.fulfil-overview{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));margin:0;padding:var(--sp-5) var(--card-pad)}
+.fulfil-overview>div{min-width:0;padding-inline:var(--sp-6)}
+.fulfil-overview>div:first-child{padding-left:0}
+.fulfil-overview>div:last-child{padding-right:0}
+.fulfil-overview>div+div{border-left:1px solid var(--row-line)}
+.fulfil-overview dt{font-size:var(--ui-field-label);color:var(--muted);margin-bottom:var(--sp-2)}
+.fulfil-overview dd{margin:0;font-size:var(--ui-field-value);overflow-wrap:anywhere}
+.fulfil-overview dd .summary-sub{display:block;margin-top:var(--sp-1);font-size:var(--fs-13);color:var(--muted)}
+.fulfil-overview .fulfil-ov-now .fulfil-now{flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-top:0}
+.fulfil-layout{display:flex;flex-direction:column;gap:var(--sp-4);margin-top:var(--sp-4)}
+.fulfil-main{min-width:0;container:fulfil-main / inline-size}
 .fulfil-main>.detail-group{margin-top:var(--sp-8)}
-.fulfil-rail{grid-column:2;grid-row:1;position:sticky;top:calc(var(--app-header-h) + var(--sticky-head-h, 0px) + var(--sp-4));min-width:0}
-.fulfil-timeline{display:flex;flex-direction:column;max-height:calc(100vh - var(--app-header-h) - var(--sticky-head-h, 0px) - var(--sp-8))}
-.fulfil-timeline .card-head{flex:none}
-.fulfil-timeline .sub-empty{padding-top:var(--sp-4)}
-.operation-log.fulfil-log{overflow:auto;min-height:0}
-.fulfil-log>li{padding-bottom:var(--sp-5)}
-.fulfil-log>li::after{background:var(--border-strong)}
-.fulfil-log>li.is-latest::after{background:var(--accent);box-shadow:0 0 0 var(--sp-1) var(--accent-soft)}
-.fulfil-log .operation-heading h4{margin:0;font-size:var(--fs-14);font-weight:600;color:var(--text)}
-.fulfil-log>li:not(.is-latest) .operation-heading h4{font-weight:500}
-.fulfil-log>li.is-latest .operation-heading h4{color:var(--accent)}
-.fulfil-log .operation-heading .tag{font-size:var(--fs-11);padding:0 var(--sp-1)}
-.fulfil-log .operation-meta{gap:var(--sp-1) var(--sp-4);margin-top:var(--sp-1)}
-.fulfil-log .operation-meta .btn-link{padding:0;font-size:var(--fs-13)}
-/* 左栏变窄后价格链收紧箭头与收款分隔；左栏 ≤ 720 px（1280 px 视口）时排成两行：外采 → 内采 / 外销、外销收款。 */
+.fulfil-progress .sub-empty{padding:var(--sp-4) var(--card-pad) var(--sp-5)}
+.fulfil-track{list-style:none;margin:0;padding:var(--sp-5) var(--card-pad) var(--sp-6);display:grid;grid-auto-flow:column;
+  grid-auto-columns:minmax(var(--fulfil-step-min),1fr);overflow-x:auto;overscroll-behavior-x:contain}
+/* 条内还有更早 / 更晚的记录时，对应边缘渐隐提示可滚动。 */
+.fulfil-track[data-more-before]{-webkit-mask-image:linear-gradient(to right,transparent,var(--card) var(--sp-9));mask-image:linear-gradient(to right,transparent,var(--card) var(--sp-9))}
+.fulfil-track[data-more-after]{-webkit-mask-image:linear-gradient(to left,transparent,var(--card) var(--sp-9));mask-image:linear-gradient(to left,transparent,var(--card) var(--sp-9))}
+.fulfil-track[data-more-before][data-more-after]{-webkit-mask-image:linear-gradient(to right,transparent,var(--card) var(--sp-9),var(--card) calc(100% - var(--sp-9)),transparent);mask-image:linear-gradient(to right,transparent,var(--card) var(--sp-9),var(--card) calc(100% - var(--sp-9)),transparent)}
+.fulfil-track{scrollbar-width:thin}
+.fulfil-track:focus-visible{outline:2px solid var(--accent);outline-offset:calc(-1 * var(--sp-1))}
+.fulfil-track>li{position:relative;min-width:0;padding:var(--sp-6) var(--sp-4) 0 0;isolation:isolate}
+.fulfil-track>li::before{content:"";position:absolute;left:var(--sp-2);right:0;top:calc(var(--sp-2) - 1px);height:2px;background:var(--accent);z-index:-1}
+.fulfil-track>li:last-child::before{content:none}
+.fulfil-track>li::after{content:"";position:absolute;left:var(--sp-1);top:var(--sp-1);width:var(--sp-2);height:var(--sp-2);border-radius:var(--radius-pill);
+  background:var(--accent);box-shadow:0 0 0 2px var(--card)}
+.fulfil-track>li.is-latest::after{left:0;top:0;width:var(--sp-4);height:var(--sp-4);box-shadow:0 0 0 var(--sp-1) var(--accent-soft)}
+.fulfil-step-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
+.fulfil-step-head h4{margin:0;font-size:var(--fs-14);font-weight:500;line-height:var(--lh-body);color:var(--text)}
+.fulfil-track>li.is-latest .fulfil-step-head h4{font-weight:600;color:var(--accent)}
+.fulfil-step-head .tag{font-size:var(--fs-11);padding:0 var(--sp-1)}
+.fulfil-step-meta{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-top:var(--sp-1);font-size:var(--fs-13);color:var(--muted)}
+.fulfil-step-meta .date{font-size:var(--fs-12)}
+.fulfil-step-meta :is(.btn-link,.stock-src){max-width:100%;padding:0;font-size:var(--fs-13);white-space:normal;overflow-wrap:anywhere;text-align:left}
+.fulfil-step-meta .stock-src{display:flex;flex-direction:column;gap:2px}
+/* 价格链：主内容区 ≤ 720 px 时排成两行：外采 → 内采 / 外销、外销收款。 */
 .fulfil-main .pc-arrow{padding:0 var(--sp-2)}
 .fulfil-main .pc-item.pc-receipt{padding-left:var(--sp-4);margin-left:var(--sp-2)}
-/* 左栏明细的只读字段：容器 ≥ 400 px 两列、≥ 560 px 三列，避免 1280 px 下退成单列。 */
+/* 明细的只读字段：容器 ≥ 400 px 两列、≥ 560 px 三列。 */
 @container facts (min-width:400px){
   .fulfil-main .facts.cols-3:not(.single){grid-template-columns:repeat(2,minmax(0,1fr))}
   .fulfil-main .facts.cols-3:not(.single)>div:first-child:not(.wide)+div:not(.wide){border-top:0}
@@ -2504,10 +2521,15 @@ table.tbl.fund-list{min-width:var(--fund-table-min)}
   .fulfil-main .pc-item.pc-receipt{border-left:0;padding-left:0;margin-left:0}
 }
 @media(max-width:1100px){
-  .fulfil-layout{grid-template-columns:minmax(0,1fr)}
-  .fulfil-rail{grid-column:1;position:static}
-  .fulfil-main{grid-row:2}
-  .fulfil-timeline{max-height:none}
+  .fulfil-overview{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--sp-5)}
+  .fulfil-overview>div{padding-inline:0}
+  .fulfil-overview>div:nth-child(even){padding-left:var(--sp-6)}
+  .fulfil-overview>div:nth-child(3){border-left:0}
+}
+@media(max-width:600px){
+  .fulfil-overview{grid-template-columns:minmax(0,1fr)}
+  .fulfil-overview>div:nth-child(even){padding-left:0}
+  .fulfil-overview>div+div{border-left:0;border-top:1px solid var(--row-line);padding-top:var(--sp-4)}
 }
 /* 价格旁的取值说明（“合同价”“合同合计”）：12 px 辅助色，不是状态，不加底色。 */
 .price-note{font-size:var(--fs-12);font-weight:400;color:var(--muted);white-space:nowrap}
