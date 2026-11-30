@@ -251,6 +251,11 @@
   --fx-history-min:1152px; --fx-history-min-en:1152px; /* 九列一列一字段：1440 px 完整展示，较窄时表内滚动 */
   --fx-col-id:144px; --fx-col-rate:164px; --fx-col-time:112px; --fx-col-state:112px;
   --fx-col-change:88px; --fx-col-by:128px;
+  --fx-col-pair:200px; --fx-col-list-time:220px; --fx-col-list-by:220px; --fx-col-act:120px; /* 币种对列表 */
+  --fx-list-min:720px; /* 币种对列表：汇率列至少约 230 px，较窄时表内滚动 */
+}
+@media(max-width:1280px){
+  :root[data-module="ops-fx"]{--fx-col-pair:120px; --fx-col-list-time:140px; --fx-col-list-by:150px; --fx-col-act:80px}
 }
 
 /* M10: list scanning column; no other module values change. */
