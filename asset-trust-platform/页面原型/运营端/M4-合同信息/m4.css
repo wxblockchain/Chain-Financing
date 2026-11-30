@@ -6,7 +6,6 @@ html[data-module="ops-contracts"] {
   table.tbl.contract-list:is(.domestic-list, .purchase-contract-list) { min-width: 1100px; }
   table.tbl.contract-list.export-contract-list { min-width: 1200px; }
   .contract-list col.ct-col-party { width: auto; }
-  .contract-list col.ct-col-term { width: calc(var(--sp-9) * 1.5); }
   .contract-list .party-line.party-solo { grid-template-columns: minmax(0, 1fr); min-width: calc(var(--sp-9) * 3.5); }
   .contract-list col.ct-col-id { width: calc(var(--sp-9) * 3); }
   .contract-list col.ct-col-date { width: calc(var(--sp-9) * 2); }
