@@ -1,0 +1,46 @@
+/* M1 三步入驻的局部呈现；不影响邮件更换流程或其他模块。 */
+.m1-onboarding .onboard-head {
+  gap: var(--sp-3);
+}
+.m1-onboarding .onboard-head .steps {
+  max-width: none;
+}
+.m1-onboarding .onboard-head .steps li {
+  align-items: center;
+  padding-bottom: var(--sp-2);
+  border-bottom: 2px solid var(--border);
+}
+.m1-onboarding .onboard-head .steps li::before {
+  margin-top: 0;
+}
+.m1-onboarding .onboard-head .steps li[aria-current="step"] {
+  border-bottom-color: var(--accent);
+}
+.m1-onboarding .onboard-head .steps .btn-link {
+  min-height: var(--ctrl-h-sm);
+  padding: var(--sp-2) var(--sp-1);
+  margin: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.m1-onboarding .m1-profile-form > .step-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-4);
+}
+.m1-onboarding .m1-profile-form > .step-section + .step-section {
+  padding-top: var(--sp-6);
+}
+@media (max-width: 600px) {
+  .m1-onboarding .onboard-head .steps li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .m1-onboarding .onboard-head .steps .btn-link {
+    min-height: var(--ctrl-h);
+    padding: 0;
+    width: 100%;
+  }
+}
