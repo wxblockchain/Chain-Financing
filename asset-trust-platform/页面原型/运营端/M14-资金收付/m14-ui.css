@@ -8,15 +8,13 @@
 [data-module="ops-funds"] .fund-list .fund-col-id {width:calc(var(--fund-col-id) - var(--sp-2))}
 [data-module="ops-funds"] .fund-list .fund-col-type {width:calc(var(--fund-col-type) + var(--sp-4))}
 [data-module="ops-funds"] .fund-list .fund-col-date {width:calc(var(--fund-col-date) - var(--sp-2))}
-[data-module="ops-funds"] .fund-list .fund-col-parties {width:calc(var(--fund-col-parties) - var(--sp-6)*2)}
+/* 付款方、收款方各占一列（2026-11-30 一列一个字段） */
+[data-module="ops-funds"] .fund-list .fund-col-payer,[data-module="ops-funds"] .fund-list .fund-col-payee {width:calc(var(--fund-col-parties) / 2)}
+[data-module="ops-funds"] .fund-list td.fund-party {overflow-wrap:anywhere}
 [data-module="ops-funds"] .fund-list .fund-col-amount {width:calc(var(--fund-col-amount) - var(--sp-6))}
 [data-module="ops-funds"] .fund-list .fund-col-usd {width:calc(var(--fund-col-usd) - var(--sp-3))}
 [data-module="ops-funds"] .fund-list .fund-col-actions {width:calc(var(--receivable-col-actions) - var(--sp-2))}
 [data-module="ops-funds"] .fund-list :is(th,td) {padding-inline:var(--sp-3)}
-[data-module="ops-funds"] .fund-list .party-line {display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
-[data-module="ops-funds"] .fund-list .party-line> :is(span,button) {max-width:100%;white-space:normal;overflow-wrap:anywhere}
-[data-module="ops-funds"] .fund-list td>.value-lines:not(.fund-docs) .party-line {flex-direction:row;align-items:baseline;gap:var(--sp-2)}
-[data-module="ops-funds"] .fund-list td>.value-lines:not(.fund-docs) .party-line>[data-upstream] {flex:1;min-width:0}
 [data-module="ops-funds"] .fund-list td>.value-lines:not(.fund-docs) {gap:var(--sp-2)}
 [data-module="ops-funds"] .fund-list .money {white-space:nowrap}
 [data-module="ops-funds"] .fund-list .money .mono {font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:500}
