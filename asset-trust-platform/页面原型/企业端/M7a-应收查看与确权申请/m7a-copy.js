@@ -200,5 +200,6 @@ TP.addCopy({
 "资料不齐全或无效：账期（无效）": "Incomplete or invalid data: Payment term (invalid)",
 "阻断类风控预警暂无法判断": "Blocking risk alert check cannot be determined yet",
 "资料齐全且有效暂无法判断": "Data completeness check cannot be determined yet",
-"0 天": "0 days"
+"0 天": "0 days",
+"发起人": "Submitted by"
 });
