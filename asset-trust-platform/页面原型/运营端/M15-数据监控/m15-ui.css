@@ -7,12 +7,13 @@
   --m15-call-result-w:120px;
   --m15-call-count-w:132px;
   --m15-call-failure-w:208px;
+  --m15-iface-result-w:96px; /* 接口列表“最近一次调用结果”（R1 一列一个字段，PRD 50e5acee） */
 }
 :root[data-module="data-monitoring"]:lang(en){
-  --intake-table-min:1120px;
+  --intake-table-min:1160px;
   --intake-col-name:152px; --intake-col-src:112px;
   --intake-col-mod:192px; --intake-col-status:112px;
-  --intake-col-time:152px; --intake-col-last:232px;
+  --intake-col-time:152px; --m15-iface-result-w:120px;
   --push-table-min-en:1152px;
   --push-col-id:136px; --push-col-invoice:128px; --push-col-party:176px;
   --push-col-platform:176px; --push-col-result:120px; --push-col-first:152px;
@@ -214,3 +215,4 @@
   .m15-ui .stat-tiles{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
   .m15-ui .stat-tile+.stat-tile{border-left:0}
 }
+.m15-ui .intake-list col.if-col-result{width:var(--m15-iface-result-w)}
