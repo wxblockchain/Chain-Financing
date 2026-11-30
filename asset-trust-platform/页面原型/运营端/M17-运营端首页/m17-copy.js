@@ -285,7 +285,7 @@ TP.addCopy({
   "最长 211 天": "Longest 211 days",
   "低于": "Below", "0%—": "0%–", "10%—": "10%–", "20%—": "20%–", "30%—": "30%–", "40%—": "40%–", "及以上": "and above",
   "0—30": "0–30", "31—60": "31–60", "61—90": "61–90", "91—120": "91–120", "121—150": "121–150", "151—180": "151–180", "181 天": "181+", "以上": "days",
-  "内销应收账款的发生、余额与账期": "Domestic receivables raised, outstanding and tenor",
+  "应收账款的发生、余额与账期": "Receivables raised, outstanding and tenor",
   "应收账款余额 · 当前": "Outstanding balance · current",
   "月末余额走势": "Month-end balance",
   "月末余额 · 2025-12": "Month-end balance · 2025-12",
