@@ -1745,12 +1745,13 @@ table.tbl.fx-history{table-layout:fixed;min-width:var(--fx-history-min)}
 .fx-input>span{font-size:var(--ui-field-value);font-weight:500;white-space:nowrap}
 @media(max-width:600px){.fx-input{flex-wrap:nowrap}.fx-input>.inp{flex:1;min-width:0;width:auto}}
 /* A42 运营审核列表（M9）：与 A14 合用固定申请编号与右侧操作列；卡片头为“待审核 / 全部申请”分段（基线 .seg）+ 笔数。
-   待审核十列：申请编号、发票号、债权人 / 债务人（A15）、金额（美元）、到期日、债务人确认时间、预警、上链（上链中 / 上链失败，无审核提交时留空）、申请状态、操作（查看 / 审核通过）。 */
+   待审核十一列：申请编号、主发票号、债权人、债务人（各一列，PRD 2026-11-30 R1）、应收账款金额（原币及币种）、到期日、债务人确认时间、预警、上链（上链中 / 上链失败，无审核提交时留空）、申请状态、操作（查看 / 审核通过）。 */
 table.tbl.review-list{min-width:var(--review-table-min)}
 :lang(en) table.tbl.review-list{min-width:var(--review-table-min-en)}
 .review-list col.rv-col-id{width:var(--review-col-id)}
 .review-list col.rv-col-invoice{width:var(--review-col-invoice)}
-.review-list col.rv-col-party{width:var(--review-col-party)}
+.review-list col.rv-col-creditor{width:var(--review-col-creditor)}
+.review-list col.rv-col-debtor{width:var(--review-col-debtor)}
 .review-list col.rv-col-amount{width:var(--review-col-amount)}
 .review-list col.rv-col-due{width:var(--review-col-due)}
 .review-list col.rv-col-time{width:var(--review-col-time)}

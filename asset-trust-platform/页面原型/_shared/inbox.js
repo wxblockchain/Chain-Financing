@@ -71,7 +71,7 @@
          'Debtor '+NG+' has confirmed confirmation request '+app+' submitted by creditor Carloha Holding for main invoice '+inv+' (receivable '+ar+', amount '+amt+' '+ccy+', due date '+due+'). Please review it. Requests not approved by the receivable\'s due date will be closed automatically.'],
       ref:appRef(app, inv), go:{key:'m9-'+app}};
   }
-  /* M9-NT01 运营审核已通过（业务办理进度，发给债权人企业）→ M7a 申请详情（只能查看）；审核提交上链成功时发送，文案按 M9 03 册（5d2ec4f3） */
+  /* M9-NT01 运营审核已通过（业务办理进度，发给债权人企业）→ M7a 申请详情（只能查看）；审核提交上链成功时发送，文案按 M9 03 册（96f559dd） */
   function m9a(id, app, debtor, inv, ar, at, read){
     return {id:id, cat:'progress', at:at, read:read,
       t:['运营审核已通过','Operations review approved'],
