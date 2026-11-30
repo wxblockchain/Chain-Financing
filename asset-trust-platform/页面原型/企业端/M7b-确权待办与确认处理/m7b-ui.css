@@ -71,6 +71,12 @@
 .m7b-ui .snapshot-group .facts>div.cfm-terms{grid-column:1/-1}
 /* 主发票、主合同的原币金额｜美元金额｜账期三项从新一行开始，保持相邻 */
 .m7b-ui :is(.snapshot-group,.basic-trade) .facts>div.cfm-amount{grid-column-start:1}
+/* 主合同价格条款与付款条件成对：价格条款另起一行，付款条件紧随其后，三列时占满余下宽度 */
+.m7b-ui :is(.snapshot-group,.basic-trade) .facts>div.cfm-price{grid-column-start:1}
+.m7b-ui :is(.snapshot-group,.basic-trade) .facts>div.cfm-price+div.cfm-terms{grid-column:auto}
+@container facts (min-width:900px){
+  .m7b-ui :is(.snapshot-group,.basic-trade) .facts.cols-3>div.cfm-price+div.cfm-terms{grid-column:2/-1}
+}
 .m7b-ui .snapshot-group .card+.card{margin-top:var(--sp-4)}
 .m7b-ui .vehicle-card table.tbl{min-width:calc(var(--confirmation-col-id) + var(--confirmation-col-amount) + var(--sp-9) * 2);table-layout:auto}
 /* The generic detail-table 1% numeric column compresses the English heading
