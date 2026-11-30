@@ -43,7 +43,7 @@
 - 记录类入口按编号登记，如 `receivable:AR-DEMO-0012`、`domesticContract:` / `purchaseContract:` / `exportContract:` / `purchaseInvoice:`（M4 合同信息）、`purchaseTrace:AR-DEMO-0012`、`vehicle:LDEMOVIN000000001`、`bl:BL-DEMO-5501`、`alert:W-DEMO-0007`、`application:AP-DEMO-0031`、`pushRecord:AP-DEMO-0031` / `interface:BL`（M15）、`request:` / `confirmation:`（企业端 M7a / M7b）。消息“前往原业务”使用 `m7a-` / `m7b-` / `m8-` / `m9-<编号>`。
 - 只有存在对应记录画面的编号才跳转。未画出的记录提示“演示仅提供部分应收账款 / 车辆 / 预警 / 申请的…画面。”；没有任何画面的单据（收款登记、保单、合同等）提示“该入口尚未纳入原型。”。
 - 跨模块时带上当前身份、界面语言与展示时区。同一身份在没有独立画面的模块中沿用另一身份的画面（`variants`），如“债权人与债务人”在 M7a 沿用债权人画面、在 M7b 沿用债务人画面，菜单仍按双角色显示。
-- 运营端 M3–M8 的“返回”按钮回到记录对应画面；其他来源用浏览器返回。
+- 从详情、首页、消息详情的记录链接进入其他页面时，标题上方显示“← 返回 来源页面 编号”，逐级回到来源并定位到原分区（地址参数 `previewBack` / `previewAt`，支持刷新）；从菜单、列表进入时不显示。规则见 `_shared/design-system/列表与详情规范.md` §1.1。
 
 ## 目录约定
 

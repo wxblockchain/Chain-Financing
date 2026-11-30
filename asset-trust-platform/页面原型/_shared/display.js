@@ -35,6 +35,8 @@
     if(result===undefined && (key.indexOf('账户：')===0 || key.indexOf('账号：')===0)) result='Account: '+key.slice(3);
     return result===undefined ? value : value.replace(key,result);
   }
+  // 来源返回按钮跨模块携带来源页面名的英文（目标模块不一定登记了来源模块的文案）。
+  TP.translate=translated;
   TP.localize=function(root){
     root=root||document.body;
     var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), node;

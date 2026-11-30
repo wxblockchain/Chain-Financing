@@ -102,6 +102,13 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .page-head[data-sticky]{position:sticky;top:var(--app-header-h);z-index:calc(var(--z-sticky) - 21);background:var(--bg);
   padding-block:var(--sp-3);margin-top:calc(-1 * var(--sp-3));margin-bottom:var(--sp-1)}
 .page-head[data-sticky].is-stuck{box-shadow:0 1px 0 var(--border)}
+/* 来源返回（frame.js）：从详情页的记录链接进入后，标题上方左侧返回来源页面；负左边距让文字与标题左缘对齐。 */
+.page-back{display:inline-flex;align-items:center;gap:var(--sp-1);max-width:100%;margin:0 0 var(--sp-2) calc(-1 * var(--sp-1));
+  padding:2px var(--sp-1);border-radius:var(--radius-xs);color:var(--accent);font-size:var(--fs-13);font-weight:500;line-height:1.4;text-align:left}
+.page-back:hover{background:var(--accent-soft)}
+.page-back .i{flex:none;width:16px;height:16px}
+.page-back>span{min-width:0;overflow-wrap:anywhere}
+.content-in>.page-back{margin-bottom:var(--sp-3)}
 
 /* ---------- 按钮 ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:var(--ctrl-h);padding:0 16px;

@@ -63,6 +63,14 @@
     }
     // 路由目标可写成“画面 id~分区名”，打开后定位到画面内 data-section 对应的分区。
     TP.initialSection=params.get('previewSection')||null;
+    // 来源返回：previewBack 为来源页面栈（逐级返回），previewAt 为返回后定位的分区。
+    try{
+      var back=JSON.parse(params.get('previewBack')||'[]');
+      TP.backStack=(Array.isArray(back)?back:[]).filter(function(e){ return e && typeof e.href==='string'; }).map(function(e){
+        return {href:e.href, page:String(e.page||''), en:String(e.en||''), id:String(e.id||''), section:String(e.section||'')};
+      });
+    }catch(error){ TP.backStack=[]; }
+    TP.initialAt=params.get('previewAt')||null;
     var target=screen(location.hash.slice(1)), base=screen(params.get('previewBase'));
     TP.initialNavigationOptions={};
     if(target && target.hasAttribute('data-overlay') && base && !base.hasAttribute('data-overlay')){
@@ -75,7 +83,7 @@
     if(TP.language) url.searchParams.set('previewLang',TP.language);
     if(TP.zone) url.searchParams.set('previewZone',TP.zone);
     url.searchParams.set('previewWho',who||'none');
-    ['previewBase','previewSection'].forEach(function(key){url.searchParams.delete(key);});
+    ['previewBase','previewSection','previewBack','previewAt'].forEach(function(key){url.searchParams.delete(key);});
     if(base) url.searchParams.set('previewBase',base);
   }
   function routeHref(end,key,who){
@@ -88,6 +96,26 @@
     return target.href;
   }
 
+  // 来源栈写入地址：同文档的画面换成本模块地址，跨文档后仍能逐级返回。
+  function backHref(entry){
+    if(entry.href) return entry.href;
+    var url=new URL(currentModule().url.href);
+    url.hash=entry.screen;
+    putContext(url,entry.who);
+    return url.href;
+  }
+  function putBack(url,stack){
+    if(stack && stack.length) url.searchParams.set('previewBack',JSON.stringify(stack.map(function(e){
+      return {href:backHref(e), page:e.page, en:e.en, id:e.id, section:e.section};
+    })));
+  }
+  TP.navigateBack=function(entry){
+    var url=new URL(entry.href);
+    putBack(url,TP.backStack);
+    if(entry.section) url.searchParams.set('previewAt',entry.section);
+    location.assign(url.href);
+  };
+
   var renderDisplay=TP.renderDisplay;
   if(renderDisplay) TP.renderDisplay=function(){
     renderDisplay();
@@ -95,6 +123,7 @@
     if(!cur || !currentModule()) return;
     var url=new URL(location.href);
     putContext(url,cur.who,cur.base);
+    putBack(url,TP.backStack);
     if(url.href!==location.href){
       try{ history.replaceState(history.state,'',url.href); }catch(error){ if(error.name!=='SecurityError') throw error; }
     }
@@ -109,6 +138,12 @@
     else if(who==='none' && key!=='signIn') return false;
     var href=routeHref(module.end,key,who);
     if(!href) return false;
+    // 记录链接跨模块进入时带上来源栈（frame.js 的 TP.pendingBack）；其他入口不带。
+    if(TP.pendingBack){
+      var target=new URL(href);
+      putBack(target,(TP.backStack||[]).concat([TP.pendingBack]));
+      href=target.href;
+    }
     location.assign(href);
     return true;
   };

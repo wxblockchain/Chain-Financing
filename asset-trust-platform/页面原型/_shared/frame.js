@@ -217,6 +217,53 @@
     });
   }
 
+  /* 来源返回：在详情页（及首页、消息详情）点记录链接（.btn-link）进入其他页面后，目标页标题上方显示“← 返回 来源页面 编号”，
+     逐级返回并定位到点击链接所在的分区。同文档跳转记画面 id；跨模块跳转由 navigation.js 写入地址参数（仅仓库联看）。
+     菜单、面包屑、画面目录或进入列表时清空；新标签页、直接打开没有来源，不显示。只做导航演示，不保存业务数据。 */
+  TP.backStack = TP.backStack || [];
+  function crumbParts(sec){ return (sec.dataset.crumb||'').split('/').filter(Boolean); }
+  function isDetailPage(sec){
+    var n = crumbParts(sec).length;
+    return n >= 3 || (document.documentElement.dataset.module === 'messages' && n === 2 && !!sec.dataset.crumbTargets);
+  }
+  function isBackSource(sec){
+    return !!sec && !sec.hasAttribute('data-overlay') && sec.dataset.layout !== 'focus' && (isDetailPage(sec) || sec.dataset.nav === 'home');
+  }
+  // 来源标签：页面名取面包屑末段；编号取页头的编号（标题本身为编号时取标题，否则优先取与页面对象同名的编号）。
+  function backEntry(sec, link){
+    var parts = crumbParts(sec), page = parts[parts.length-1] || '', object = page.replace(/详情$/, ''), id = '';
+    var head = $('.page-head', sec), title = head && $('.page-title.mono', head);
+    if(title) id = title.textContent.trim();
+    else if(head){
+      var marks = $$('.page-desc .mono', head);
+      var named = marks.filter(function(m){ var label = m.previousElementSibling; return object && label && label.textContent.indexOf(object) !== -1; })[0];
+      if(named || marks[0]) id = (named || marks[0]).textContent.trim();
+    }
+    var part = link.closest('[data-detail-section]') || link.closest('.card[id]');
+    return {screen:sec.id, who:sec.dataset.who, page:page, en:TP.translate ? TP.translate(page) : page, id:id, section:part ? part.id : ''};
+  }
+  function renderBack(shown){
+    $$('.page-back').forEach(function(el){ el.remove(); });
+    var entry = TP.backStack[TP.backStack.length-1];
+    if(!entry || shown.dataset.layout === 'focus') return;
+    var head = $('.page-head > div:first-child', shown), host = head || $('.content-in', shown) || shown;
+    var label = '返回'+entry.page, en = 'Back to '+(entry.en || entry.page);
+    host.insertAdjacentHTML('afterbegin', '<button type="button" class="page-back" data-back>'+TP.icon('back')+
+      '<span data-en="'+esc(en)+'">'+esc(label)+'</span>'+(entry.id ? '<span class="mono">'+esc(entry.id)+'</span>' : '')+'</button>');
+  }
+  function goBack(){
+    var entry = TP.backStack.pop();
+    if(!entry) return;
+    if(!entry.screen){ if(TP.navigateBack) TP.navigateBack(entry); return; }
+    show(entry.screen);
+    var part = entry.section && document.getElementById(entry.section);
+    if(part && !part.closest('[data-screen]').hidden){
+      part.scrollIntoView({block:'start', behavior:'instant'});
+      part.focus({preventScroll:true});
+      if(TP.refreshDetailNav) TP.refreshDetailNav();
+    }
+  }
+
   var renderWho = null;
   function curNav(){ return navList(renderWho || (current && current.who)); }
   function findNav(k){ var r=null; curNav().forEach(function(g){ g.items.forEach(function(i){ if(i.key===k) r=i; }); }); return r; }
@@ -239,7 +286,7 @@
     renderWho = shown.dataset.who;
     var gi = findNav(gateKey || shown.dataset.nav);
     $$('[data-slot]', shown).forEach(function(el){ if(gi) el.innerHTML = esc(el.dataset.slot==='gate-title' ? gi.label : gi.desc).replace(/Ethereum/g, '<span class="asset-label">'+TP.assetIcon('ETH')+'Ethereum</span>'); });
-    renderNav(shown); renderCrumb(shown); renderTools(shown, sec.hasAttribute('data-dd'), sec);
+    renderNav(shown); renderCrumb(shown); renderBack(shown); renderTools(shown, sec.hasAttribute('data-dd'), sec);
     if(sec.dataset.showToast) toast(sec.dataset.showToast);
     current = {id:id, base: base ? base.id : null, who: shown.dataset.who, gate:gateKey};
     TP.currentScreen = current;
@@ -363,7 +410,7 @@
   }
 
   document.addEventListener('click', function(e){
-    var t = e.target.closest('.dd-item,[data-go],[data-close],[data-nav-key],[data-acct],[data-copy],[data-toast],[data-demo-go],[data-password-toggle],#demoBtn,.dd-btn');
+    var t = e.target.closest('.dd-item,[data-go],[data-close],[data-nav-key],[data-acct],[data-copy],[data-toast],[data-demo-go],[data-password-toggle],[data-back],#demoBtn,.dd-btn');
     if(!t && e.target.closest('.inbox-panel')) return; // 预览内的空白处不收起预览
     if(!t && e.target.closest('.value-pop>.dd-list')) return; // 完整金额浮层内可选中复制
     var own = t && t.matches('.dd-btn') ? t.parentNode : null;
@@ -380,9 +427,19 @@
     if(t.matches('.dd-btn')){ var l = t.nextElementSibling; l.hidden = !l.hidden; t.setAttribute('aria-expanded', l.hidden?'false':'true'); if(l.hidden && t.classList.contains('bell')) leaveInboxScreen(); if(!l.hidden && own.classList.contains('value-pop')) placeValuePop(t, l); return; }
     if(t.id==='demoBtn'){ demoOpen = !demoOpen; renderDemo(); TP.localize($('#demoPanel')); return; }
     if(t.dataset.lang){ TP.setLanguage(t.dataset.lang); renderTools(document.getElementById(current.base || current.id), false, document.getElementById(current.id)); TP.renderDisplay(); syncStickyHead(); return; }
+    if(t.hasAttribute('data-back')){ goBack(); return; }
+    // 来源返回的记录：记录链接进入其他页面时入栈；画面目录、菜单、账号入口、面包屑或进入列表时清空。
+    var source = current && !current.base ? document.getElementById(current.id) : null;
+    var fromLink = t.matches('.btn-link') && isBackSource(source) && !t.closest('[data-overlay]');
+    if(t.dataset.demoGo || t.dataset.navKey || t.dataset.acct || t.closest('#crumb')) TP.backStack.length = 0;
     if(t.dataset.demoGo){ show(t.dataset.demoGo); return; }
     if(t.hasAttribute('data-copy')){ copyFullValue(t); return; }
-    if(t.dataset.moduleKey && TP.navigate && TP.navigate(t.dataset.moduleKey,current,t.dataset.moduleWho)) return;
+    if(t.dataset.moduleKey && TP.navigate){
+      TP.pendingBack = fromLink ? backEntry(source, t) : null;
+      var left = TP.navigate(t.dataset.moduleKey,current,t.dataset.moduleWho);
+      TP.pendingBack = null;
+      if(left) return;
+    }
     if(t.dataset.toast){ toast(t.dataset.toast===SCOPE_FILE ? scope() : t.dataset.toast); }
     if(t.matches('.dd-item') && !t.dataset.acct){ closeMenus(null); return; }
     if(t.hasAttribute('data-close') && current && current.base){ show(current.base, {gate:gateKey}); return; }
@@ -391,6 +448,10 @@
     if(t.dataset.go){
       if(t.tagName==='A') e.preventDefault();
       var target = document.getElementById(t.dataset.go);
+      if(target && target.hasAttribute('data-screen') && !target.hasAttribute('data-overlay') && target!==source){
+        if(fromLink && (target.dataset.crumb!==source.dataset.crumb || t.matches('.mono'))) TP.backStack.push(backEntry(source, t));
+        else if(!isDetailPage(target)) TP.backStack.length = 0;
+      }
       var base = target && target.hasAttribute('data-overlay') && current ? (current.base || current.id) : null;
       show(t.dataset.go, {base: base, gate: base ? gateKey : null});
       // 长资料页的局部编辑入口显式指定焦点；不改变路由，未声明的消费者沿用原行为。
@@ -509,6 +570,9 @@
         // 跨模块路由指定了分区时（navigation.js 的 previewSection），定位到当前画面内的该分区。
         var key=TP.initialSection, sec=key && document.getElementById(current && current.id);
         var part=sec && sec.querySelector('[data-section="'+key+'"]');
+        // 跨模块返回来源页时（navigation.js 的 previewAt），定位到点击链接所在的分区。
+        var at=TP.initialAt && document.getElementById(TP.initialAt), screen=current && document.getElementById(current.id);
+        if(!part && at && screen && screen.contains(at)) part=at;
         if(part){ part.scrollIntoView({block:'start',behavior:'instant'}); part.focus({preventScroll:true}); if(TP.refreshDetailNav) TP.refreshDetailNav(); }
       });
     }, {once:true});
