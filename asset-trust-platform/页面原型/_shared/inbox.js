@@ -129,7 +129,7 @@
      失败原因按原文，但不出现接口地址、账号与密钥只显示遮盖后的内容（M15 PRD dcb9f2cd）。接口与 M15 原型演示清单一致。 */
   var IFACE = {BL:['提单','Bills of lading','提单信息（M12）','Bills of lading (M12)'],
     PL:['保单','Insurance policies','保单信息（M13）','Policy information (M13)'],
-    PM:['收付款','Payments & receipts','资金收付（M14）','Payments & receipts (M14)'],
+    PM:['付款','Payments','资金收付（M14）','Payments & receipts (M14)'],
     PC:['外采合同','Purchase contracts','合同信息（M4）','Contracts (M4)'],
     DI:['主发票','Main invoices','应收账款（M3）','Receivables (M3)']};
   function m15(id, code, reason, failAt, lastOk, read){
