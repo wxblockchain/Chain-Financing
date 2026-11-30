@@ -9,6 +9,15 @@
   overflow-wrap:anywhere;
   word-break:normal;
 }
+/* 2026-11-30 R1 一列一个字段：保险公司、被保险人各一列（沿用 --policy-col-insurer / insured），关联提单数、车辆数各一列。 */
+[data-module="ops-policies"] .policy-list col.pol-col-bls,
+[data-module="ops-policies"] .policy-list col.pol-col-vehicles { width:88px; }
+[data-module="ops-policies"] .policy-list-card table.tbl.policy-list {
+  min-width:calc(var(--policy-col-id) + var(--policy-col-date) + var(--policy-col-insurer) + var(--policy-col-insured) + var(--policy-col-amount) + 176px + var(--policy-col-alerts) + var(--receivable-col-actions));
+}
+[data-module="ops-policies"]:lang(en) .policy-list-card table.tbl.policy-list {
+  min-width:calc(var(--policy-col-id) + var(--policy-col-date) + var(--policy-col-insurer) + var(--policy-col-insured) + var(--policy-col-amount) + 176px + var(--policy-col-alerts) + var(--receivable-col-actions) + 160px);
+}
 [data-module="ops-policies"] .policy-list-card .tbl td.num .na-dash {
   font-size:var(--fs-20);
   line-height:1;
@@ -94,10 +103,12 @@
 [data-module="ops-policies"] .policy-details .detail-table .tbl :is(th,td):first-child {
   padding-left:var(--card-pad);
 }
-[data-module="ops-policies"] .policy-vehicles .tbl { min-width:720px; }
-[data-module="ops-policies"] .policy-vehicles .tbl th:first-child { width:26%; }
-[data-module="ops-policies"] .policy-vehicles .tbl th:nth-child(2) { width:22%; }
-[data-module="ops-policies"] .policy-vehicles .tbl th:nth-child(n+3) { width:26%; }
+[data-module="ops-policies"] .policy-vehicles .tbl { min-width:880px; }
+/* 五列车辆表在窄桌面于表内横向滚动；读屏用的 .sr-only 以表格容器为定位参照，不撑出整页横向滚动。 */
+[data-module="ops-policies"] .policy-vehicles .detail-table { position:relative; }
+[data-module="ops-policies"] .policy-vehicles .tbl th:first-child { width:22%; }
+[data-module="ops-policies"] .policy-vehicles .tbl th:nth-child(2) { width:18%; }
+[data-module="ops-policies"] .policy-vehicles .tbl th:nth-child(n+3) { width:20%; }
 [data-module="ops-policies"] .policy-vehicles .price-note {
   display:block;
   margin:var(--sp-1) 0 0;
