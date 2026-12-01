@@ -1,7 +1,7 @@
 /* ==========================================================================
    asset-detail.js — 可信资产详情（演示数据），供面客端与管理端复用
-   按交易双方分两组：核心信息（应收账款与交易双方、销售合同 / 订单、货物交付、
-   销售发票、回款进度）与补充信息（与上游供应商、债务人与其下游客户）；材料随所属环节展示。
+   按交易双方分两组：核心信息（应收账款与交易双方、主合同、车辆履约与保险摘要、
+   唯一主发票、回款进度）与补充信息（与上游供应商、债务人与其下游客户）；材料随所属环节展示。
    三个资产状态由各画面的摘要卡展示，这里不重复；字段与分级以 M2 PRD 为准。
    用法：<div class="asset-detail" data-asset-detail="资产编号"></div>，在 TP.boot 之前调用 TP.fillAssetDetail()。
    ========================================================================== */
@@ -13,7 +13,8 @@
     return '<span class="file-ref"><i data-ico="doc"></i><button type="button" class="btn-link file-name" data-toast="'+FILE_TOAST+'">'+name+'</button>'+
       '<button type="button" class="btn icon" data-toast="'+FILE_TOAST+'" aria-label="下载" title="下载"><i data-ico="download"></i></button></span>';
   }
-  function day(iso){ return '<time data-day data-instant="'+iso+'" datetime="'+iso+'"></time>'; }
+  function day(iso){ var value=iso.slice(0,10); return '<time datetime="'+value+'">'+value+'</time>'; }
+  function instant(iso){ return '<time data-minute data-instant="'+iso+'" datetime="'+iso+'"></time> <span class="faint" data-zone></span>'; }
   function money(v, ccy){ return '<span class="money"><span class="mono">'+v+'</span><span class="ccy">'+ccy+'</span></span>'; }
   /* 超过两位小数的金额：主显示截断到两位，旁边 .value-pop 图标查看完整值（PRD M2 两位小数截断展示）。 */
   function moneyFull(v, full, ccy){
@@ -98,41 +99,55 @@
         ['行业大类', upstream('汽车贸易')],
         ['原始资产价值', moneyFull(a.amt,a.full,ccy)],
         ['币种', TP.currencyLabel(ccy)],
-        ['形成日期', day(a.formed||'2026-09-18T10:00:00+04:00')],
+        ['应收账款日期', sp ? missing(true) : day(a.formed||'2026-09-18')],
         ['到期日', dueTime(a.due)],
         ['原始到期日', mono(a.due)+' <span class="faint">'+SOURCE_ZONE.name+'</span>'],
-        ['确权日期', sp ? missing(true) : day('2026-09-25T14:20:00+04:00')],
-        ['确权凭证', sp ? missing(true) : fileRef('CC-'+id+'.pdf'), true]
+        ['确权日期', instant('2026-09-25T14:20:00+04:00')]
       ],3) + '<div class="party-grid">'+party('债权人', PARTY[a.cr]) + party('债务人', PARTY[a.db])+'</div>');
 
+    var evidence = card('确权与审核依据','确认与审核','',facts([
+      ['有效确权申请编号', mono('CA-DEMO-'+a.no)],
+      ['债务人确认结论', '<span class="tag ok">已确认</span>'],
+      ['债务人确认时间', instant('2026-09-25T14:20:00+04:00')],
+      ['运营审核结论', '<span class="tag ok">审核通过</span>'],
+      ['审核生效时间', instant('2026-09-26T09:35:00+04:00')],
+      ['审核上链存证', mono('CHAIN-DEMO-'+a.no)],
+      ['审核当次依据 · 主发票', fileRef('SI-DEMO-'+a.no+'-review.pdf'), true]
+    ],3));
+
     var goods = sp ? sec(subHead('标的物明细')+empty('未提供')) :
-      sec(subHead('标的物明细','2 项')+table(['名称','型号规格','#数量','唯一识别码'],[
+      sec(subHead('标的物明细','2 项')+table(['名称','型号规格','#数量','车辆识别代号（VIN）'],[
         ['Demo Auto SUV','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00001')],
         ['Demo Auto SUV','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00002')]
       ]));
-    var order = card('销售合同 / 订单','销售订单','',
-      facts([
-        ['销售合同 / 订单编号', mono(so)],
-        ['订单日期', sp ? missing() : day('2026-06-02T09:00:00+04:00')],
-        ['订单金额', sp ? missing() : moneyFull(a.amt,a.full,ccy)],
-        ['销售合同 / 订单文件', sp ? missing() : fileRef(so+'.pdf')]
-      ]) + goods);
+    var order = card('主合同','主合同','',facts([
+      ['主合同编号', mono(so)],
+      ['主合同日期', sp ? missing() : day('2026-06-02')],
+      ['主合同金额', sp ? missing() : moneyFull(a.rich?'80,000.00':a.amt,a.rich?null:a.full,ccy)],
+      ['本资产关联主发票', mono(si+'-01')],
+      ['主合同文件', sp ? missing() : fileRef(so+'.pdf')]
+    ]) + goods);
 
-    var delivery = card('货物交付','货物交付','',
-      facts(sp ? [['交付地点',missing(),true],['交付日期',missing()],['运输单据编号',missing()],['运输单据',missing()],['交付凭证',missing()]] : [
-        ['交付地点', upstream('Jebel Ali Free Zone, Demo Warehouse W-12'), true],
-        ['交付日期', day('2026-09-12T16:00:00+04:00')],
-        ['运输单据编号', mono('BL-DEMO-'+a.no)],
-        ['运输单据', fileRef('BL-DEMO-'+a.no+'.pdf')],
-        ['交付凭证', fileRef('POD-DEMO-'+a.no+'.pdf')]
+    var delivery = card('车辆履约与保险摘要','履约与保险','',sp ?
+      sec(subHead('当前物流节点')+empty('未提供'))+
+      sec(subHead('关联提单')+empty('暂无关联提单'))+
+      sec(subHead('保单摘要')+empty('暂无保险资料')) :
+      sec(subHead('当前物流节点')+table(['车辆识别代号（VIN）','当前物流节点'],[
+        [mono('LDEMO0X5'+a.no+'00001'),upstream('已入库')],
+        [mono('LDEMO0X5'+a.no+'00002'),upstream('已到港')]
+      ]))+
+      sec(subHead('关联提单')+table(['提单编号','本资产关联 VIN','提单文件'],[
+        [mono('BL-DEMO-'+a.no),mono('LDEMO0X5'+a.no+'00001')+'<br>'+mono('LDEMO0X5'+a.no+'00002'),fileRef('BL-DEMO-'+a.no+'.pdf')]
+      ]))+
+      sec(subHead('保单摘要')+table(['保单号','保险公司','本资产关联 VIN','保单文件'],[
+        [mono('POL-DEMO-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00001'),fileRef('POL-DEMO-'+a.no+'.pdf')],
+        [mono('POL-DEMO-SHARED-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00002'),'<span class="faint">无权读取完整原件</span>']
+      ])));
+
+    var invoice = card('主发票','主发票','当前资料',
+      table(['主发票编号','主发票日期','#金额','主发票文件'],[
+        [mono(si+'-01'), day(a.invoiced||'2026-09-15'), moneyFull(a.amt,a.full,ccy), sp ? '<span class="missing">未取得</span>' : fileRef(si+'-01.pdf')]
       ]));
-
-    var invRows = a.rich ?
-      [[mono(si+'-01'), day('2026-09-15T11:00:00+04:00'), money('30,000.00','USD'), fileRef(si+'-01.pdf')],
-       [mono(si+'-02'), day('2026-09-15T11:05:00+04:00'), money('20,000.00','USD'), fileRef(si+'-02.pdf')]] :
-      [[mono(si+'-01'), day(a.invoiced||'2026-09-15T11:00:00+04:00'), moneyFull(a.amt,a.full,ccy), fileRef(si+'-01.pdf')]];
-    var invoice = card('销售发票','销售发票', a.rich?'2 张':'1 张',
-      table(['销售发票编号','开具日期','#金额','发票文件'], invRows));
 
     var repayFacts = facts([
       ['累计已回款', money(a.repaid||(a.rich?'20,000.00':'0.00'), ccy)],
@@ -146,7 +161,7 @@
       subHead('回款记录')+empty('暂无回款记录');
     var repay = card('回款进度','回款进度','债务人对本笔应收账款的回款', repayFacts+repayRecords);
 
-    return group('核心信息','债权人与债务人', receivable+order+delivery+invoice+repay);
+    return group('核心信息','债权人与债务人', receivable+evidence+order+delivery+invoice+repay);
   }
 
   function supplement(a){
@@ -154,52 +169,28 @@
     if(a.sparse){
       supplier = card('与上游供应商','上游供应商','',
         sec(subHead('采购合同 / 订单')+empty('暂无采购合同 / 订单信息'))+
-        sec(subHead('供应商发货')+empty('暂无发货记录'))+
-        sec(subHead('采购发票')+empty('暂无采购发票'))+
-        sec(subHead('向供应商付款')+empty('暂无付款记录')));
+        sec(subHead('采购发票')+empty('暂无采购发票')));
     }else{
       var po='PO-DEMO-2026-'+a.no, pi='PI-DEMO-'+a.no;
       var piRows = a.rich ?
         [[mono(pi+'-01'), day('2026-07-22T10:00:00+08:00'), money('30,000.00','USD'), fileRef(pi+'-01.pdf')],
          [mono(pi+'-02'), day('2026-07-22T10:10:00+08:00'), money('16,500.00','USD'), fileRef(pi+'-02.pdf')]] :
         [[mono(pi+'-01'), day('2026-08-28T10:00:00+08:00'), money('46,500.00','USD'), fileRef(pi+'-01.pdf')]];
-      var payRows = a.rich ?
-        [[day('2026-06-15T10:00:00+08:00'), money('13,950.00','USD'), mono('TXN-DEMO-P'+a.no+'-1'), fileRef('PV-DEMO-P'+a.no+'-1.pdf')],
-         [day('2026-07-25T10:00:00+08:00'), money('32,550.00','USD'), mono('TXN-DEMO-P'+a.no+'-2'), fileRef('PV-DEMO-P'+a.no+'-2.pdf')]] :
-        [[day('2026-09-01T10:00:00+08:00'), money('46,500.00','USD'), mono('TXN-DEMO-P'+a.no+'-1'), fileRef('PV-DEMO-P'+a.no+'-1.pdf')]];
       supplier = card('与上游供应商','上游供应商','Demo Auto Manufacturing Co.',
         sec(subHead('采购合同 / 订单')+facts([
           ['采购合同 / 订单编号', mono(po)],
           ['供应商名称', upstream('Demo Auto Manufacturing Co.')],
           ['供应商英文名称', missing()],
-          ['采购日期', day('2026-06-10T09:00:00+08:00')],
           ['采购金额', money('46,500.00','USD')],
           ['采购合同 / 订单文件', fileRef(po+'.pdf')]
         ]))+
-        sec(subHead('供应商发货')+facts([
-          ['发货日期', day('2026-07-20T10:00:00+08:00')],
-          ['发货记录', fileRef('SR-DEMO-'+a.no+'.pdf')]
-        ]))+
-        sec(subHead('采购发票', a.rich?'2 张':'1 张')+table(['采购发票编号','开具日期','#金额','发票文件'], piRows))+
-        sec(subHead('向供应商付款', a.rich?'2 条':'1 条')+table(['付款日期','#付款金额','付款流水号','付款凭证'], payRows)));
+        sec(subHead('采购发票', a.rich?'2 张':'1 张')+table(['采购发票编号','#金额','发票文件'], piRows.map(function(row){return [row[0],row[2],row[3]];}))));
     }
     if(a.rich){
-      buyers = card('债务人与其下游客户','债务人下游客户','2 笔交易 · 回款不计入本笔应收账款',
-        DEBTOR_BUYERS.map(function(t){
-          return sec(subHead(upstream(t.name), upstream(t.region))+facts([
-            ['下游客户英文名称', t.en ? upstream(t.en) : missing()],
-            ['销售合同 / 订单编号', mono(t.so)],
-            ['订单日期', day(t.ordered)],
-            ['订单金额', money(t.amt,'USD')],
-            ['销售合同 / 订单文件', fileRef(t.so+'.pdf')],
-            ['交付日期', day(t.delivered)],
-            ['交付凭证', fileRef(t.pod)]
-          ])+(t.repay.length ?
-            subHead('回款记录', t.repay.length+' 条')+table(['回款日期','#回款金额','回款流水号','支付凭证'], t.repay.map(function(r){
-              return [day(r[0]), money(r[1],'USD'), mono(r[2]), fileRef('PV-'+r[2].slice(4)+'.pdf')];
-            })) :
-            subHead('回款记录')+empty('暂无回款记录')));
-        }).join(''));
+      buyers = card('债务人与其下游客户','债务人下游客户','2 笔交易',
+        table(['下游客户名称','下游客户英文名称','外销合同编号','#合同金额','外销合同文件'],DEBTOR_BUYERS.map(function(t){
+          return [upstream(t.name),t.en ? upstream(t.en) : missing(),mono(t.so),money(t.amt,'USD'),fileRef(t.so+'.pdf')];
+        })));
     }else{
       buyers = card('债务人与其下游客户','债务人下游客户','', sec(empty('暂无债务人下游客户交易信息')));
     }
@@ -297,7 +288,55 @@
   window.addEventListener('resize',TP.refreshDetailNav);
 
   TP.addCopy({
-    '供应商英文名称':'Supplier English name','下游客户英文名称':'Customer English name',
+    "应收账款日期":"Receivable date",
+    "确权与审核依据":"Confirmation and review evidence",
+    "确认与审核":"Confirmation and review",
+    "有效确权申请编号":"Effective confirmation request ID",
+    "债务人确认结论":"Debtor confirmation",
+    "已确认":"Confirmed",
+    "债务人确认时间":"Debtor confirmation time",
+    "运营审核结论":"Operator review result",
+    "审核通过":"Approved",
+    "审核生效时间":"Review effective time",
+    "审核上链存证":"Review blockchain reference",
+    "审核当次依据 · 主发票":"Review evidence · main invoice",
+    "主合同":"Main contract",
+    "主合同编号":"Main contract no.",
+    "主合同日期":"Main contract date",
+    "主合同金额":"Main contract amount",
+    "主合同文件":"Main contract file",
+    "本资产关联主发票":"Main invoice for this asset",
+    "车辆识别代号（VIN）":"Vehicle identification number (VIN)",
+    "车辆履约与保险摘要":"Vehicle logistics and insurance",
+    "履约与保险":"Logistics and insurance",
+    "当前物流节点":"Current logistics milestone",
+    "已入库":"Warehoused",
+    "已到港":"Arrived at port",
+    "关联提单":"Related bills of lading",
+    "提单编号":"Bill of lading no.",
+    "本资产关联 VIN":"VINs linked to this asset",
+    "提单文件":"Bill of lading file",
+    "保单摘要":"Insurance summary",
+    "保单号":"Policy no.",
+    "保险公司":"Insurer",
+    "保单文件":"Policy file",
+    "无权读取完整原件":"Full original access restricted",
+    "暂无关联提单":"No related bills of lading",
+    "暂无保险资料":"No insurance information",
+    "主发票":"Main invoice",
+    "当前资料":"Current information",
+    "主发票编号":"Main invoice no.",
+    "主发票日期":"Main invoice date",
+    "主发票文件":"Main invoice file",
+    "未取得":"Not obtained",
+    "2 笔交易":"2 transactions",
+    "外销合同编号":"Resale contract no.",
+    "合同金额":"Contract amount",
+    "外销合同文件":"Resale contract file",
+    "应收账款日期未提供":"Receivable date not provided",
+    "主发票原件未取得":"Main invoice original not obtained",
+
+    '供应商英文名称':'Supplier English name','下游客户名称':'Customer name','下游客户英文名称':'Customer English name',
     '企业名称':'Company name','企业英文名称':'Company English name',
     '核心信息':'Core information','补充信息':'Supplementary information',
     '债权人与债务人':'Creditor and debtor','债权人与上游供应商，债务人与其下游客户':'Creditor with upstream supplier; debtor with its customers',
