@@ -13,7 +13,7 @@
     return '<span class="file-ref"><i data-ico="doc"></i><button type="button" class="btn-link file-name" data-toast="'+FILE_TOAST+'">'+name+'</button>'+
       '<button type="button" class="btn icon" data-toast="'+FILE_TOAST+'" aria-label="下载" title="下载"><i data-ico="download"></i></button></span>';
   }
-  function day(iso){ return '<time data-day data-instant="'+iso+'" datetime="'+iso+'"></time>'; }
+  function day(iso){ var d=iso.slice(0,10); return '<time data-business-date="'+d+'" datetime="'+d+'">'+d+'</time>'; }
   function money(v, ccy){ return '<span class="money"><span class="mono">'+v+'</span><span class="ccy">'+ccy+'</span></span>'; }
   /* 超过两位小数的金额：主显示截断到两位，旁边 .value-pop 图标查看完整值（PRD M2 两位小数截断展示）。 */
   function moneyFull(v, full, ccy){
@@ -27,7 +27,7 @@
     return '<div class="facts-region"><dl class="facts'+(columns===3?' cols-3':columns===2?' cols-2':'')+'">'+rows.map(function(r){ return '<div'+(r[2]?' class="wide"':'')+'><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'; }).join('')+'</dl></div>';
   }
   function table(cols, rows){
-    return '<div class="tablewrap detail-table"><table class="tbl auto"><thead><tr>'+cols.map(function(c){ return c.charAt(0)==='#' ? '<th class="num">'+c.slice(1)+'</th>' : '<th>'+c+'</th>'; }).join('')+'</tr></thead><tbody>'+
+    return '<div class="tablewrap detail-table" tabindex="0" role="region"><table class="tbl auto"><thead><tr>'+cols.map(function(c){ return c.charAt(0)==='#' ? '<th scope="col" class="num">'+c.slice(1)+'</th>' : '<th scope="col">'+c+'</th>'; }).join('')+'</tr></thead><tbody>'+
       rows.map(function(r){ return '<tr>'+r.map(function(v,i){ return '<td'+(cols[i].charAt(0)==='#'?' class="num"':'')+'>'+v+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>';
   }
   function subHead(title, sub){ return '<div class="sub-h">'+title+(sub?'<span class="sub">'+sub+'</span>':'')+'</div>'; }
@@ -40,11 +40,11 @@
     return '<div class="detail-group"><div class="detail-group-h"><h2>'+title+'</h2><span class="sub">'+sub+'</span></div>'+cards+'</div>';
   }
 
-  /* 到期日由上游连同来源时区提供；到期时点为来源时区下到期日当天 24:00（即次日 00:00），
-     按查看者时区换算后展示日期、时间和时区。演示资产的来源时区均为 Asia/Dubai。 */
-  var SOURCE_ZONE={name:'Asia/Dubai', offset:'+04:00'};
+  /* 源端计算到期日固定按 UTC+1 日终；业务日期保持源值，事件时间按查看者时区展示。 */
+  var SOURCE_ZONE={name:'UTC+1', offset:'+01:00'};
   function dueInstant(dayIso){ return new Date(new Date(dayIso+'T00:00:00'+SOURCE_ZONE.offset).getTime()+86400000).toISOString(); }
   function dueTime(dayIso){ var t=dueInstant(dayIso); return '<time data-minute data-instant="'+t+'" datetime="'+t+'"></time> <span class="faint" data-zone></span>'; }
+  function eventTime(iso){ return '<time data-minute data-instant="'+iso+'" datetime="'+iso+'"></time> <span class="faint" data-zone></span>'; }
 
   /* 演示资产：rich 为补充信息完整的示例；sparse 为 L1 缺项、L2 与补充信息均缺失的示例；其余为一张发票、暂无回款、无债务人下游客户交易。 */
   var PARTY = {
@@ -55,18 +55,30 @@
     E:{name:'Demo Retail E LLC', region:'阿联酋', id:'DEMO-TL-730045', kind:'Trade License'}
   };
   var ASSETS = {
+    "RA-DEMO-0201":{"amt": "50,000.00", "ccy": "USD", "due": "2026-09-30", "no": "0201", "upstream": "已收清", "cr": "A", "db": "B", "repaid": "50,000.00", "balance": "0.00","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
+    "RA-DEMO-0203":{"amt": "24,300.00", "ccy": "USD", "due": "2026-09-30", "no": "0203", "upstream": "已收清", "cr": "A", "db": "B", "repaid": "24,300.00", "balance": "0.00","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
+    "RA-DEMO-0204":{"amt": "65,000.00", "ccy": "USD", "due": "2026-09-30", "no": "0204", "upstream": "已收清", "cr": "A", "db": "B", "repaid": "65,000.00", "balance": "0.00","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
+    "RA-DEMO-0205":{"amt": "18,000.00", "ccy": "USD", "due": "2026-09-30", "no": "0205", "upstream": "已收清", "cr": "A", "db": "B", "repaid": "18,000.00", "balance": "0.00","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
+    "RA-DEMO-0202":{"amt": "72,500.00", "ccy": "USD", "due": "2026-09-30", "no": "0202", "upstream": "已收清", "cr": "A", "db": "B", "repaid": "72,500.00", "balance": "0.00","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
+    "RA-DEMO-0206":{"amt": "32,000.00", "ccy": "USD", "due": "2026-09-30", "no": "0206", "upstream": "已收清", "cr": "A", "db": "B", "repaid": "32,000.00", "balance": "0.00","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
+    "RA-DEMO-0301":{"amt": "1,000,000.00", "ccy": "NGN", "due": "2027-01-31", "no": "0301", "upstream": "部分收款", "cr": "A", "db": "B", "repaid": "400,000.00", "balance": "600,000.00","contractDate":"2026-09-20","invoiceDate":"2026-10-10","receivableDate":"2026-10-12","confirmedAt":"2026-10-14T06:25:00+00:00","reviewAt":"2026-10-15T06:25:00+00:00"},
+    "RA-DEMO-0302":{"amt": "720,000.00", "ccy": "CNY", "due": "2027-01-31", "no": "0302", "upstream": "部分收款", "cr": "A", "db": "B", "repaid": "288,000.00", "balance": "432,000.00","contractDate":"2026-09-20","invoiceDate":"2026-10-10","receivableDate":"2026-10-12","confirmedAt":"2026-10-14T06:25:00+00:00","reviewAt":"2026-10-15T06:25:00+00:00"},
+    "RA-DEMO-0208":{"amt": "12,345.67", "full": "12,345.675", "ccy": "USD", "due": "2026-09-30", "no": "0208", "upstream": "未经过平台入口校验", "cr": "A", "db": "B", "repaid": "4,938.27", "balance": "7,407.40","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
+    "RA-DEMO-0211":{"amt": "28,000.00", "ccy": "USD", "due": "2027-03-31", "no": "0211", "upstream": "部分收款", "cr": "A", "db": "B", "repaid": "11,200.00", "balance": "16,800.00","contractDate":"2026-06-05","invoiceDate":"2026-06-25","receivableDate":"2026-06-27","confirmedAt":"2026-06-29T03:00:00+00:00","reviewAt":"2026-06-30T03:00:00+00:00"},
     'RA-DEMO-0128':{cr:'A', db:'B', amt:'50,000.00', due:'2027-03-31', no:'0412', rich:true, repaid:'50,000.00', balance:'0.00'},
-    'RA-DEMO-0131':{cr:'A', db:'M', amt:'82,400.00', due:'2027-05-15', no:'0436', repaid:'82,400.00', balance:'0.00'},
-    'RA-DEMO-0102':{cr:'A', db:'B', amt:'36,000.00', due:'2027-01-31', no:'0371'},
+    'RA-DEMO-0131':{cr:'A', db:'M', amt:'82,400.00', due:'2027-05-15', no:'0436', repaid:'82,400.00', balance:'0.00',"contractDate":"2026-09-20","invoiceDate":"2026-10-10","receivableDate":"2026-10-12","confirmedAt":"2026-10-14T06:23:00+00:00","reviewAt":"2026-10-15T06:23:00+00:00"},
+    'RA-DEMO-0102':{cr:'A', db:'B', amt:'36,000.00', due:'2027-01-31', no:'0371',"contractDate":"2026-09-20","invoiceDate":"2026-10-10","receivableDate":"2026-10-12","confirmedAt":"2026-10-14T06:25:00+00:00","reviewAt":"2026-10-15T06:25:00+00:00"},
     'RA-DEMO-0097':{cr:'A', db:'M', amt:'24,800.00', due:'2027-02-28', no:'0359'},
     'RA-DEMO-0115':{cr:'A', db:'B', amt:'18,600.00', due:'2026-10-15', no:'0233', sparse:true,
       formed:'2026-07-01T10:00:00+04:00', invoiced:'2026-06-28T11:00:00+04:00'},
-    'RA-DEMO-0140':{cr:'A', db:'M', amt:'40,000.00', ccy:'CNY', due:'2027-06-30', no:'0460'},
+    'RA-DEMO-0140':{cr:'A', db:'M', amt:'40,000.00', ccy:'CNY', due:'2027-06-30', no:'0460', usdReceived:'0.00', usdOutstanding:'5,555.55', referenceRate:'1 USD = 7.2 CNY'},
     'RA-DEMO-0143':{cr:'A', db:'B', amt:'27,500.00', due:'2027-04-30', no:'0463'},
     'RA-DEMO-0150':{cr:'C', db:'E', amt:'61,200.00', due:'2027-06-20', no:'0502'},
     'RA-DEMO-0160':{cr:'A', db:'B', amt:'12,345.67', full:'12,345.675', due:'2027-04-30', no:'0510'},
     'RA-DEMO-0166':{cr:'A', db:'E', amt:'45,200.00', due:'2027-05-31', no:'0518'},
     'RA-DEMO-0171':{cr:'A', db:'M', amt:'63,750.50', due:'2027-07-15', no:'0526'},
+    'RA-DEMO-0210':{cr:'A',db:'B',amt:'100,000.00',due:'2026-10-15',no:'0610',repaid:'99,000.00',balance:'1,000.00',upstream:'已收清',tolerance:true},
+    'RA-DEMO-0911':{cr:'A',db:'B',amt:'48,000.00',due:'2027-05-31',no:'0611',provisional:true},
     'RA-DEMO-0174':{cr:'A', db:'E', amt:'30,000.00', due:'2027-06-30', no:'0530'}
   };
   // 0128 / 0131 为静态演示：已回款等于原始资产价值、余额为零，上游仍未结清。
@@ -85,134 +97,89 @@
       ['企业名称', upstream(x.name), true],
       ['企业英文名称', x.en ? upstream(x.en) : missing(), true],
       ['注册国家 / 地区', upstream(x.region)],
-      ['企业登记标识', mono(x.id)+' <span class="faint">'+x.kind+'</span>']
+      ['企业登记号码', mono(x.id)]
     ],2)+'</section>';
   }
 
-  function core(id, a, ccy){
-    var so='SO-DEMO-2026-'+a.no, si='SI-DEMO-'+a.no, sp=a.sparse;
-    var receivable = card('应收账款与交易双方','交易双方','',
-      facts([
-        ['资产编号', '<span class="mono">'+id+'</span>'],
-        ['资产类型', upstream('应收账款')],
-        ['行业大类', upstream('汽车贸易')],
-        ['原始资产价值', moneyFull(a.amt,a.full,ccy)],
-        ['币种', TP.currencyLabel(ccy)],
-        ['形成日期', day(a.formed||'2026-09-18T10:00:00+04:00')],
-        ['到期日', dueTime(a.due)],
-        ['原始到期日', mono(a.due)+' <span class="faint">'+SOURCE_ZONE.name+'</span>'],
-        ['确权日期', sp ? missing(true) : day('2026-09-25T14:20:00+04:00')],
-        ['确权凭证', sp ? missing(true) : fileRef('CC-'+id+'.pdf'), true]
-      ],3) + '<div class="party-grid">'+party('债权人', PARTY[a.cr]) + party('债务人', PARTY[a.db])+'</div>');
+  function core(id, a, ccy, view){
+    var contract='SC-DEMO-2026-'+a.no, invoiceNo='SI-DEMO-'+a.no+'-01', sp=a.sparse;
+    var receivable=card('应收账款与交易双方','交易双方','',facts([
+      ['资产编号',mono(id)],['资产类型','应收账款'],['行业大类','汽车贸易'],
+      ['原始资产价值',moneyFull(a.amt,a.full,ccy)],['币种',TP.currencyLabel(ccy)],
+      ['应收账款日期',sp?missing(true):day(a.receivableDate||'2026-09-18')],
+      ['到期日',dueTime(a.due)],['源端计算到期日',mono(a.due)+' <span class="faint">UTC+1</span>'],
+      ['ERP 对照到期日',missing()]
+    ],3)+'<div class="party-grid">'+party('债权人',PARTY[a.cr])+party('债务人',PARTY[a.db])+'</div>');
 
-    var goods = sp ? sec(subHead('标的物明细')+empty('未提供')) :
-      sec(subHead('标的物明细','2 项')+table(['名称','型号规格','#数量','唯一识别码'],[
-        ['Demo Auto SUV','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00001')],
-        ['Demo Auto SUV','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00002')]
-      ]));
-    var order = card('销售合同 / 订单','销售订单','',
-      facts([
-        ['销售合同 / 订单编号', mono(so)],
-        ['订单日期', sp ? missing() : day('2026-06-02T09:00:00+04:00')],
-        ['订单金额', sp ? missing() : moneyFull(a.amt,a.full,ccy)],
-        ['销售合同 / 订单文件', sp ? missing() : fileRef(so+'.pdf')]
-      ]) + goods);
+    var evidence=card('确权与审核','确权与审核','',facts([
+      ['确权申请编号',mono('CA-DEMO-'+a.no)],['债务人确认','已确认'],
+      ['确认时间',eventTime(a.confirmedAt||'2026-09-25T10:20:00Z')],['运营审核结果','审核通过'],
+      ['审核生效时间',eventTime(a.reviewAt||'2026-09-26T08:30:00Z')],
+      ['审核存证',mono('TX-DEMO-'+a.no)]
+    ],3)+sec(subHead('审核当次依据')+facts([
+      ['关联资产',mono(id)],['主发票编号',mono(invoiceNo)],
+      ['当次文件',fileRef(invoiceNo+'.pdf'),true]
+    ])));
 
-    var delivery = card('货物交付','货物交付','',
-      facts(sp ? [['交付地点',missing(),true],['交付日期',missing()],['运输单据编号',missing()],['运输单据',missing()],['交付凭证',missing()]] : [
-        ['交付地点', upstream('Jebel Ali Free Zone, Demo Warehouse W-12'), true],
-        ['交付日期', day('2026-09-12T16:00:00+04:00')],
-        ['运输单据编号', mono('BL-DEMO-'+a.no)],
-        ['运输单据', fileRef('BL-DEMO-'+a.no+'.pdf')],
-        ['交付凭证', fileRef('POD-DEMO-'+a.no+'.pdf')]
-      ]));
+    var order=card('主合同','主合同','',facts([
+      ['主合同编号',mono(contract)],['主合同日期',sp?missing():day(a.contractDate||'2026-06-02')],
+      ['主合同金额',sp?missing():moneyFull(a.amt,a.full,ccy)],
+      ['主合同文件',sp?missing():fileRef(contract+'.pdf')]
+    ]));
+    var vehicles=sp?empty('未提供'):table(['品牌','型号','#数量','VIN','当前物流节点','关联提单'],[
+      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00001'),'已入库',mono('BL-DEMO-'+a.no)],
+      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00002'),'运输中',mono('BL-DEMO-'+a.no)]
+    ]);
+    var delivery=card('车辆、物流与保险','车辆与保险','',sec(subHead('车辆与当前物流节点')+vehicles)+
+      sec(subHead('关联提单')+(sp?empty('暂无关联提单'):facts([
+        ['提单编号',mono('BL-DEMO-'+a.no)],['提单文件',fileRef('BL-DEMO-'+a.no+'.pdf')]
+      ])))+sec(subHead('保单摘要')+(sp?empty('暂无保险资料'):table(['保单号','保险公司','关联 VIN','保单文件'],[
+        [mono('POL-DEMO-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00001'),fileRef('POL-DEMO-'+a.no+'.pdf')]
+      ]))));
 
-    var invRows = a.rich ?
-      [[mono(si+'-01'), day('2026-09-15T11:00:00+04:00'), money('30,000.00','USD'), fileRef(si+'-01.pdf')],
-       [mono(si+'-02'), day('2026-09-15T11:05:00+04:00'), money('20,000.00','USD'), fileRef(si+'-02.pdf')]] :
-      [[mono(si+'-01'), day(a.invoiced||'2026-09-15T11:00:00+04:00'), moneyFull(a.amt,a.full,ccy), fileRef(si+'-01.pdf')]];
-    var invoice = card('销售发票','销售发票', a.rich?'2 张':'1 张',
-      table(['销售发票编号','开具日期','#金额','发票文件'], invRows));
-
-    var repayFacts = facts([
-      ['累计已回款', money(a.repaid||(a.rich?'20,000.00':'0.00'), ccy)],
-      ['未回款余额', a.balance||a.rich ? money(a.balance||'30,000.00', ccy) : moneyFull(a.amt, a.full, ccy)],
-      ['结清日期', '<span class="faint">—</span>']
+    var invoice=card('主发票','主发票','1 张',table(['主发票编号','主发票日期','#金额','发票文件'],[
+      [mono(invoiceNo),day(a.invoiceDate||a.invoiced||'2026-09-15'),moneyFull(a.amt,a.full,ccy),sp?missing(true):fileRef(invoiceNo+'.pdf')]
+    ]));
+    var failed=view==='receipt-failed';
+    var upstreamState=a.upstream||((a.rich||a.repaid)?'部分收款':'未收款');
+    var repayFacts=facts([
+      ['上游回款状态',upstreamState],
+      ['累计已回款',a.provisional?missing():money(a.repaid||(a.rich?'20,000.00':'0.00'),ccy)],
+      ['未回款余额',a.provisional?missing():(a.balance||a.rich?money(a.balance||'30,000.00',ccy):moneyFull(a.amt,a.full,ccy))],
+      ['结清日期',missing()],['最近成功获取时间',eventTime('2026-10-30T06:30:00Z')]
     ],3);
-    var repayRecords = (a.rich || a.repaid) ?
-      subHead('回款记录','1 条')+table(['回款日期','#回款金额','回款流水号','支付凭证编号','支付凭证'],[
-        [day('2026-10-20T15:30:00+04:00'), money(a.repaid||'20,000.00',ccy), mono('TXN-DEMO-50021'), mono('PV-DEMO-50021'), fileRef('PV-DEMO-50021.pdf')]
-      ]) :
-      subHead('回款记录')+empty('暂无回款记录');
-    var repay = card('回款进度','回款进度','债务人对本笔应收账款的回款', repayFacts+repayRecords);
-
-    return group('核心信息','债权人与债务人', receivable+order+delivery+invoice+repay);
+    if(a.referenceRate)repayFacts+=facts([['USD 已收参考值',money(a.usdReceived,'USD')],['USD 待收参考值',money(a.usdOutstanding,'USD')],['参考汇率',mono(a.referenceRate)],['参考汇率时间',eventTime('2026-10-30T06:20:00Z')]],2);
+    var records=(a.rich||a.repaid)?subHead('回款记录','1 条')+table(['回款日期','#支付金额','#原币计入额','所用汇率','汇率生效日期','回款流水号','支付凭证'],[
+      [day('2026-10-20'),money(a.repaid||'20,000.00',ccy),money(a.repaid||'20,000.00',ccy),'<span class="mono">1 '+ccy+' = 1 '+ccy+'</span>',day('2026-10-20'),mono('TXN-DEMO-'+a.no),fileRef('PV-DEMO-'+a.no+'.pdf')]
+    ]):subHead('回款记录')+empty(a.provisional?'原币计入额暂时无法计算':'暂无回款记录');
+    var note=a.tolerance?'<div class="note">上游按 1% 容差显示已收清，仍有待收差额。销毁须另行通过平台结清核验。</div>':'';
+    if(a.provisional)note+='<div class="note warn">回款依据为暂计，原币计入额与 USD 参考值暂时无法计算。</div>';
+    if(failed)note+='<div class="note warn">本次回款资料读取失败，以下为最近成功取得的资料。请稍后重试。</div>';
+    var repay=card('回款进度','回款进度','',note+repayFacts+records);
+    return group('核心信息','债权人与债务人',receivable+evidence+order+delivery+invoice+repay);
   }
 
   function supplement(a){
-    var supplier, buyers;
-    if(a.sparse){
-      supplier = card('与上游供应商','上游供应商','',
-        sec(subHead('采购合同 / 订单')+empty('暂无采购合同 / 订单信息'))+
-        sec(subHead('供应商发货')+empty('暂无发货记录'))+
-        sec(subHead('采购发票')+empty('暂无采购发票'))+
-        sec(subHead('向供应商付款')+empty('暂无付款记录')));
-    }else{
-      var po='PO-DEMO-2026-'+a.no, pi='PI-DEMO-'+a.no;
-      var piRows = a.rich ?
-        [[mono(pi+'-01'), day('2026-07-22T10:00:00+08:00'), money('30,000.00','USD'), fileRef(pi+'-01.pdf')],
-         [mono(pi+'-02'), day('2026-07-22T10:10:00+08:00'), money('16,500.00','USD'), fileRef(pi+'-02.pdf')]] :
-        [[mono(pi+'-01'), day('2026-08-28T10:00:00+08:00'), money('46,500.00','USD'), fileRef(pi+'-01.pdf')]];
-      var payRows = a.rich ?
-        [[day('2026-06-15T10:00:00+08:00'), money('13,950.00','USD'), mono('TXN-DEMO-P'+a.no+'-1'), fileRef('PV-DEMO-P'+a.no+'-1.pdf')],
-         [day('2026-07-25T10:00:00+08:00'), money('32,550.00','USD'), mono('TXN-DEMO-P'+a.no+'-2'), fileRef('PV-DEMO-P'+a.no+'-2.pdf')]] :
-        [[day('2026-09-01T10:00:00+08:00'), money('46,500.00','USD'), mono('TXN-DEMO-P'+a.no+'-1'), fileRef('PV-DEMO-P'+a.no+'-1.pdf')]];
-      supplier = card('与上游供应商','上游供应商','Demo Auto Manufacturing Co.',
-        sec(subHead('采购合同 / 订单')+facts([
-          ['采购合同 / 订单编号', mono(po)],
-          ['供应商名称', upstream('Demo Auto Manufacturing Co.')],
-          ['供应商英文名称', missing()],
-          ['采购日期', day('2026-06-10T09:00:00+08:00')],
-          ['采购金额', money('46,500.00','USD')],
-          ['采购合同 / 订单文件', fileRef(po+'.pdf')]
-        ]))+
-        sec(subHead('供应商发货')+facts([
-          ['发货日期', day('2026-07-20T10:00:00+08:00')],
-          ['发货记录', fileRef('SR-DEMO-'+a.no+'.pdf')]
-        ]))+
-        sec(subHead('采购发票', a.rich?'2 张':'1 张')+table(['采购发票编号','开具日期','#金额','发票文件'], piRows))+
-        sec(subHead('向供应商付款', a.rich?'2 条':'1 条')+table(['付款日期','#付款金额','付款流水号','付款凭证'], payRows)));
-    }
-    if(a.rich){
-      buyers = card('债务人与其下游客户','债务人下游客户','2 笔交易 · 回款不计入本笔应收账款',
-        DEBTOR_BUYERS.map(function(t){
-          return sec(subHead(upstream(t.name), upstream(t.region))+facts([
-            ['下游客户英文名称', t.en ? upstream(t.en) : missing()],
-            ['销售合同 / 订单编号', mono(t.so)],
-            ['订单日期', day(t.ordered)],
-            ['订单金额', money(t.amt,'USD')],
-            ['销售合同 / 订单文件', fileRef(t.so+'.pdf')],
-            ['交付日期', day(t.delivered)],
-            ['交付凭证', fileRef(t.pod)]
-          ])+(t.repay.length ?
-            subHead('回款记录', t.repay.length+' 条')+table(['回款日期','#回款金额','回款流水号','支付凭证'], t.repay.map(function(r){
-              return [day(r[0]), money(r[1],'USD'), mono(r[2]), fileRef('PV-'+r[2].slice(4)+'.pdf')];
-            })) :
-            subHead('回款记录')+empty('暂无回款记录')));
-        }).join(''));
-    }else{
-      buyers = card('债务人与其下游客户','债务人下游客户','', sec(empty('暂无债务人下游客户交易信息')));
-    }
-    return group('补充信息','债权人与上游供应商，债务人与其下游客户', supplier+buyers);
+    var supplier=card('外采交易摘要','外采交易','',a.sparse?empty('暂无外采交易资料'):
+      facts([['外采合同编号',mono('PC-DEMO-'+a.no)],['供应商名称',upstream('Demo Auto Manufacturing Co.')],
+        ['外采合同日期',day('2026-06-10')],['外采合同金额',money('46,500.00','USD')],
+        ['外采合同文件',fileRef('PC-DEMO-'+a.no+'.pdf')]])+
+      sec(subHead('外采发票')+table(['外采发票编号','开具日期','#金额','发票文件'],[
+        [mono('PI-DEMO-'+a.no),day('2026-07-22'),money('46,500.00','USD'),fileRef('PI-DEMO-'+a.no+'.pdf')]
+      ])));
+    var buyers=card('外销交易摘要','外销交易','',a.rich?table(['客户名称','外销合同编号','合同日期','#合同金额','合同文件'],
+      DEBTOR_BUYERS.map(function(x){return [upstream(x.name),mono(x.so),day(x.ordered),money(x.amt,'USD'),fileRef(x.so+'.pdf')];})):
+      empty('暂无外销合同资料'));
+    return group('补充信息','贸易核查摘要',supplier+buyers);
   }
 
-  function body(id){
+  function body(id, view){
     var a = ASSETS[id], ccy = a.ccy||'USD';
-    return core(id, a, ccy) + supplement(a);
+    return core(id, a, ccy, view) + supplement(a);
   }
 
   TP.fillAssetDetail = function(){
-    document.querySelectorAll('[data-asset-detail]').forEach(function(el){ el.innerHTML = body(el.dataset.assetDetail); });
+    document.querySelectorAll('[data-asset-detail]').forEach(function(el){ el.innerHTML = body(el.dataset.assetDetail, el.dataset.assetDetailState); });
     // Summary and embedded asset-reference screens share the same fiat identity.
     document.querySelectorAll('.asset-sum .amount-lg').forEach(function(el){
       var ccy=el.querySelector('.ccy');
@@ -223,7 +190,7 @@
 
   function initDetailNavigation(){
     document.querySelectorAll('[data-screen]').forEach(function(screen){
-      if(!screen.hasAttribute('data-detail-layout') && !screen.querySelector('.asset-sum') && screen.id!=='e-detail')return;
+      if(!screen.hasAttribute('data-detail-layout') && !screen.querySelector('.asset-sum') && screen.id.indexOf('e-detail')!==0)return;
       var content=screen.querySelector('.content-in');
       if(content.querySelector('[data-detail-nav]'))return;
       // data-detail-layout: every card is a section unless marked data-detail-summary (an asset summary may sit inside a section card).
@@ -243,6 +210,7 @@
         section.dataset.detailSection='';section.tabIndex=-1;
         if(heading){heading.id=section.id+'-heading';section.setAttribute('aria-labelledby',heading.id);}
         else section.setAttribute('aria-label',label);
+        section.querySelectorAll('.tablewrap[role="region"]').forEach(function(el){if(!el.hasAttribute('aria-label')&&!el.hasAttribute('aria-labelledby')&&heading)el.setAttribute('aria-labelledby',heading.id);});
         var link=document.createElement('a');link.href='#'+section.id;link.textContent=label;
         link.dataset.detailTarget=section.id;
         if(index===0)link.setAttribute('aria-current','location');

@@ -239,11 +239,6 @@
       mintC03('c08','IA-DEMO-0027','2026-10-30T06:05:20Z','assetApplication0027'),
       burnC10('c09','BA-DEMO-0024','RA-DEMO-0201','2026-10-28T06:30:00Z','2026-10-28T06:42:00Z','burnApplication0024'),
       burnC10('c10','BA-DEMO-0021','RA-DEMO-0206','2026-10-28T06:30:00Z','2026-10-28T06:40:00Z','burnApplication0021'),
-      {id:'c11', cat:'compliance', at:'2026-10-20T02:00:00Z', read:true,
-        t:['认证状态已变更','Verification status changed'],
-        b:['你的认证状态已变更，需要企业认证的业务暂不可用。你仍可查看用户信息、企业信息和消息。请前往资产可信平台查看当前认证状态。',
-           'Your verification status has changed. Business actions that require company verification are temporarily unavailable. You can still view your user information, company information and messages. Visit the Asset Trust Platform to check your current verification status.'],
-        go:{key:'me', page:'前往用户信息'}},
       /* DEMO-TOKEN-021 铸造后由示例机构 C 追加 1 份材料（与 M4a 补充记录一致） */
       Object.assign(supplement('c12',false,'DEMO-TOKEN-021','RA-DEMO-0201',C,'资产托管机构',1,'2026-07-15T02:00:00Z','tokenSupplement021'), {read:false}),
       Object.assign(mintC03('c13','IA-DEMO-0008','2026-05-12T03:00:20Z',null), {denied:true})

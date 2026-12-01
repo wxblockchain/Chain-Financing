@@ -1,0 +1,821 @@
+﻿原型相对路径,源码起始行,画面ID,目录编号,画面名称,身份,本期处理,主流程下一屏,弹窗背景,核验
+管理端/M2-可信资产/可信资产.html,25,o-list,O1,资产列表,ops,页面源码调整,o-applying,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,79,o-list-empty,O2,暂无资产（空）,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,89,o-list-fail,O3,读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,99,o-list-nomatch,O9,筛选无结果,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,113,o-applying,O4,资产详情 · 发行申请中,ops,页面源码调整,e-detail,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,137,o-issued,O6,资产详情 · 已发行,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,153,o-unknown,O7,资产详情 · 发行申请中（铸造失败）,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,168,o-reapplied,O10,资产详情 · 驳回后重新申请（多笔申请）,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,183,o-ready,O8,资产详情 · 金额待核对,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,207,e-list,E1,企业列表,ops,页面源码调整,e-detail,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,231,e-list-none,E2,查找无结果（空）,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,242,e-list-fail,E3,读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,253,e-list-empty,E6,暂无企业（空）,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,263,e-detail,E4,企业详情,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,341,r-list,R1,关联资产列表,reg,页面源码调整,r-detail,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,399,r-list-empty,R2,暂无关联资产（空）,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,409,r-detail,R3,资产详情,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,423,r-denied,R4,无权查看或资产不存在,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,430,r-unknown,R5,资产详情 · 发行申请中（铸造失败）,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,445,r-rejected-only,R7,资产详情 · 已发行（仅关联被驳回申请）,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,459,r-issued,R8,资产详情 · 已发行（名单内机构）,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,474,r-off,R6,资产详情 · 本机构已停用,regoff,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,490,s-ops,S1,运营管理员,继承背景,继承（共享层回归）,,o-list,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,491,s-reg,S2,机构,继承背景,继承（共享层回归）,,r-list,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,493,e-detail-other,E9,企业用户关系为其他,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,565,o-repayment-fail,O11,回款读取失败 · 保留最近资料,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,587,o-repaid-tolerance,O12,已收清 · 容差内仍有差额,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,601,o-current-0201,V7-O-0201,当前资产资料 · RA-DEMO-0201,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,615,r-current-0201,V7-R-0201,关联资产当前资料 · RA-DEMO-0201,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,628,o-current-0202,V7-O-0202,当前资产资料 · RA-DEMO-0202,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,642,r-current-0202,V7-R-0202,关联资产当前资料 · RA-DEMO-0202,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,655,o-current-0203,V7-O-0203,当前资产资料 · RA-DEMO-0203,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,669,r-current-0203,V7-R-0203,关联资产当前资料 · RA-DEMO-0203,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,682,o-current-0204,V7-O-0204,当前资产资料 · RA-DEMO-0204,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,696,r-current-0204,V7-R-0204,关联资产当前资料 · RA-DEMO-0204,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,709,o-current-0205,V7-O-0205,当前资产资料 · RA-DEMO-0205,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,723,r-current-0205,V7-R-0205,关联资产当前资料 · RA-DEMO-0205,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,736,o-current-0206,V7-O-0206,当前资产资料 · RA-DEMO-0206,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,750,r-current-0206,V7-R-0206,关联资产当前资料 · RA-DEMO-0206,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,763,o-current-0208,V7-O-0208,当前资产资料 · RA-DEMO-0208,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,776,r-current-0208,V7-R-0208,关联资产当前资料 · RA-DEMO-0208,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,788,o-current-0211,V7-O-0211,当前资产资料 · RA-DEMO-0211,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,802,r-current-0211,V7-R-0211,关联资产当前资料 · RA-DEMO-0211,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,815,o-current-0301,V7-O-0301,当前资产资料 · RA-DEMO-0301,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,829,r-current-0301,V7-R-0301,关联资产当前资料 · RA-DEMO-0301,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,842,o-current-0302,V7-O-0302,当前资产资料 · RA-DEMO-0302,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M2-可信资产/可信资产.html,856,r-current-0302,V7-R-0302,关联资产当前资料 · RA-DEMO-0302,reg,新增,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,24,o-list,01,申请列表,ops,继承（共享层回归）,o-wait-ops,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,25,o-list-empty,02,暂无申请,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,26,o-list-noresults,03,筛选无结果,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,27,o-list-error,04,列表读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,28,o-list-mint,05,铸造失败申请列表,ops,继承（共享层回归）,o-failed,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,34,o-wait-reg,11,待分配机构,ops,页面源码调整,assign-empty,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,36,o-wait-ops,13,运营处理中,ops,页面源码调整,o-pass,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,37,o-ops-rejected,14,运营驳回,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,38,o-reapplied,11a,待分配机构 · 同一资产曾被驳回,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,39,o-reapplied-original,14a,运营驳回 · 同一资产已重新申请,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,40,o-minting,15,铸造中,ops,页面源码调整,o-success,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,41,o-failed,16,铸造失败,ops,页面源码调整,o-retry,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,42,o-success,17,铸造成功,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,43,o-detail-error,18,申请详情读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,44,o-detail-denied,19,无权查看或申请不存在,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,54,o-cache,30,资产信息暂时无法获取,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,55,o-minting-disabled,31,铸造中 · 原合约平台停用,ops,页面源码调整,o-success,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,55,o-minting-timeout,81,铸造中 · 已超时,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,55,o-sign-error,82,业务签名读取失败,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,58,o-file-view,33,运营 · 查看机构材料,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,60,o-file,35,运营 · 协议查看失败,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,61,o-file-download,36,运营 · 协议下载失败,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,79,o-reject,54,驳回 · 空白意见,ops,继承（共享层回归）,o-reject-ready,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,80,o-reject-ready,55,驳回 · 已填写,ops,继承（共享层回归）,o-reject-confirm,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,81,o-reject-error,56,驳回 · 必填提示,ops,继承（共享层回归）,o-reject-ready,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,82,o-reject-save-error,57,驳回 · 未提交成功,ops,继承（共享层回归）,o-reject-confirm,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,83,o-reject-confirm,58,确认驳回申请,ops,继承（共享层回归）,o-reject-submitting,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,84,o-reject-submitting,59,正在提交驳回,ops,继承（共享层回归）,o-ops-rejected,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,85,o-pass,60,第 1 步 · 未选合约,ops,继承（共享层回归）,o-pass-ready,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,86,o-pass-ready,61,第 1 步 · 已选合约,ops,继承（共享层回归）,o-pass-confirm,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,87,o-pass-truncated,61a,第 1 步 · 四位小数风险因子,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,88,o-pass-none,62,第 1 步 · 无可用合约,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,89,o-pass-load-error,63,第 1 步 · 合约读取失败,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,90,o-pass-unavailable,64,第 2 步 · 所选合约失效,ops,页面源码调整,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,91,o-pass-save-error,65,第 2 步 · 未提交成功,ops,页面源码调整,o-pass-submitting,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,92,o-pass-confirm,66,第 2 步 · 发起铸造,ops,页面源码调整,o-pass-submitting,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,93,o-pass-submitting,67,运营处理通过 · 记录中,ops,继承（共享层回归）,o-mint-signing,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,93,o-mint-signing,75,平台签名并提交,ops,继承（共享层回归）,o-mint-waiting,o-minting,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,93,o-mint-waiting,76,等待链上结果,ops,继承（共享层回归）,o-mint-success,o-minting,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,93,o-mint-timeout,77,等待链上结果 · 已超时,ops,继承（共享层回归）,,o-minting-timeout,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,93,o-mint-success,78,铸造成功,ops,继承（共享层回归）,,o-success,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,93,o-mint-failed,79,链上执行失败,ops,继承（共享层回归）,o-retry,o-failed,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,93,o-mint-sign-failed,80,平台未能签名或提交,ops,继承（共享层回归）,o-retry,o-failed,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,94,o-retry,68,确认重试铸造,ops,继承（共享层回归）,o-retry-submitting,o-failed,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,95,o-retry-platform-disabled,69,原合约平台停用 · 仍可重试,ops,继承（共享层回归）,o-retry-submitting,o-failed,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,96,o-retry-failed,71,重试未能发起,ops,继承（共享层回归）,o-retry-submitting,o-failed,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,97,o-retry-submitting,72,重试 · 平台签名并提交,ops,继承（共享层回归）,o-minting,o-minting,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,98,o-changed,73,运营 · 申请状态已变化,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,103,assign-empty,A130,分配机构 · 未选择,ops,继承（共享层回归）,,o-wait-reg,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,104,assign-ready,A134,分配机构 · 已选择 C + D,ops,继承（共享层回归）,assign-ready-confirm,o-wait-reg,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,105,assign-ready-confirm,A163,分配机构 · 确认分配,ops,继承（共享层回归）,o-wait-ops,o-wait-reg,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,106,assign-saving,A104,分配机构 · 提交中,ops,继承（共享层回归）,o-wait-ops,o-wait-reg,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,107,assign-fail,A103,分配机构 · 保存失败,ops,继承（共享层回归）,o-wait-ops,o-wait-reg,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,108,assign-none,A105,分配机构 · 暂无启用机构,ops,继承（共享层回归）,,o-wait-reg,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,109,assign-error,A106,分配机构 · 读取失败,ops,继承（共享层回归）,,o-wait-reg,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,110,assign-add-C,A171,新增机构 · 已有 C,ops,继承（共享层回归）,,o-assigned-one,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,111,assign-add-C-confirm,A300,新增机构 · 已有 C · 确认,ops,继承（共享层回归）,o-wait-ops,o-assigned-one,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,112,assign-add-D,A178,新增机构 · 已有 D,ops,继承（共享层回归）,,o-assigned-D,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,113,assign-add-D-confirm,A301,新增机构 · 已有 D · 确认,ops,继承（共享层回归）,o-wait-ops,o-assigned-D,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,114,assign-add-E,A185,新增机构 · 已有 E,ops,继承（共享层回归）,,o-assigned-E,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,115,assign-add-E-confirm,A302,新增机构 · 已有 E · 确认,ops,继承（共享层回归）,o-assigned-CE,o-assigned-E,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,116,assign-add-G,A303,新增机构 · 已有 G,ops,继承（共享层回归）,,o-assigned-G,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,117,assign-add-G-confirm,A304,新增机构 · 已有 G · 确认,ops,继承（共享层回归）,o-assigned-CG,o-assigned-G,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,118,assign-add-CD,A167,新增机构 · 已有 C + D,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,119,assign-add-CD-confirm,A305,新增机构 · 已有 C + D · 确认,ops,继承（共享层回归）,o-assigned-CDE,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,120,assign-add-CE,A192,新增机构 · 已有 C + E,ops,继承（共享层回归）,,o-assigned-CE,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,121,assign-add-CE-confirm,A306,新增机构 · 已有 C + E · 确认,ops,继承（共享层回归）,o-assigned-CDE,o-assigned-CE,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,122,assign-add-DE,A195,新增机构 · 已有 D + E,ops,继承（共享层回归）,,o-assigned-DE,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,123,assign-add-DE-confirm,A307,新增机构 · 已有 D + E · 确认,ops,继承（共享层回归）,o-assigned-CDE,o-assigned-DE,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,124,assign-add-CG,A308,新增机构 · 已有 C + G,ops,继承（共享层回归）,,o-assigned-CG,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,125,assign-add-CG-confirm,A309,新增机构 · 已有 C + G · 确认,ops,继承（共享层回归）,o-assigned-CDG,o-assigned-CG,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,126,assign-add-DG,A310,新增机构 · 已有 D + G,ops,继承（共享层回归）,,o-assigned-DG,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,127,assign-add-DG-confirm,A311,新增机构 · 已有 D + G · 确认,ops,继承（共享层回归）,o-assigned-CDG,o-assigned-DG,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,128,assign-add-CD-E-conflict,A170,新增机构 · 类型已被占用,ops,继承（共享层回归）,o-assigned-CDE,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,187,o-assigned-one,A110,分配一家机构 · 零材料,ops,页面源码调整,o-pass,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,188,o-with-material,A111,运营处理中 · 多机构多批材料,ops,页面源码调整,o-pass,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,189,o-material-error,A112,运营处理中 · 材料读取失败,ops,页面源码调整,o-pass,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,191,o-assigned-D,A133,机构分配 · D,ops,页面源码调整,assign-add-D,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,193,o-assigned-E,A136,机构分配 · E,ops,页面源码调整,assign-add-E,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,195,o-assigned-CE,A138,机构分配 · CE,ops,页面源码调整,o-pass,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,197,o-assigned-DE,A140,机构分配 · DE,ops,页面源码调整,assign-add-DE,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,199,o-assigned-CDE,A142,机构分配 · CDE,ops,页面源码调整,o-pass,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,200,o-assigned-G,A312,机构分配 · G,ops,页面源码调整,assign-add-G,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,201,o-assigned-CG,A313,机构分配 · CG,ops,页面源码调整,o-pass,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,202,o-assigned-DG,A314,机构分配 · DG,ops,页面源码调整,assign-add-DG,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,203,o-assigned-CDG,A315,机构分配 · CDG,ops,页面源码调整,o-pass,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,212,o-list-unassigned,A180,待分配机构 · 申请列表,ops,继承（共享层回归）,o-wait-reg,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,214,task-list,M165,待办列表,reg,继承（共享层回归）,task-application,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,215,task-history,M168,已关闭申请,reg,继承（共享层回归）,task-token,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,216,task-empty,M169,暂无待办,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,217,task-history-empty,M198,暂无历史申请,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,217,task-list-noresults,M199,待办 · 筛选无结果,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,217,task-history-noresults,M200,已关闭申请 · 筛选无结果,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,218,task-error,M170,待办读取失败,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,219,task-application,M171,获分配 · 待首次上传,reg,页面源码调整,material-upload-application,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,220,task-application-shared,M172,获分配 · 其他机构已上传,reg,页面源码调整,material-upload-application,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,221,task-application-uploaded,M173,获分配 · 首次材料已完成,reg,页面源码调整,material-upload-application,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,222,task-token,M174,铸造成功 · 只读,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,224,task-rejected,M176,运营驳回 · 只读,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,225,task-disabled,M177,停用机构 · 继续办理,regoff,页面源码调整,material-upload-application,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,226,task-failed,M197,铸造失败 · 可继续追加,reg,页面源码调整,material-upload-application,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,227,task-denied,M179,不在名单内 · 无权查看,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,228,material-upload-application,M180,材料上传 · 尚未选择文件,reg,继承（共享层回归）,material-upload-application-ready,task-application,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,229,material-upload-application-ready,M181,材料上传 · 已选择文件,reg,继承（共享层回归）,task-application-uploaded,task-application,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,230,material-upload-application-error,M182,材料上传 · 上传失败,reg,继承（共享层回归）,material-upload-application-ready,task-application,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,231,material-upload-application-saving,M183,材料上传 · 提交中,reg,继承（共享层回归）,task-application-uploaded,task-application,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,232,material-upload-application-required,M184,材料上传 · 必填提示,reg,继承（共享层回归）,material-upload-application-ready,task-application,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,233,material-upload-application-save-error,M185,材料上传 · 保存失败,reg,继承（共享层回归）,task-application-uploaded,task-application,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,234,material-upload-application-uploading,M186,材料上传 · 文件上传中,reg,继承（共享层回归）,material-upload-application-ready,task-application,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,242,material-preview,M194,文件预览,reg,继承（共享层回归）,,task-application-shared,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,243,material-file-error,M195,机构材料 · 文件读取失败,reg,继承（共享层回归）,,task-application-shared,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,244,task-material-error,M196,机构材料 · 读取失败,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,245,ops-material-file-audit,F01,DEMO-Audit-Report.pdf · ops,ops,继承（共享层回归）,,o-with-material,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,246,ops-material-file-audit-photo,F02,DEMO-Audit-Annex.jpg · ops,ops,继承（共享层回归）,,o-with-material,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,247,ops-material-file-custody,F03,DEMO-Custody-Statement.pdf · ops,ops,继承（共享层回归）,,o-with-material,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,248,ops-material-file-check,F04,DEMO-Asset-Check.pdf · ops,ops,继承（共享层回归）,,o-with-material,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,249,ops-material-file-check-photo,F05,DEMO-Asset-Check.png · ops,ops,继承（共享层回归）,,o-with-material,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,250,reg-material-file-audit,F06,DEMO-Audit-Report.pdf · reg,reg,继承（共享层回归）,,task-application-shared,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,251,reg-material-file-audit-photo,F07,DEMO-Audit-Annex.jpg · reg,reg,继承（共享层回归）,,task-application-shared,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,252,reg-material-file-custody,F08,DEMO-Custody-Statement.pdf · reg,reg,继承（共享层回归）,,task-application-shared,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,253,reg-material-file-check,F09,DEMO-Asset-Check.pdf · reg,reg,继承（共享层回归）,,task-application-shared,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,254,reg-material-file-check-photo,F10,DEMO-Asset-Check.png · reg,reg,继承（共享层回归）,,task-application-shared,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,255,ops-material-file-post,F11,DEMO-Custody-Review.pdf · ops,ops,继承（共享层回归）,,o-success,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,256,reg-material-file-post,F12,DEMO-Custody-Review.pdf · reg,reg,继承（共享层回归）,,task-token,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,257,o-pass-factor-error,V-o-pass-factor-error,第 1 步 · 风险因子格式提示,ops,继承（共享层回归）,,o-wait-ops,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,258,o-wait-ops-ngn,V-o-wait-ops-ngn,运营处理中 · NGN,ops,页面源码调整,o-pass-ready-ngn,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,259,o-pass-ready-ngn,V-o-pass-ready-ngn,第 1 步 · 已选合约 · NGN,ops,继承（共享层回归）,o-pass-confirm-ngn,o-wait-ops-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,260,o-pass-confirm-ngn,V-o-pass-confirm-ngn,第 2 步 · 发起铸造 · NGN,ops,页面源码调整,o-pass-submitting-ngn,o-wait-ops-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,261,o-pass-submitting-ngn,V-o-pass-submitting-ngn,运营处理通过 · 记录中 · NGN,ops,继承（共享层回归）,o-mint-signing-ngn,o-wait-ops-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,262,o-mint-signing-ngn,V-o-mint-signing-ngn,平台签名并提交 · NGN,ops,继承（共享层回归）,o-mint-waiting-ngn,o-minting-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,263,o-mint-waiting-ngn,V-o-mint-waiting-ngn,等待链上结果 · NGN,ops,继承（共享层回归）,o-mint-success-ngn,o-minting-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,264,o-mint-success-ngn,V-o-mint-success-ngn,铸造成功 · NGN,ops,继承（共享层回归）,,o-success-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,265,o-success-ngn,V-o-success-ngn,铸造成功 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,266,o-retry-ngn,V-o-retry-ngn,确认重试铸造 · NGN,ops,继承（共享层回归）,o-retry-submitting-ngn,o-failed-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,267,o-pass-rate-error-ngn,V-o-pass-rate-error-ngn,汇率获取失败 · NGN,ops,继承（共享层回归）,,o-wait-ops-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,268,o-wait-ops-cny,V-o-wait-ops-cny,运营处理中 · CNY,ops,页面源码调整,o-pass-ready-cny,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,269,o-pass-ready-cny,V-o-pass-ready-cny,第 1 步 · 已选合约 · CNY,ops,继承（共享层回归）,o-pass-confirm-cny,o-wait-ops-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,270,o-pass-confirm-cny,V-o-pass-confirm-cny,第 2 步 · 发起铸造 · CNY,ops,页面源码调整,o-pass-submitting-cny,o-wait-ops-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,271,o-pass-submitting-cny,V-o-pass-submitting-cny,运营处理通过 · 记录中 · CNY,ops,继承（共享层回归）,o-mint-signing-cny,o-wait-ops-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,272,o-mint-signing-cny,V-o-mint-signing-cny,平台签名并提交 · CNY,ops,继承（共享层回归）,o-mint-waiting-cny,o-minting-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,273,o-mint-waiting-cny,V-o-mint-waiting-cny,等待链上结果 · CNY,ops,继承（共享层回归）,o-mint-success-cny,o-minting-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,274,o-mint-success-cny,V-o-mint-success-cny,铸造成功 · CNY,ops,继承（共享层回归）,,o-success-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,275,o-success-cny,V-o-success-cny,铸造成功 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,276,o-retry-cny,V-o-retry-cny,确认重试铸造 · CNY,ops,继承（共享层回归）,o-retry-submitting-cny,o-failed-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,277,o-pass-rate-error-cny,V-o-pass-rate-error-cny,汇率获取失败 · CNY,ops,继承（共享层回归）,,o-wait-ops-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,278,o-failed-ngn,V-o-failed-ngn,铸造失败 · NGN,ops,页面源码调整,o-retry-ngn,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,279,o-minting-ngn,V-o-minting-ngn,铸造中 · NGN,ops,页面源码调整,o-success-ngn,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,280,o-retry-submitting-ngn,V-o-retry-submitting-ngn,重试 · 平台签名并提交 · NGN,ops,继承（共享层回归）,o-minting-ngn,o-minting-ngn,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,281,o-failed-cny,V-o-failed-cny,铸造失败 · CNY,ops,页面源码调整,o-retry-cny,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,282,o-minting-cny,V-o-minting-cny,铸造中 · CNY,ops,页面源码调整,o-success-cny,,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,283,o-retry-submitting-cny,V-o-retry-submitting-cny,重试 · 平台签名并提交 · CNY,ops,继承（共享层回归）,o-minting-cny,o-minting-cny,已做中英文三宽度浏览器遍历
+管理端/M3b-发行审核/发行审核.html,285,o-evidence-unavailable,O-V7-01,有效审核依据无法核对,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,24,b-list,01,销毁记录列表,ops,继承（共享层回归）,b-pending,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,25,b-list-empty,02,暂无销毁记录,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,26,b-list-error,03,列表读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,27,b-list-nomatch,76,筛选无匹配,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,28,b-pending,04,销毁中,ops,页面源码调整,b-release,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,29,b-pending-2,05,销毁中 · 超过 10 分钟,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,30,b-failed,06,销毁失败,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,31,b-prior-failed,07,销毁失败 · 已有新申请,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,32,b-release,08,销毁成功 · 托管中,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,33,b-release-2,09,销毁成功 · 托管中 · 其他申请,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,34,b-released,10,已解除托管,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,35,b-external,11,非平台入口 · 有风险项,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,36,b-detail-error,12,详情读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,37,b-notfound,13,无权查看或内容不存在,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,38,r-list,14,待解除,reg,继承（共享层回归）,r-detail,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,39,r-nomatch,15,筛选无匹配,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,40,r-empty,16,暂无解除事项,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,41,r-error,17,列表读取失败,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,42,r-list-audit,18,审计机构 · 无办理事项,regd,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,43,r-detail,19,托管中 · 可解除,reg,页面源码调整,r-edit,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,44,r-0031,20,托管中 · 其他事项,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,45,r-external,21,非平台入口 · 有风险项,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,46,r-released,22,已解除托管,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,47,r-disabled,23,机构已停用 · 仍可办理,regoff,页面源码调整,r-edit,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,48,r-blocked,24,销毁成功依据缺失,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,49,r-denied,25,无权查看或内容不存在,regd,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,50,r-edit,26,第 1 步 · 未填写,reg,页面源码调整,r-ready,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,51,r-required,27,第 1 步 · 必填提示,reg,页面源码调整,r-ready,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,52,r-uploading,28,第 1 步 · 文件上传中,reg,页面源码调整,r-ready,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,53,r-upload-fail,29,第 1 步 · 单份上传失败,reg,页面源码调整,r-ready,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,54,r-ready-one,30,第 1 步 · 已移除失败文件,reg,页面源码调整,r-confirm,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,55,r-ready,31,第 1 步 · 已填写,reg,页面源码调整,r-confirm,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,56,r-confirm,32,第 2 步 · 核对并提交,reg,页面源码调整,r-submitting,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,57,r-submitting,33,第 2 步 · 提交中,reg,继承（共享层回归）,r-result,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,58,r-submit-fail,34,第 2 步 · 提交失败,reg,页面源码调整,r-submitting,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,59,r-unconfirmed,35,第 2 步 · 结果未确认,reg,继承（共享层回归）,r-result,r-detail,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,60,r-result,36,解除完成 · 本笔新记录,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,61,l-list,37,代币台账,ops,页面源码调整,l-001,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,62,l-empty,38,暂无代币,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,63,l-error,39,台账读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,64,l-nomatch,77,查找无匹配,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,65,l-list-lock,82,筛选 · 确认中,ops,页面源码调整,l-021-lock,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,66,rl-list,40,代币台账 · 资产托管机构,reg,页面源码调整,rl-024,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,67,rl-empty,41,暂无代币,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,68,rl-error,42,台账读取失败,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,69,rl-nomatch,78,查找无匹配,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,70,rld-list,43,代币台账 · 审计机构,regd,页面源码调整,rld-025,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,71,l-001,44,未到期 · 可调整代币单位价值,ops,页面源码调整,v-edit,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,72,l-027,45,新铸造 · 未申请,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,73,l-031,46,其他机构 · 未申请,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,74,l-021,47,销毁中 · 不可调价,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,75,l-021-lock,81,确认中 · 提交超过 10 分钟,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,76,l-022,48,融资中 · 质押地址,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,77,l-023,49,销毁中 · 其他代币,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,78,l-024,50,已销毁 · 托管中,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,79,l-025,51,已解除托管,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,80,l-026,52,销毁失败 · 可调整代币单位价值,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,81,l-028,53,非平台入口销毁 · 数量截断展示,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,82,l-holding-fail,54,持有信息查询失败,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,83,l-021-sup-fail,91,补充记录读取失败,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,84,l-detail-error,55,详情读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,85,rl-001,56,未到期,reg,页面源码调整,m-edit,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,86,rl-027,57,新铸造 · 未申请,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,87,rl-021,58,销毁中,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,88,rl-022,59,融资中 · 质押地址,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,89,rl-023,60,销毁中 · 其他代币,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,90,rl-024,61,已销毁 · 托管中,reg,页面源码调整,r-detail,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,91,rl-025,62,已解除托管,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,92,rl-026,63,销毁失败,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,93,rl-028,64,非平台入口销毁 · 数量截断展示,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,94,rld-025,65,审计机构 · 已解除托管（只读）,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,95,rld-027,90,审计机构 · 新铸造 · 可追加材料,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,96,rl-b-0024,79,资产托管机构 · 销毁失败,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,97,rld-b-0018,80,审计机构 · 已解除托管,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,98,rl-denied,66,无权查看或内容不存在,reg,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,99,m-edit,83,未填写,reg,继承（共享层回归）,m-ready,rl-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,100,m-required,84,必填提示,reg,继承（共享层回归）,m-ready,rl-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,101,m-uploading,85,文件上传中,reg,继承（共享层回归）,m-ready,rl-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,102,m-upload-fail,86,单份上传失败,reg,继承（共享层回归）,m-ready,rl-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,103,m-ready,87,已填写,reg,继承（共享层回归）,rl-001-appended,rl-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,104,m-burned,88,保存被拒 · 代币已销毁成功,reg,继承（共享层回归）,,rl-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,105,rl-001-appended,89,追加成功 · 新记录在前,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,106,v-edit,67,第 1 步 · 未填写,ops,继承（共享层回归）,v-ready,l-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,107,v-invalid,68,第 1 步 · 输入有误,ops,继承（共享层回归）,v-ready,l-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,108,v-ready,69,第 1 步 · 已填写,ops,继承（共享层回归）,v-confirm,l-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,109,v-confirm,70,第 2 步 · 核对并提交,ops,继承（共享层回归）,v-pending,l-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,110,v-pending,71,第 3 步 · 等待链上结果,ops,继承（共享层回归）,v-success,l-001-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,111,v-failed,72,第 3 步 · 更新失败,ops,继承（共享层回归）,,l-001,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,112,v-success,73,第 3 步 · 更新成功,ops,继承（共享层回归）,l-001-updated,l-001-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,113,l-001-updating,74,调价处理中 · 超过 10 分钟,ops,页面源码调整,v-success,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,114,l-001-updated,75,调价成功 · 新值生效,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,118,l-ngn,V-l-ngn,代币详情 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,119,l-cny,V-l-cny,代币详情 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,120,rl-ngn,V-rl-ngn,代币详情 · NGN,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,121,rl-cny,V-rl-cny,代币详情 · CNY,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,122,v-ngn-edit,V-v-ngn-edit,第 1 步 · 未填写 · NGN,ops,继承（共享层回归）,v-ngn-ready,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,123,v-ngn-ready,V-v-ngn-ready,第 1 步 · 已填写 · NGN,ops,继承（共享层回归）,v-ngn-confirm,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,124,v-ngn-confirm,V-v-ngn-confirm,第 2 步 · 核对并提交 · NGN,ops,继承（共享层回归）,v-ngn-pending,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,125,v-ngn-pending,V-v-ngn-pending,第 3 步 · 等待链上结果 · NGN,ops,继承（共享层回归）,v-ngn-success,l-ngn-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,126,v-ngn-failed,V-v-ngn-failed,第 3 步 · 更新失败 · NGN,ops,继承（共享层回归）,,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,127,v-ngn-success,V-v-ngn-success,第 3 步 · 更新成功 · NGN,ops,继承（共享层回归）,l-ngn-updated,l-ngn-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,128,v-ngn-rate-error,V-v-ngn-rate-error,汇率获取失败 · NGN,ops,继承（共享层回归）,,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,129,l-ngn-updated,V-l-ngn-updated,风险因子调整成功 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,130,v-cny-edit,V-v-cny-edit,第 1 步 · 未填写 · CNY,ops,继承（共享层回归）,v-cny-ready,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,131,v-cny-ready,V-v-cny-ready,第 1 步 · 已填写 · CNY,ops,继承（共享层回归）,v-cny-confirm,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,132,v-cny-confirm,V-v-cny-confirm,第 2 步 · 核对并提交 · CNY,ops,继承（共享层回归）,v-cny-pending,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,133,v-cny-pending,V-v-cny-pending,第 3 步 · 等待链上结果 · CNY,ops,继承（共享层回归）,v-cny-success,l-cny-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,134,v-cny-failed,V-v-cny-failed,第 3 步 · 更新失败 · CNY,ops,继承（共享层回归）,,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,135,v-cny-success,V-v-cny-success,第 3 步 · 更新成功 · CNY,ops,继承（共享层回归）,l-cny-updated,l-cny-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,136,v-cny-rate-error,V-v-cny-rate-error,汇率获取失败 · CNY,ops,继承（共享层回归）,,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,137,l-cny-updated,V-l-cny-updated,风险因子调整成功 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,138,l-ngn-daily,V-l-ngn-daily,每日定时更新 · 更新成功,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,139,l-ngn-daily-pending,V-l-ngn-daily-pending,每日定时更新 · 处理中,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,140,l-ngn-daily-failed,V-l-ngn-daily-failed,每日定时更新 · 更新失败,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,141,l-ngn-updating,V-l-ngn-updating,风险因子调整处理中 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,142,l-cny-updating,V-l-cny-updating,风险因子调整处理中 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,143,v-ngn-invalid,V-v-ngn-invalid,第 1 步 · 必填提示 · NGN,ops,继承（共享层回归）,v-ngn-ready,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,144,v-cny-invalid,V-v-cny-invalid,第 1 步 · 必填提示 · CNY,ops,继承（共享层回归）,v-cny-ready,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,145,rld-ngn,V-rld-ngn,审计机构 · NGN 代币详情,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,146,rld-cny,V-rld-cny,审计机构 · CNY 代币详情,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,148,b-legacy-snapshot,B-V7-01,历史申请 · 保留原条件快照,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,150,b-released-correction,B-V7-02,解除后回款更正 · 保留原结果,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,24,login-ops,M01,邮箱密码登录,none,继承（共享层回归）,o-settings,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,52,login-reg,M02,机构账号登录示例,none,继承（共享层回归）,r-settings,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,80,login-empty,M03,登录 · 空表单,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,109,login-error,M04,登录 · 凭据错误,none,继承（共享层回归）,o-settings,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,142,login-attempts,M05,登录 · 剩余机会,none,继承（共享层回归）,o-settings,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,175,login-locked,M06,登录 · 账号锁定,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,208,login-service,M07,登录 · 服务异常,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,241,login-busy,M08,登录 · 提交中,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,274,login-initial,M09,初始账号登录示例,none,继承（共享层回归）,first-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,302,login-target-ops,M10,登录 · 返回原机构详情,none,继承（共享层回归）,rg-detail,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,330,login-target-reg,M11,登录 · 原目标无权访问,none,继承（共享层回归）,access-data,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,358,login-changed,M12,密码已修改,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,388,login-recovered,M13,密码已重置,none,继承（共享层回归）,login-reg,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,418,login-expired,M15,登录已到期,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,448,login-idle,M16,因长时间无操作,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,478,login-out,M17,已退出登录,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,508,login-lock-ended,M185,登录已结束 · 账号锁定,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,538,login-reset-ended,M186,登录已结束 · 凭据已重置,none,继承（共享层回归）,login-initial,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,568,first-empty,M18,首次登录 · 设置密码,none,继承（共享层回归）,login-changed,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,607,first-ready,M19,首次登录 · 设置新密码,none,继承（共享层回归）,login-changed,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,646,first-error,M20,首次登录 · 输入有误,none,继承（共享层回归）,login-changed,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,686,first-busy,M21,首次登录 · 保存中,none,继承（共享层回归）,login-changed,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,725,first-fail,M22,首次登录 · 保存失败,none,继承（共享层回归）,login-changed,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,769,recover-email,M23,找回密码,none,继承（共享层回归）,recover-filled,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,795,recover-filled,M24,找回 · 已填写邮箱,none,继承（共享层回归）,recover-captcha,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,821,recover-captcha,M154,找回 · 人机校验,none,继承（共享层回归）,recover-code,recover-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,840,recover-captcha-fail,M155,找回 · 人机校验未通过,none,继承（共享层回归）,recover-code,recover-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,864,recover-captcha-refresh,M156,找回 · 连续 3 次未通过,none,继承（共享层回归）,recover-code,recover-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,889,recover-captcha-cooldown,M157,找回 · 人机校验冷却中,none,继承（共享层回归）,recover-captcha,recover-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,913,recover-captcha-load-fail,M158,找回 · 题目加载失败,none,继承（共享层回归）,recover-captcha,recover-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,941,recover-send-fail,M25,找回 · 发送失败,none,继承（共享层回归）,recover-captcha,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,972,recover-limit-email,M150,找回 · 邮箱发送已达上限,none,继承（共享层回归）,recover-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1003,recover-limit-ip,M151,找回 · 请求过于频繁,none,继承（共享层回归）,recover-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1034,recover-code,M26,找回 · 验证邮箱,none,继承（共享层回归）,recover-password,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1071,recover-code-invalid,M27,找回 · 验证码无效,none,继承（共享层回归）,recover-password,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1108,recover-code-expired,M149,找回 · 验证码已失效,none,继承（共享层回归）,recover-password,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1145,recover-locked,M28,找回 · 验证后账号锁定,none,继承（共享层回归）,recover-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1177,recover-stale,M29,找回 · 验证资格已失效,none,继承（共享层回归）,recover-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1209,recover-password,M30,找回 · 设置新密码,none,继承（共享层回归）,login-recovered,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1259,recover-ready,M31,找回 · 密码已填写,none,继承（共享层回归）,login-recovered,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1309,recover-password-error,M32,找回 · 密码输入有误,none,继承（共享层回归）,login-recovered,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1360,recover-busy,M33,找回 · 提交中,none,继承（共享层回归）,login-recovered,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1410,recover-fail,M34,找回 · 保存失败,none,继承（共享层回归）,login-recovered,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1465,o-settings,M35,运营账户设置,ops,继承（共享层回归）,password-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1576,r-settings,M36,机构账户设置,reg,继承（共享层回归）,password-reg,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1698,r-off,M37,停用机构账户设置,regoff,继承（共享层回归）,password-reg,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1825,settings-missing,M38,账号信息 · 缺少可选值,ops,继承（共享层回归）,password-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1933,settings-fail,M39,账号信息 · 读取失败,ops,继承（共享层回归）,password-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,1960,pref-busy,M40,偏好 · 保存中,ops,继承（共享层回归）,password-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2072,pref-fail,M41,偏好 · 保存失败,ops,继承（共享层回归）,password-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2188,o-menu,M42,运营账号入口,ops,继承（共享层回归）,password-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2299,r-menu,M43,机构账号入口,reg,继承（共享层回归）,password-reg,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2421,off-menu,M44,停用机构账号入口,regoff,继承（共享层回归）,password-reg,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2548,r-settings-new,M45,机构账户 · 邮箱修改后,regnew,继承（共享层回归）,password-reg,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2670,password-ops,M46,运营修改密码 · 验证当前密码,ops,继承（共享层回归）,password-ready,o-settings,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2704,password-reg,M47,机构修改密码 · 验证当前密码,reg,继承（共享层回归）,password-reg-ready,r-settings,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2738,password-ready,M48,修改密码 · 设置新密码,ops,继承（共享层回归）,login-changed,o-settings,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2792,password-reg-ready,M49,机构修改密码 · 设置新密码,reg,继承（共享层回归）,login-changed,r-settings,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2846,password-error,M50,修改密码 · 当前密码有误,ops,继承（共享层回归）,password-ready,o-settings,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2880,password-busy,M51,修改密码 · 提交中,ops,继承（共享层回归）,login-changed,o-settings,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2934,password-fail,M52,修改密码 · 保存失败,ops,继承（共享层回归）,login-changed,o-settings,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,2993,password-reauth-expired,M153,修改密码 · 当前密码验证已过期,ops,继承（共享层回归）,password-ops,o-settings,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3042,self-email,M53,修改邮箱 · 验证当前密码,reg,继承（共享层回归）,self-email-filled,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3085,self-email-filled,M54,修改邮箱 · 填写新邮箱,reg,继承（共享层回归）,self-email-captcha,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3125,self-email-captcha,M161,修改邮箱 · 人机校验,reg,继承（共享层回归）,self-email-code,self-email-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3144,self-email-captcha-fail,M162,修改邮箱 · 人机校验未通过,reg,继承（共享层回归）,self-email-code,self-email-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3168,self-email-captcha-cooldown,M163,修改邮箱 · 人机校验冷却中,reg,继承（共享层回归）,self-email-captcha,self-email-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3192,self-email-code,M55,修改邮箱 · 新邮箱收码,reg,继承（共享层回归）,self-email-confirm,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3248,self-email-occupied,M56,修改邮箱 · 邮箱不可用,reg,继承（共享层回归）,self-email-code,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3289,self-email-code-error,M57,修改邮箱 · 验证码无效,reg,继承（共享层回归）,self-email-confirm,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3345,self-email-send-fail,M58,修改邮箱 · 发送失败,reg,继承（共享层回归）,self-email-captcha,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3390,self-email-limit,M152,修改邮箱 · 发送已达上限,reg,继承（共享层回归）,self-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3435,self-email-reauth-expired,M160,修改邮箱 · 当前密码验证已过期,reg,继承（共享层回归）,self-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3481,self-email-stale,M59,修改邮箱 · 信息已变更,reg,继承（共享层回归）,self-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3508,self-email-save-fail,M60,修改邮箱 · 保存失败,reg,继承（共享层回归）,self-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3535,self-email-confirm,M61,修改邮箱 · 确认,reg,继承（共享层回归）,r-settings-new,self-email-code,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3571,self-email-busy,M62,修改邮箱 · 提交中,reg,继承（共享层回归）,r-settings-new,self-email-code,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3608,access-menu,M64,无权访问菜单,reg,继承（共享层回归）,r-settings,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3635,access-data,M65,无权查看或内容不存在,reg,继承（共享层回归）,r-settings,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3662,access-action,M66,无权操作,reg,继承（共享层回归）,r-settings,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3689,rg-list,M67,机构列表,ops,继承（共享层回归）,rg-detail,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3847,rg-empty,M68,机构 · 尚未添加,ops,继承（共享层回归）,invite-empty,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3874,rg-no-results,M69,机构 · 筛选无结果,ops,继承（共享层回归）,rg-detail,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3934,rg-list-fail,M70,机构 · 读取失败,ops,继承（共享层回归）,rg-detail,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,3993,invite-empty,M71,添加 · 空表单,ops,继承（共享层回归）,invite-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4101,invite-ready,M72,添加 · 资料已填写,ops,继承（共享层回归）,invite-sent,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4209,invite-file-error,M84,添加 · 附件格式不支持,ops,继承（共享层回归）,invite-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4329,invite-error,M73,添加 · 名称重复,ops,继承（共享层回归）,invite-sent,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4443,invite-uploading,M74,添加 · 附件上传中,ops,继承（共享层回归）,invite-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4564,invite-busy,M75,添加 · 提交中,ops,继承（共享层回归）,invite-sent,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4677,invite-fail,M76,添加 · 保存失败,ops,继承（共享层回归）,invite-sent,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4790,invite-sent,M77,添加 · 已建立并发出邮件,ops,继承（共享层回归）,rg-initial,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4843,invite-mail-fail,M78,添加 · 已建立但邮件失败,ops,继承（共享层回归）,rg-initial,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,4896,rg-detail,M79,机构详情 · 启用正常,ops,继承（共享层回归）,edit-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,5022,rg-off,M80,机构详情 · 停用,ops,继承（共享层回归）,edit-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,5153,rg-initial,M81,机构详情 · 待首登改密,ops,继承（共享层回归）,edit-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,5276,rg-missing,M83,机构详情 · 资料未补齐,ops,继承（共享层回归）,edit-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,5397,rg-added,M86,机构列表 · 新邀请已添加,ops,继承（共享层回归）,rg-initial,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,5578,rg-list-audit,M87,机构详情 · 机构 D 审计机构,ops,继承（共享层回归）,rg-list,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,5704,rg-list-locked,M88,机构详情 · 账号锁定,ops,继承（共享层回归）,rg-list,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,5834,rg-list-off,M89,机构详情 · 机构 F 已停用,ops,继承（共享层回归）,rg-list,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,5965,rg-self-email,M148,机构详情 · 机构本人改邮箱后,ops,继承（共享层回归）,rg-list,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6091,rg-email-fixed,M187,机构详情 · 登录邮箱已更正,ops,继承（共享层回归）,edit-ready,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6217,rg-not-found,M90,无权查看或机构不存在,ops,继承（共享层回归）,rg-list,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6244,rg-detail-fail,M91,机构详情读取失败,ops,继承（共享层回归）,rg-detail,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6271,edit-ready,M92,编辑 · 资料已反显,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6368,edit-changed,M93,编辑 · 已修改待保存,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6465,edit-missing,M94,编辑 · 核心资料待补齐,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6557,edit-error,M95,编辑 · 字段错误,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6650,edit-busy,M96,编辑 · 保存中,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6742,edit-fail,M97,编辑 · 保存失败,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6839,files-uploading,M98,附件 · 上传中,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,6944,files-failed,M99,附件 · 文件超过大小上限,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7049,files-removed,M101,附件 · 移除待保存,ops,继承（共享层回归）,edit-saved,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7136,edit-saved,M102,编辑 · 已保存,ops,继承（共享层回归）,rg-detail,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7267,files-read-fail,M103,资质附件 · 读取失败,ops,继承（共享层回归）,rg-detail,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7292,disable-confirm,M115,停用机构 · 确认,ops,继承（共享层回归）,rg-off,rg-detail,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7324,disable-busy,M116,停用机构 · 提交中,ops,继承（共享层回归）,rg-off,rg-detail,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7356,disable-fail,M117,停用机构 · 失败,ops,继承（共享层回归）,disable-busy,rg-detail,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7393,enable-confirm,M118,启用机构 · 确认,ops,继承（共享层回归）,rg-detail,rg-off,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7425,enable-busy,M119,启用机构 · 提交中,ops,继承（共享层回归）,rg-detail,rg-off,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7457,enable-fail,M120,启用机构 · 失败,ops,继承（共享层回归）,enable-busy,rg-off,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7489,status-stale,M121,机构状态已变化,ops,继承（共享层回归）,rg-off,rg-detail,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7524,recover-ops-email,M122,运营示例 · 找回密码,none,继承（共享层回归）,recover-ops-filled,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7550,recover-ops-filled,M123,运营示例 · 找回 · 已填写邮箱,none,继承（共享层回归）,recover-ops-captcha,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7576,recover-ops-captcha,M159,运营示例 · 找回 · 人机校验,none,继承（共享层回归）,recover-ops-code,recover-ops-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7595,recover-ops-send-fail,M124,运营示例 · 找回 · 发送失败,none,继承（共享层回归）,recover-ops-captcha,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7626,recover-ops-code,M125,运营示例 · 找回 · 验证邮箱,none,继承（共享层回归）,recover-ops-password,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7663,recover-ops-code-invalid,M126,运营示例 · 找回 · 验证码无效,none,继承（共享层回归）,recover-ops-password,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7700,recover-ops-locked,M127,运营示例 · 找回 · 验证后账号锁定,none,继承（共享层回归）,recover-ops-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7732,recover-ops-stale,M128,运营示例 · 找回 · 验证资格已失效,none,继承（共享层回归）,recover-ops-email,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7764,recover-ops-password,M129,运营示例 · 找回 · 设置新密码,none,继承（共享层回归）,login-recovered-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7814,recover-ops-ready,M130,运营示例 · 找回 · 密码已填写,none,继承（共享层回归）,login-recovered-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7864,recover-ops-password-error,M131,运营示例 · 找回 · 密码输入有误,none,继承（共享层回归）,login-recovered-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7915,recover-ops-busy,M132,运营示例 · 找回 · 提交中,none,继承（共享层回归）,login-recovered-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,7965,recover-ops-fail,M133,运营示例 · 找回 · 保存失败,none,继承（共享层回归）,login-recovered-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8020,login-recovered-ops,M134,运营示例 · 密码已重置,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8050,login-recovered-initial,M135,找回成功 · 已完成首次密码设置,none,继承（共享层回归）,r-settings,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8080,self-email-ops,M136,运营示例 · 修改邮箱 · 验证当前密码,ops,继承（共享层回归）,self-email-ops-filled,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8123,self-email-ops-filled,M137,运营示例 · 修改邮箱 · 填写新邮箱,ops,继承（共享层回归）,self-email-ops-captcha,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8163,self-email-ops-captcha,M164,运营示例 · 修改邮箱 · 人机校验,ops,继承（共享层回归）,self-email-ops-code,self-email-ops-filled,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8182,self-email-ops-code,M138,运营示例 · 修改邮箱 · 新邮箱收码,ops,继承（共享层回归）,self-email-ops-confirm,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8238,self-email-ops-occupied,M139,运营示例 · 修改邮箱 · 邮箱不可用,ops,继承（共享层回归）,self-email-ops-code,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8279,self-email-ops-code-error,M140,运营示例 · 修改邮箱 · 验证码无效,ops,继承（共享层回归）,self-email-ops-confirm,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8335,self-email-ops-send-fail,M141,运营示例 · 修改邮箱 · 发送失败,ops,继承（共享层回归）,self-email-ops-captcha,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8380,self-email-ops-stale,M142,运营示例 · 修改邮箱 · 信息已变更,ops,继承（共享层回归）,self-email-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8407,self-email-ops-save-fail,M143,运营示例 · 修改邮箱 · 保存失败,ops,继承（共享层回归）,self-email-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8434,self-email-ops-confirm,M144,运营示例 · 修改邮箱 · 确认,ops,继承（共享层回归）,o-settings-new,self-email-ops-code,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8470,self-email-ops-busy,M145,运营示例 · 修改邮箱 · 提交中,ops,继承（共享层回归）,o-settings-new,self-email-ops-code,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8506,o-settings-new,M147,运营账户 · 邮箱修改后,opsnew,继承（共享层回归）,password-ops,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8652,recover-initial-ready,M183,待首登账号 · 找回设密,none,继承（共享层回归）,login-recovered-initial,,已做中英文三宽度浏览器遍历
+管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,8702,invite-email-unavailable,M184,添加 · 登录邮箱不可用,ops,继承（共享层回归）,invite-sent,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,24,ct-list,C01,默认列表,ops,继承（共享层回归）,ct-edit,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,27,ct-empty,C02,尚未配置（空）,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,30,ct-load-fail,C03,读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,33,ct-renamed,C04,名称保存成功,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,36,ct-enabled,C05,启用成功,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,39,ct-disabled,C06,停用成功,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,42,ct-edit,C07,当前名称,ops,继承（共享层回归）,ct-edit-saving,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,45,ct-edit-empty,C08,空表单,ops,继承（共享层回归）,,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,48,ct-edit-invalid,C09,名称必填错误,ops,继承（共享层回归）,,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,51,ct-edit-dup,C10,名称重名错误,ops,继承（共享层回归）,,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,54,ct-edit-saving,C11,保存中,ops,继承（共享层回归）,ct-renamed,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,57,ct-edit-fail,C12,保存失败,ops,继承（共享层回归）,ct-edit-saving,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,60,ct-edit-conflict,C13,名称冲突：最新值,ops,继承（共享层回归）,ct-edit-saving,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,63,ct-edit-off,C14,停用合约编辑,ops,继承（共享层回归）,ct-edit-off-saving,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,66,ct-edit-off-saving,C15,停用合约名称保存中,ops,继承（共享层回归）,ct-renamed-off,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,69,ct-renamed-off,C16,停用合约名称保存成功,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,72,ct-latest,C25,最新状态（他人已停用）,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,75,ct-enable,C17,启用确认,ops,继承（共享层回归）,ct-enable-saving,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,78,ct-disable,C18,停用确认,ops,继承（共享层回归）,ct-disable-saving,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,81,ct-enable-saving,C19,启用提交中,ops,继承（共享层回归）,ct-enabled,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,84,ct-disable-saving,C20,停用提交中,ops,继承（共享层回归）,ct-disabled,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,87,ct-enable-fail,C21,启用失败,ops,继承（共享层回归）,ct-enable-saving,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,90,ct-disable-fail,C22,停用失败,ops,继承（共享层回归）,ct-disable-saving,ct-list,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,93,ct-already,C23,停用：已为目标状态,ops,继承（共享层回归）,ct-latest,ct-latest,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,96,ct-state-conflict,C24,停用：状态冲突,ops,继承（共享层回归）,ct-latest,ct-latest,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,99,ct-name-pending,C26,名称结果待核对,ops,继承（共享层回归）,ct-renamed,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,102,ct-status-pending,C27,状态结果待核对,ops,继承（共享层回归）,ct-disabled,,已做中英文三宽度浏览器遍历
+管理端/M6-合约管理/合约管理.html,105,ct-symbol-only,C28,图标不可用：仅显示符号,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,25,o-list,L01,全部消息 · 第一批 20 条,ops,继承（共享层回归）,m-o02,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,29,o-list-unread,L02,筛选：未读,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,33,o-list-read,L03,筛选：已读,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,37,o-list-cat-progress,L04,筛选：业务办理进度,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,41,o-list-cat-alert,L05,筛选：运营告警,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,45,o-list-cat-security,L06,筛选：账户安全,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,49,o-list-cat-review,L13,筛选：审核任务 · 无未读,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,53,o-list-cat-reminder,L14,筛选：业务提醒,ops,继承（共享层回归）,m-o14,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,57,o-list-filtered,L07,筛选无结果（未读 · 账户安全）,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,61,o-list-all,L08,加载更多 · 已加载全部,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,65,o-list-more-error,L09,加载更多失败 · 保留已加载,ops,继承（共享层回归）,o-list-all,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,69,o-list-error,L10,读取失败,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,73,o-list-empty,L11,还没有消息（空）,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,77,o-list-returned,L12,从详情返回 · 刚读的消息原地变为已读,ops,继承（共享层回归）,o-markall,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,83,o-markall,A01,确认（全部 · 6 条未读）,ops,继承（共享层回归）,o-markall-busy,o-list-returned,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,90,o-markall-all,A02,确认（全部 · 7 条未读）,ops,继承（共享层回归）,o-markall-busy,o-list,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,97,o-markall-alert,A03,确认（分类：运营告警 · 4 条未读）,ops,继承（共享层回归）,,o-list-cat-alert,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,104,o-markall-progress,A04,确认（分类：业务办理进度 · 2 条未读）,ops,继承（共享层回归）,,o-list-cat-progress,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,111,o-markall-reminder,A08,确认（分类：业务提醒 · 1 条未读）,ops,继承（共享层回归）,,o-list-cat-reminder,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,118,o-markall-busy,A05,处理中,ops,继承（共享层回归）,o-list-done,o-list-returned,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,125,o-markall-fail,A06,失败 · 全部保持原状,ops,继承（共享层回归）,o-markall-busy,o-list-returned,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,131,o-list-done,A07,成功 · 当前筛选已无未读,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,137,o-preview,P01,最近 10 条,ops,继承（共享层回归）,o-list,o-list,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,138,o-preview-empty,P02,还没有消息,ops,继承（共享层回归）,,o-list-empty,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,139,o-preview-error,P03,读取失败 · 保留未读数,ops,继承（共享层回归）,,o-list,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,140,o-preview-99,P04,未读超过 99,ops,继承（共享层回归）,,o-list,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,143,o-detail-error,S01,详情读取失败 · 仍为未读,ops,继承（共享层回归）,m-o02,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,147,o-detail-unsaved,S02,已读保存失败 · 正文照常可读,ops,继承（共享层回归）,m-o02,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,150,o-detail-corrupt,S04,内容无法展示 · 通用标题,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,153,o-detail-missing,S03,消息不存在或不属于当前身份,ops,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,159,r-list,L21,全部消息 · 已加载全部,reg,继承（共享层回归）,m-r01,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,163,r-preview,P21,最近消息预览,reg,继承（共享层回归）,r-list,r-list,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,164,r-markall,A21,全部已读 · 确认,reg,继承（共享层回归）,,r-list,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,173,d-list,L31,全部消息 · 已加载全部,regd,继承（共享层回归）,m-d03,,已做中英文三宽度浏览器遍历
+管理端/M7-消息通知/消息通知.html,177,d-preview,P31,最近消息预览,regd,继承（共享层回归）,d-list,d-list,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,26,login,L1,连接钱包,none,继承（共享层回归）,login-confirm,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,34,login-confirm,L3,确认签名,none,继承（共享层回归）,login-sign,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,42,login-sign,L4,等待钱包签名返回,none,继承（共享层回归）,platform-loading,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,51,platform-loading,S1,钱包已验证：身份判定中,none,继承（共享层回归）,org,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,56,platform-load-fail,S2,身份无法确认：调取失败或认证结论缺失,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,61,platform-source-unconfirmed,S8,登录未完成：调取结果来源无法确认,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,66,platform-no-stable-id,S9,登录未完成：缺少稳定账户标识,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,71,platform-multi-account,S10,登录未完成：一个地址对应多个账户,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,76,platform-create-fail,S5,登录未完成：建立企业用户失败,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,81,platform-account-locked,S4,登录未完成：上游账户已锁定,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,86,platform-account-disabled,S7,登录未完成：上游账户已禁用,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,91,platform-session-ended,S3,登录已结束：登录期间调取不到账户,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,96,platform-session-locked,S11,登录已结束：登录期间上游账户锁定,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,101,platform-session-expired,S6,登录已到期,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,108,guest,G1,游客引导,guest,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,119,leave,G2,前往资产可信平台：确认,继承背景,继承（共享层回归）,,guest,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,130,org,P1,已认证,certified,页面源码调整,acc,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,148,org-uncert,P2,未认证,uncertified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,167,org-noent,P3,无企业归属（空）,noent,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,174,org-fail,P4,读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,181,acct-menu,P6,账户入口展开,继承背景,继承（共享层回归）,,org,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,184,me,U1,默认,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,215,me-uncert,U6,未认证,uncertified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,247,me-noent,U7,无企业归属,noent,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,278,me-empty,U2,无个人信息（空）,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,303,me-fail,U3,读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,328,acc,A1,当前登录地址,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,339,acc-fail,A3,读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,350,acc-gate,A4,未认证：受限引导,uncertified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,358,me-prefs-fail,U4,偏好保存失败：恢复原值,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,389,me-prefs-saving,U5,偏好保存中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,420,login-sign-fail,L5,签名未完成,none,继承（共享层回归）,login-sign,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,429,org-loading,P5,读取中,certified,继承（共享层回归）,org,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,435,org-empty,P7,企业资料整组缺失,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,443,me-loading,U8,读取中,certified,继承（共享层回归）,me,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,449,acc-unavailable,A5,地址格式或来源无法确认,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,455,acc-noent,A6,无企业归属：受限引导,noent,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,463,org-sync-fail,P10,登录期间调取失败,certified,页面源码调整,acc,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,481,me-other,U9,与企业关系为其他,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,508,org-no-email,P11,企业邮箱未提供,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M1-企业登录与企业账户/企业登录与企业账户.html,526,me-other-missing,U10,其他关系说明未提供,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,25,list,C1,默认,certified,页面源码调整,d-ready,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,86,list-empty,C2,暂无资产（空）,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,96,list-fail,C3,读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,106,list-nomatch,C6,筛选无结果,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,120,gate,C4,未认证：受限引导,uncertified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,128,leave,C5,前往资产可信平台：确认,继承背景,继承（共享层回归）,,gate,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,139,d-ready,D1,可发行 · 满足发起条件,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,153,d-blocked,D2,不可发起：已逾期、信息不完整,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,166,d-applying,D3,发行申请中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,181,d-rejected,D4,可发行 · 最近一笔申请已驳回,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,197,d-reapplied,D10,发行申请中 · 驳回后重新申请,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,212,d-issued,D5,已发行,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,228,d-currency,D8,不可发起：非美元计价,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,241,d-unknown,D9,发行申请中 · 发行处理中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,256,d-changed,D11,申请发行时条件已变化,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,269,d-denied,D6,无权查看或资产不存在,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,276,file-fail,D7,材料未能打开,继承背景,继承（共享层回归）,,d-ready,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,284,d-repayment-fail,D11,回款读取失败 · 保留最近资料,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,298,d-repaid-tolerance,D12,已收清 · 容差内仍有差额,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,312,d-repayment-provisional,D13,回款暂计 · 原币计入额无法计算,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,326,d-current-0201,V7-C-0201,当前资产资料 · RA-DEMO-0201,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,340,d-current-0202,V7-C-0202,当前资产资料 · RA-DEMO-0202,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,354,d-current-0203,V7-C-0203,当前资产资料 · RA-DEMO-0203,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,368,d-current-0204,V7-C-0204,当前资产资料 · RA-DEMO-0204,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,382,d-current-0205,V7-C-0205,当前资产资料 · RA-DEMO-0205,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,396,d-current-0206,V7-C-0206,当前资产资料 · RA-DEMO-0206,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,410,d-current-0208,V7-C-0208,当前资产资料 · RA-DEMO-0208,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,423,d-current-0211,V7-C-0211,当前资产资料 · RA-DEMO-0211,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,437,d-current-0301,V7-C-0301,当前资产资料 · RA-DEMO-0301,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M2-可信资产/可信资产.html,451,d-current-0302,V7-C-0302,当前资产资料 · RA-DEMO-0302,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,8,list,L1,默认,certified,继承（共享层回归）,asset-none,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,9,list-empty,L2,暂无申请,certified,继承（共享层回归）,asset-none,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,10,list-fail,L3,列表读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,11,gate,L4,未认证企业受限,uncertified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,12,asset-none,A1,尚未选择资产,certified,页面源码调整,asset-selected,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,13,asset-selected,A2,已选择资产（含从可信资产带入）,certified,页面源码调整,info-none,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,14,asset-empty,A3,无可发起资产,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,15,asset-fail,A4,可选资产读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,16,asset-changed,A5,带入资产已不满足条件,certified,页面源码调整,asset-selected,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,17,asset-view-0128,AV1,资产详情 RA-DEMO-0128,继承背景,页面源码调整,,asset-selected,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,18,asset-view-0166,AV2,资产详情 RA-DEMO-0166,继承背景,页面源码调整,,asset-selected,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,19,asset-view-0171,AV3,资产详情 RA-DEMO-0171,继承背景,页面源码调整,,asset-selected,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,20,info-none,I1,申请文件与自动接收地址,certified,页面源码调整,confirm-empty,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,31,confirm,F1,核对申请,certified,页面源码调整,sign-wait,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,38,sign-wait,G1,等待钱包签名,继承背景,继承（共享层回归）,submitting,confirm,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,39,sign-cancelled,G2,取消或拒绝签名,继承背景,继承（共享层回归）,,confirm,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,40,sign-wrong-address,G3,钱包地址不是登录地址,继承背景,继承（共享层回归）,,confirm,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,41,sign-wrong-network,G4,钱包网络不是 Ethereum,继承背景,继承（共享层回归）,,confirm,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,42,sign-invalid,G5,签名未通过核对,继承背景,继承（共享层回归）,,confirm,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,43,submitting,F4,签名通过，提交中,certified,继承（共享层回归）,submit-success,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,44,submit-success,F5,提交成功,certified,继承（共享层回归）,detail-reg,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,51,submit-fail,E1,申请保存失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,56,submit-unverified,E2,提交时认证失效,uncertified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,61,submit-upstream,E3,暂时无法确认提交条件,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,66,submit-duplicate,E4,同一资产已有处理中的申请,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,71,submit-asset-changed,E5,提交时资产已不满足发起条件,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,78,submit-ended,E8,签名或提交过程中登录结束,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,79,submit-account-ended,E8b,提交前复查：账户锁定，登录结束,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,80,detail-reg,D1,运营处理中（本次提交）,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,86,detail-ops,D3,运营处理中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,91,detail-ops-rejected,D4,运营驳回 · 可重新发起,certified,页面源码调整,info-reapply,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,96,detail-ops-rejected-reapplied,D4b,运营驳回 · 已重新发起,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,101,detail-ops-rejected-ineligible,D4c,运营驳回 · 不能重新发起,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,106,detail-progress,D5,发行处理中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,111,detail-minted,D6,铸造成功,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,117,detail-denied,D9,无权查看或申请不存在,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,118,detail-fail,D10,详情读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,119,detail-signature-fail,D13,签名记录读取失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,123,asset-reference-ready,S1,可发行 · 当前资料,certified,页面源码调整,info-from-asset,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,124,asset-reference-pending,S2,RA-DEMO-0128 · 发行申请中 · 当前资料,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,125,asset-reference-ops,S3,RA-DEMO-0131 · 发行申请中 · 当前资料,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,126,asset-reference-progress,S4,RA-DEMO-0143 · 发行申请中 · 当前资料,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,127,asset-reference-issued,S5,RA-DEMO-0102 · 已发行 · 当前资料,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,129,asset-reference-ops-rejected,S7,RA-DEMO-0160 · 驳回后可发行 · 当前资料,certified,页面源码调整,info-reapply,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,130,asset-reference-list,S8,可信资产入口 · 当前资料,certified,页面源码调整,asset-reference-ready,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,131,leave-confirm,S9,前往资产可信平台：确认,继承背景,继承（共享层回归）,,gate,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,132,info-files,I2,申请文件已上传,certified,页面源码调整,confirm,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,133,info-uploading,I3,申请文件上传中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,134,info-upload-failed,I4,申请文件上传失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,135,info-file-invalid,I5,申请文件不符合要求,certified,页面源码调整,confirm,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,136,confirm-empty,F0,核对申请（未上传文件）,certified,页面源码调整,sign-wait-empty,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,141,info-from-asset,IA1,固定资产 · 申请文件与自动接收地址,certified,页面源码调整,confirm-from-asset-empty,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,142,info-from-asset-files,IA2,固定资产 · 申请文件已上传,certified,页面源码调整,confirm-from-asset,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,143,confirm-from-asset,FA1,固定资产 · 核对申请,certified,页面源码调整,sign-wait,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,148,confirm-from-asset-empty,FA0,固定资产 · 核对申请（未上传文件）,certified,页面源码调整,sign-wait-empty,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,153,application-file-preview,P2,申请文件预览,继承背景,继承（共享层回归）,,detail-reg,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,154,application-file-fail,P3,申请文件读取失败,继承背景,继承（共享层回归）,,detail-reg,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,156,sign-wait-empty,GE1,等待签名（无申请文件）,继承背景,继承（共享层回归）,submitting-empty,confirm-empty,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,157,submitting-empty,FE1,提交中（无申请文件）,certified,继承（共享层回归）,submit-success-empty,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,158,submit-success-empty,FE2,提交成功（无申请文件）,certified,继承（共享层回归）,detail-reg-empty,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,159,detail-reg-empty,DE1,运营处理中（无申请文件）,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,164,info-file-pdf,I6,申请文件剩余 1 份 · PDF,certified,页面源码调整,confirm-file-pdf,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,165,confirm-file-pdf,FC1,核对申请 · PDF,certified,页面源码调整,sign-wait-pdf,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,170,info-file-png,I7,申请文件剩余 1 份 · PNG,certified,页面源码调整,confirm-file-png,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,171,confirm-file-png,FC2,核对申请 · PNG,certified,页面源码调整,sign-wait-png,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,177,info-from-asset-file-pdf,X1,固定资产 · 申请文件剩余 1 份 · PDF,certified,页面源码调整,confirm-from-asset-file-pdf,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,178,confirm-from-asset-file-pdf,X2,固定资产 · 核对申请 · PDF,certified,页面源码调整,sign-wait-pdf,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,183,sign-wait-pdf,X3,等待钱包签名 · PDF,继承背景,继承（共享层回归）,submitting-pdf,confirm-file-pdf,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,184,submitting-pdf,X4,签名通过，提交中 · PDF,certified,继承（共享层回归）,submit-success-pdf,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,185,submit-success-pdf,X5,提交成功 · PDF,certified,继承（共享层回归）,detail-reg-pdf,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,186,detail-reg-pdf,X6,运营处理中（本次提交） · PDF,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,191,info-from-asset-file-png,X7,固定资产 · 申请文件剩余 1 份 · PNG,certified,页面源码调整,confirm-from-asset-file-png,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,192,confirm-from-asset-file-png,X8,固定资产 · 核对申请 · PNG,certified,页面源码调整,sign-wait-png,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,197,sign-wait-png,X9,等待钱包签名 · PNG,继承背景,继承（共享层回归）,submitting-png,confirm-file-png,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,198,submitting-png,X10,签名通过，提交中 · PNG,certified,继承（共享层回归）,submit-success-png,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,199,submit-success-png,X11,提交成功 · PNG,certified,继承（共享层回归）,detail-reg-png,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,200,detail-reg-png,X12,运营处理中（本次提交） · PNG,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,205,info-reapply,R1,固定资产 · 申请文件与自动接收地址,certified,页面源码调整,confirm-reapply,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,206,confirm-reapply,R2,固定资产 · 核对申请（重新签名）,certified,页面源码调整,sign-wait-reapply,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,211,sign-wait-reapply,R3,等待钱包签名,继承背景,继承（共享层回归）,submitting-reapply,confirm-reapply,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,212,submitting-reapply,R4,签名通过，提交中,certified,继承（共享层回归）,submit-success-reapply,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,213,submit-success-reapply,R5,提交成功 · 新申请编号,certified,继承（共享层回归）,detail-reapplied,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,214,detail-reapplied,R6,新申请 · 运营处理中,certified,页面源码调整,list-reapplied,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,219,list-reapplied,R7,申请列表 · 新旧申请各一行,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,221,info-none-cny,V-info-none-cny,申请文件与自动接收地址 · CNY,certified,页面源码调整,confirm-empty-cny,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,222,confirm-empty-cny,V-confirm-empty-cny,核对申请（未上传文件） · CNY,certified,页面源码调整,sign-wait-empty-cny,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,227,sign-wait-empty-cny,V-sign-wait-empty-cny,等待签名（无申请文件） · CNY,继承背景,继承（共享层回归）,submitting-empty-cny,confirm-empty-cny,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,228,submitting-empty-cny,V-submitting-empty-cny,提交中（无申请文件） · CNY,certified,继承（共享层回归）,submit-success-empty-cny,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,229,submit-success-empty-cny,V-submit-success-empty-cny,提交成功（无申请文件） · CNY,certified,继承（共享层回归）,detail-reg-empty-cny,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,230,detail-reg-empty-cny,V-detail-reg-empty-cny,运营处理中（无申请文件） · CNY,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,235,asset-view-0140-info-cny,V-asset-view-0140-info-cny,CNY 资产详情 · info,继承背景,页面源码调整,,info-none-cny,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,236,asset-view-0140-confirm-cny,V-asset-view-0140-confirm-cny,CNY 资产详情 · confirm,继承背景,页面源码调整,,confirm-empty-cny,已做中英文三宽度浏览器遍历
+面客端/M3a-代币发行/代币发行.html,237,asset-view-0140-result-cny,V-asset-view-0140-result-cny,CNY 资产详情 · result,继承背景,页面源码调整,,detail-reg-empty-cny,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,24,t-list,M01,默认,certified,页面源码调整,t-ready,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,24,t-list-lock,M89,销毁进度确认中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,25,t-empty,M02,暂无代币,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,26,t-loading,M03,读取中,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,27,t-error,M04,读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,28,t-ready,M05,可申请 · 默认,certified,页面源码调整,c-confirm,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,29,t-restricted,M06,多项条件不满足,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,30,t-conflict,M07,下游融资不一致 · 不阻断销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,31,t-unknown,M08,下游融资读取失败 · 不阻断销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,32,t-active,M09,已有处理中申请,certified,页面源码调整,a-active-record,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,33,t-lock,M87,确认中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,34,t-burned,M10,已销毁 · 托管中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,35,t-released,M11,已解除托管,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,36,t-contract-off,M12,原合约平台停用 · 可申请,certified,页面源码调整,c-confirm,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,37,t-denied,M13,无权或不存在,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,38,t-detail-error,M14,详情读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,39,t-partial,M15,结清信息暂不可用,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,40,t-future,M16,未到期 · 关联资产入口,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,41,t-financed,M17,仍有融资质押 · 代币在质押地址,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,42,t-not-held,M18,整枚已转至其他地址 · 不可销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,43,t-holding-fail,M19,持有信息查询失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,44,t-regulation-unknown,M20,托管信息无法确认 · 可申请,certified,页面源码调整,c-confirm,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,45,c-confirm,M21,确认关键信息（从代币详情）,继承背景,页面源码调整,c-sign-wait,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,46,c-confirm-list,M22,确认关键信息（从列表）,继承背景,页面源码调整,c-sign-wait,t-list,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,47,c-check-blocked,M23,列表申请时核对未通过,继承背景,页面源码调整,,t-list,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,48,c-sign-wait,M24,等待钱包交易签名,继承背景,继承（共享层回归）,c-sending,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,49,c-sign-cancelled,M25,取消或拒绝签名,继承背景,继承（共享层回归）,,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,50,c-sign-wrong-address,M26,钱包地址不是铸造到账地址,继承背景,继承（共享层回归）,,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,51,c-sign-wrong-network,M27,钱包网络不是 Ethereum,继承背景,继承（共享层回归）,,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,52,c-sign-invalid,M28,交易构造或链上预估未通过,继承背景,继承（共享层回归）,,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,53,c-sending,M29,钱包正在广播交易,继承背景,继承（共享层回归）,c-success,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,54,c-success,M30,提交成功,certified,继承（共享层回归）,a-pending,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,55,c-changed,M31,签名前回款更正 · 未发起交易,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,56,c-failed,M32,明确提交失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,57,c-unknown,M33,签名后未取得交易标识,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,58,c-existing,M34,已有处理中申请,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,59,c-locked,M88,已有提交在处理,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,60,b-list,M35,默认 · 历次申请,certified,继承（共享层回归）,a-pending,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,61,b-empty,M36,暂无申请,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,62,b-loading,M37,读取中,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,63,b-error,M38,读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,64,a-pending,M39,已广播 · 销毁中,certified,页面源码调整,a-burning,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,65,a-rejected,M40,销毁失败 · 可重新发起,certified,页面源码调整,r-confirm,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,66,a-burning,M41,销毁中,certified,页面源码调整,a-success,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,67,a-failed,M42,销毁失败,certified,页面源码调整,r-confirm-failed,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,68,a-success,M43,销毁成功 · 托管中,certified,页面源码调整,a-done,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,69,a-done,M45,销毁成功 · 已解除托管,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,70,a-denied,M46,无权或不存在,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,71,a-error,M47,详情读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,72,a-signature-fail,M48,销毁交易记录读取失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,73,a-partial,M49,托管状态与解除结果无法确认,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,74,a-message,M50,旧消息 · 已完成,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,75,a-old-active,M51,旧失败 · 已有新申请,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,76,r-confirm,M52,确认关键信息,继承背景,页面源码调整,r-sign-wait,a-rejected,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,77,r-sign-wait,M53,等待钱包交易签名,继承背景,继承（共享层回归）,r-success,a-rejected,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,78,r-success,M54,新交易已广播,certified,继承（共享层回归）,r-existing,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,79,r-blocked,M55,当前不满足条件,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,80,r-existing,M56,新交易 · 销毁中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,81,r-burned,M57,代币已销毁,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,82,gate-tokens,M58,未认证 · 我的代币,uncertified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,83,gate-burn,M59,未认证 · 销毁申请,uncertified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,84,guest,M60,游客 · 不展示业务数据,guest,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,85,signin,M61,未登录 · 返回原目标,none,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,86,a-active-record,M62,销毁中 · BA-DEMO-0030,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,87,a-release-record,M63,销毁成功 · 托管中 · BA-DEMO-0019,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,88,a-completed-record,M64,销毁成功 · 已解除托管 · BA-DEMO-0018,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,89,a-rejected-failed,M72,销毁失败 · 链上质押未解除,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,90,t-main-pending,M65,交易已广播 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,91,t-main-burning,M66,原申请销毁中 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,92,t-main-burned,M67,原申请销毁成功 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,93,t-main-done,M68,原申请解除完成 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,94,t-main-new,M69,新交易销毁中 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,95,t-main-failed,M70,原申请销毁失败 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,96,t-main-rejected-failed,M73,销毁失败仍在质押地址 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,97,leave,M71,前往资产可信平台：确认,继承背景,继承（共享层回归）,,gate-tokens,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,101,t-holding-anomaly,M83,链上持有数量异常 · 不可销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,102,t-burned-regulation-unknown,M84,已销毁 · 托管信息无法确认,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,103,t-files-error,M85,发行机构文件读取失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,104,t-supplement-error,M90,补充记录读取失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,105,t-file-preview,M86,发行机构文件预览,继承背景,继承（共享层回归）,,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,106,t-ngn,V-t-ngn,代币详情 · NGN,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,107,t-cny,V-t-cny,代币详情 · CNY,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,110,r-confirm-failed,M74,销毁失败后确认 · DEMO-TOKEN-026,继承背景,页面源码调整,r-sign-failed,a-failed,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,111,r-sign-failed,M75,销毁失败后等待交易签名 · DEMO-TOKEN-026,继承背景,继承（共享层回归）,r-success-failed,a-failed,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,112,r-success-failed,M76,销毁失败后新交易已广播,certified,继承（共享层回归）,a-new-failed,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,113,a-new-failed,M77,新交易销毁中 · BA-DEMO-0032,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,114,t-new-failed,M78,新交易销毁中 · DEMO-TOKEN-026,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,115,a-external,M79,非平台入口销毁 · 托管中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,116,t-external,M80,非平台入口已销毁 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,117,a-old-failed026,M81,原失败记录 · 已有 BA-DEMO-0032,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,118,a-old-external,M82,原失败记录 · 已有非平台入口销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,120,t-settlement-rejected,M-V7-01,上游已收清 · 平台核验不通过,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,122,t-settlement-corrected,M-V7-02,回款已更正 · 按当前事实限制,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,124,c-confirm-t-conflict,M-V7-C1,申请销毁 · 下游不一致,继承背景,新增,,t-conflict,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,126,c-confirm-t-unknown,M-V7-C2,申请销毁 · 下游读取失败,继承背景,新增,,t-unknown,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,25,list,L01,全部消息 · 已加载全部,certified,页面源码调整,m-c05,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,29,list-unread,L02,筛选：未读,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,33,list-read,L03,筛选：已读,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,37,list-cat-progress,L04,筛选：业务办理进度,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,41,list-cat-compliance,L05,筛选：认证与合规,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,45,list-cat-reminder,L10,筛选：业务提醒,certified,继承（共享层回归）,m-c12,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,49,list-filtered,L06,筛选无结果（未读 · 认证与合规）,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,53,list-error,L07,读取失败,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,57,list-empty,L08,还没有消息（空）,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,61,list-returned,L09,从详情返回 · 刚读的消息原地变为已读,certified,页面源码调整,markall,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,67,markall,A01,确认（全部 · 4 条未读）,certified,继承（共享层回归）,markall-busy,list-returned,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,74,markall-all,A02,确认（全部 · 5 条未读）,certified,继承（共享层回归）,markall-busy,list,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,81,markall-busy,A03,处理中,certified,继承（共享层回归）,list-done,list-returned,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,88,markall-fail,A04,失败 · 全部保持原状,certified,继承（共享层回归）,markall-busy,list-returned,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,94,list-done,A05,成功 · 当前筛选已无未读,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,99,markall-reminder,A06,确认（分类：业务提醒 · 1 条未读）,certified,继承（共享层回归）,,list-cat-reminder,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,108,preview,P01,最近 10 条,certified,继承（共享层回归）,list,list,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,109,preview-empty,P02,还没有消息,certified,继承（共享层回归）,,list-empty,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,110,preview-error,P03,读取失败 · 保留未读数,certified,继承（共享层回归）,,list,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,113,detail-error,S01,详情读取失败 · 仍为未读,certified,继承（共享层回归）,m-c05,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,117,detail-unsaved,S02,已读保存失败 · 正文照常可读,certified,继承（共享层回归）,m-c05,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,120,detail-corrupt,S04,内容无法展示 · 通用标题,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,123,detail-missing,S03,消息不存在或不属于当前企业,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,129,u-list,U01,消息列表 · 照常查看,uncertified,页面源码调整,u-c05,,已做中英文三宽度浏览器遍历
+面客端/M7-消息通知/消息通知.html,133,gate,U02,原业务页面：认证引导,uncertified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历

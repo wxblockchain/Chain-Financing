@@ -38,7 +38,7 @@
     "查看本企业当前登录地址。": "View your company’s current sign-in address.",
     "本次钱包地址": "Wallet address for this session",
     "复制完整地址": "Copy full address",
-    "企业认证尚未通过，需要企业认证的业务暂不可用。认证状态请在资产可信平台查看。": "Company verification is pending. Business actions that require company verification are unavailable. Check your status on the Asset Trust Platform.",
+    "尚未完成入驻，需要认证的业务暂不可用。请前往资产可信平台完善资料。": "Onboarding is incomplete. Complete your details on the Asset Trust Platform to use verified business services.",
     "签名未完成": "Signature incomplete",
     "登录签名未完成，请重新签名。": "The sign-in signature was not completed. Please sign again.",
     "重新签名": "Sign again",
