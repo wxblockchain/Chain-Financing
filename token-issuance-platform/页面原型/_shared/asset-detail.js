@@ -1,7 +1,7 @@
 /* ==========================================================================
    asset-detail.js — 可信资产详情（演示数据），供面客端与管理端复用
-   按交易双方分两组：核心信息（应收账款与交易双方、销售合同 / 订单、货物交付、
-   销售发票、回款进度）与补充信息（与上游供应商、债务人与其下游客户）；材料随所属环节展示。
+   按交易双方分两组：核心信息（应收账款与交易双方、主合同、车辆履约与保险摘要、
+   唯一主发票、回款进度）与补充信息（与上游供应商、债务人与其下游客户）；材料随所属环节展示。
    三个资产状态由各画面的摘要卡展示，这里不重复；字段与分级以 M2 PRD 为准。
    用法：<div class="asset-detail" data-asset-detail="资产编号"></div>，在 TP.boot 之前调用 TP.fillAssetDetail()。
    ========================================================================== */
@@ -102,7 +102,7 @@
   }
 
   function core(id, a, ccy, view){
-    var contract='SC-DEMO-2026-'+a.no, invoiceNo='SI-DEMO-'+a.no+'-01', sp=a.sparse;
+    var contract='SO-DEMO-2026-'+a.no, invoiceNo='SI-DEMO-'+a.no+'-01', sp=a.sparse;
     var receivable=card('应收账款与交易双方','交易双方','',facts([
       ['资产编号',mono(id)],['资产类型','应收账款'],['行业大类','汽车贸易'],
       ['原始资产价值',moneyFull(a.amt,a.full,ccy)],['币种',TP.currencyLabel(ccy)],
@@ -123,18 +123,19 @@
 
     var order=card('主合同','主合同','',facts([
       ['主合同编号',mono(contract)],['主合同日期',sp?missing():day(a.contractDate||'2026-06-02')],
-      ['主合同金额',sp?missing():moneyFull(a.amt,a.full,ccy)],
+      ['主合同金额',sp?missing():moneyFull(a.rich?'80,000.00':a.amt,a.rich?null:a.full,ccy)],['本资产关联主发票',mono(invoiceNo)],
       ['主合同文件',sp?missing():fileRef(contract+'.pdf')]
     ]));
     var vehicles=sp?empty('未提供'):table(['品牌','型号','#数量','VIN','当前物流节点','关联提单'],[
       ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00001'),'已入库',mono('BL-DEMO-'+a.no)],
-      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00002'),'运输中',mono('BL-DEMO-'+a.no)]
+      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00002'),'已到港',mono('BL-DEMO-'+a.no)]
     ]);
     var delivery=card('车辆、物流与保险','车辆与保险','',sec(subHead('车辆与当前物流节点')+vehicles)+
       sec(subHead('关联提单')+(sp?empty('暂无关联提单'):facts([
         ['提单编号',mono('BL-DEMO-'+a.no)],['提单文件',fileRef('BL-DEMO-'+a.no+'.pdf')]
       ])))+sec(subHead('保单摘要')+(sp?empty('暂无保险资料'):table(['保单号','保险公司','关联 VIN','保单文件'],[
-        [mono('POL-DEMO-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00001'),fileRef('POL-DEMO-'+a.no+'.pdf')]
+        [mono('POL-DEMO-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00001'),fileRef('POL-DEMO-'+a.no+'.pdf')],
+        [mono('POL-DEMO-SHARED-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00002'),'<span class="faint">无权读取完整原件</span>']
       ]))));
 
     var invoice=card('主发票','主发票','1 张',table(['主发票编号','主发票日期','#金额','发票文件'],[
@@ -162,13 +163,13 @@
   function supplement(a){
     var supplier=card('外采交易摘要','外采交易','',a.sparse?empty('暂无外采交易资料'):
       facts([['外采合同编号',mono('PC-DEMO-'+a.no)],['供应商名称',upstream('Demo Auto Manufacturing Co.')],
-        ['外采合同日期',day('2026-06-10')],['外采合同金额',money('46,500.00','USD')],
+        ['供应商英文名称',missing()],['外采合同金额',money('46,500.00','USD')],
         ['外采合同文件',fileRef('PC-DEMO-'+a.no+'.pdf')]])+
-      sec(subHead('外采发票')+table(['外采发票编号','开具日期','#金额','发票文件'],[
-        [mono('PI-DEMO-'+a.no),day('2026-07-22'),money('46,500.00','USD'),fileRef('PI-DEMO-'+a.no+'.pdf')]
+      sec(subHead('外采发票')+table(['外采发票编号','#金额','发票文件'],[
+        [mono('PI-DEMO-'+a.no),money('46,500.00','USD'),fileRef('PI-DEMO-'+a.no+'.pdf')]
       ])));
-    var buyers=card('外销交易摘要','外销交易','',a.rich?table(['客户名称','外销合同编号','合同日期','#合同金额','合同文件'],
-      DEBTOR_BUYERS.map(function(x){return [upstream(x.name),mono(x.so),day(x.ordered),money(x.amt,'USD'),fileRef(x.so+'.pdf')];})):
+    var buyers=card('外销交易摘要','外销交易','',a.rich?table(['客户名称','下游客户英文名称','外销合同编号','#合同金额','合同文件'],
+      DEBTOR_BUYERS.map(function(x){return [upstream(x.name),x.en?upstream(x.en):missing(),mono(x.so),money(x.amt,'USD'),fileRef(x.so+'.pdf')];})):
       empty('暂无外销合同资料'));
     return group('补充信息','贸易核查摘要',supplier+buyers);
   }
