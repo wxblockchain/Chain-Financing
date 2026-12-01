@@ -7,6 +7,50 @@
    ========================================================================== */
 (function(TP){
   'use strict';
+  TP.addCopy({
+  "无质押": "No pledge",
+  "链上质押": "On-chain pledge",
+  "已收清": "Fully received",
+  "上游回款状态": "Upstream repayment status",
+  "通过": "Passed",
+  "平台结清核验": "Platform settlement check",
+  "未经过平台入口校验": "Not checked via platform entry",
+  "部分收款": "Partially received",
+  "不通过": "Not passed",
+  "暂时无法确认": "Temporarily unconfirmed",
+  "完整应收金额": "Full receivable amount",
+  "最终原币计入回款": "Final credited repayment in original currency",
+  "暂计原币计入额": "Provisional credited amount",
+  "最近成功获取时间": "Last successfully retrieved",
+  "当前回款已更正。原提交条件快照与销毁、解除结果保留，请线下核对处置。": "Current repayment was corrected. Original submission checks and burn/custody-release results are retained. Reconcile and handle this offline.",
+  "当前回款资料": "Current repayment data",
+  "代币仍在链上质押地址，不能申请销毁。": "The token is still at the on-chain pledge address and cannot be burned.",
+  "尚未到期、上游未收清，且代币仍在链上质押地址，不能申请销毁。": "The token is not due, upstream repayment is incomplete, and the token is at the on-chain pledge address. Burning is unavailable.",
+  "已到期、上游已收清且平台结清核验通过，完整代币位于铸造到账地址，链上无质押，可以申请销毁。": "Due, fully received upstream and passed the platform settlement check. The full token is at the mint-receiving address with no on-chain pledge. It can be burned.",
+  "回款已更正为部分收款，平台结清核验不通过。未调起钱包签名，未产生销毁申请。": "Repayment was corrected to partially received and the platform settlement check did not pass. No wallet signature was requested and no burn request was created.",
+  "下游融资信息仅供查看。当前销毁条件均满足，可以申请销毁。": "Downstream financing information is read-only. All current burn conditions are satisfied.",
+  "仍有 500.00 USD 差额，暂不能申请销毁。": "A 500.00 USD shortfall remains. Burning is unavailable.",
+  "当前结清核验": "Current settlement check",
+  "只有计入暂计金额才足额，暂不能申请销毁。": "Full repayment depends on provisional amounts. Burning is unavailable.",
+  "最终原币回款已足额，可以申请销毁。": "Final repayment in the original currency covers the full amount. Burning is available.",
+  "回款已更正为部分收款，暂不能申请销毁。": "Repayment was corrected to partially received. Burning is unavailable.",
+  "本次获取失败，保留最近成功取得的资料。当前结清依据无法确认，暂不能申请销毁。": "Retrieval failed. Previously retrieved data is retained, but current settlement evidence cannot be confirmed. Burning is unavailable.",
+  "回款资料已更正，原提交依据与链上结果保留。请联系平台核对。": "Repayment data was corrected. Original submission evidence and on-chain results are retained. Contact platform support.",
+  "源端计算到期日": "Source-calculated due date",
+  "ERP 对照到期日": "ERP comparison due date",
+  "未收款": "Unpaid",
+  "支付原币金额": "Payment in original currency",
+  "最终原币计入额": "Final credited amount",
+  "收付日汇率": "Payment-date exchange rate",
+  "计入情况": "Credit status",
+  "暂计": "Provisional",
+  "仍有 500.00 USD 容差差额。": "A 500.00 USD tolerance shortfall remains.",
+  "含暂计回款，最终足额尚无法确认。": "Provisional repayment is included; final full repayment is unconfirmed.",
+  "回款资料已更正。": "Repayment data was corrected.",
+  "本次获取失败，保留最近成功取得的资料。": "Retrieval failed. Previously retrieved data is retained."
+});
+  TP.addCopy({"仍有 824.00 USD 容差差额。": "An 824.00 USD tolerance shortfall remains.", "核验时间": "Checked at", "到期时点": "Due instant", "链上完整持有数量": "Full on-chain holding", "提交条件快照": "Submission checks", "业务依据": "Business evidence", "依据取得时间": "Evidence retrieved at"});
+  TP.addCopy({"USD 参考已收": "Repayment received (USD reference)", "USD 参考待收": "Outstanding (USD reference)", "USD 参考汇率": "USD reference exchange rate", "汇率依据未取得，无法折算": "Exchange-rate evidence is unavailable; conversion cannot be calculated.", "判定时区": "Due-date time zone", "唯一到期时点（UTC+1）": "Unique due instant (UTC+1)"});
   var FILE_TOAST = '演示文件，不提供真实文件。';
 
   function fileRef(name){
@@ -101,7 +145,24 @@
     ],2)+'</section>';
   }
 
+  // Static screen fixtures. These display approved outcomes; no settlement calculation.
+  var REPAY_VIEWS={
+    tolerance:{status:'已收清',final:'49,500.00',balance:'500.00',note:'仍有 500.00 USD 容差差额。'},
+    provisional:{status:'已收清',final:'49,500.00',balance:'500.00',provisional:'500.00',note:'含暂计回款，最终足额尚无法确认。'},
+    settled:{status:'已收清',final:'50,000.00',balance:'0.00'},
+    corrected:{status:'部分收款',final:'48,000.00',balance:'2,000.00',note:'回款资料已更正。'},
+    failed:{status:'已收清',final:'50,000.00',balance:'0.00',note:'本次获取失败，保留最近成功取得的资料。'},
+    crossCurrency:{status:'部分收款',final:'36,000.00',balance:'4,000.00',payment:'5,000.00',paymentCcy:'USD',rate:'1 USD = 7.2 CNY',referencePaid:'4,500.00',referenceBalance:'500.00'}
+  };
   function core(id, a, ccy, view){
+    var rv=REPAY_VIEWS[view];
+    if(id==='RA-DEMO-0131')rv={
+      tolerance:{status:'已收清',final:'81,576.00',balance:'824.00',note:'仍有 824.00 USD 容差差额。'},
+      provisional:{status:'已收清',final:'81,576.00',balance:'824.00',provisional:'824.00',note:'含暂计回款，最终足额尚无法确认。'},
+      corrected:{status:'部分收款',final:'80,000.00',balance:'2,400.00',note:'回款资料已更正。'},
+      failed:{status:'已收清',final:'82,400.00',balance:'0.00',note:'本次获取失败，保留最近成功取得的资料。'}
+    }[view];
+    if(rv)a=Object.assign({},a,{upstream:rv.status,repaid:rv.final,balance:rv.balance});
     var contract='SO-DEMO-2026-'+a.no, invoiceNo='SI-DEMO-'+a.no+'-01', sp=a.sparse;
     var receivable=card('应收账款与交易双方','交易双方','',facts([
       ['资产编号',mono(id)],['资产类型','应收账款'],['行业大类','汽车贸易'],
@@ -145,13 +206,17 @@
     var upstreamState=a.upstream||((a.rich||a.repaid)?'部分收款':'未收款');
     var repayFacts=facts([
       ['上游回款状态',upstreamState],
+      ['最终原币计入回款',a.provisional?missing():money(a.repaid||'0.00',ccy)],
+      ['暂计原币计入额',rv?money(rv.provisional||'0.00',ccy):missing()],
       ['累计已回款',a.provisional?missing():money(a.repaid||(a.rich?'20,000.00':'0.00'),ccy)],
       ['未回款余额',a.provisional?missing():(a.balance||a.rich?money(a.balance||'30,000.00',ccy):moneyFull(a.amt,a.full,ccy))],
       ['结清日期',missing()],['最近成功获取时间',eventTime('2026-10-30T06:30:00Z')]
     ],3);
+    if(rv&&rv.referencePaid)a=Object.assign({},a,{usdReceived:rv.referencePaid,usdOutstanding:rv.referenceBalance,referenceRate:'1 USD = 8 CNY'});
+    if(rv&&rv.note)repayFacts+='<div class="note warn">'+rv.note+'</div>';
     if(a.referenceRate)repayFacts+=facts([['USD 已收参考值',money(a.usdReceived,'USD')],['USD 待收参考值',money(a.usdOutstanding,'USD')],['参考汇率',mono(a.referenceRate)],['参考汇率时间',eventTime('2026-10-30T06:20:00Z')]],2);
-    var records=(a.rich||a.repaid)?subHead('回款记录','1 条')+table(['回款日期','#支付金额','#原币计入额','所用汇率','汇率生效日期','回款流水号','支付凭证'],[
-      [day('2026-10-20'),money(a.repaid||'20,000.00',ccy),money(a.repaid||'20,000.00',ccy),'<span class="mono">1 '+ccy+' = 1 '+ccy+'</span>',day('2026-10-20'),mono('TXN-DEMO-'+a.no),fileRef('PV-DEMO-'+a.no+'.pdf')]
+    var records=(a.rich||a.repaid)?subHead('回款记录','1 条')+table(['回款日期','#支付金额','#原币计入额','所用汇率','汇率生效日期','回款流水号','支付凭证编号','支付凭证'],[
+      [day('2026-10-20'),money(rv&&rv.payment?rv.payment:(a.repaid||'20,000.00'),rv&&rv.paymentCcy?rv.paymentCcy:ccy),money(a.repaid||'20,000.00',ccy),'<span class="mono">'+(rv&&rv.rate?rv.rate:'1 '+ccy+' = 1 '+ccy)+'</span>',day('2026-10-20'),mono('TXN-DEMO-'+a.no),mono('PV-DEMO-'+a.no),fileRef('PV-DEMO-'+a.no+'.pdf')]
     ]):subHead('回款记录')+empty(a.provisional?'原币计入额暂时无法计算':'暂无回款记录');
     var note=a.tolerance?'<div class="note">上游按 1% 容差显示已收清，仍有待收差额。销毁须另行通过平台结清核验。</div>':'';
     if(a.provisional)note+='<div class="note warn">回款依据为暂计，原币计入额与 USD 参考值暂时无法计算。</div>';
@@ -180,7 +245,7 @@
   }
 
   TP.fillAssetDetail = function(){
-    document.querySelectorAll('[data-asset-detail]').forEach(function(el){ el.innerHTML = body(el.dataset.assetDetail, el.dataset.assetDetailState); });
+    document.querySelectorAll('[data-asset-detail]').forEach(function(el){ el.innerHTML = body(el.dataset.assetDetail, el.dataset.repaymentView||el.dataset.assetDetailState); });
     // Summary and embedded asset-reference screens share the same fiat identity.
     document.querySelectorAll('.asset-sum .amount-lg').forEach(function(el){
       var ccy=el.querySelector('.ccy');
