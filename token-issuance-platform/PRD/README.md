@@ -46,3 +46,7 @@ PRD/
 参考 PRD 请到 **`cly-V1.0.0`** 分支的 `financial-service-platform/prd/` 读取；通知契约见同分支 `docs/notification-contract/`。逐模块的参考路径见 WS-345。
 
 本平台自持的设计规范在 [`../页面原型/_shared/design-system/`](../页面原型/README.md)；其参考基线是 `cly-V1.0.0` 的 `docs/design-system/`（与资产可信平台一致）。
+
+## 变更记录
+
+- [代币价值口径调整变更说明](变更记录/2026-12-代币价值口径调整-变更说明.md)：对照 cly-v6.0.0 基线，逐条定位原币 1:1 铸造、风险因子与每日汇率更新的改动
