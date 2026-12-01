@@ -4,6 +4,7 @@ TP.registerModule({
   routes:{
     issue:{certified:'list'},
     issueFromAsset:{certified:'info-from-asset'},
+    apply0140:{certified:'info-none-cny'},
     assetApplication0131:{certified:'detail-ops'},
     assetApplication0097:{certified:'detail-denied'},
     assetApplication0102:{certified:'detail-minted'},

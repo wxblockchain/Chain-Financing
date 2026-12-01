@@ -1271,3 +1271,8 @@ td.pop-col:has(>.value-pop)::after{content:none}
   .msg-detail .card-b,.msg-related{padding:var(--sp-5)}
   .inbox-h{padding-inline:var(--sp-4)}
 }
+
+/* Three-value ledger: shared by M4a and M4b; scroll stays within the labelled table region. */
+.tbl.value-ledger{min-width:var(--institution-table-min)}
+.tbl.value-records{min-width:var(--institution-table-min)}
+.tbl.value-records :is(th,td){white-space:normal;vertical-align:top}

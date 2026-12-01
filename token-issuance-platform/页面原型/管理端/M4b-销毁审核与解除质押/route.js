@@ -9,9 +9,11 @@ TP.registerModule({
     // M7 审计机构消息（NT-R04）前往代币详情
     auditToken025:{regd:'rld-025'},
     ledgerToken001:{ops:'l-001', opsnew:'l-001'},
+    valueToken032:{ops:'l-ngn', opsnew:'l-ngn', reg:'rl-ngn', regoff:'rl-ngn', regnew:'rl-ngn', regd:'rld-ngn'},
+    valueToken033:{ops:'l-cny', opsnew:'l-cny', reg:'rl-cny', regoff:'rl-cny', regnew:'rl-cny', regd:'rld-cny'},
     // M2 机构资产详情前往本机构代币详情
     regToken001:{reg:'rl-001', regoff:'rl-001', regnew:'rl-001'},
-    // M7 运营告警：NT-A08 提交锁超时（DEMO-TOKEN-021 确认中）、NT-A09 代币单位价值调整超时（DEMO-TOKEN-001）前往代币详情
+    // M7 运营告警：NT-A08 提交锁超时（DEMO-TOKEN-021 确认中）、NT-A09 风险因子调整超时（DEMO-TOKEN-001）前往代币详情
     ledgerTokenLocked:{ops:'l-021-lock', opsnew:'l-021-lock'},
     ledgerTokenAdjusting:{ops:'l-001-updating', opsnew:'l-001-updating'},
     // M7 NT-A10 机构追加了发行材料：运营前往 DEMO-TOKEN-021 代币详情的补充记录

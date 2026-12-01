@@ -79,12 +79,12 @@
          'The burn submission for token '+token+' of '+A+' has been pending for over 10 minutes without a transaction identifier and is awaiting confirmation. Asset: '+asset+'. Contact the platform developers to investigate and resolve it.'],
       ref:[['代币编号',token],['资产编号',asset]], go:{key:go}};
   }
-  /* M4b · 代币单位价值调整超时待处理（NT-A09）：代币单位价值按填写的完整值展示；不含调整原因、操作人与交易哈希 */
+  /* M4b · 风险因子调整超时待处理（NT-A09）：代币单位价值按填写的完整值展示；不含调整原因、操作人与交易哈希 */
   function adjustA09(id, token, next, prev, submitted, at, go){
     return {id:id, cat:'alert', at:at, read:true,
-      t:['代币单位价值调整超时待处理','Token unit value adjustment pending over 10 minutes'],
-      b:['代币 '+token+'（发行人：'+A+'）的代币单位价值调整已提交超过 10 分钟，仍无明确结果。新代币单位价值：1 '+Q+' = '+next+' USD；当前仍生效：1 '+Q+' = '+prev+' USD；提交时间：{t:'+submitted+'}。请联系平台开发查明并处理。',
-         'The token unit value adjustment for token '+token+' (issuer: '+A+') was submitted over 10 minutes ago and has no definite result yet. New token unit value: 1 '+Q+' = '+next+' USD; currently effective: 1 '+Q+' = '+prev+' USD; submitted at: {t:'+submitted+'}. Contact the platform developers to investigate and resolve it.'],
+      t:['风险因子调整超时待处理','Risk factor adjustment pending over 10 minutes'],
+      b:['代币 '+token+'（发行人：'+A+'）的风险因子调整已提交超过 10 分钟，仍无明确结果。新风险因子：'+next+'；新代币单位价值：1 '+Q+' = '+next+' USD；当前仍生效：1 '+Q+' = '+prev+' USD；提交时间：{t:'+submitted+'}。请联系平台开发查明并处理。',
+         'The risk factor adjustment for token '+token+' (issuer: '+A+') was submitted over 10 minutes ago and has no definite result yet. New risk factor: '+next+'; new token unit value: 1 '+Q+' = '+next+' USD; currently effective: 1 '+Q+' = '+prev+' USD; submitted at: {t:'+submitted+'}. Contact the platform developers to investigate and resolve it.'],
       ref:[['代币编号',token]], go:{key:go}};
   }
   /* M4b · 代币已销毁、待解除托管（NT-R02），收件人为本代币的资产托管机构；不标交易来源 */
@@ -159,9 +159,14 @@
   }
 
   var DATA = {
-    /* 管理端 · 运营：全体运营（各自记录已读）+ 本人。共 28 条，7 条未读，第一批 20 条。 */
+    /* 管理端 · 运营：全体运营（各自记录已读）+ 本人。共 29 条，7 条未读，第一批 20 条。 */
     ops: [
       password('o01','changed','2026-11-07T02:10:00Z',true),
+      {id:'o29',cat:'alert',at:'2026-11-07T00:10:00Z',read:true,
+       t:['代币单位价值定时更新异常','Scheduled token unit value update issues'],
+       b:['{t:2026-11-07T00:00:00Z} 的代币单位价值定时更新存在异常。汇率查询失败的币种：CNY；上链失败的代币 1 枚：DEMO-TOKEN-032；仍无明确结果的代币 0 枚：无。这些代币保留原有效值，将在下次执行时重算；如需立即更新，可在代币详情调整风险因子，或联系平台开发查明。',
+          'The scheduled token unit value update at {t:2026-11-07T00:00:00Z} had issues. Currencies with exchange rate lookup failures: CNY; tokens failed on-chain (1): DEMO-TOKEN-032; tokens without a definite result (0): None. These tokens keep their current values and will be recalculated in the next run. To update now, adjust the risk factor in the token details, or contact the platform developers to investigate.'],
+       go:{key:'ledger',page:'前往代币台账'}},
       Object.assign(burnA06('o02','BA-DEMO-0040','RA-DEMO-0208','12,345.675','2026-11-06T05:31:00Z','非平台入口','burnApplication0040'), {read:false}),
       /* DEMO-TOKEN-001 的代币单位价值调整于 11-04 11:00（UTC+8）提交，满 10 分钟仍在处理中 */
       Object.assign(adjustA09('o03','DEMO-TOKEN-001','0.95','1','2026-11-04T03:00:00Z','2026-11-04T03:10:00Z','ledgerTokenAdjusting'), {read:false}),

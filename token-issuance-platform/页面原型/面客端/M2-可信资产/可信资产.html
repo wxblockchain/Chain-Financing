@@ -22,61 +22,61 @@
 </div>
 
 <!-- ============================== 资产列表 ============================== -->
-<section data-screen id="list" data-no="C1" data-group="资产列表" data-name="默认" data-layout="app" data-who="certified" data-nav="assets" data-crumb="业务/可信资产" data-next="d-ready">
+<section data-crumb="业务/可信资产" data-group="资产列表" data-layout="app" data-name="默认" data-nav="assets" data-next="d-ready" data-no="C1" data-screen="" data-who="certified" id="list">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">本企业已确权的应收账款。满足条件的资产可以申请代币发行。</p></div></div>
 <div class="card">
 <div class="card-head"><h2>资产</h2><span class="sub">17 笔</span></div>
-<div class="tablewrap" tabindex="0" role="region" aria-label="资产列表"><table class="tbl auto asset-list" data-total="17"><colgroup><col class="asset-col-id"><col class="asset-col-debtor"><col class="asset-col-amount"><col class="asset-col-due"><col class="asset-col-repayment"><col class="asset-col-status"><col class="asset-col-actions"></colgroup>
-<thead><tr><th>资产编号</th><th class="col-name"><span>债务人名称</span><div class="cell-sub">英文名称</div></th><th class="num pop-col"><span class="pop-col-label">原始资产价值</span></th><th class="col-due">到期日<span class="cell-sub" data-zone></span></th><th>回款状态</th><th>发行状态</th><th class="col-act">操作</th></tr></thead>
+<div aria-label="资产列表" class="tablewrap" role="region" tabindex="0"><table class="tbl auto asset-list" data-total="17"><colgroup><col class="asset-col-id"/><col class="asset-col-debtor"/><col class="asset-col-amount"/><col class="asset-col-due"/><col class="asset-col-repayment"/><col class="asset-col-status"/><col class="asset-col-actions"/></colgroup>
+<thead><tr><th>资产编号</th><th class="col-name"><span>债务人名称</span><div class="cell-sub">英文名称</div></th><th class="num pop-col"><span class="pop-col-label">原始资产价值</span></th><th class="col-due">到期日<span class="cell-sub" data-zone=""></span></th><th>回款状态</th><th>发行状态</th><th class="col-act">操作</th></tr></thead>
 <tbody>
-<tr><td><button type="button" class="btn-link mono asset-id" data-go="d-ready">RA-DEMO-0128</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream>Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></td>
-<td><time data-compact data-instant="2027-04-01T00:00:00+04:00" datetime="2027-04-01T00:00:00+04:00">2027-04-01<span class="cell-sub">00:00</span></time></td>
+<tr><td><button class="btn-link mono asset-id" data-go="d-ready" type="button">RA-DEMO-0128</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-04-01T00:00:00+04:00" datetime="2027-04-01T00:00:00+04:00">2027-04-01<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td>
 <td><span class="tag accent">可发行</span></td>
-<td class="col-act"><button type="button" class="actlink" data-go="d-ready">查看</button><button type="button" class="actlink" data-module-key="issueFromAsset" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。">申请发行</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-go="d-applying">RA-DEMO-0131</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">82,400.00</span><span class="ccy">USD</span></span></td>
-<td><time data-compact data-instant="2027-05-16T00:00:00+04:00" datetime="2027-05-16T00:00:00+04:00">2027-05-16<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-go="d-ready" type="button">查看</button><button class="actlink" data-module-key="issueFromAsset" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">申请发行</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="d-applying" type="button">RA-DEMO-0131</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">82,400.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-05-16T00:00:00+04:00" datetime="2027-05-16T00:00:00+04:00">2027-05-16<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td>
 <td><span class="tag warn">发行申请中</span></td>
-<td class="col-act"><button type="button" class="actlink" data-go="d-applying">查看</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-go="d-issued">RA-DEMO-0102</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream>Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">36,000.00</span><span class="ccy">USD</span></span></td>
-<td><time data-compact data-instant="2027-02-01T00:00:00+04:00" datetime="2027-02-01T00:00:00+04:00">2027-02-01<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-go="d-applying" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="d-issued" type="button">RA-DEMO-0102</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">36,000.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-02-01T00:00:00+04:00" datetime="2027-02-01T00:00:00+04:00">2027-02-01<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td>
 <td><span class="tag ok">已发行</span></td>
-<td class="col-act"><button type="button" class="actlink" data-go="d-issued">查看</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-go="d-rejected">RA-DEMO-0097</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">24,800.00</span><span class="ccy">USD</span></span></td>
-<td><time data-compact data-instant="2027-03-01T00:00:00+04:00" datetime="2027-03-01T00:00:00+04:00">2027-03-01<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-go="d-issued" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="d-rejected" type="button">RA-DEMO-0097</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">24,800.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-03-01T00:00:00+04:00" datetime="2027-03-01T00:00:00+04:00">2027-03-01<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td>
 <td><span class="tag accent">可发行</span></td>
-<td class="col-act"><button type="button" class="actlink" data-go="d-rejected">查看</button><button type="button" class="actlink" data-toast="演示尚未提供这笔资产的申请填写画面。">申请发行</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-go="d-blocked">RA-DEMO-0115</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream>Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">18,600.00</span><span class="ccy">USD</span></span></td>
-<td><time data-compact data-instant="2026-10-16T00:00:00+04:00" datetime="2026-10-16T00:00:00+04:00">2026-10-16<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-go="d-rejected" type="button">查看</button><button class="actlink" data-toast="演示尚未提供这笔资产的申请填写画面。" type="button">申请发行</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="d-blocked" type="button">RA-DEMO-0115</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">18,600.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2026-10-16T00:00:00+04:00" datetime="2026-10-16T00:00:00+04:00">2026-10-16<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag danger">已逾期</span></td>
 <td><span class="tag accent">可发行</span></td>
-<td class="col-act"><button type="button" class="actlink" data-go="d-blocked">查看</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-go="d-currency">RA-DEMO-0140</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">40,000.00</span><span class="ccy">EUR</span></span></td>
-<td><time data-compact data-instant="2027-07-01T00:00:00+04:00" datetime="2027-07-01T00:00:00+04:00">2027-07-01<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-go="d-blocked" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="d-currency" type="button">RA-DEMO-0140</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">40,000.00</span><span class="ccy">CNY</span></span></td>
+<td><time data-compact="" data-instant="2027-07-01T00:00:00+04:00" datetime="2027-07-01T00:00:00+04:00">2027-07-01<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td>
 <td><span class="tag accent">可发行</span></td>
-<td class="col-act"><button type="button" class="actlink" data-go="d-currency">查看</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-go="d-unknown">RA-DEMO-0143</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream>Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">27,500.00</span><span class="ccy">USD</span></span></td>
-<td><time data-compact data-instant="2027-05-01T00:00:00+04:00" datetime="2027-05-01T00:00:00+04:00">2027-05-01<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-go="d-currency" type="button">查看</button><button class="actlink" data-module-key="apply0140" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">申请发行</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="d-unknown" type="button">RA-DEMO-0143</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">27,500.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-05-01T00:00:00+04:00" datetime="2027-05-01T00:00:00+04:00">2027-05-01<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td>
 <td><span class="tag warn">发行申请中</span></td>
-<td class="col-act"><button type="button" class="actlink" data-go="d-unknown">查看</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-go="d-reapplied">RA-DEMO-0160</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream>Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">12,345.67</span><span class="ccy">USD</span></span><span class="dd value-pop"><button type="button" class="btn icon dd-btn" aria-expanded="false" aria-label="查看完整值" title="查看完整值"><i data-ico="chev"></i></button><span class="dd-list" hidden><span class="mono">12,345.675 USD</span></span></span></td>
-<td><time data-compact data-instant="2027-05-01T00:00:00+04:00" datetime="2027-05-01T00:00:00+04:00">2027-05-01<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-go="d-unknown" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="d-reapplied" type="button">RA-DEMO-0160</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">12,345.67</span><span class="ccy">USD</span></span><span class="dd value-pop"><button aria-expanded="false" aria-label="查看完整值" class="btn icon dd-btn" title="查看完整值" type="button"><i data-ico="chev"></i></button><span class="dd-list" hidden=""><span class="mono">12,345.675 USD</span></span></span></td>
+<td><time data-compact="" data-instant="2027-05-01T00:00:00+04:00" datetime="2027-05-01T00:00:00+04:00">2027-05-01<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td><td><span class="tag warn">发行申请中</span></td>
-<td class="col-act"><button type="button" class="actlink" data-go="d-reapplied">查看</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面">RA-DEMO-0166</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Retail E LLC</span></span></td><td class="num pop-col"><span class="money"><span class="mono">45,200.00</span><span class="ccy">USD</span></span></td>
-<td><time data-compact data-instant="2027-06-01T00:00:00+04:00" datetime="2027-06-01T00:00:00+04:00">2027-06-01<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-go="d-reapplied" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0166</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Retail E LLC</span></span></td><td class="num pop-col"><span class="money"><span class="mono">45,200.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-06-01T00:00:00+04:00" datetime="2027-06-01T00:00:00+04:00">2027-06-01<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
-<td class="col-act"><button type="button" class="actlink" data-toast="演示仅提供部分资产的详情画面">查看</button><button type="button" class="actlink" data-go="d-changed">申请发行</button></td></tr>
-<tr><td><button type="button" class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面">RA-DEMO-0171</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream>Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">63,750.50</span><span class="ccy">USD</span></span></td>
-<td><time data-compact data-instant="2027-07-16T00:00:00+04:00" datetime="2027-07-16T00:00:00+04:00">2027-07-16<span class="cell-sub">00:00</span></time></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button><button class="actlink" data-go="d-changed" type="button">申请发行</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0171</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">63,750.50</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-07-16T00:00:00+04:00" datetime="2027-07-16T00:00:00+04:00">2027-07-16<span class="cell-sub">00:00</span></time></td>
 <td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
-<td class="col-act"><button type="button" class="actlink" data-toast="演示仅提供部分资产的详情画面">查看</button><button type="button" class="actlink" data-toast="演示尚未提供这笔资产的申请填写画面。">申请发行</button></td></tr>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button><button class="actlink" data-toast="演示尚未提供这笔资产的申请填写画面。" type="button">申请发行</button></td></tr>
 </tbody>
 </table></div>
 </div>
@@ -93,12 +93,12 @@
 </div>
 </section>
 
-<section data-screen id="list-fail" data-no="C3" data-group="资产列表" data-name="读取失败" data-layout="app" data-who="certified" data-nav="assets" data-crumb="业务/可信资产">
+<section data-crumb="业务/可信资产" data-group="资产列表" data-layout="app" data-name="读取失败" data-nav="assets" data-no="C3" data-screen="" data-who="certified" id="list-fail">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">本企业已确权的应收账款。满足条件的资产可以申请代币发行。</p></div></div>
-<div class="card" data-asset-filters data-currencies="USD,EUR">
+<div class="card" data-asset-filters="" data-currencies="USD,CNY">
 <div class="card-head"><h2>资产</h2></div>
-<div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次未能取得资产列表</h3><p>已填写的条件已保留，可以修改条件或重试。</p><button type="button" class="btn" data-go="list">重试</button></div>
+<div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次未能取得资产列表</h3><p>已填写的条件已保留，可以修改条件或重试。</p><button class="btn" data-go="list" type="button">重试</button></div>
 </div>
 </div>
 </section>
@@ -225,14 +225,14 @@
 </div>
 </section>
 
-<section data-screen id="d-currency" data-no="D8" data-group="资产详情" data-name="不可发起：非美元计价" data-layout="app" data-who="certified" data-nav="assets" data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list">
+<section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="不可发起：非美元计价" data-nav="assets" data-no="D8" data-screen="" data-who="certified" id="d-currency">
 <div class="content-in">
-<div class="page-head"><div><h1 class="page-title mono">RA-DEMO-0140</h1><p class="page-desc">应收账款 · 汽车贸易 · 时区 <span data-zone></span></p></div></div>
+<div class="page-head"><div><h1 class="page-title mono">RA-DEMO-0140</h1><p class="page-desc">应收账款 · 汽车贸易 · 时区 <span data-zone=""></span></p></div></div>
 <div class="card">
-<div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="EUR"></i>40,000.00<span class="ccy">EUR</span></div>
-<div class="meta"><span>债务人 <b data-upstream>Demo Motors Trading FZE</b></span><span>到期日 <b><time data-minute data-instant="2027-07-01T00:00:00+04:00" datetime="2027-07-01T00:00:00+04:00">2027-07-01 00:00</time> <span data-zone></span></b></span></div></div>
+<div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="CNY"></i>40,000.00<span class="ccy">CNY</span></div>
+<div class="meta"><span>债务人 <b data-upstream="">Demo Motors Trading FZE</b></span><span>到期日 <b><time data-instant="2027-07-01T00:00:00+04:00" data-minute="" datetime="2027-07-01T00:00:00+04:00">2027-07-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
-<div class="cond no"><i data-ico="alert"></i><div><b>不能申请发行</b><ul><li>仅支持美元计价的资产</li></ul></div></div>
+<div class="card-actions"><button class="btn primary" data-module-key="apply0140" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">申请发行</button></div>
 </div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0140"></div>
 </div>
