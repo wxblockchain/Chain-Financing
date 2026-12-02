@@ -91,10 +91,10 @@ table.tbl.am-tbl th.sortable.am-r button{margin-left:auto;justify-content:flex-e
 .am-detail .am-sec .card-b{padding:var(--sp-2) var(--sp-6)}
 .am-field-group h3{margin:var(--sp-3) 0 var(--sp-1);font-size:var(--fs-12);font-weight:500;color:var(--muted);line-height:1.6}
 .am-field-group+.am-field-group{border-top:1px solid var(--border);margin-top:var(--sp-2);padding-top:var(--sp-2)}
+/* 详情字段“标签在上、值在下”，宽屏 3 列；长值在本格内换行，只有表格、列表这类成块内容占满整行。 */
 .am-detail .dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--sp-7)}
-.am-fact{display:grid;grid-template-columns:136px minmax(0,1fr);gap:var(--sp-4);align-items:start;min-width:0;padding-block:var(--sp-3);border-top:1px solid var(--row-line)}
-.am-fact:first-child{border-top:0}
-.am-fact.wide{grid-column:1 / -1}
+.am-fact{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding-block:var(--sp-3)}
+.am-fact.wide:has(table,ul,ol,.file-row){grid-column:1 / -1}
 .am-detail .dl dt{font-size:var(--fs-12);font-weight:400;color:var(--muted);line-height:1.6}
 .am-detail .dl dd{font-size:var(--fs-14);font-weight:400;color:var(--text);line-height:1.6;min-width:0;overflow-wrap:anywhere}
 .am-detail .dl dd :is(.num,.mk-money,.mk-money-number,.mk-network,.mk-currency,b,strong){font-size:inherit;font-weight:400;color:inherit}
@@ -109,11 +109,16 @@ table.tbl.am-tbl th.sortable.am-r button{margin-left:auto;justify-content:flex-e
 .am-holdings th:nth-child(2),.am-holdings th:nth-child(3),.am-holdings td:nth-child(2),.am-holdings td:nth-child(3){text-align:right}
 .am-holdings .mk-money{justify-content:flex-end}
 .am-holdings thead th{white-space:normal}
+/* 代币价值变动记录：代币信息内的整块表格，标题与组内小标题同级；单位价值与价值右对齐便于逐条比对。 */
+.am-history-group h3{scroll-margin-top:calc(var(--am-header-h) + var(--am-nav-h) + var(--sp-4))}
+.am-history-group .tablewrap{margin-bottom:var(--sp-3)}
+.am-history thead th{white-space:normal}
+.am-history :is(th,td):nth-child(n+2):nth-child(-n+5){text-align:right}
+.am-history .mk-money{justify-content:flex-end}
+.am-unit{white-space:nowrap}
 
-@media(min-width:1100px){
-  .am-detail .dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .am-fact:nth-child(2){border-top:0}
-}
+@media(min-width:600px){.am-detail .dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.am-detail .dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:769px) and (max-width:1200px){
   table.tbl.am-tbl,table.tbl.am-tbl tbody,table.tbl.am-tbl tr,table.tbl.am-tbl td{display:block;width:100%}
   table.tbl.am-tbl thead{display:none}
@@ -136,6 +141,9 @@ table.tbl.am-tbl th.sortable.am-r button{margin-left:auto;justify-content:flex-e
   .am-section-nav{gap:var(--sp-5)}
   .am-holdings td:nth-child(2),.am-holdings td:nth-child(3){text-align:left}
   .am-holdings .mk-money{justify-content:flex-start}
+  .am-history :is(th,td):nth-child(n+2):nth-child(-n+5){text-align:left}
+  .am-history .mk-money{justify-content:flex-start}
+  .am-unit{white-space:normal}
 }
 @media(max-width:600px){
   [data-market-redesign] .am-market-page .am-overview{flex-direction:column;gap:var(--sp-3)}
