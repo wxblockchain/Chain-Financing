@@ -1,5 +1,18 @@
 # M3a · 代币发行申请
 
+## WS-699 · 仅保留确权状态摘要（2026-12-02）
+
+`existing-system adaptation / console`。依据 `cly-v7.0.0` PRD `198e369e`，本次已修改实际页面与 `_shared/asset-detail.js`。原确权信息处沿用单项“已确权”；删除源端确认／审核明细及审核当次文件的独立区块和分区导航，不改成折叠、弹窗、跳转或下载入口。可发起提示改为“满足发起条件”；列表与空态不再展开确认、运营审核、上链过程。列表列数、业务原件及原权限保持。
+
+有效运营审核及对应成功上链等准入和发行必要核验仍按 PRD 执行；历史资产缺必要依据仍可查看，不能放行新申请；在途／驳回／已发行仅简化资产摘要，不改原申请、签名、发行进度及结果。原型只呈现既有资格异常，不实现取数或核验逻辑。规则、校验与异常分支以 PRD 为准。
+
+画面清单：当前 93 屏中，12 张共享详情受本次删除影响（含默认、代表性异常、历史／在途及当前回款变体）；均可从默认关闭的画面目录到达，原业务入口保留。对应画面：`asset-view-0128`, `asset-view-0166`, `asset-view-0171`, `asset-reference-ready`, `asset-reference-pending`, `asset-reference-ops`, `asset-reference-progress`, `asset-reference-issued`, `asset-reference-ops-rejected`, `asset-view-0140-info-cny`, `asset-view-0140-confirm-cny`, `asset-view-0140-result-cny`。
+
+另外更新 A3 选资产空态及 S1／S7 可发起提示。选资产、固定带入、核对、签名、提交异常和申请详情的业务字段与路径继承，不删除本平台运营处理进度。
+
+核验范围与结果见[本次检查记录](../../README.md#ws699-status-checks)。历史交付记录中“展示确认／审核明细”的描述已由本节替代；其他专项规则、UTC+1 时点、最近获取时间、回款和签名不在本轮调整范围。离线件仍由既有导出器内联生成；真实取数、依据保存、权限和业务代码未验证。
+
+
 ## WS-700 · 到期、回款与销毁画面同步（2026-12-01）
 
 `existing-system adaptation / console`。按用户“直接入库”修订，基线为 WS-700 的 **PRD v0.3（2026-12-01 09:31 UTC 附件）**，维护源起点 `8477c91d`，已合并并保留远端 `29ed0794` 的最新原型，目标分支 `cly-v7.0.0`；不把仓库旧版 PRD 视为本次新规则。组件沿用 `_shared/tokens.css`、`components.css`、`frame.js`、`display.js` 与 `asset-detail.js`；单文件附件由既有导出器生成，生成件不入库。全部为演示数据。

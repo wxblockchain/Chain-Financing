@@ -172,16 +172,6 @@
       ['ERP 对照到期日',missing()]
     ],3)+'<div class="party-grid">'+party('债权人',PARTY[a.cr])+party('债务人',PARTY[a.db])+'</div>');
 
-    var evidence=card('确权与审核','确权与审核','',facts([
-      ['确权申请编号',mono('CA-DEMO-'+a.no)],['债务人确认','已确认'],
-      ['确认时间',eventTime(a.confirmedAt||'2026-09-25T10:20:00Z')],['运营审核结果','审核通过'],
-      ['审核生效时间',eventTime(a.reviewAt||'2026-09-26T08:30:00Z')],
-      ['审核存证',mono('TX-DEMO-'+a.no)]
-    ],3)+sec(subHead('审核当次依据')+facts([
-      ['关联资产',mono(id)],['主发票编号',mono(invoiceNo)],
-      ['当次文件',fileRef(invoiceNo+'.pdf'),true]
-    ])));
-
     var order=card('主合同','主合同','',facts([
       ['主合同编号',mono(contract)],['主合同日期',sp?missing():day(a.contractDate||'2026-06-02')],
       ['主合同金额',sp?missing():moneyFull(a.rich?'80,000.00':a.amt,a.rich?null:a.full,ccy)],['本资产关联主发票',mono(invoiceNo)],
@@ -222,7 +212,7 @@
     if(a.provisional)note+='<div class="note warn">回款依据为暂计，原币计入额与 USD 参考值暂时无法计算。</div>';
     if(failed)note+='<div class="note warn">本次回款资料读取失败，以下为最近成功取得的资料。请稍后重试。</div>';
     var repay=card('回款进度','回款进度','',note+repayFacts+records);
-    return group('核心信息','债权人与债务人',receivable+evidence+order+delivery+invoice+repay);
+    return group('核心信息','债权人与债务人',receivable+order+delivery+invoice+repay);
   }
 
   function supplement(a){
