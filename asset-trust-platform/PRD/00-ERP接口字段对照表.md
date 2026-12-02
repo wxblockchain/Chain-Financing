@@ -1,10 +1,10 @@
-# 资产可信平台 · PRD 字段 × ERP 接口对照表（ERP 接口 V1.7）
+# 资产可信平台 · PRD 字段 × ERP 接口对照表（ERP 接口 V1.8）
 
 供研发对接使用：每个 PRD 字段取自 ERP 哪个接口的哪个字段、平台怎样计算。PRD 只定义业务规则，本表不改变 PRD；两者不一致时以 PRD 为准，并在对应模块的 issue 中反馈。
 
-- **ERP 接口**：《Carloha Car Cloud 资产可信化平台业务接口文档》V1.7（2026-11-24）及《附件列表及附件下载接口文档》。
-- **PRD**：`cly-v6.0.0` 分支 `asset-trust-platform/PRD/` 现行版本，含 2026-11-30 用户确认的修改；字段名按[字段命名与术语对照表](00-字段命名与术语对照表.md)（内销 → 主合同、主发票，内采单价 → 主发票单价）。部分模块的 PRD 正在按 11-30 规则修订，表中已按新规则列出，备注标“11-30 新增”。
-- **规模**：共 507 行。✅ 有值 461，🔷 平台生成 41，🌐 外部数据 5，⚠️ 待确认 0，❌ 无值 0。
+- **ERP 接口**：《Carloha Car Cloud 资产可信化平台业务接口文档》V1.8（2026-12-02，客户本次提供的 37 页 PDF）及 2026-11-30 提供的《附件列表及附件下载接口文档》（本次未提供新版）。
+- **PRD**：`cly-v6.0.0` 分支 `asset-trust-platform/PRD/` 现行版本，含 2026-11-30 用户确认的修改；字段名按[字段命名与术语对照表](00-字段命名与术语对照表.md)（内销 → 主合同、主发票，内采单价 → 主发票单价）。本次仅更新接口字段映射；2026-11-30 已确认的业务口径继续有效，备注中的“11-30 新增”表示该次确认的规则。
+- **规模**：共 507 行。✅ 有值 456，🔷 平台生成 41，🌐 外部数据 5，⚠️ 待确认 1，❌ 无值 4。四行“无值”均为同一个保单号来源缺口；清关集装箱号有两个来源，主来源待确认，见第 5 节。
 
 ## 1. 阅读说明
 
@@ -30,8 +30,8 @@
 | WO | 新车批售订单 | `vm/vm_wholesaleorder/vgoquerylist` | 外销合同（批售） |
 | REC | 新车销售收款单 | `afm/afm_recbill/vsorquerylist` | 外销收款（sourcebillid 指向 SO／WO） |
 | BL | 新车采购提单 | `abd/abd_custbill05/vpblquerylist` | 提单、装船日期、集装箱、提单车辆、发货方、收货方 |
-| CC | 新车采购清关单 | `abd/abd_custbill08/vpcquerylist` | 清关单、清关车辆、进口方、出口方 |
-| INS | 新车采购保单 | `abd/abd_custbill07/vpiquerylist` | 保单、保险金额、关联提单（linked_bl.bl_id） |
+| CC | 新车采购清关单 | `abd/abd_custbill08/vpcquerylist` | 清关单、清关车辆、进口方、出口方、集装箱号（cntrno 与新增 cntrs[].cntrno 并存，见第 5 节） |
+| INS | 新车采购保单 | `abd/abd_custbill07/vpiquerylist` | 保单、保险金额、关联提单（bls.bl_id）；V1.8 不再提供保单号字段，见第 5 节 |
 | IM | 整车出入库明细 | `vm/inventoryMovement/query` | 出入库记录、外销出库（biztype＝H）、在库情况 |
 | ATT | 附件列表／附件下载 | `abd/attachmentPanel/list、abd/attachmentPanel/download` | 各单据附件：按 entityNumber＋businessId 查列表，再按 attachmentId 下载；单文件最大 50 MiB |
 | EXT | 外部航运跟踪（非 ERP） | `—` | 到港日期、航程状态、航程跟踪 |
@@ -54,6 +54,8 @@
 - **编号与 ID**：各单据之间按关联 ID 匹配，ID 唯一；外销合同号唯一。批售订单（WO）的 `deal_price` 为单车价，外销合同金额＝Σ（deal_price × 该行 VIN 数）。
 - **美元折算**：原币金额按 M11 汇率折算，USD 取原值；M11 没有该币种汇率时为“无法折算”，页面展示“-”。逐笔收付的美元值取 M14 按收付日期确定的值。
 - **展示遮盖**：外采供应商、外销客户名称按 M4 规则遮盖（首末词完整、中间词保留首字母）；收付账号只显示后 4 位。遮盖只影响页面展示，比对、计数仍按原值。
+- **保单来源**：关联提单取 INS 的 `bls[].bl_id`，以 BL.id 对应提单；保险金额仍取 `sum_insured` 及 `currency_number`。V1.8 已删除 `policy_no`，不把仅标注“单据编号”的 `billno` 自动等同于保单号；保单本身继续以 INS.id 识别，保单号来源待补充，见第 5 节。
+- **清关集装箱来源**：V1.8 同时提供 CC 的 `cntrno` 与 `cntrs[].cntrno`，文档未说明两者关系。原映射 `cntrno` 保留，新明细列为候选来源，主来源与差异处理待客户确认；车辆关联仍按 VIN，不按集装箱号对应车辆。
 - **车辆关联**：各接口的 VIN（`vin`、`vehicle_vin`）按忽略大小写和空白的规则统一后关联，规则见 M5。
 
 ## 4. 字段对照
@@ -96,7 +98,7 @@
 | 进度与核对·资产健康度 F-M3-11 | 终端销售进度 | 平台计算 | PI＋IM＋平台·M5 | PI.vehicles.vin；IM.vehicles.vin；IM.biztype（H 销售出库／I 销售退库）；IM.bizdate | M5 当前物流节点为“已外销出库”的车辆数 ÷ 本发票车辆数；退库后不计，多次出库计 1 辆 | ✅ 有值 | 判定改为按 M5 当前节点（V1.6 按是否有出库记录） |
 | 进度与核对·资产健康度 F-M3-11 | 终端回款金额（美元） | 平台计算 | REC＋SO＋WO＋PI＋平台·M11 | REC.sourcebillid；REC.entry.amountreceived；REC.currency_number；SO.vehicle_vin；WO.vehicles.vins.vehicle_vin、deal_price | 每车当前有效外销合同去重：零售计全部收款；批售×本发票车辆外销单价合计÷合同金额 | ✅ 有值 | 已确认（11-30）：WO deal_price 为单车价 |
 | 进度与核对·资产健康度 F-M3-11 | 终端回款进度 | 平台计算 | REC＋SO＋WO＋PI＋平台·M11 | 见终端回款金额（美元） | 终端回款金额（美元）÷ 应收账款金额（美元）；有分摊时注明“含 N 份批售合同按外销单价比例分摊” | ✅ 有值 | 批售分摊依赖 WO.deal_price 口径 |
-| 进度与核对·资产健康度 F-M3-11 | 应收账款保险金额（美元） | 平台计算 | INS＋BL＋PI＋平台·M11 | INS.sum_insured；INS.currency_number；INS.linked_bl.bl_id；BL.vehicles.vin；PI.vehicles.amount | 本发票各车车辆保险金额（美元，按 M13 F-M13-05）合计；无保单按 0 | ✅ 有值 | — |
+| 进度与核对·资产健康度 F-M3-11 | 应收账款保险金额（美元） | 平台计算 | INS＋BL＋PI＋平台·M11 | INS.sum_insured；INS.currency_number；INS.bls.bl_id；BL.vehicles.vin；PI.vehicles.amount | 本发票各车车辆保险金额（美元，按 M13 F-M13-05）合计；无保单按 0 | ✅ 有值 | — |
 | 进度与核对·资产健康度 F-M3-11 | 保险覆盖率 | 平台计算 | INS＋BL＋PI＋平台·M11 | 见应收账款保险金额（美元） | 应收账款保险金额（美元）÷ 应收账款金额（美元）；任一车在多张保单时“无法计算”并注明 N 辆 | ✅ 有值 | V1.6 列表也展示，现只在详情 |
 | 基础交易·主发票 10.1（F-M3-12） | 主发票号 | ERP 直取 | PI | PI.billno | 本笔对应的已审核主发票（srcbillid 指向 DO） | ✅ 有值 | — |
 | 基础交易·主发票 10.1（F-M3-12） | 主发票日期 | ERP 直取 | PI | PI.bizdate | 发票日期，原样展示 | ✅ 有值 | — |
@@ -129,7 +131,7 @@
 | 车辆清单 F-M3-13·运输与保险（展开） | 初始提单号 | ERP 直取 | BL | BL.vehicles.vin；BL.billno；BL.shipment_date | 含本车 VIN 的已审核 BL 中装船日期最早的一张；无或无装船日期为“未装船” | ✅ 有值 | 由“提单号”改名，只列初始提单；BL.billno 即提单号 |
 | 车辆清单 F-M3-13·运输与保险（展开） | 装船日期 | ERP 直取 | BL | BL.shipment_date | 初始提单的装船日期；无为“未装船” | ✅ 有值 | — |
 | 车辆清单 F-M3-13·运输与保险（展开） | 提单附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill05, businessId=BL.id)；rows[].name | 初始提单的附件，只展示名称 | ✅ 有值 | 11-30 新增：由“附件：提单、保单”拆出 |
-| 车辆清单 F-M3-13·运输与保险（展开） | 保单号 | ERP 直取 | INS＋BL | INS.linked_bl.bl_id → BL.id；INS.policy_no | 按 M13：关联提单含本车 VIN 的已审核保单，多张全部列出；无为“未投保” | ✅ 有值 | — |
+| 车辆清单 F-M3-13·运输与保险（展开） | 保单号 | ERP 直取 | INS＋BL | INS.bls.bl_id → BL.id；保单号：V1.8 无对应字段 | 关联提单含本车 VIN 的已审核保单仍逐张归集；未取得保单才按原规则显示“未投保”，已取得但缺号按 PRD 缺失值规则展示 | ❌ 无值 | V1.8 删除 policy_no；billno 仅说明为单据编号，未确认可替代；见第 5 节保单号来源 |
 | 车辆清单 F-M3-13·运输与保险（展开） | 车辆保险金额（美元） | 平台计算 | INS＋BL＋PI＋平台·M11 | INS.sum_insured；INS.currency_number；BL.vehicles.vin；PI.vehicles.amount | 按 M13：主发票单价（美元）× 该保单保险覆盖率；多张保单与保单号逐一对应 | ✅ 有值 | — |
 | 车辆清单 F-M3-13·运输与保险（展开） | 保单附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill07, businessId=INS.id)；rows[].name | 与保单号逐一对应，只展示名称 | ✅ 有值 | 11-30 新增：由“附件：提单、保单”拆出 |
 | 车辆清单 F-M3-13·外销（展开） | 外销合同号 | ERP 直取 | SO＋WO | SO.vehicle_vin、contractno；WO.vehicles.vins.vehicle_vin、contractno | 当前有效外销合同（现按最近一份）；无为“暂无外销” | ✅ 有值 | Q-M3-14 待验证 |
@@ -345,7 +347,7 @@
 | 主合同段 F-M5-17 | 主发票单价（价格链取值，美元） | 平台计算 | PI＋DO＋平台·M11 | 主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 上一项原币原币 ÷ M11 当前汇率（1 USD＝R NGN）；USD 取原值；其他币种无法折算；无汇率为无可用汇率 | ✅ 有值 | — |
 | 运输与保险段 F-M5-06 | 提单号 | ERP 直取 | BL | BL.billno；BL.vehicles.vin | 每张含本车的提单一组，按装船日期从新到旧 | ✅ 有值 | 已确认（11-23）：BL.billno 即提单号 |
 | 运输与保险段 F-M5-06 | 装船日期 | ERP 直取 | BL | BL.shipment_date | — | ✅ 有值 | — |
-| 运输与保险段 F-M5-06 | 保单号 | ERP 直取 | INS＋BL | INS.policy_no；INS.linked_bl.bl_id（＝BL.id） | 承保本车所在提单的保单逐张列出；无则“暂无保单” | ✅ 有值 | — |
+| 运输与保险段 F-M5-06 | 保单号 | ERP 直取 | INS＋BL | INS.bls.bl_id（＝BL.id）；保单号：V1.8 无对应字段 | 承保本车所在提单的保单仍逐张归集；没有保单才按原规则显示“暂无保单”，已取得但缺号按 PRD 缺失值规则展示 | ❌ 无值 | V1.8 删除 policy_no；billno 仅说明为单据编号，未确认可替代；见第 5 节保单号来源 |
 | 外销段 F-M5-18 | 外销合同号 | ERP 直取 | SO＋WO | SO.contractno／WO.contractno；SO.vehicle_vin／WO.vehicles.vins.vehicle_vin | 零售按 SO.vehicle_vin、批售按 WO.vehicles.vins.vehicle_vin 找到外销合同，每份一组 | ✅ 有值 | — |
 | 外销段 F-M5-18 | 外销合同日期 | ERP 直取 | SO＋WO | SO.bizdate／WO.bizdate | 取外销订单日期 | ✅ 有值 | — |
 | 外销段 F-M5-18 | 外销卖方 | ERP 直取 | SO＋WO | SO.org_name／WO.org_name | 销售组织，原值完整展示 | ✅ 有值 | 不遮盖（M4 名称遮盖规则不适用） |
@@ -452,9 +454,9 @@
 | RK-26 BL 信息与外部数据不一致 | 船公司、船名航次、装运港、卸货港、装船日期；外部航程跟踪值 | 外部数据 | BL＋EXT | BL.carrier、vesselname、voyageno、port_loading、port_discharge、shipment_date | 任一项与外部数据不一致即触发；外部数据无本提单或该项时不比较 | 🌐 外部数据 | 外部数据按 M12 口径取得，覆盖与准确性由研发核验 |
 | RK-28 车辆销售款未全部收回 | 外销收款合计；已出库车辆外销单价 | 平台计算 | REC＋SO＋WO＋IM＋平台·M11 | REC.entry.amountreceived（sourcebillid→SO/WO）；SO.deal_price；WO.vehicles.deal_price；IM.vehicles.vin（biztype＝H） | 只看已外销出库车辆，收款合计低于外销单价（合计）即提示 | ✅ 有值 | — |
 | RK-29 外销收款方不一致 | 外销收款的收款方；外销卖方 | 平台计算 | REC＋SO＋WO | REC.openorg_id/name；SO/WO.org_id/name（REC.sourcebillid→SO/WO） | 收款方≠外销卖方即触发；付款方不比较 | ✅ 有值 | 已确认（11-30）：按名称比对 |
-| RK-31 保险未足额覆盖 | 保单保险覆盖率；应收账款保险覆盖率 | 平台计算 | INS＋BL＋PI＋平台·M11 | 按 M13／M3 口径：INS.sum_insured、currency_number、linked_bl.bl_id；BL.vehicles.vin、shipment_date；PI.vehicles.amount | 按 M13／M3 口径；覆盖率低于 100% 即提示 | ✅ 有值 | — |
-| RK-32 保单信息与基础交易不一致 | 被保险人；覆盖车辆主合同卖方；价格条款 | 平台计算 | INS＋BL＋PI＋DO | INS.insured_party、linked_bl.bl_id→BL.vehicles.vin；DO.seller_name、incoterms | 被保险人≠主合同卖方即提示；价格条款非 CIF/CIP 不比较 | ✅ 有值 | 已确认（11-30）：被保险人按名称比对 |
-| RK-35 同一车辆被多张保单覆盖 | 覆盖本车的保单数 | 平台计算 | INS＋BL | INS.linked_bl.bl_id→BL.vehicles.vin | 本车经关联提单出现在两张及以上保单即触发 | ✅ 有值 | — |
+| RK-31 保险未足额覆盖 | 保单保险覆盖率；应收账款保险覆盖率 | 平台计算 | INS＋BL＋PI＋平台·M11 | 按 M13／M3 口径：INS.sum_insured、currency_number、bls.bl_id；BL.vehicles.vin、shipment_date；PI.vehicles.amount | 按 M13／M3 口径；覆盖率低于 100% 即提示 | ✅ 有值 | — |
+| RK-32 保单信息与基础交易不一致 | 被保险人；覆盖车辆主合同卖方；价格条款 | 平台计算 | INS＋BL＋PI＋DO | INS.insured_party、bls.bl_id→BL.vehicles.vin；DO.seller_name、incoterms | 被保险人≠主合同卖方即提示；价格条款非 CIF/CIP 不比较 | ✅ 有值 | 已确认（11-30）：被保险人按名称比对 |
+| RK-35 同一车辆被多张保单覆盖 | 覆盖本车的保单数 | 平台计算 | INS＋BL | INS.bls.bl_id→BL.vehicles.vin | 本车经关联提单出现在两张及以上保单即触发 | ✅ 有值 | — |
 | RK-33 交易流水号重复 | 交易流水号 | 平台计算 | PAY＋REC | PAY.txnno；REC.entry.txnno | 同一流水号（不分大小写、忽略空格）出现在两条及以上收付登记即触发 | ✅ 有值 | REC 按明细行拆分时，同一收款单内重复流水号也会触发 |
 
 ### M9 运营审核（16 行）
@@ -513,7 +515,7 @@
 | 清关单 F-M12-06 | 进口方 | ERP 直取 | CC | CC.consignee_name（CC.consignee_id） | 原值完整展示，不遮盖 | ✅ 有值 | V1.7 改为 id＋名称；不遮盖；M8 比对可按 id |
 | 清关单 F-M12-06 | 出口方 | ERP 直取 | CC | CC.shipper_name（CC.shipper_id） | 原值完整展示，不遮盖 | ✅ 有值 | V1.7 改为 id＋名称；不遮盖；M8 比对可按 id |
 | 清关单 F-M12-06 | 船名航次 | ERP 直取 | CC | CC.vesselname＋CC.voyageno | — | ✅ 有值 | — |
-| 清关单 F-M12-06 | 集装箱号 | ERP 直取 | CC | CC.cntrno | 清关单登记的集装箱号原值 | ✅ 有值 | 已确认（11-30）：格式由开发按实际数据处理 |
+| 清关单 F-M12-06 | 集装箱号 | ERP 直取 | CC | CC.cntrno（原映射）；CC.cntrs[].cntrno（V1.8 新增候选） | 按清关单展示集装箱号，不对应到车辆；两来源并存，主来源及值不一致时的处理待客户确认 | ⚠️ 待确认 | V1.8 第 17–18 页；推荐以明细为主来源，确认前不自动合并或覆盖原映射；见第 5 节 |
 | 清关单 F-M12-06 | 本提单中对应车辆数 | 平台计算 | CC＋BL | CC.vehicles.vin；BL.vehicles.vin | 清关单 VIN 中属于本提单的个数 | ✅ 有值 | — |
 | 车辆清单 F-M12-07 | VIN | ERP 直取 | BL | BL.vehicles.vin | 按提单车辆顺序，去重后展示规范写法 | ✅ 有值 | — |
 | 车辆清单 F-M12-07 | 主发票单价 | 平台计算 | PI＋DO | 主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 按 M5 价格链：最近主发票本车单价；未开票取主合同单价标“合同价”；无则“未关联主合同” | ✅ 有值 | 11-30 新增：原币与美元分两个字段 |
@@ -523,7 +525,7 @@
 | 车辆清单 F-M12-07 | 清关进口方 | ERP 直取 | CC | CC.consignee_name（CC.consignee_id） | 原值完整展示，不遮盖；无则“未清关” | ✅ 有值 | V1.7 改为 id＋名称；不遮盖；M8 比对可按 id |
 | 车辆清单 F-M12-07 | 清关出口方 | ERP 直取 | CC | CC.shipper_name（CC.shipper_id） | 原值完整展示，不遮盖；无则“未清关” | ✅ 有值 | V1.7 改为 id＋名称；不遮盖；M8 比对可按 id |
 | 车辆清单 F-M12-07 | 清关船名航次 | ERP 直取 | CC | CC.vesselname＋CC.voyageno | 无则“未清关” | ✅ 有值 | — |
-| 关联保单 F-M12-08 | 保单号 | ERP 直取 | INS | INS.policy_no；INS.linked_bl.bl_id（＝BL.id） | 关联提单含本提单的已审核保单，按保单日期从新到旧 | ✅ 有值 | — |
+| 关联保单 F-M12-08 | 保单号 | ERP 直取 | INS | INS.bls.bl_id（＝BL.id）；保单号：V1.8 无对应字段 | 关联本提单的已审核保单仍按保单日期从新到旧归集；缺号按 PRD 缺失值规则展示 | ❌ 无值 | V1.8 删除 policy_no；billno 仅说明为单据编号，未确认可替代；见第 5 节保单号来源 |
 | 关联保单 F-M12-08 | 保单日期 | ERP 直取 | INS | INS.policy_date | — | ✅ 有值 | — |
 | 关联保单 F-M12-08 | 保险公司 | ERP 直取 | INS | INS.policy_company | 原值完整展示，不遮盖 | ✅ 有值 | — |
 | 附件 F-M12-09 | 提单附件 | ERP 直取 | ATT | entityNumber=abd_custbill05；businessId=BL.id；rows[].attachmentId、name | 本提单全部附件，不细分类别；没有时“暂无附件” | ✅ 有值 | 已确认（11-24）：附件只按所属单据区分，不再细分类别 |
@@ -533,27 +535,27 @@
 
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 列表 F-M13-02／概要 F-M13-03 | 保单号 | ERP 直取 | INS | INS.policy_no | 以 INS.id 识别同一张保单 | ✅ 有值 | — |
+| 列表 F-M13-02／概要 F-M13-03 | 保单号 | ERP 直取 | INS | 保单号：V1.8 无对应字段；INS.id 仍为保单标识 | 以 INS.id 识别同一张保单；保单号按 PRD 缺失值规则展示，按保单号查找、排列及跨模块展示的来源待补充 | ❌ 无值 | V1.8 删除 policy_no；billno 仅说明为单据编号，未确认可替代；见第 5 节保单号来源 |
 | 列表 F-M13-02／概要 F-M13-03 | 保单日期 | ERP 直取 | INS | INS.policy_date | 只展示，不参与计算；默认按其从新到旧排列 | ✅ 有值 | — |
 | 列表 F-M13-02／概要 F-M13-03 | 保险公司 | ERP 直取 | INS | INS.policy_company | 原值完整展示，不遮盖；列表可按其筛选 | ✅ 有值 | 11-30 新增：保险公司、被保险人分两列 |
 | 列表 F-M13-02／概要 F-M13-03 | 被保险人 | ERP 直取 | INS | INS.insured_party | 原值完整展示，不遮盖 | ✅ 有值 | 11-30 新增：保险公司、被保险人分两列 |
 | 列表 F-M13-02／保障核对 F-M13-04 | 保险金额（美元） | 平台计算 | INS＋平台·M11 | INS.sum_insured＋INS.currency_number | 保险金额原币 ÷ M11 当前汇率（1 USD＝R NGN）；USD 取原值；其他币种无法折算；无汇率为无可用汇率 | ✅ 有值 | — |
-| 列表 F-M13-02 | 关联提单数 | 平台计算 | INS | INS.linked_bl.bl_id | 关联提单张数，未采信提单也计入 | ✅ 有值 | 11-30 新增：关联提单数、车辆数分两列 |
-| 列表 F-M13-02／保障核对 F-M13-04 | 车辆数（覆盖车辆数） | 平台计算 | INS＋BL | INS.linked_bl.bl_id→BL.vehicles.vin | 已采信关联提单上的 VIN 去重计数，未采信提单车辆不计 | ✅ 有值 | 11-30 新增：关联提单数、车辆数分两列 |
+| 列表 F-M13-02 | 关联提单数 | 平台计算 | INS | INS.bls.bl_id | 关联提单张数，未采信提单也计入 | ✅ 有值 | 11-30 新增：关联提单数、车辆数分两列 |
+| 列表 F-M13-02／保障核对 F-M13-04 | 车辆数（覆盖车辆数） | 平台计算 | INS＋BL | INS.bls.bl_id→BL.vehicles.vin | 已采信关联提单上的 VIN 去重计数，未采信提单车辆不计 | ✅ 有值 | 11-30 新增：关联提单数、车辆数分两列 |
 | 列表 F-M13-02 | 预警 | 平台生成 | 平台·M8 | — | M8 提供本保单未处理关联预警条数；没有时“无” | 🔷 平台生成 | — |
 | 概要 F-M13-03 | 投保人 | ERP 直取 | INS | INS.policy_holder | 原值完整展示，不遮盖 | ✅ 有值 | — |
 | 概要 F-M13-03 | 币种 | ERP 直取 | INS | INS.currency_number | — | ✅ 有值 | — |
 | 概要 F-M13-03 | 保险金额 | ERP 直取 | INS | INS.sum_insured＋INS.currency_number | 整张保单保险金额（原币），带币种 | ✅ 有值 | — |
 | 概要 F-M13-03 | 未处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供未处理条数；都没有时“无关联预警” | 🔷 平台生成 | — |
 | 概要 F-M13-03 | 已处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供已处理条数 | 🔷 平台生成 | — |
-| 保障核对 F-M13-04 | 保险货值（美元） | 平台计算 | INS＋BL＋PI＋DO＋平台·M11 | INS.linked_bl.bl_id；BL.vehicles.vin；主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 覆盖车辆主发票单价（美元，M5 价格链，含合同价）合计；有车缺值、提单未采信或无车时无法计算 | ✅ 有值 | — |
+| 保障核对 F-M13-04 | 保险货值（美元） | 平台计算 | INS＋BL＋PI＋DO＋平台·M11 | INS.bls.bl_id；BL.vehicles.vin；主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 覆盖车辆主发票单价（美元，M5 价格链，含合同价）合计；有车缺值、提单未采信或无车时无法计算 | ✅ 有值 | — |
 | 保障核对 F-M13-04 | 保险覆盖率 | 平台计算 | — | — | 保险金额（美元）÷ 保险货值（美元），两位小数向下截取；分母为 0 或缺值时无法计算 | ✅ 有值 | — |
-| 车辆清单 F-M13-05 | VIN | ERP 直取 | INS＋BL | INS.linked_bl.bl_id→BL.vehicles.vin | 已采信关联提单车辆按 VIN 去重；按提单号、VIN 排列 | ✅ 有值 | — |
+| 车辆清单 F-M13-05 | VIN | ERP 直取 | INS＋BL | INS.bls.bl_id→BL.vehicles.vin | 已采信关联提单车辆按 VIN 去重；按提单号、VIN 排列 | ✅ 有值 | — |
 | 车辆清单 F-M13-05 | 提单号 | ERP 直取 | BL | BL.billno | 本车所在的本保单关联提单，在两张上时都列出 | ✅ 有值 | 已确认（11-23）：BL.billno 即提单号 |
 | 车辆清单 F-M13-05 | 主发票单价 | 平台计算 | PI＋DO | 主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 按 M5 价格链取值，合同价标“合同价”；都没有时“无主发票单价” | ✅ 有值 | 11-30 新增：原币与美元分两个字段 |
 | 车辆清单 F-M13-05 | 主发票单价（美元） | 平台计算 | PI＋DO＋平台·M11 | 主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 上一项原币原币 ÷ M11 当前汇率（1 USD＝R NGN）；USD 取原值；其他币种无法折算；无汇率为无可用汇率 | ✅ 有值 | 11-30 新增：原币与美元分两个字段 |
 | 车辆清单 F-M13-05 | 车辆保险金额（美元） | 平台计算 | — | — | 主发票单价（美元）× 本保单保险覆盖率，四舍五入两位；覆盖率无法计算时同为无法计算 | ✅ 有值 | — |
-| 关联提单 F-M13-06 | 提单号 | ERP 直取 | INS＋BL | INS.linked_bl.bl_id→BL.billno | 按装船日期从新到旧；提单未采信时标“提单未采信”、不可点击，取不到号显示“-” | ✅ 有值 | 已确认（11-23）：BL.billno 即提单号 |
+| 关联提单 F-M13-06 | 提单号 | ERP 直取 | INS＋BL | INS.bls.bl_id→BL.billno | 按装船日期从新到旧；提单未采信时标“提单未采信”、不可点击，取不到号显示“-” | ✅ 有值 | 已确认（11-23）：BL.billno 即提单号 |
 | 关联提单 F-M13-06 | 装船日期 | ERP 直取 | BL | BL.shipment_date | 提单未采信时“-” | ✅ 有值 | — |
 | 关联提单 F-M13-06 | 车辆数 | 平台计算 | BL | BL.vehicles.vin | 该提单不重复 VIN 个数；提单未采信时“-” | ✅ 有值 | — |
 | 附件 F-M13-06 | 保单附件 | ERP 直取 | ATT | entityNumber=abd_custbill07；businessId=INS.id；rows[].attachmentId、name | 本保单全部附件统一列为保单附件，不细分类别；没有时“暂无附件” | ✅ 有值 | 已确认（11-24）：附件只按所属单据区分，不再细分类别 |
@@ -651,7 +653,12 @@
 | 数据更新时间 3.5 | 数据更新时间 | 平台生成 | 平台 | — | 平台最近一次汇总计算的时间 | 🔷 平台生成 | — |
 ## 5. 待确认事项
 
-目前没有需要用户确认的事项，2026-11-30 确认的结论见 6.2。
+2026-11-30 已确认的业务口径继续有效，见 6.2。本次 V1.8 出现以下两处来源缺口，未确认前不视为已经解决。
+
+| 事项 | 文档事实与影响 | 推荐及理由 | 确认前处理 |
+| --- | --- | --- | --- |
+| 保单号来源 | INS 返回参数表及示例均删除 `policy_no`（V1.8 第 14–15 页）；保留的 `billno` 只注明“单据编号”。影响 M3、M5、M12、M13 的保单号展示及按保单号定位，M8 按保单号查找及关联对象中的保单号展示、跳转也受影响 | 请客户补回业务保单号字段；这是 PRD 已要求的信息，单据编号未被证明与保险业务保单号相同，直接替代存在识别错单的风险 | 四行保单号映射标“无值”；保单仍以 INS.id 识别，关联提单、覆盖车辆、保险金额计算继续使用现有可用字段，不因缺号视为没有保单。缺号展示遵循现行 PRD；替代字段未确认前，按保单号查找与排列的映射尚未闭合 |
+| 清关集装箱号主来源 | CC 新增 `cntrs[].cntrno`，同时保留顶层 `cntrno`（V1.8 第 17–18 页），示例中的两个值不同，未说明是否互为补充或替代。影响 M12 清关单集装箱号展示及按集装箱号查找 | 推荐请客户确认以 `cntrs[].cntrno` 为完整集装箱清单，并说明顶层字段关系及空明细、值不一致时的取值；明细可明确表达多个集装箱，避免遗漏或重复 | 保留原 `cntrno` 映射，将新增明细列为候选；该行标“待确认”，不自动合并或制定回退顺序，相关场景待确认后才能验收 |
 
 **由研发核验、不需要用户决定的事项**
 
@@ -659,17 +666,24 @@
 - 当前有效外销合同的判定（M3 Q-M3-14）、USD 和 NGN 以外的币种（M3 Q-M3-16），需研发按 ERP 实际数据核验。
 - PO `vehicles.deliverydate` 已确认作为外采交货日期，上线前客户提供准确日期时复核。
 - 上游交货单据没有接口，需客户新增（11-24 已确认）。
-- 清关单 `cntrno` 多集装箱的分隔方式、出入库日期的字符串格式，由开发按实际数据处理。
+- 出入库日期的字符串格式仍由开发按实际数据处理。清关单原 `cntrno` 的格式适配沿用 11-30 决定；V1.8 新增明细与原字段的业务关系须先按本节确认，格式适配不能代替来源确认。
 
 ## 6. 接口版本变化与已确认口径
 
-### 6.1 V1.7 相对 V1.6 的变化
+### 6.1 V1.8 相对 V1.7 的变化
 
-| 接口 | 变化 | 对本表的影响 |
-| --- | --- | --- |
-| BL 提单 | `shipper`、`consignee`（文本）改为 `shipper_id`／`shipper_name`（发货方）、`consignee_id`／`consignee_name`（收货方） | M12 发货人、收货人改取 `_name`；M8 提单主体比对可按 ID（见 E8） |
-| CC 清关单 | `importer`、`exporter`（文本）改为 `consignee_id`／`consignee_name`（进口方）、`shipper_id`／`shipper_name`（出口方） | M12 进口方、出口方改取 `_name`；M8 清关主体比对可按 ID（见 E8） |
-| 其他接口、附件接口 | 无变化 | — |
+页码为客户 PDF 的物理页序（共 37 页）。以下变化同时出现在返回参数表和返回示例中。
+
+| 接口与位置 | V1.7 | V1.8 | 对本表与使用模块的影响 |
+| --- | --- | --- | --- |
+| INS 保单，旧版／新版第 14–15 页 | `linked_bl`（Entries），子项 `bl_id`（Long） | 改名为 `bls`（Entries），子项 `bl_id`（Long）保留 | 所有当前映射统一改为 INS.bls.bl_id，仍按 BL.id 对应提单；涉及 M3 保险汇总与车辆保单、M5 保单归集、M8 的 RK-31／RK-32／RK-35、M12 关联保单、M13 覆盖车辆与关联提单 |
+| INS 保单，旧版／新版第 14–15 页 | `policy_no`（String，保单号） | 字段删除；`billno`（单据编号）仍在 | M3、M5、M12、M13 四行“保单号”标为“无值”，M8 按保单号查找及保单号展示、跳转依赖同一来源；不认定 billno 为替代，见第 5 节 |
+| INS 保单，旧版／新版第 14–15 页 | `selling_price`（Decimal，售价） | 字段删除 | 上一版对照表没有使用此字段；保险金额继续取 sum_insured，保险货值仍按覆盖车辆的主发票单价口径计算 |
+| CC 清关单，旧版／新版第 17–18 页 | 顶层 `cntrno`（String，集装箱号） | 顶层 cntrno 保留；新增 `cntrs`（Entries），子项 `cntrno`（String） | M12 清关单集装箱号同时列出两个来源，标“待确认”；不把新增明细误写成顶层字段已删除或已被替代，见第 5 节 |
+| 其余业务接口与公共部分 | V1.7 定义 | 对比两份完整 PDF，未发现其他接口字段、类型、说明、路径、请求参数或公共返回规则变化 | 已确认业务取值规则继续适用；表格序号和分页排版随上述增删变化，不另计业务变化 |
+| ATT 附件接口 | 独立《附件列表及附件下载接口文档》 | 本次未提供附件接口新版 | 继续引用 2026-11-30 提供的文档；无法据此断言服务端附件接口已变更或未变更 |
+
+本次状态变化仅反映接口资料完整度：507 行总数不变，四行保单号由“有值”改为“无值”，一行清关集装箱号由“有值”改为“待确认”。保险覆盖与车辆归集的业务计算规则没有因字段改名而改变。
 
 ### 6.2 已确认口径
 
@@ -701,3 +715,11 @@
 | 2026-11-30 | M2 关联候选 | 只取主发票的卖方、买方 |
 | 2026-11-30 | M15 接口清单 | 删去“ERP 企业”（企业信息来自主发票的买卖双方）；补登记出入库、附件 |
 | 2026-11-30 | 筛选标识 | 外销客户用 `customer_number`，没有时用客户 ID；外采供应商用供应商 ID |
+
+### 6.3 V1.7 相对 V1.6 的变化
+
+| 接口 | 变化 | 对本表的影响 |
+| --- | --- | --- |
+| BL 提单 | `shipper`、`consignee`（文本）改为 `shipper_id`／`shipper_name`（发货方）、`consignee_id`／`consignee_name`（收货方） | M12 发货人、收货人改取 `_name`；M8 提单主体比对可按 ID（按 11-30 已确认口径） |
+| CC 清关单 | `importer`、`exporter`（文本）改为 `consignee_id`／`consignee_name`（进口方）、`shipper_id`／`shipper_name`（出口方） | M12 进口方、出口方改取 `_name`；M8 清关主体比对可按 ID（按 11-30 已确认口径） |
+| 其他接口、附件接口 | 无变化 | — |
