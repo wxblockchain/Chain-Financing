@@ -51,6 +51,7 @@
 });
   TP.addCopy({"仍有 824.00 USD 容差差额。": "An 824.00 USD tolerance shortfall remains.", "核验时间": "Checked at", "到期时点": "Due instant", "链上完整持有数量": "Full on-chain holding", "提交条件快照": "Submission checks", "业务依据": "Business evidence", "依据取得时间": "Evidence retrieved at"});
   TP.addCopy({"USD 参考已收": "Repayment received (USD reference)", "USD 参考待收": "Outstanding (USD reference)", "USD 参考汇率": "USD reference exchange rate", "汇率依据未取得，无法折算": "Exchange-rate evidence is unavailable; conversion cannot be calculated.", "判定时区": "Due-date time zone", "唯一到期时点（UTC+1）": "Unique due instant (UTC+1)"});
+  TP.addCopy({'原件未取得':'Original not obtained','读取失败，请稍后重试':'Could not read this file. Please try again later.'});
   var FILE_TOAST = '演示文件，不提供真实文件。';
 
   function fileRef(name){
@@ -89,6 +90,30 @@
   function dueInstant(dayIso){ return new Date(new Date(dayIso+'T00:00:00'+SOURCE_ZONE.offset).getTime()+86400000).toISOString(); }
   function dueTime(dayIso){ var t=dueInstant(dayIso); return '<time data-minute data-instant="'+t+'" datetime="'+t+'"></time> <span class="faint" data-zone></span>'; }
   function eventTime(iso){ return '<time data-minute data-instant="'+iso+'" datetime="'+iso+'"></time> <span class="faint" data-zone></span>'; }
+
+  // Static bill-of-lading fixtures: zero / one / multiple, including per-file outcomes.
+  // Only VINs belonging to the current asset appear, including for shared originals.
+  function billFixtures(id, a){
+    if(a.sparse)return [];
+    var first='LDEMO0X5'+a.no+'00001', second='LDEMO0X5'+a.no+'00002';
+    var bills=[{no:'BL-DEMO-'+a.no,vins:[first,second],file:'BL-DEMO-'+a.no+'.pdf',state:'available'}];
+    if(a.rich)bills.push({no:'BL-DEMO-'+a.no+'-02',vins:[first],file:'BL-DEMO-'+a.no+'-02.pdf',state:'available'});
+    if(id==='RA-DEMO-0131')bills.push(
+      {no:'BL-DEMO-'+a.no+'-02',vins:[first],state:'missing'},
+      {no:'BL-DEMO-'+a.no+'-03',vins:[first,second],file:'BL-DEMO-'+a.no+'-03.pdf',state:'failed'},
+      {no:'BL-DEMO-SHARED-'+a.no,vins:[second],state:'restricted'}
+    );
+    return bills;
+  }
+  function billList(bills){
+    if(!bills.length)return '<div data-bill-list>'+empty('暂无关联提单')+'</div>';
+    return '<div data-bill-list>'+table(['提单编号','本资产关联 VIN','提单文件'],bills.map(function(bill){
+      var file=bill.state==='missing'?'<span class="missing soft">原件未取得</span>':
+        bill.state==='restricted'?'<span class="faint">无权读取完整原件</span>':
+        fileRef(bill.file)+(bill.state==='failed'?'<br><span class="missing">读取失败，请稍后重试</span>':'');
+      return [mono(bill.no),bill.vins.map(mono).join('<br>'),file];
+    }))+'</div>';
+  }
 
   /* 演示资产：rich 为补充信息完整的示例；sparse 为 L1 缺项、L2 与补充信息均缺失的示例；其余为一张发票、暂无回款、无债务人下游客户交易。 */
   var PARTY = {
@@ -177,14 +202,14 @@
       ['主合同金额',sp?missing():moneyFull(a.rich?'80,000.00':a.amt,a.rich?null:a.full,ccy)],['本资产关联主发票',mono(invoiceNo)],
       ['主合同文件',sp?missing():fileRef(contract+'.pdf')]
     ]));
+    var bills=billFixtures(id,a);
+    function vehicleBills(vin){return bills.filter(function(bill){return bill.vins.indexOf(vin)!==-1;}).map(function(bill){return mono(bill.no);}).join('<br>');}
     var vehicles=sp?empty('未提供'):table(['品牌','型号','#数量','VIN','当前物流节点','关联提单'],[
-      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00001'),'已入库',mono('BL-DEMO-'+a.no)],
-      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00002'),'已到港',mono('BL-DEMO-'+a.no)]
+      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00001'),'已入库',vehicleBills('LDEMO0X5'+a.no+'00001')],
+      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00002'),'已到港',vehicleBills('LDEMO0X5'+a.no+'00002')]
     ]);
     var delivery=card('车辆、物流与保险','车辆与保险','',sec(subHead('车辆与当前物流节点')+vehicles)+
-      sec(subHead('关联提单')+(sp?empty('暂无关联提单'):facts([
-        ['提单编号',mono('BL-DEMO-'+a.no)],['提单文件',fileRef('BL-DEMO-'+a.no+'.pdf')]
-      ])))+sec(subHead('保单摘要')+(sp?empty('暂无保险资料'):table(['保单号','保险公司','关联 VIN','保单文件'],[
+      sec(subHead('关联提单')+billList(bills))+sec(subHead('保单摘要')+(sp?empty('暂无保险资料'):table(['保单号','保险公司','关联 VIN','保单文件'],[
         [mono('POL-DEMO-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00001'),fileRef('POL-DEMO-'+a.no+'.pdf')],
         [mono('POL-DEMO-SHARED-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00002'),'<span class="faint">无权读取完整原件</span>']
       ]))));
