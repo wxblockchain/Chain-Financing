@@ -1,5 +1,25 @@
 # M3b · 发行审核与机构材料
 
+## WS-701 · 源端审核信息精简（2026-12-02）
+
+`existing-system adaptation / console`。本次实际同步 HTML，固定业务基线为 PRD [`5cfe057d`](https://github.com/wxblockchain/Chain-Financing/commit/5cfe057da9ca2a89f9044ea4541f5002eee50f51) 的 [发行复核中的资产依据](../../../PRD/管理端/M3b-代币发行-审核与铸造/01-代币发行-审核与铸造-PRD.md#asset-basis)及 AC-M3B-80／81；状态名称同时沿用 M2 当前规则（`198e369e`）：仅一项“已确权”。原型维护起点 `198e369e`，沿用现有 token、壳层、分区导航、组件和中英文显示；全部为演示数据。
+
+- 删除 40 个“确权与审核”明细卡片及异常屏的同名外壳，共覆盖 41 个既有场景；每屏沿用“当前资产资料”中的一项确权状态，不新增状态、不把同组源端审核明细藏入折叠或其他入口。
+- `o-evidence-unavailable` 的警示独立保留：“暂时无法核对有效审核依据，本次未发起铸造。请稍后重试。”原“通过并铸造”仍禁用，申请保持运营处理中。“已确权”摘要不代表必要依据已经核对成功。
+- 企业签名、机构材料、发行端自身进度和操作记录、原始业务值、四项签名权限、原参数重试及所有画面 ID／路由均保留。源端审核依据的保存与后台核验仍以 PRD 为准，静态原型不实现核验逻辑。
+
+| 页面 × 主状态／身份 | 画面及到达方式 | 本轮状态 |
+| --- | --- | --- |
+| 运营：待分配、处理中、驳回、重申请、铸造中／失败／成功 | `o-wait-reg`、`o-wait-ops`、`o-ops-rejected`、`o-reapplied`、`o-reapplied-original`、`o-minting`、`o-failed`、`o-success`及 NGN／CNY 变体 | 已修改并实测 |
+| 运营：分配机构组合、材料读取失败、签名读取失败、当前资料失败、铸造停用／超时 | `o-assigned-*`、`o-with-material`、`o-material-error`、`o-sign-error`、`o-cache`、`o-minting-disabled`、`o-minting-timeout` | 已修改并实测；原异常原因保留 |
+| 机构：获分配、已上传、已铸造、驳回、停用、失败、材料读取失败 | `task-application`、`task-application-shared`、`task-application-uploaded`、`task-token`、`task-rejected`、`task-disabled`、`task-failed`、`task-material-error` | 已修改并实测；企业业务签名仍不对机构展示 |
+| 运营：有效审核依据无法核对 | `o-evidence-unavailable`（O-V7-01） | 警示与禁用首次铸造已保留并实测 |
+| 列表空态、其他读取失败与铸造／上传流程步骤 | 原画面目录及主流程 | 继承未改，不扩大本轮布局实测范围 |
+
+完整联看从 [index.html](../../index.html) 进入运营「发行审核」或机构「机构待办」；上述场景均可从默认关闭的画面目录到达。模块源页为 [发行审核.html](发行审核.html)，离线单文件仍由 `_shared/export.py` 从同一共享源层生成。删除后分区导航不再包含“确权与审核”，其余分区随内容收拢，没有预留空卡片。
+
+本节替代此前关于独立源端审核展示的说明；前轮到期、回款、价值口径与历史记录继续按其当前版本保留。后台真实依据核验、权限、接口、钱包及合约均未验证；不新增 API、披露权限、状态机或 M6 能力，M2／M3a 由 WS-699 维护。实际检查记录见[总入口本轮说明](../../README.md#ws701-display-checks)。规则、校验与异常分支以 PRD 为准。
+
 ## WS-700 · 到期、回款与销毁画面同步（2026-12-01）
 
 `existing-system adaptation / console`。按用户“直接入库”修订，基线为 WS-700 的 **PRD v0.3（2026-12-01 09:31 UTC 附件）**，维护源起点 `8477c91d`，已合并并保留远端 `29ed0794` 的最新原型，目标分支 `cly-v7.0.0`；不把仓库旧版 PRD 视为本次新规则。组件沿用 `_shared/tokens.css`、`components.css`、`frame.js`、`display.js` 与 `asset-detail.js`；单文件附件由既有导出器生成，生成件不入库。全部为演示数据。
