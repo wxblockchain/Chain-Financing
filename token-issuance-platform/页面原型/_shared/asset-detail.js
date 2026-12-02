@@ -51,7 +51,7 @@
 });
   TP.addCopy({"仍有 824.00 USD 容差差额。": "An 824.00 USD tolerance shortfall remains.", "核验时间": "Checked at", "到期时点": "Due instant", "链上完整持有数量": "Full on-chain holding", "提交条件快照": "Submission checks", "业务依据": "Business evidence", "依据取得时间": "Evidence retrieved at"});
   TP.addCopy({"USD 参考已收": "Repayment received (USD reference)", "USD 参考待收": "Outstanding (USD reference)", "USD 参考汇率": "USD reference exchange rate", "汇率依据未取得，无法折算": "Exchange-rate evidence is unavailable; conversion cannot be calculated.", "判定时区": "Due-date time zone", "唯一到期时点（UTC+1）": "Unique due instant (UTC+1)"});
-  TP.addCopy({'原件未取得':'Original not obtained','读取失败，请稍后重试':'Could not read this file. Please try again later.'});
+  TP.addCopy({'品牌／型号':'Brand / model','关联资料':'Related documents','车辆清单':'Vehicle list','原件未取得':'Original not obtained','读取失败，请稍后重试':'Could not read this file. Please try again later.'});
   var FILE_TOAST = '演示文件，不提供真实文件。';
 
   function fileRef(name){
@@ -105,14 +105,49 @@
     );
     return bills;
   }
+  function originalFile(document){
+    return document.state==='missing'?'<span class="missing soft">原件未取得</span>':
+      document.state==='restricted'?'<span class="faint">无权读取完整原件</span>':
+      fileRef(document.file)+(document.state==='failed'?'<br><span class="missing">读取失败，请稍后重试</span>':'');
+  }
   function billList(bills){
-    if(!bills.length)return '<div data-bill-list>'+empty('暂无关联提单')+'</div>';
-    return '<div data-bill-list>'+table(['提单编号','本资产关联 VIN','提单文件'],bills.map(function(bill){
-      var file=bill.state==='missing'?'<span class="missing soft">原件未取得</span>':
-        bill.state==='restricted'?'<span class="faint">无权读取完整原件</span>':
-        fileRef(bill.file)+(bill.state==='failed'?'<br><span class="missing">读取失败，请稍后重试</span>':'');
-      return [mono(bill.no),bill.vins.map(mono).join('<br>'),file];
-    }))+'</div>';
+    return '<div data-bill-list>'+(bills.length?table(['提单编号','提单文件'],bills.map(function(bill){
+      return [mono(bill.no),originalFile(bill)];
+    })):empty('暂无关联提单'))+'</div>';
+  }
+  function policyFixtures(a){
+    if(a.sparse)return [];
+    return [
+      {no:'POL-DEMO-'+a.no,insurer:'Demo Insurance Co.',vins:['LDEMO0X5'+a.no+'00001'],file:'POL-DEMO-'+a.no+'.pdf',state:'available'},
+      {no:'POL-DEMO-SHARED-'+a.no,insurer:'Demo Insurance Co.',vins:['LDEMO0X5'+a.no+'00002'],state:'restricted'}
+    ];
+  }
+  function policyList(policies){
+    return '<div data-policy-list>'+(policies.length?table(['保单号','保险公司','保单文件'],policies.map(function(policy){
+      return [mono(policy.no),upstream(policy.insurer),originalFile(policy)];
+    })):empty('暂无保险资料'))+'</div>';
+  }
+  function documentCount(label,n){
+    var text=label+' '+n+' 份',copy={};
+    copy[text]=n+' '+(label==='提单'?(n===1?'bill of lading':'bills of lading'):(n===1?'policy':'policies'));
+    TP.addCopy(copy);return '<span>'+text+'</span>';
+  }
+  function vehicleList(a,bills,policies){
+    if(a.sparse)return empty('未提供');
+    var headings=['','VIN','品牌／型号','数量','当前物流节点','关联资料'];
+    return '<div class="vehicle-list" data-vehicle-list><div class="vehicle-grid vehicle-list-head" aria-hidden="true">'+headings.map(function(label){return '<span>'+label+'</span>';}).join('')+'</div>'+
+      ['00001','00002'].map(function(suffix,index){
+        var vin='LDEMO0X5'+a.no+suffix;
+        var linkedBills=bills.filter(function(bill){return bill.vins.indexOf(vin)!==-1;});
+        var linkedPolicies=policies.filter(function(policy){return policy.vins.indexOf(vin)!==-1;});
+        return '<details class="vehicle-row" data-vehicle-vin="'+vin+'"><summary class="vehicle-grid" tabindex="0">'+
+          '<i data-ico="chev"></i><span class="mono"><span class="sr-only">VIN </span>'+vin+'</span>'+
+          '<span><span class="sr-only">品牌／型号 </span>Demo Auto / DM-X5 2026</span>'+
+          '<span class="num"><span class="sr-only">数量 </span>1</span>'+
+          '<span><span class="sr-only">当前物流节点 </span>'+(index===0?'已入库':'已到港')+'</span>'+
+          '<span class="vehicle-document-count" data-bill-count="'+linkedBills.length+'" data-policy-count="'+linkedPolicies.length+'"><span class="sr-only">关联资料 </span>'+documentCount('提单',linkedBills.length)+documentCount('保单',linkedPolicies.length)+'</span></summary>'+
+          '<div class="vehicle-documents">'+subHead('关联提单')+billList(linkedBills)+subHead('保单摘要')+policyList(linkedPolicies)+'</div></details>';
+      }).join('')+'</div>';
   }
 
   /* 演示资产：rich 为补充信息完整的示例；sparse 为 L1 缺项、L2 与补充信息均缺失的示例；其余为一张发票、暂无回款、无债务人下游客户交易。 */
@@ -202,17 +237,9 @@
       ['主合同金额',sp?missing():moneyFull(a.rich?'80,000.00':a.amt,a.rich?null:a.full,ccy)],['本资产关联主发票',mono(invoiceNo)],
       ['主合同文件',sp?missing():fileRef(contract+'.pdf')]
     ]));
-    var bills=billFixtures(id,a);
-    function vehicleBills(vin){return bills.filter(function(bill){return bill.vins.indexOf(vin)!==-1;}).map(function(bill){return mono(bill.no);}).join('<br>');}
-    var vehicles=sp?empty('未提供'):table(['品牌','型号','#数量','VIN','当前物流节点','关联提单'],[
-      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00001'),'已入库',vehicleBills('LDEMO0X5'+a.no+'00001')],
-      ['Demo Auto','DM-X5 2026','1',mono('LDEMO0X5'+a.no+'00002'),'已到港',vehicleBills('LDEMO0X5'+a.no+'00002')]
-    ]);
-    var delivery=card('车辆、物流与保险','车辆与保险','',sec(subHead('车辆与当前物流节点')+vehicles)+
-      sec(subHead('关联提单')+billList(bills))+sec(subHead('保单摘要')+(sp?empty('暂无保险资料'):table(['保单号','保险公司','关联 VIN','保单文件'],[
-        [mono('POL-DEMO-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00001'),fileRef('POL-DEMO-'+a.no+'.pdf')],
-        [mono('POL-DEMO-SHARED-'+a.no),upstream('Demo Insurance Co.'),mono('LDEMO0X5'+a.no+'00002'),'<span class="faint">无权读取完整原件</span>']
-      ]))));
+    var bills=billFixtures(id,a),policies=policyFixtures(a);
+    var delivery=card('车辆、物流与保险','车辆与保险','',
+      sec(subHead('车辆清单')+vehicleList(a,bills,policies)));
 
     var invoice=card('主发票','主发票','1 张',table(['主发票编号','主发票日期','#金额','发票文件'],[
       [mono(invoiceNo),day(a.invoiceDate||a.invoiced||'2026-09-15'),moneyFull(a.amt,a.full,ccy),sp?missing(true):fileRef(invoiceNo+'.pdf')]

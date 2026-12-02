@@ -781,6 +781,22 @@ body:has(.institution-form:not([hidden]) .anchored-actions) .demo-panel{bottom:c
 .detail-table .tbl :is(th,td):first-child{padding-left:var(--sp-4)}
 .detail-table .tbl :is(th,td):last-child{padding-right:var(--sp-4)}
 .detail-table .tbl .num{width:1%}
+/* M2 / M3a 车辆资料：原生行内展开，默认收起；不承载业务状态。 */
+.vehicle-list{margin:0 var(--card-pad) var(--sp-5);border:1px solid var(--border);border-radius:var(--radius-xs);overflow:hidden}
+.vehicle-grid{display:grid;grid-template-columns:var(--asset-icon-size) minmax(0,1.5fr) minmax(0,1fr) var(--sp-9) minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);font-size:var(--ui-row-value);line-height:var(--lh-body)}
+.vehicle-grid>span{min-width:0;overflow-wrap:anywhere}
+.vehicle-list-head{background:var(--card-2);color:var(--muted);font-weight:600}
+.vehicle-row{border-top:1px solid var(--row-line)}
+.vehicle-row>summary{min-height:var(--ctrl-h);list-style:none;cursor:pointer}
+.vehicle-row>summary::-webkit-details-marker{display:none}
+.vehicle-row>summary:hover{background:var(--row-hover)}
+.vehicle-row>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.vehicle-row>summary>svg.i{color:var(--muted);transform:rotate(-90deg)}
+.vehicle-row[open]>summary>svg.i{transform:none}
+.vehicle-document-count{display:flex;flex-direction:column;gap:var(--sp-1);color:var(--muted)}
+.vehicle-documents{border-top:1px solid var(--row-line);padding-top:var(--sp-2);background:var(--card-2)}
+.vehicle-documents .sub-h{font-size:var(--fs-13)}
+.vehicle-documents .detail-table{background:var(--card)}
 /* M2 关联申请：编号、状态与机构各占稳定区域，同一资产的申请逐行对照。 */
 table.tbl.application-records{table-layout:fixed;min-width:440px}
 .tbl.application-records th:first-child{width:var(--asset-application-id-w)}
