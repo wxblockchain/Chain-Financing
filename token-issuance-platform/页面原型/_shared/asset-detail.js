@@ -51,7 +51,7 @@
 });
   TP.addCopy({"仍有 824.00 USD 容差差额。": "An 824.00 USD tolerance shortfall remains.", "核验时间": "Checked at", "到期时点": "Due instant", "链上完整持有数量": "Full on-chain holding", "提交条件快照": "Submission checks", "业务依据": "Business evidence", "依据取得时间": "Evidence retrieved at"});
   TP.addCopy({"USD 参考已收": "Repayment received (USD reference)", "USD 参考待收": "Outstanding (USD reference)", "USD 参考汇率": "USD reference exchange rate", "汇率依据未取得，无法折算": "Exchange-rate evidence is unavailable; conversion cannot be calculated.", "判定时区": "Due-date time zone", "唯一到期时点（UTC+1）": "Unique due instant (UTC+1)"});
-  TP.addCopy({'品牌／型号':'Brand / model','关联资料':'Related documents','车辆清单':'Vehicle list','原件未取得':'Original not obtained','读取失败，请稍后重试':'Could not read this file. Please try again later.'});
+  TP.addCopy({'品牌／型号':'Brand / model','关联资料':'Related documents','车辆清单':'Vehicle list','运输信息':'Transport information','保险信息':'Insurance information','原件未取得':'Original not obtained','读取失败，请稍后重试':'Could not read this file. Please try again later.'});
   var FILE_TOAST = '演示文件，不提供真实文件。';
 
   function fileRef(name){
@@ -110,10 +110,15 @@
       document.state==='restricted'?'<span class="faint">无权读取完整原件</span>':
       fileRef(document.file)+(document.state==='failed'?'<br><span class="missing">读取失败，请稍后重试</span>':'');
   }
+  function documentFields(rows){
+    return '<dl class="facts single vehicle-document-record">'+rows.map(function(row){
+      return '<div><dt>'+row[0]+'</dt><dd>'+row[1]+'</dd></div>';
+    }).join('')+'</dl>';
+  }
   function billList(bills){
-    return '<div data-bill-list>'+(bills.length?table(['提单编号','提单文件'],bills.map(function(bill){
-      return [mono(bill.no),originalFile(bill)];
-    })):empty('暂无关联提单'))+'</div>';
+    return '<div data-bill-list>'+(bills.length?bills.map(function(bill){
+      return documentFields([['提单编号',mono(bill.no)],['提单文件',originalFile(bill)]]);
+    }).join(''):empty('暂无关联提单'))+'</div>';
   }
   function policyFixtures(a){
     if(a.sparse)return [];
@@ -123,9 +128,9 @@
     ];
   }
   function policyList(policies){
-    return '<div data-policy-list>'+(policies.length?table(['保单号','保险公司','保单文件'],policies.map(function(policy){
-      return [mono(policy.no),upstream(policy.insurer),originalFile(policy)];
-    })):empty('暂无保险资料'))+'</div>';
+    return '<div data-policy-list>'+(policies.length?policies.map(function(policy){
+      return documentFields([['保单号',mono(policy.no)],['保险公司',upstream(policy.insurer)],['保单文件',originalFile(policy)]]);
+    }).join(''):empty('暂无保险资料'))+'</div>';
   }
   function documentCount(label,n){
     var text=label+' '+n+' 份',copy={};
@@ -146,7 +151,8 @@
           '<span class="num"><span class="sr-only">数量 </span>1</span>'+
           '<span><span class="sr-only">当前物流节点 </span>'+(index===0?'已入库':'已到港')+'</span>'+
           '<span class="vehicle-document-count" data-bill-count="'+linkedBills.length+'" data-policy-count="'+linkedPolicies.length+'"><span class="sr-only">关联资料 </span>'+documentCount('提单',linkedBills.length)+documentCount('保单',linkedPolicies.length)+'</span></summary>'+
-          '<div class="vehicle-documents">'+subHead('关联提单')+billList(linkedBills)+subHead('保单摘要')+policyList(linkedPolicies)+'</div></details>';
+          '<div class="vehicle-documents"><section class="vehicle-document-group">'+subHead('运输信息')+billList(linkedBills)+'</section>'+
+          '<section class="vehicle-document-group">'+subHead('保险信息')+policyList(linkedPolicies)+'</section></div></details>';
       }).join('')+'</div>';
   }
 
