@@ -299,37 +299,37 @@
 管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,114,l-001-updated,75,调价成功 · 新值生效,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
 管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,115,b-corrected-pending,W700-b-corrected-pending,已广播后更正 · 原快照保留,ops,WS-700 补充画面,b-release,,已做中英文三宽度浏览器遍历
 管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,116,b-corrected-released,W700-b-corrected-released,解除后更正 · 运营线下处置,ops,WS-700 补充画面,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,120,l-ngn,V-l-ngn,代币详情 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,121,l-cny,V-l-cny,代币详情 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,122,rl-ngn,V-rl-ngn,代币详情 · NGN,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,123,rl-cny,V-rl-cny,代币详情 · CNY,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,124,v-ngn-edit,V-v-ngn-edit,第 1 步 · 未填写 · NGN,ops,继承（共享层回归）,v-ngn-ready,l-ngn,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,125,v-ngn-ready,V-v-ngn-ready,第 1 步 · 已填写 · NGN,ops,继承（共享层回归）,v-ngn-confirm,l-ngn,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,126,v-ngn-confirm,V-v-ngn-confirm,第 2 步 · 核对并提交 · NGN,ops,继承（共享层回归）,v-ngn-pending,l-ngn,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,127,v-ngn-pending,V-v-ngn-pending,第 3 步 · 等待链上结果 · NGN,ops,继承（共享层回归）,v-ngn-success,l-ngn-updating,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,128,v-ngn-failed,V-v-ngn-failed,第 3 步 · 更新失败 · NGN,ops,继承（共享层回归）,,l-ngn,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,129,v-ngn-success,V-v-ngn-success,第 3 步 · 更新成功 · NGN,ops,继承（共享层回归）,l-ngn-updated,l-ngn-updating,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,130,v-ngn-rate-error,V-v-ngn-rate-error,汇率获取失败 · NGN,ops,继承（共享层回归）,,l-ngn,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,131,l-ngn-updated,V-l-ngn-updated,风险因子调整成功 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,132,v-cny-edit,V-v-cny-edit,第 1 步 · 未填写 · CNY,ops,继承（共享层回归）,v-cny-ready,l-cny,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,133,v-cny-ready,V-v-cny-ready,第 1 步 · 已填写 · CNY,ops,继承（共享层回归）,v-cny-confirm,l-cny,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,134,v-cny-confirm,V-v-cny-confirm,第 2 步 · 核对并提交 · CNY,ops,继承（共享层回归）,v-cny-pending,l-cny,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,135,v-cny-pending,V-v-cny-pending,第 3 步 · 等待链上结果 · CNY,ops,继承（共享层回归）,v-cny-success,l-cny-updating,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,136,v-cny-failed,V-v-cny-failed,第 3 步 · 更新失败 · CNY,ops,继承（共享层回归）,,l-cny,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,137,v-cny-success,V-v-cny-success,第 3 步 · 更新成功 · CNY,ops,继承（共享层回归）,l-cny-updated,l-cny-updating,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,138,v-cny-rate-error,V-v-cny-rate-error,汇率获取失败 · CNY,ops,继承（共享层回归）,,l-cny,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,139,l-cny-updated,V-l-cny-updated,风险因子调整成功 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,140,l-ngn-daily,V-l-ngn-daily,每日定时更新 · 更新成功,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,141,l-ngn-daily-pending,V-l-ngn-daily-pending,每日定时更新 · 处理中,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,142,l-ngn-daily-failed,V-l-ngn-daily-failed,每日定时更新 · 更新失败,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,143,l-ngn-updating,V-l-ngn-updating,风险因子调整处理中 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,144,l-cny-updating,V-l-cny-updating,风险因子调整处理中 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,145,v-ngn-invalid,V-v-ngn-invalid,第 1 步 · 必填提示 · NGN,ops,继承（共享层回归）,v-ngn-ready,l-ngn,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,146,v-cny-invalid,V-v-cny-invalid,第 1 步 · 必填提示 · CNY,ops,继承（共享层回归）,v-cny-ready,l-cny,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,147,rld-ngn,V-rld-ngn,审计机构 · NGN 代币详情,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,148,rld-cny,V-rld-cny,审计机构 · CNY 代币详情,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,150,b-legacy-snapshot,B-V7-01,历史申请 · 保留原条件快照,ops,新增,,,已做中英文三宽度浏览器遍历
-管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,152,b-released-correction,B-V7-02,解除后回款更正 · 保留原结果,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,122,l-ngn,V-l-ngn,代币详情 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,123,l-cny,V-l-cny,代币详情 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,124,rl-ngn,V-rl-ngn,代币详情 · NGN,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,125,rl-cny,V-rl-cny,代币详情 · CNY,reg,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,126,v-ngn-edit,V-v-ngn-edit,第 1 步 · 未填写 · NGN,ops,继承（共享层回归）,v-ngn-ready,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,127,v-ngn-ready,V-v-ngn-ready,第 1 步 · 已填写 · NGN,ops,继承（共享层回归）,v-ngn-confirm,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,128,v-ngn-confirm,V-v-ngn-confirm,第 2 步 · 核对并提交 · NGN,ops,继承（共享层回归）,v-ngn-pending,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,129,v-ngn-pending,V-v-ngn-pending,第 3 步 · 等待链上结果 · NGN,ops,继承（共享层回归）,v-ngn-success,l-ngn-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,130,v-ngn-failed,V-v-ngn-failed,第 3 步 · 更新失败 · NGN,ops,继承（共享层回归）,,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,131,v-ngn-success,V-v-ngn-success,第 3 步 · 更新成功 · NGN,ops,继承（共享层回归）,l-ngn-updated,l-ngn-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,132,v-ngn-rate-error,V-v-ngn-rate-error,汇率获取失败 · NGN,ops,继承（共享层回归）,,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,133,l-ngn-updated,V-l-ngn-updated,风险因子调整成功 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,134,v-cny-edit,V-v-cny-edit,第 1 步 · 未填写 · CNY,ops,继承（共享层回归）,v-cny-ready,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,135,v-cny-ready,V-v-cny-ready,第 1 步 · 已填写 · CNY,ops,继承（共享层回归）,v-cny-confirm,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,136,v-cny-confirm,V-v-cny-confirm,第 2 步 · 核对并提交 · CNY,ops,继承（共享层回归）,v-cny-pending,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,137,v-cny-pending,V-v-cny-pending,第 3 步 · 等待链上结果 · CNY,ops,继承（共享层回归）,v-cny-success,l-cny-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,138,v-cny-failed,V-v-cny-failed,第 3 步 · 更新失败 · CNY,ops,继承（共享层回归）,,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,139,v-cny-success,V-v-cny-success,第 3 步 · 更新成功 · CNY,ops,继承（共享层回归）,l-cny-updated,l-cny-updating,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,140,v-cny-rate-error,V-v-cny-rate-error,汇率获取失败 · CNY,ops,继承（共享层回归）,,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,141,l-cny-updated,V-l-cny-updated,风险因子调整成功 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,142,l-ngn-daily,V-l-ngn-daily,每日定时更新 · 更新成功,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,143,l-ngn-daily-pending,V-l-ngn-daily-pending,每日定时更新 · 处理中,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,144,l-ngn-daily-failed,V-l-ngn-daily-failed,每日定时更新 · 更新失败,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,145,l-ngn-updating,V-l-ngn-updating,风险因子调整处理中 · NGN,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,146,l-cny-updating,V-l-cny-updating,风险因子调整处理中 · CNY,ops,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,147,v-ngn-invalid,V-v-ngn-invalid,第 1 步 · 必填提示 · NGN,ops,继承（共享层回归）,v-ngn-ready,l-ngn,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,148,v-cny-invalid,V-v-cny-invalid,第 1 步 · 必填提示 · CNY,ops,继承（共享层回归）,v-cny-ready,l-cny,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,149,rld-ngn,V-rld-ngn,审计机构 · NGN 代币详情,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,150,rld-cny,V-rld-cny,审计机构 · CNY 代币详情,regd,页面源码调整,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,152,b-legacy-snapshot,B-V7-01,历史申请 · 保留原条件快照,ops,新增,,,已做中英文三宽度浏览器遍历
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,154,b-released-correction,B-V7-02,解除后回款更正 · 保留原结果,ops,新增,,,已做中英文三宽度浏览器遍历
 管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,24,login-ops,M01,邮箱密码登录,none,继承（共享层回归）,o-settings,,已做中英文三宽度浏览器遍历
 管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,52,login-reg,M02,机构账号登录示例,none,继承（共享层回归）,r-settings,,已做中英文三宽度浏览器遍历
 管理端/M5-管理端登录与权限/管理端账号与监管机构管理.html,80,login-empty,M03,登录 · 空表单,none,继承（共享层回归）,login-ops,,已做中英文三宽度浏览器遍历
@@ -804,26 +804,26 @@
 面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,105,a-corrected-done,W700-a-corrected-done,解除后更正 · 保留原结果,certified,WS-700 补充画面,,,已做中英文三宽度浏览器遍历
 面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,106,c-confirm-t-overpaid,W700-c-confirm-t-overpaid,确认销毁 · 最终超收,,WS-700 补充画面,c-sign-wait,t-overpaid,已做中英文三宽度浏览器遍历
 面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,107,c-confirm-t-final-plus-provisional,W700-c-confirm-t-final-plus-provisional,确认销毁 · 最终足额另有暂计,,WS-700 补充画面,c-sign-wait,t-final-plus-provisional,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,111,t-holding-anomaly,M83,链上持有数量异常 · 不可销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,112,t-burned-regulation-unknown,M84,已销毁 · 托管信息无法确认,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,113,t-files-error,M85,发行机构文件读取失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,114,t-supplement-error,M90,补充记录读取失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,115,t-file-preview,M86,发行机构文件预览,继承背景,继承（共享层回归）,,t-ready,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,116,t-ngn,V-t-ngn,代币详情 · NGN,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,117,t-cny,V-t-cny,代币详情 · CNY,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,120,r-confirm-failed,M74,销毁失败后确认 · DEMO-TOKEN-026,继承背景,页面源码调整,r-sign-failed,a-failed,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,121,r-sign-failed,M75,销毁失败后等待交易签名 · DEMO-TOKEN-026,继承背景,继承（共享层回归）,r-success-failed,a-failed,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,122,r-success-failed,M76,销毁失败后新交易已广播,certified,继承（共享层回归）,a-new-failed,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,123,a-new-failed,M77,新交易销毁中 · BA-DEMO-0032,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,124,t-new-failed,M78,新交易销毁中 · DEMO-TOKEN-026,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,125,a-external,M79,非平台入口销毁 · 托管中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,126,t-external,M80,非平台入口已销毁 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,127,a-old-failed026,M81,原失败记录 · 已有 BA-DEMO-0032,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,128,a-old-external,M82,原失败记录 · 已有非平台入口销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,130,t-settlement-rejected,M-V7-01,上游已收清 · 平台核验不通过,certified,新增,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,132,t-settlement-corrected,M-V7-02,回款已更正 · 按当前事实限制,certified,新增,,,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,134,c-confirm-t-conflict,M-V7-C1,申请销毁 · 下游不一致,继承背景,新增,,t-conflict,已做中英文三宽度浏览器遍历
-面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,136,c-confirm-t-unknown,M-V7-C2,申请销毁 · 下游读取失败,继承背景,新增,,t-unknown,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,113,t-holding-anomaly,M83,链上持有数量异常 · 不可销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,114,t-burned-regulation-unknown,M84,已销毁 · 托管信息无法确认,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,115,t-files-error,M85,发行机构文件读取失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,116,t-supplement-error,M90,补充记录读取失败,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,117,t-file-preview,M86,发行机构文件预览,继承背景,继承（共享层回归）,,t-ready,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,118,t-ngn,V-t-ngn,代币详情 · NGN,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,119,t-cny,V-t-cny,代币详情 · CNY,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,122,r-confirm-failed,M74,销毁失败后确认 · DEMO-TOKEN-026,继承背景,页面源码调整,r-sign-failed,a-failed,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,123,r-sign-failed,M75,销毁失败后等待交易签名 · DEMO-TOKEN-026,继承背景,继承（共享层回归）,r-success-failed,a-failed,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,124,r-success-failed,M76,销毁失败后新交易已广播,certified,继承（共享层回归）,a-new-failed,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,125,a-new-failed,M77,新交易销毁中 · BA-DEMO-0032,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,126,t-new-failed,M78,新交易销毁中 · DEMO-TOKEN-026,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,127,a-external,M79,非平台入口销毁 · 托管中,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,128,t-external,M80,非平台入口已销毁 · 返回代币,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,129,a-old-failed026,M81,原失败记录 · 已有 BA-DEMO-0032,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,130,a-old-external,M82,原失败记录 · 已有非平台入口销毁,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,132,t-settlement-rejected,M-V7-01,上游已收清 · 平台核验不通过,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,134,t-settlement-corrected,M-V7-02,回款已更正 · 按当前事实限制,certified,新增,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,136,c-confirm-t-conflict,M-V7-C1,申请销毁 · 下游不一致,继承背景,新增,,t-conflict,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,138,c-confirm-t-unknown,M-V7-C2,申请销毁 · 下游读取失败,继承背景,新增,,t-unknown,已做中英文三宽度浏览器遍历
 面客端/M7-消息通知/消息通知.html,25,list,L01,全部消息 · 已加载全部,certified,页面源码调整,m-c05,,已做中英文三宽度浏览器遍历
 面客端/M7-消息通知/消息通知.html,29,list-unread,L02,筛选：未读,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
 面客端/M7-消息通知/消息通知.html,33,list-read,L03,筛选：已读,certified,页面源码调整,,,已做中英文三宽度浏览器遍历
@@ -849,3 +849,7 @@
 面客端/M7-消息通知/消息通知.html,123,detail-missing,S03,消息不存在或不属于当前企业,certified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
 面客端/M7-消息通知/消息通知.html,129,u-list,U01,消息列表 · 照常查看,uncertified,页面源码调整,u-c05,,已做中英文三宽度浏览器遍历
 面客端/M7-消息通知/消息通知.html,133,gate,U02,原业务页面：认证引导,uncertified,继承（共享层回归）,,,已做中英文三宽度浏览器遍历
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,108,t-repayment-unavailable,V04-t-repayment-unavailable,首次读取失败 · 尚无成功资料,certified,WS-700 v0.4 代表画面,c-confirm,,中英文三宽度浏览器核验
+面客端/M4a-我的代币与销毁申请/我的代币与销毁申请.html,109,t-settlement-evidence-missing,V04-t-settlement-evidence-missing,上游已收清 · 必要计入依据缺失,certified,WS-700 v0.4 代表画面,c-confirm,,中英文三宽度浏览器核验
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,117,l-settlement-failed,V04-l-settlement-failed,当前回款读取失败 · 保留原记录,ops,WS-700 v0.4 代表画面,,,中英文三宽度浏览器核验
+管理端/M4b-销毁审核与解除质押/销毁审核与解除质押.html,118,r-current-corrected,V04-r-current-corrected,回款更正后 · 仍可解除托管,reg,WS-700 v0.4 代表画面,r-edit,,中英文三宽度浏览器核验
