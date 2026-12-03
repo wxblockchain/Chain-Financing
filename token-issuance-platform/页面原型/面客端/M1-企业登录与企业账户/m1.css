@@ -7,6 +7,7 @@
 /* Inline feedback follows the content's reading edge instead of a wide,
    centered empty canvas. Every existing message and action stays visible. */
 .m1-page .card>.state,
+.m1-page .profile-section .facts-region>.state,
 .m1-page .profile-section>.state{
   display:grid;grid-template-columns:var(--ctrl-h) minmax(0,1fr);
   align-items:start;column-gap:var(--sp-4);row-gap:var(--sp-2);
@@ -23,7 +24,8 @@
 .m1-page .state>.btn{margin-top:var(--sp-2);white-space:normal;height:auto;min-height:var(--ctrl-h)}
 .m1-page .state>.state-actions{justify-content:flex-start;margin-top:var(--sp-2)}
 .m1-page .state-actions>.btn{margin-top:0}
-.m1-page .profile-section>.state{padding:0}
+.m1-page .profile-section>.state,
+.m1-page .profile-section .facts-region>.state{padding:0}
 
 /* Locked/disabled results: the reason, recovery information and action form
    one text group. Unlike a spanning icon, this creates no empty grid rows. */
@@ -54,6 +56,7 @@
 /* Long translated feedback and its action reflow at the narrow breakpoint. */
 @media(max-width:600px){
   .m1-page .card>.state,
+  .m1-page .profile-section .facts-region>.state,
   .m1-page .profile-section>.state{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
   .m1-page .state>.state-ico,
   .m1-page .state>.spinner{grid-row:auto;justify-self:start}
