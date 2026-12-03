@@ -24,7 +24,7 @@
 <!-- ============================== 运营 · 可信资产 ============================== -->
 <section data-crumb="业务/可信资产" data-group="运营 · 可信资产" data-layout="app" data-name="资产列表" data-nav="assets" data-next="o-applying" data-no="O1" data-screen="" data-who="ops" id="o-list">
 <div class="content-in">
-<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">全平台已进入本平台的应收账款，只读。</p></div></div>
+<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">全平台已准入的可信资产，只读。</p></div></div>
 <div class="card">
 <div class="card-head"><h2>资产</h2><span class="sub">19 笔</span></div>
 <div aria-label="资产列表" class="tablewrap" role="region" tabindex="0"><table class="tbl auto asset-list with-creditor" data-total="19"><colgroup><col class="asset-col-id"/><col class="asset-col-name"/><col class="asset-col-debtor"/><col class="asset-col-amount"/><col class="asset-col-due"/><col class="asset-col-repayment"/><col class="asset-col-status"/><col class="asset-col-actions"/></colgroup>
@@ -78,7 +78,7 @@
 
 <section data-crumb="业务/可信资产" data-group="运营 · 可信资产" data-layout="app" data-name="暂无资产（空）" data-nav="assets" data-no="O2" data-screen="" data-who="ops" id="o-list-empty">
 <div class="content-in">
-<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">全平台已进入本平台的应收账款，只读。</p></div></div>
+<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">全平台已准入的可信资产，只读。</p></div></div>
 <div class="card">
 <div class="card-head"><h2>资产</h2><span class="sub">0 笔</span></div>
 <div class="state" role="status"><span class="state-ico"><i data-ico="asset"></i></span><h3>暂无可信资产</h3><p>仅展示已确权资产。</p></div>
@@ -88,17 +88,17 @@
 
 <section data-crumb="业务/可信资产" data-group="运营 · 可信资产" data-layout="app" data-name="读取失败" data-nav="assets" data-no="O3" data-screen="" data-who="ops" id="o-list-fail">
 <div class="content-in">
-<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">全平台已进入本平台的应收账款，只读。</p></div></div>
+<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">全平台已准入的可信资产，只读。</p></div></div>
 <div class="card" data-asset-filters="with-creditor" data-currencies="USD,CNY">
 <div class="card-head"><h2>资产</h2></div>
-<div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次未能取得资产列表</h3><p>已填写的条件已保留，可以修改条件或重试。</p><button class="btn" data-go="o-list" type="button">重试</button></div>
+<div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次未能取得资产列表</h3><p>尚未取得列表资料。已填写的条件已保留，可以修改条件或重试。</p><button class="btn" data-go="o-list" type="button">重试</button></div>
 </div>
 </div>
 </section>
 
 <section data-crumb="业务/可信资产" data-group="运营 · 可信资产" data-layout="app" data-name="筛选无结果" data-nav="assets" data-no="O9" data-screen="" data-who="ops" id="o-list-nomatch">
 <div class="content-in">
-<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">全平台已进入本平台的应收账款，只读。</p></div></div>
+<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">全平台已准入的可信资产，只读。</p></div></div>
 <div class="card">
 <div class="card-head"><h2>资产</h2><span class="sub">0 笔</span></div>
 <div class="tablewrap" tabindex="0" role="region" aria-label="资产列表"><table class="tbl auto asset-list with-creditor" data-total="0"><colgroup><col class="asset-col-id"/><col class="asset-col-name"/><col class="asset-col-debtor"/><col class="asset-col-amount"/><col class="asset-col-due"/><col class="asset-col-repayment"/><col class="asset-col-status"/><col class="asset-col-actions"/></colgroup>
@@ -123,12 +123,12 @@
 <div class="tablewrap detail-table" tabindex="0" role="region" aria-label="申请明细"><table class="tbl auto application-records with-institutions"><thead><tr><th>申请编号</th><th>申请状态</th><th>已关联机构</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="reviewApplication" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0031</button></td><td><span class="tag warn">运营处理中</span></td><td><span data-upstream>示例机构 C</span></td></tr></tbody></table></div></div>
 <div class="card" data-nav-label="金额核对" data-amount-warning>
 <div class="card-head"><h2>金额核对</h2><span class="tag warn">金额待核对</span></div>
-<div class="card-b"><div class="note warn" role="status"><i data-ico="alert"></i><div><b>金额关系异常</b><p>累计已回款等于原始资产价值，但结清状态仍为未结清。请核对上游数据；不影响申请发行。</p></div></div></div>
+<div class="card-b"><div class="note warn" role="status"><i data-ico="alert"></i><div><b>金额关系异常</b><p>同一时点的最终原币计入回款已足额，上游仍为部分收款。请核对；不影响申请发行。</p></div></div></div>
 <div class="facts-region"><dl class="facts">
 <div><dt>原始资产价值</dt><dd><span class="money"><span class="mono">82,400.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>累计已回款</dt><dd><span class="money"><span class="mono">82,400.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>未回款余额</dt><dd><span class="money"><span class="mono">0.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>结清状态</dt><dd>未结清</dd></div>
+<div><dt>最终原币计入回款</dt><dd><span class="money"><span class="mono">82,400.00</span><span class="ccy">USD</span></span></dd></div>
+
+<div><dt>上游回款状态</dt><dd>部分收款</dd></div><div><dt>计入范围</dt><dd>本笔主发票</dd></div><div><dt>回款资料时间</dt><dd><time data-minute data-instant="2026-10-30T06:30:00Z" datetime="2026-10-30T06:30:00Z"></time> <span data-zone></span></dd></div>
 </dl></div></div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0131"></div>
 </div>
@@ -192,12 +192,12 @@
 </div>
 <div class="card" data-nav-label="金额核对" data-amount-warning>
 <div class="card-head"><h2>金额核对</h2><span class="tag warn">金额待核对</span></div>
-<div class="card-b"><div class="note warn" role="status"><i data-ico="alert"></i><div><b>金额关系异常</b><p>累计已回款等于原始资产价值，但结清状态仍为未结清。请核对上游数据；不影响申请发行。</p></div></div></div>
+<div class="card-b"><div class="note warn" role="status"><i data-ico="alert"></i><div><b>金额关系异常</b><p>同一时点的最终原币计入回款已足额，上游仍为部分收款。请核对；不影响申请发行。</p></div></div></div>
 <div class="facts-region"><dl class="facts">
 <div><dt>原始资产价值</dt><dd><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>累计已回款</dt><dd><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>未回款余额</dt><dd><span class="money"><span class="mono">0.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>结清状态</dt><dd>未结清</dd></div>
+<div><dt>最终原币计入回款</dt><dd><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></dd></div>
+
+<div><dt>上游回款状态</dt><dd>部分收款</dd></div><div><dt>计入范围</dt><dd>本笔主发票</dd></div><div><dt>回款资料时间</dt><dd><time data-minute data-instant="2026-10-30T06:30:00Z" datetime="2026-10-30T06:30:00Z"></time> <span data-zone></span></dd></div>
 </dl></div></div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0128"></div>
 </div>
@@ -209,13 +209,13 @@
 <div class="page-head"><div><h1 class="page-title">企业</h1><p class="page-desc">从资产可信平台取得的企业，只读。</p></div></div>
 <div class="card" data-pager="3">
 <div class="card-head"><h2>企业</h2><span class="sub">3 家</span></div>
-<form aria-label="查找企业" class="asset-filters" data-static-form=""><div class="filter-toolbar"><div class="filter-query"><label class="filter-search"><span class="sr-only">查找企业</span><i data-ico="search"></i><input class="inp" placeholder="企业名称或企业登记标识" type="search"/></label><div class="filter-actions"><button class="btn ghost sm" type="reset">重置</button><button class="btn primary sm" data-toast="演示数据，查询不改变列表结果。" type="button">查询</button></div></div></div></form>
+<form aria-label="查找企业" class="asset-filters" data-static-form=""><div class="filter-toolbar"><div class="filter-query"><label class="filter-search"><span class="sr-only">查找企业</span><i data-ico="search"></i><input class="inp" placeholder="企业名称或企业登记号码" type="search"/></label><div class="filter-actions"><button class="btn ghost sm" type="reset">重置</button><button class="btn primary sm" data-toast="演示数据，查询不改变列表结果。" type="button">查询</button></div></div></div></form>
 <div aria-label="企业列表" class="tablewrap" role="region" tabindex="0"><table class="tbl auto company-list"><colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
 <thead><tr><th class="col-name"><span>企业名称</span><div class="cell-sub">英文名称</div></th><th>注册国家 / 地区</th><th>企业登记号码</th><th>登录地址</th><th>当前有效认证结论</th><th class="num">资产</th><th class="col-act">操作</th></tr></thead>
 <tbody>
 <tr><td><span class="name-pair"><span data-name-field="企业名称" data-upstream="">示例贸易 D 有限公司</span></span></td><td data-upstream="">中国</td><td><span class="mono">DEMO-91310000MA1DEMO</span></td>
 <td><span class="addr"><span class="addr-pill" title="0x5E0a7B9c1D3e5F7a9B1c3D5e7F9a1B3c5D7e19F2">0x5E0a…19F2</span><button aria-label="复制地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></td>
-<td><span class="tag warn">未认证</span></td><td class="num">0</td><td class="col-act"><button class="actlink" data-toast="演示仅提供示例企业 A 的企业详情" type="button">查看</button></td></tr>
+<td><span class="tag ok">已认证</span></td><td class="num">0</td><td class="col-act"><button class="actlink" data-go="e-detail-zero" type="button">查看</button></td></tr>
 <tr><td><span class="name-pair"><span data-name-field="企业名称" data-upstream="">Demo Trading C Pte. Ltd.</span></span></td><td data-upstream="">新加坡</td><td><span class="mono">DEMO-UEN-202600123</span></td>
 <td><span class="addr"><span class="addr-pill" title="0x91B2c4D6e8F0a1B3c5D7e9F1a3B5c7D9e1F37c3D">0x91B2…7c3D</span><button aria-label="复制地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></td>
 <td><span class="tag ok">已认证</span></td><td class="num">2</td><td class="col-act"><button class="actlink" data-toast="演示仅提供示例企业 A 的企业详情" type="button">查看</button></td></tr>
@@ -233,7 +233,7 @@
 <div class="page-head"><div><h1 class="page-title">企业</h1><p class="page-desc">从资产可信平台取得的企业，只读。</p></div></div>
 <div class="card">
 <div class="card-head"><h2>企业</h2><span class="sub">0 家</span></div>
-<form data-static-form class="asset-filters" aria-label="查找企业"><div class="filter-toolbar"><div class="filter-query"><label class="filter-search"><span class="sr-only">查找企业</span><i data-ico="search"></i><input class="inp" type="search" placeholder="企业名称或企业登记标识" value="DEMO-0000000"></label><div class="filter-actions"><button class="btn ghost sm" type="reset">重置</button><button class="btn primary sm" type="button" data-toast="演示数据，查询不改变列表结果。">查询</button></div></div></div></form>
+<form data-static-form class="asset-filters" aria-label="查找企业"><div class="filter-toolbar"><div class="filter-query"><label class="filter-search"><span class="sr-only">查找企业</span><i data-ico="search"></i><input class="inp" type="search" placeholder="企业名称或企业登记号码" value="DEMO-0000000"></label><div class="filter-actions"><button class="btn ghost sm" type="reset">重置</button><button class="btn primary sm" type="button" data-toast="演示数据，查询不改变列表结果。">查询</button></div></div></div></form>
 <div class="state" role="status"><span class="state-ico"><i data-ico="search"></i></span><h3>没有符合条件的企业</h3><p>可以修改或清除查找条件后再查询。</p><button class="btn" data-go="e-list" type="button">清除查找</button></div>
 </div>
 </div>
@@ -244,8 +244,8 @@
 <div class="page-head"><div><h1 class="page-title">企业</h1><p class="page-desc">从资产可信平台取得的企业，只读。</p></div></div>
 <div class="card">
 <div class="card-head"><h2>企业</h2></div>
-<form data-static-form class="asset-filters" aria-label="查找企业"><div class="filter-toolbar"><div class="filter-query"><label class="filter-search"><span class="sr-only">查找企业</span><i data-ico="search"></i><input class="inp" type="search" placeholder="企业名称或企业登记标识" value="示例企业"></label><div class="filter-actions"><button class="btn ghost sm" type="reset">重置</button><button class="btn primary sm" type="button" data-toast="演示数据，查询不改变列表结果。">查询</button></div></div></div></form>
-<div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次未能取得企业列表</h3><p>已填写的条件已保留，可以修改条件或重试。</p><button class="btn" data-go="e-list" type="button">重试</button></div>
+<form data-static-form class="asset-filters" aria-label="查找企业"><div class="filter-toolbar"><div class="filter-query"><label class="filter-search"><span class="sr-only">查找企业</span><i data-ico="search"></i><input class="inp" type="search" placeholder="企业名称或企业登记号码" value="示例企业"></label><div class="filter-actions"><button class="btn ghost sm" type="reset">重置</button><button class="btn primary sm" type="button" data-toast="演示数据，查询不改变列表结果。">查询</button></div></div></div></form>
+<div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次未能取得企业列表</h3><p>尚未取得列表资料。已填写的条件已保留，可以修改条件或重试。</p><button class="btn" data-go="e-list" type="button">重试</button></div>
 </div>
 </div>
 </section>
@@ -263,18 +263,20 @@
 <section data-crumb="业务/企业/企业详情" data-crumb-targets="/e-list" data-group="运营 · 企业" data-layout="app" data-name="企业详情" data-nav="ents" data-no="E4" data-screen="" data-who="ops" id="e-detail">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title">企业详情</h1><p class="page-desc">这些信息由资产可信平台维护，本平台只读。</p></div></div>
+<p class="sub" data-enterprise-freshness>最近成功获取时间 <time data-minute data-instant="2026-10-30T06:30:00Z" datetime="2026-10-30T06:30:00Z"></time> <span data-zone></span></p>
 <div class="card">
 <div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name" data-upstream="">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
 <div class="facts-region bt"><dl class="facts">
+<div><dt>企业编号</dt><dd><span class="mono">ENT-DEMO-A</span></dd></div>
 <div><dt>企业名称</dt><dd data-upstream="">示例企业 A 有限公司</dd></div>
-<div><dt>企业英文名称</dt><dd data-upstream="">Example Enterprise A Ltd.</dd></div>
+<div><dt>企业英文名称</dt><dd data-company-source="operator" data-upstream="">Example Enterprise A Ltd.</dd></div>
 <div><dt>注册国家 / 地区</dt><dd data-upstream="">中国香港</dd></div>
 
-<div><dt>企业登记号码</dt><dd><span class="mono">DEMO-1234567</span> <span class="faint">CR</span></dd></div>
+<div><dt>企业登记号码</dt><dd><span class="mono">DEMO-1234567</span></dd></div>
 <div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
 <div><dt>登录地址</dt><dd><span class="addr"><span class="addr-pill" title="0x7A3f2B9c41D05e8F6a1b2C3d4E5f60718293A4bC">0x7A3f…A4bC</span><button aria-label="复制地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></dd></div>
-<div><dt>注册地址</dt><dd data-upstream="">香港中环示例大道 1 号示例大厦 10 楼</dd></div>
-<div><dt>企业邮箱</dt><dd><span data-upstream="">demo-user@example.com</span></dd></div></dl></div>
+<div><dt>注册地址</dt><dd data-company-source="self-maintained" data-upstream="">香港中环示例大道 1 号示例大厦 10 楼</dd></div>
+<div><dt>企业邮箱</dt><dd data-company-source="login-email"><span data-upstream="">demo-user@example.com</span></dd></div></dl></div>
 <div class="card-sec"><div class="sub-h">企业用户</div><div class="facts-region"><dl class="facts">
 <div><dt>姓名</dt><dd data-upstream="">张示例</dd></div>
 <div><dt>英文姓名</dt><dd data-upstream="">Zhang Shili</dd></div>
@@ -493,17 +495,19 @@
 <section data-crumb="业务/企业/企业详情" data-crumb-targets="/e-list" data-group="运营 · 企业" data-layout="app" data-name="企业用户关系为其他" data-nav="ents" data-no="E9" data-screen="" data-who="ops" id="e-detail-other">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title">企业详情</h1><p class="page-desc">这些信息由资产可信平台维护，本平台只读。</p></div></div>
+<p class="sub" data-enterprise-freshness>最近成功获取时间 <time data-minute data-instant="2026-10-30T06:30:00Z" datetime="2026-10-30T06:30:00Z"></time> <span data-zone></span></p>
 <div class="card">
 <div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name" data-upstream="">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
 <div class="facts-region bt"><dl class="facts">
+<div><dt>企业编号</dt><dd><span class="mono">ENT-DEMO-A</span></dd></div>
 <div><dt>企业名称</dt><dd data-upstream="">示例企业 A 有限公司</dd></div>
-<div><dt>企业英文名称</dt><dd data-upstream="">Example Enterprise A Ltd.</dd></div>
+<div><dt>企业英文名称</dt><dd data-company-source="operator" data-upstream="">Example Enterprise A Ltd.</dd></div>
 <div><dt>注册国家 / 地区</dt><dd data-upstream="">中国香港</dd></div>
-<div><dt>企业登记号码</dt><dd><span class="mono">DEMO-1234567</span> <span class="faint">CR</span></dd></div>
+<div><dt>企业登记号码</dt><dd><span class="mono">DEMO-1234567</span></dd></div>
 <div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
 <div><dt>登录地址</dt><dd><span class="addr"><span class="addr-pill" title="0x7A3f2B9c41D05e8F6a1b2C3d4E5f60718293A4bC">0x7A3f…A4bC</span><button aria-label="复制地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></dd></div>
-<div><dt>注册地址</dt><dd data-upstream="">香港中环示例大道 1 号示例大厦 10 楼</dd></div>
-<div><dt>企业邮箱</dt><dd><span data-upstream="">demo-user@example.com</span></dd></div></dl></div>
+<div><dt>注册地址</dt><dd data-company-source="self-maintained" data-upstream="">香港中环示例大道 1 号示例大厦 10 楼</dd></div>
+<div><dt>企业邮箱</dt><dd data-company-source="login-email"><span data-upstream="">demo-user@example.com</span></dd></div></dl></div>
 <div class="card-sec"><div class="sub-h">企业用户</div><div class="facts-region"><dl class="facts">
 <div><dt>姓名</dt><dd data-upstream="">张示例</dd></div>
 <div><dt>英文姓名</dt><dd data-upstream="">Zhang Shili</dd></div>
@@ -571,15 +575,7 @@
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-04-01T00:00:00+01:00" data-minute="" datetime="2027-04-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
 </div>
-<div class="card" data-amount-warning="" data-nav-label="金额核对">
-<div class="card-head"><h2>金额核对</h2><span class="tag warn">金额待核对</span></div>
-<div class="card-b"><div class="note warn" role="status"><i data-ico="alert"></i><div><b>金额关系异常</b><p>累计已回款等于原始资产价值，但结清状态仍为未结清。请核对上游数据；不影响申请发行。</p></div></div></div>
-<div class="facts-region"><dl class="facts">
-<div><dt>原始资产价值</dt><dd><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>累计已回款</dt><dd><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>未回款余额</dt><dd><span class="money"><span class="mono">0.00</span><span class="ccy">USD</span></span></dd></div>
-<div><dt>结清状态</dt><dd>未结清</dd></div>
-</dl></div></div>
+<div class="note" data-amount-review-unavailable>金额关系暂无法核对：本次未取得当前回款依据。</div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0128" data-asset-detail-state="receipt-failed"></div>
 </div>
 </section>
@@ -997,6 +993,223 @@
 <button class="demo-btn" id="demoBtn" type="button" aria-expanded="false" aria-controls="demoPanel"></button>
 <aside class="demo-panel" id="demoPanel" hidden aria-label="画面目录（评审工具）"></aside>
 
+<section data-crumb="业务/企业/企业详情" data-crumb-targets="/e-list" data-group="运营 · 企业" data-layout="app" data-name="已认证企业 · 暂无可信资产" data-nav="ents" data-no="E10" data-screen="" data-who="ops" id="e-detail-zero">
+<div class="content-in">
+<div class="page-head"><div><h1 class="page-title">企业详情</h1><p class="page-desc">这些信息由资产可信平台维护，本平台只读。</p></div></div>
+<p class="sub" data-enterprise-freshness>最近成功获取时间 <time data-minute data-instant="2026-10-30T06:30:00Z" datetime="2026-10-30T06:30:00Z"></time> <span data-zone></span></p>
+<div class="card">
+<div class="ident"><span aria-hidden="true" class="ident-mark">D</span><div><div class="ident-name" data-upstream="">示例贸易 D 有限公司</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
+<div class="facts-region bt"><dl class="facts">
+<div><dt>企业编号</dt><dd><span class="mono">ENT-DEMO-D</span></dd></div>
+<div><dt>企业名称</dt><dd data-upstream="">示例贸易 D 有限公司</dd></div>
+
+<div><dt>注册国家 / 地区</dt><dd data-upstream="">中国</dd></div>
+<div><dt>企业登记号码</dt><dd><span class="mono">DEMO-91310000MA1DEMO</span></dd></div>
+<div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
+<div><dt>登录地址</dt><dd><span class="addr"><span class="addr-pill" title="0x5E0a7B9c1D3e5F7a9B1c3D5e7F9a1B3c5D7e19F2">0x5E0a…19F2</span><button aria-label="复制地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></dd></div>
+<div><dt>州／省</dt><dd data-company-source="self-maintained"><span data-upstream>上海</span></dd></div><div><dt>注册地址</dt><dd data-company-source="self-maintained" data-upstream="">上海市示例路 18 号</dd></div>
+</dl></div>
+<div class="card-sec"><div class="sub-h">企业用户</div><div class="facts-region"><dl class="facts">
+<div><dt>姓名</dt><dd data-upstream="">赵示例</dd></div>
+<div><dt>英文姓名</dt><dd data-upstream="">Zhao Shili</dd></div>
+<div><dt>与企业的关系</dt><dd data-upstream=""><span data-en="Other">其他</span></dd></div>
+<div><dt>关系说明</dt><dd><span data-upstream="">源端未提供</span></dd></div></dl></div></div>
+</div>
+<div class="card"><div class="card-head"><h2>数币账户</h2></div><div class="facts-region"><dl class="facts cols-3"><div><dt>账户标识</dt><dd><span class="tag accent">登录地址</span></dd></div><div><dt>区块链网络</dt><dd><span class="asset-label"><i data-asset="ETH"></i>Ethereum</span></dd></div><div><dt>数币地址</dt><dd><span class="addr"><span class="addr-pill" title="0x5E0a7B9c1D3e5F7a9B1c3D5e7F9a1B3c5D7e19F2">0x5E0a…19F2</span><button aria-label="复制完整地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></dd></div></dl></div></div>
+<div class="card"><div class="card-head"><h2>资产</h2><span class="sub">0 笔</span></div><div class="state" role="status"><h3>暂无可信资产</h3></div></div>
+</div>
+</section>
+<section data-crumb="业务/企业/企业详情" data-crumb-targets="/e-list" data-group="运营 · 企业" data-layout="app" data-name="企业资料读取失败 · 保留最近资料" data-nav="ents" data-no="E11" data-screen="" data-who="ops" id="e-detail-failed">
+<div class="content-in">
+<div class="page-head"><div><h1 class="page-title">企业详情</h1><p class="page-desc">这些信息由资产可信平台维护，本平台只读。</p></div></div>
+<div class="note warn" role="status">本次企业资料及资产笔数读取失败，保留最近成功资料。<button type="button" class="btn-link" data-go="e-detail">重试</button></div><p class="sub" data-enterprise-freshness>最近成功获取时间 <time data-minute data-instant="2026-10-30T06:30:00Z" datetime="2026-10-30T06:30:00Z"></time> <span data-zone></span></p>
+<div class="card">
+<div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name" data-upstream="">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
+<div class="facts-region bt"><dl class="facts">
+<div><dt>企业编号</dt><dd><span class="mono">ENT-DEMO-A</span></dd></div>
+<div><dt>企业名称</dt><dd data-upstream="">示例企业 A 有限公司</dd></div>
+<div><dt>企业英文名称</dt><dd data-company-source="operator" data-upstream="">Example Enterprise A Ltd.</dd></div>
+<div><dt>注册国家 / 地区</dt><dd data-upstream="">中国香港</dd></div>
+
+<div><dt>企业登记号码</dt><dd><span class="mono">DEMO-1234567</span></dd></div>
+<div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
+<div><dt>登录地址</dt><dd><span class="addr"><span class="addr-pill" title="0x7A3f2B9c41D05e8F6a1b2C3d4E5f60718293A4bC">0x7A3f…A4bC</span><button aria-label="复制地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></dd></div>
+<div><dt>注册地址</dt><dd data-company-source="self-maintained" data-upstream="">香港中环示例大道 1 号示例大厦 10 楼</dd></div>
+<div><dt>企业邮箱</dt><dd data-company-source="login-email"><span data-upstream="">demo-user@example.com</span></dd></div></dl></div>
+<div class="card-sec"><div class="sub-h">企业用户</div><div class="facts-region"><dl class="facts">
+<div><dt>姓名</dt><dd data-upstream="">张示例</dd></div>
+<div><dt>英文姓名</dt><dd data-upstream="">Zhang Shili</dd></div>
+
+
+
+
+<div><dt>与企业的关系</dt><dd data-upstream="">授权代表</dd></div>
+</dl></div></div>
+</div>
+<div class="card"><div class="card-head"><h2>数币账户</h2></div><div class="facts-region"><dl class="facts cols-3"><div><dt>账户标识</dt><dd><span class="tag accent">登录地址</span></dd></div><div><dt>区块链网络</dt><dd><span class="asset-label"><i data-asset="ETH"></i>Ethereum</span></dd></div><div><dt>数币地址</dt><dd><span class="addr"><span class="addr-pill" title="0x7A3f2B9c41D05e8F6a1b2C3d4E5f60718293A4bC">0x7A3f…A4bC</span><button aria-label="复制完整地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></dd></div></dl></div></div>
+<div class="card">
+<div class="card-head"><h2>资产</h2><span class="sub">17 笔</span></div>
+<div aria-label="资产列表" class="tablewrap" role="region" tabindex="0"><table class="tbl auto asset-list readonly" data-total="17"><colgroup><col class="asset-col-id"/><col class="asset-col-debtor"/><col class="asset-col-amount"/><col class="asset-col-due"/><col class="asset-col-repayment"/><col class="asset-col-status"/><col class="asset-col-actions"/></colgroup>
+<thead><tr><th>资产编号</th><th class="col-name"><span>债务人名称</span><div class="cell-sub">英文名称</div></th><th class="num pop-col"><span class="pop-col-label">原始资产价值</span></th><th class="col-due">到期日<span class="cell-sub" data-zone=""></span></th><th>回款状态</th><th>发行状态</th><th class="col-act">操作</th></tr></thead>
+<tbody>
+<tr><td><button class="btn-link mono asset-id" data-go="o-ready" type="button">RA-DEMO-0128</button><div class="cell-sub"><span class="tag warn" data-amount-warning="" title="金额关系异常"><i data-ico="alert"></i>金额待核对</span></div></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-04-01T00:00:00+01:00" datetime="2027-04-01T00:00:00+01:00">2027-04-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-go="o-ready" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="o-applying" type="button">RA-DEMO-0131</button><div class="cell-sub"><span class="tag warn" data-amount-warning="" title="金额关系异常"><i data-ico="alert"></i>金额待核对</span></div></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">82,400.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-05-16T00:00:00+01:00" datetime="2027-05-16T00:00:00+01:00">2027-05-16<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag warn">发行申请中</span></td>
+<td class="col-act"><button class="actlink" data-go="o-applying" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="o-issued" type="button">RA-DEMO-0102</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">36,000.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-02-01T00:00:00+01:00" datetime="2027-02-01T00:00:00+01:00">2027-02-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag ok">已发行</span></td>
+<td class="col-act"><button class="actlink" data-go="o-issued" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0097</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">24,800.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-03-01T00:00:00+01:00" datetime="2027-03-01T00:00:00+01:00">2027-03-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0115</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">18,600.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2026-10-16T00:00:00+01:00" datetime="2026-10-16T00:00:00+01:00">2026-10-16<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag danger">已逾期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0140</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">40,000.00</span><span class="ccy">CNY</span></span></td>
+<td><time data-compact="" data-instant="2027-07-01T00:00:00+01:00" datetime="2027-07-01T00:00:00+01:00">2027-07-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="o-unknown" type="button">RA-DEMO-0143</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">27,500.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-05-01T00:00:00+01:00" datetime="2027-05-01T00:00:00+01:00">2027-05-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag warn">发行申请中</span></td>
+<td class="col-act"><button class="actlink" data-go="o-unknown" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="o-reapplied" type="button">RA-DEMO-0160</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">12,345.67</span><span class="ccy">USD</span></span><span class="dd value-pop"><button aria-expanded="false" aria-label="查看完整值" class="btn icon dd-btn" title="查看完整值" type="button"><i data-ico="chev"></i></button><span class="dd-list" hidden=""><span class="mono">12,345.675 USD</span></span></span></td>
+<td><time data-compact="" data-instant="2027-05-01T00:00:00+01:00" datetime="2027-05-01T00:00:00+01:00">2027-05-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag warn">发行申请中</span></td>
+<td class="col-act"><button class="actlink" data-go="o-reapplied" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0166</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Retail E LLC</span></span></td><td class="num pop-col"><span class="money"><span class="mono">45,200.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-06-01T00:00:00+01:00" datetime="2027-06-01T00:00:00+01:00">2027-06-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0171</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">63,750.50</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-07-16T00:00:00+01:00" datetime="2027-07-16T00:00:00+01:00">2027-07-16<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</section>
+<section data-crumb="业务/企业/企业详情" data-crumb-targets="/e-list" data-group="运营 · 企业" data-layout="app" data-name="企业登录邮箱更新后" data-nav="ents" data-no="E12" data-screen="" data-who="ops" id="e-detail-refreshed">
+<div class="content-in">
+<div class="page-head"><div><h1 class="page-title">企业详情</h1><p class="page-desc">这些信息由资产可信平台维护，本平台只读。</p></div></div>
+<p class="sub" data-enterprise-freshness>最近成功获取时间 <time data-minute data-instant="2026-10-31T06:30:00Z" datetime="2026-10-31T06:30:00Z"></time> <span data-zone></span></p>
+<div class="card">
+<div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name" data-upstream="">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
+<div class="facts-region bt"><dl class="facts">
+<div><dt>企业编号</dt><dd><span class="mono">ENT-DEMO-A</span></dd></div>
+<div><dt>企业名称</dt><dd data-upstream="">示例企业 A 有限公司</dd></div>
+<div><dt>企业英文名称</dt><dd data-company-source="operator" data-upstream="">Example Enterprise A Ltd.</dd></div>
+<div><dt>注册国家 / 地区</dt><dd data-upstream="">中国香港</dd></div>
+
+<div><dt>企业登记号码</dt><dd><span class="mono">DEMO-1234567</span></dd></div>
+<div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
+<div><dt>登录地址</dt><dd><span class="addr"><span class="addr-pill" title="0x7A3f2B9c41D05e8F6a1b2C3d4E5f60718293A4bC">0x7A3f…A4bC</span><button aria-label="复制地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></dd></div>
+<div><dt>注册地址</dt><dd data-company-source="self-maintained" data-upstream="">香港中环示例大道 1 号示例大厦 10 楼</dd></div>
+<div><dt>企业邮箱</dt><dd data-company-source="login-email"><span data-upstream="">demo-current@example.com</span></dd></div></dl></div>
+<div class="card-sec"><div class="sub-h">企业用户</div><div class="facts-region"><dl class="facts">
+<div><dt>姓名</dt><dd data-upstream="">张示例</dd></div>
+<div><dt>英文姓名</dt><dd data-upstream="">Zhang Shili</dd></div>
+
+
+
+
+<div><dt>与企业的关系</dt><dd data-upstream="">授权代表</dd></div>
+</dl></div></div>
+</div>
+<div class="card"><div class="card-head"><h2>数币账户</h2></div><div class="facts-region"><dl class="facts cols-3"><div><dt>账户标识</dt><dd><span class="tag accent">登录地址</span></dd></div><div><dt>区块链网络</dt><dd><span class="asset-label"><i data-asset="ETH"></i>Ethereum</span></dd></div><div><dt>数币地址</dt><dd><span class="addr"><span class="addr-pill" title="0x7A3f2B9c41D05e8F6a1b2C3d4E5f60718293A4bC">0x7A3f…A4bC</span><button aria-label="复制完整地址" class="btn icon" data-copy="" type="button"><i data-ico="copy"></i></button></span></dd></div></dl></div></div>
+<div class="card">
+<div class="card-head"><h2>资产</h2><span class="sub">17 笔</span></div>
+<div aria-label="资产列表" class="tablewrap" role="region" tabindex="0"><table class="tbl auto asset-list readonly" data-total="17"><colgroup><col class="asset-col-id"/><col class="asset-col-debtor"/><col class="asset-col-amount"/><col class="asset-col-due"/><col class="asset-col-repayment"/><col class="asset-col-status"/><col class="asset-col-actions"/></colgroup>
+<thead><tr><th>资产编号</th><th class="col-name"><span>债务人名称</span><div class="cell-sub">英文名称</div></th><th class="num pop-col"><span class="pop-col-label">原始资产价值</span></th><th class="col-due">到期日<span class="cell-sub" data-zone=""></span></th><th>回款状态</th><th>发行状态</th><th class="col-act">操作</th></tr></thead>
+<tbody>
+<tr><td><button class="btn-link mono asset-id" data-go="o-ready" type="button">RA-DEMO-0128</button><div class="cell-sub"><span class="tag warn" data-amount-warning="" title="金额关系异常"><i data-ico="alert"></i>金额待核对</span></div></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">50,000.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-04-01T00:00:00+01:00" datetime="2027-04-01T00:00:00+01:00">2027-04-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-go="o-ready" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="o-applying" type="button">RA-DEMO-0131</button><div class="cell-sub"><span class="tag warn" data-amount-warning="" title="金额关系异常"><i data-ico="alert"></i>金额待核对</span></div></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">82,400.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-05-16T00:00:00+01:00" datetime="2027-05-16T00:00:00+01:00">2027-05-16<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag warn">发行申请中</span></td>
+<td class="col-act"><button class="actlink" data-go="o-applying" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="o-issued" type="button">RA-DEMO-0102</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">36,000.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-02-01T00:00:00+01:00" datetime="2027-02-01T00:00:00+01:00">2027-02-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag ok">已发行</span></td>
+<td class="col-act"><button class="actlink" data-go="o-issued" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0097</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">24,800.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-03-01T00:00:00+01:00" datetime="2027-03-01T00:00:00+01:00">2027-03-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0115</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">18,600.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2026-10-16T00:00:00+01:00" datetime="2026-10-16T00:00:00+01:00">2026-10-16<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag danger">已逾期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0140</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">40,000.00</span><span class="ccy">CNY</span></span></td>
+<td><time data-compact="" data-instant="2027-07-01T00:00:00+01:00" datetime="2027-07-01T00:00:00+01:00">2027-07-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="o-unknown" type="button">RA-DEMO-0143</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">27,500.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-05-01T00:00:00+01:00" datetime="2027-05-01T00:00:00+01:00">2027-05-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag warn">发行申请中</span></td>
+<td class="col-act"><button class="actlink" data-go="o-unknown" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-go="o-reapplied" type="button">RA-DEMO-0160</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Buyer B LLC</span><span data-name-field="债务人英文名称" data-upstream="">Demo Buyer B Limited Liability Company</span></span></td><td class="num pop-col"><span class="money"><span class="mono">12,345.67</span><span class="ccy">USD</span></span><span class="dd value-pop"><button aria-expanded="false" aria-label="查看完整值" class="btn icon dd-btn" title="查看完整值" type="button"><i data-ico="chev"></i></button><span class="dd-list" hidden=""><span class="mono">12,345.675 USD</span></span></span></td>
+<td><time data-compact="" data-instant="2027-05-01T00:00:00+01:00" datetime="2027-05-01T00:00:00+01:00">2027-05-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag warn">发行申请中</span></td>
+<td class="col-act"><button class="actlink" data-go="o-reapplied" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0166</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Retail E LLC</span></span></td><td class="num pop-col"><span class="money"><span class="mono">45,200.00</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-06-01T00:00:00+01:00" datetime="2027-06-01T00:00:00+01:00">2027-06-01<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+<tr><td><button class="btn-link mono asset-id" data-toast="演示仅提供部分资产的详情画面" type="button">RA-DEMO-0171</button></td><td><span class="name-pair"><span data-name-field="债务人名称" data-upstream="">Demo Motors Trading FZE</span></span></td><td class="num pop-col"><span class="money"><span class="mono">63,750.50</span><span class="ccy">USD</span></span></td>
+<td><time data-compact="" data-instant="2027-07-16T00:00:00+01:00" datetime="2027-07-16T00:00:00+01:00">2027-07-16<span class="cell-sub">00:00</span></time></td>
+<td><span class="tag">未到期</span></td><td><span class="tag accent">可发行</span></td>
+<td class="col-act"><button class="actlink" data-toast="演示仅提供部分资产的详情画面" type="button">查看</button></td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</section>
+<section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/o-list" data-group="运营 · 可信资产" data-layout="app" data-name="资产资料读取失败 · 保留最近资料" data-nav="assets" data-no="O19" data-screen="" data-who="ops" id="o-data-failed">
+<div class="content-in">
+<div class="page-head"><div><h1 class="page-title mono">RA-DEMO-0128</h1><p class="page-desc">应收账款 · 汽车贸易 · 时区 <span data-zone=""></span></p></div>
+<div class="page-actions"><button class="btn" data-go="e-detail" type="button"><i data-ico="org"></i>债权人企业详情</button></div></div><div class="note warn" id="o-data-failed-reason" role="alert">当前资产资料无法确认，已取得的信息仍可查看。</div>
+<div class="card">
+<div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>50,000.00<span class="ccy">USD</span></div>
+<div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-04-01T00:00:00+01:00" data-minute="" datetime="2027-04-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
+<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
+</div>
+
+<div class="asset-detail" data-asset-detail="RA-DEMO-0128" data-asset-fetch="failed"></div>
+</div>
+</section>
+<section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/r-list" data-group="机构 · 可信资产" data-layout="app" data-name="资产资料读取失败 · 保留最近资料" data-nav="assets" data-no="R12" data-screen="" data-who="reg" id="r-data-failed">
+<div class="content-in">
+<div class="page-head"><div><h1 class="page-title mono">RA-DEMO-0131</h1><p class="page-desc">应收账款 · 汽车贸易 · 时区 <span data-zone=""></span></p></div></div>
+<div class="card">
+<div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>82,400.00<span class="ccy">USD</span></div>
+<div class="meta"><span>债权人 <b data-upstream>示例企业 A 有限公司</b></span><span>债务人 <b data-upstream>Demo Motors Trading FZE</b></span><span>到期日 <b><time data-minute data-instant="2027-05-16T00:00:00+01:00" datetime="2027-05-16T00:00:00+01:00">2027-05-16 00:00</time> <span data-zone></span></b></span></div></div>
+<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag warn">发行申请中</span></dd></div></dl></div>
+</div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div class="tablewrap detail-table" tabindex="0" role="region" aria-label="申请明细"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="institutionApplication" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0031</button></td><td><span class="tag warn">运营处理中</span></td></tr></tbody></table></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0131" data-asset-fetch="failed"></div>
+</div>
+</section>
+<section data-crumb="业务/可信资产" data-group="机构 · 可信资产" data-layout="app" data-name="关联资产读取失败 · 尚未取得" data-nav="assets" data-no="R13" data-screen="" data-who="reg" id="r-list-fail">
+<div class="content-in">
+<div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">已与本机构建立关联的资产，只读。</p><button type="button" class="btn" data-go="r-list">重试</button></div></div>
+<div class="card">
+<div class="card-head"><h2>关联资产</h2><span class="sub">尚未取得</span></div>
+<div class="state" role="status"><span class="state-ico"><i data-ico="asset"></i></span><h3>本次未能取得关联资产</h3><p>尚未取得关联资产列表，请稍后重试。</p><button type="button" class="btn" data-go="r-list">重试</button></div>
+</div>
+</div>
+</section>
 <script src="../../_shared/asset-icons.js"></script>
 <script src="../../_shared/display.js"></script>
 <script src="../../_shared/institution-copy.js"></script>
@@ -1026,17 +1239,17 @@
     '运营管理员':'Operator admin',
     '账户设置':'Account settings','退出登录':'Sign out','已退出登录':'Signed out',
     '账户设置属于管理端登录与权限模块，本原型不展开':'Account settings are covered by the admin sign-in module.',
-    '全平台已进入本平台的应收账款，只读。':'All receivables on this platform. Read only.','资产':'Assets','0 笔':'0 assets',
+    '全平台已准入的可信资产，只读。':'All receivables on this platform. Read only.','资产':'Assets','0 笔':'0 assets',
     '查找':'Search',
     '暂无可信资产':'No trusted assets yet','仅展示已确权资产。':'Only confirmed assets are shown.',
-    '本次未能取得资产列表':'The asset list could not be loaded this time','已填写的条件已保留，可以修改条件或重试。':'Your conditions are kept. Change them or try again.',
+    '本次未能取得资产列表':'The asset list could not be loaded this time','尚未取得列表资料。已填写的条件已保留，可以修改条件或重试。':'Your conditions are kept. Change them or try again.',
     '筛选无结果':'No matching assets','没有符合条件的资产':'No assets match the filters','可以调整或清除筛选条件后再查询。':'Adjust or clear the filters and search again.','清除筛选':'Clear filters',
     '本次未能取得企业列表':'The company list could not be loaded this time','暂无企业':'No companies yet','暂无企业（空）':'No companies (empty)','尚未从资产可信平台取得企业。':'No companies have been obtained from the Asset Trust Platform yet.',
     '演示数据，查询不改变列表结果。':'Demo data: searching does not change the list.','重置':'Reset','查询':'Search','债权人企业详情':'Creditor details','债权人':'Creditor','债务人':'Debtor','到期日':'Due date',
     '查看':'View','已关联机构':'Linked institutions',
     '演示仅提供示例企业 A 的企业详情':'This demo only includes details for Example Enterprise A.',
     '从资产可信平台取得的企业，只读。':'Companies obtained from the Asset Trust Platform. Read only.','3 家':'3 companies','0 家':'0 companies',
-    '查找企业':'Search companies','企业名称或企业登记标识':'Company name or registration ID','企业名称':'Company name','登录地址':'Sign-in address','当前有效认证结论':'Current certification',
+    '查找企业':'Search companies','企业名称或企业登记号码':'Company name or registration ID','企业名称':'Company name','登录地址':'Sign-in address','当前有效认证结论':'Current certification',
     '已认证':'Certified','审核中':'Under review','复制地址':'Copy address','中国':'China',
     '没有符合条件的企业':'No companies match the search','可以修改或清除查找条件后再查询。':'Change or clear the search and try again.','清除查找':'Clear search',
     '企业列表暂时无法读取':'Companies could not be loaded','企业详情':'Company details','这些信息由资产可信平台维护，本平台只读。':'This information is maintained on the Asset Trust Platform and is read only here.',
@@ -1056,7 +1269,32 @@
     '企业详情 · 登录地址变更后':'Company details · after sign-in address change','本机构已停用，已关联的资产仍可查看。':'Your institution is disabled. Related assets remain available to view.',
     '关联资产列表':'Related asset list','暂无关联资产（空）':'No related assets (empty)','壳层 · 账号入口':'Shell · Account menu'
   });
-  TP.fillAssetDetail();
+  TP.addCopy({
+  "尚未取得列表资料。已填写的条件已保留，可以修改条件或重试。": "No list data has been obtained. Your conditions are kept. Change them or try again.",
+  "当前资产资料无法确认，暂不能申请发行。已取得的信息仍可查看。": "Current asset data is unconfirmed. Issuance is unavailable; previously retrieved data remains viewable.",
+  "资产资料读取失败 · 保留最近资料": "Asset retrieval failed · retain last data",
+  "企业编号": "Company ID",
+  "州／省": "State / province",
+  "源端未提供": "Not provided by the source",
+  "全平台已准入的可信资产，只读。": "All admitted trusted assets. Read only.",
+  "企业名称或企业登记号码": "Company name or registration number",
+  "本次企业资料及资产笔数读取失败，保留最近成功资料。": "Company data and asset count retrieval failed. The last successfully retrieved data is retained.",
+  "同一时点的最终原币计入回款已足额，上游仍为部分收款。请核对；不影响申请发行。": "Final credits cover the receivable at the same data time, but the source still reports partially received. Please review; issuance is unaffected.",
+  "计入范围": "Credit scope",
+  "本笔主发票": "This main invoice",
+  "回款资料时间": "Repayment data as of",
+  "金额关系暂无法核对：本次未取得当前回款依据。": "Amount comparison is unavailable: current repayment evidence was not retrieved.",
+  "当前资产资料无法确认，已取得的信息仍可查看。": "Current asset data is unconfirmed. Previously retrieved information remains viewable.",
+  "尚未取得": "Not yet obtained",
+  "本次未能取得关联资产": "Related assets could not be retrieved",
+  "尚未取得关联资产列表，请稍后重试。": "No related asset list has been obtained. Please try again later.",
+  "已认证企业 · 暂无可信资产": "Certified company · no trusted assets",
+  "企业资料读取失败 · 保留最近资料": "Company retrieval failed · retain last data",
+  "企业登录邮箱更新后": "After company sign-in email update",
+  "关联资产读取失败 · 尚未取得": "Related asset retrieval failed · no data obtained"
+});
+  TP.addCopy({"发行申请编号":"Issuance application ID"});
+  TP.fillAssetDetail({scope:'M2'});
   TP.fillAssetFilters();
   /* 无匹配、读取失败画面：只回填已填写的条件，不执行查询；读取失败时总数未知，不显示分页。 */
   TP.setAssetFilters('o-list-nomatch', {creditor:'Demo Trading', repayment:'已逾期'});
