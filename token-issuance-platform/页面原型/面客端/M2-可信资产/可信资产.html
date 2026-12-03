@@ -98,7 +98,7 @@
 <div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">本企业已确权的应收账款。满足条件的资产可以申请代币发行。</p></div></div>
 <div class="card" data-asset-filters="" data-currencies="USD,CNY">
 <div class="card-head"><h2>资产</h2></div>
-<div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次未能取得资产列表</h3><p>已填写的条件已保留，可以修改条件或重试。</p><button class="btn" data-go="list" type="button">重试</button></div>
+<div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次未能取得资产列表</h3><p>尚未取得列表资料。已填写的条件已保留，可以修改条件或重试。</p><button class="btn" data-go="list" type="button">重试</button></div>
 </div>
 </div>
 </section>
@@ -543,6 +543,19 @@
 <button class="demo-btn" id="demoBtn" type="button" aria-expanded="false" aria-controls="demoPanel"></button>
 <aside class="demo-panel" id="demoPanel" hidden aria-label="画面目录（评审工具）"></aside>
 
+<section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="资产资料读取失败 · 保留最近资料" data-nav="assets" data-no="D14" data-screen="" data-who="certified" id="d-data-failed">
+<div class="content-in">
+<div class="page-head"><div><h1 class="page-title mono">RA-DEMO-0128</h1><p class="page-desc">应收账款 · 汽车贸易 · 时区 <span data-zone=""></span></p></div>
+<div class="page-actions"><button aria-describedby="d-data-failed-reason" class="btn primary" disabled="" type="button">申请发行</button></div></div><div class="note warn" id="d-data-failed-reason" role="alert">当前资产资料无法确认，暂不能申请发行。已取得的信息仍可查看。</div>
+<div class="card">
+<div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>50,000.00<span class="ccy">USD</span></div>
+<div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-04-01T00:00:00+01:00" data-minute="" datetime="2027-04-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
+<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
+<div class="cond warn"><i data-ico="alert"></i><div>当前必要资料无法确认，暂不能发起发行。</div></div>
+</div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0128" data-asset-fetch="failed"></div>
+</div>
+</section>
 <script src="../../_shared/asset-icons.js"></script>
 <script src="../../_shared/display.js"></script>
 <script src="../../_shared/frame.js"></script>
@@ -568,7 +581,7 @@
     '发行申请中 · 发行处理中':'Application in progress · issuance processing',
     '申请发行时条件已变化':'Conditions changed on apply','资产信息已更新，不能申请发行':'Asset information has been updated. You cannot apply for issuance.',
     '暂无可信资产':'No trusted assets yet','本平台仅展示已确权资产，不能在本平台录入资产。':'Only confirmed assets are shown. Assets cannot be entered here.',
-    '本次未能取得资产列表':'The asset list could not be loaded this time','已填写的条件已保留，可以修改条件或重试。':'Your conditions are kept. Change them or try again.','重试':'Retry',
+    '本次未能取得资产列表':'The asset list could not be loaded this time','尚未取得列表资料。已填写的条件已保留，可以修改条件或重试。':'Your conditions are kept. Change them or try again.','重试':'Retry',
     '查看本企业已确权的应收账款，从可发行的资产申请代币发行。':'View your confirmed receivables and apply for token issuance from available assets.',
     '应收账款 · 汽车贸易 · 时区':'Accounts receivable · Automotive trade · Time zone',
     '确权状态':'Confirmation',
@@ -590,7 +603,13 @@
     '关闭':'Close','资产列表':'Asset list','默认':'Default','暂无资产（空）':'No assets (empty)','读取失败':'Load failed','未认证：受限引导':'Not certified: restricted',
     '可发行 · 满足发起条件':'Available · eligible','不可发起：已逾期、信息不完整':'Not eligible: overdue, incomplete'
   });
-  TP.fillAssetDetail();
+  TP.addCopy({
+  "尚未取得列表资料。已填写的条件已保留，可以修改条件或重试。": "No list data has been obtained. Your conditions are kept. Change them or try again.",
+  "当前资产资料无法确认，暂不能申请发行。已取得的信息仍可查看。": "Current asset data is unconfirmed. Issuance is unavailable; previously retrieved data remains viewable.",
+  "资产资料读取失败 · 保留最近资料": "Asset retrieval failed · retain last data"
+});
+  TP.addCopy({"发行申请编号":"Issuance application ID"});
+  TP.fillAssetDetail({scope:'M2'});
   TP.fillAssetFilters();
   /* 无匹配、读取失败画面：只回填已填写的条件，不执行查询；读取失败时总数未知，不显示分页。 */
   TP.setAssetFilters('list-nomatch', {id:'RA-DEMO-9999'});

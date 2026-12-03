@@ -220,7 +220,47 @@
     failed:{status:'已收清',final:'50,000.00',balance:'0.00',note:'本次获取失败，保留最近成功取得的资料。'},
     crossCurrency:{status:'部分收款',final:'36,000.00',balance:'4,000.00',payment:'5,000.00',paymentCcy:'USD',rate:'1 USD = 7.2 CNY',referencePaid:'4,500.00',referenceBalance:'500.00'}
   };
-  function core(id, a, ccy, view){
+  // M2's current receipt display; other modules retain their own handoff baseline.
+  // Values below are static screen fixtures, never calculated settlement results.
+  function m2Repayment(a, ccy, rv, view){
+    var failed=view==='receipt-failed'||view==='failed';
+    var state=a.provisional?'暂时无法确认':a.upstream||((a.rich||a.repaid)?'部分收款':'未收款');
+    var finalAmount=a.provisional?missing():money(a.repaid||'0.00',ccy);
+    var provisionalAmount=a.provisional?missing():money(rv&&rv.provisional||'0.00',ccy);
+    var reference=a.referenceRate;
+    var rows=[['上游回款状态',state],['最终原币计入回款',finalAmount],['暂计原币计入额',provisionalAmount],
+      ['源端已收款比率',a.provisional?'<span class="missing soft">暂时无法计算</span>':view==='tolerance'?'99.00%':view==='provisional'?'100.00% <span class="faint">含暂计</span>':missing()],
+      ['源端已收金额（USD 参考）',reference?money(a.usdReceived,'USD'):missing()],
+      ['源端待收金额（USD 参考）',reference?money(a.usdOutstanding,'USD'):missing()],
+      ['参考汇率',reference?mono(reference):missing()],['参考汇率时间',reference?eventTime('2026-10-30T06:20:00Z'):missing()],
+      ['结清日期',missing()],['最近成功获取时间',eventTime('2026-10-30T06:30:00Z')]];
+    var note='';
+    if(view==='tolerance'||a.tolerance)note+='<div class="note">上游按 1% 容差显示已收清，仍有待收差额。销毁须另行通过平台结清核验。</div>';
+    if(rv&&rv.note&&!failed)note+='<div class="note">'+rv.note+'</div>';
+    if(a.provisional)note+='<div class="note warn">回款依据为暂计，原币计入额与 USD 参考值暂时无法计算。</div>';
+    if(failed)note+='<div class="note warn" role="status">本次回款资料读取失败，以下为最近成功取得的资料。请稍后重试。 '+retryRead()+'</div>';
+    var records;
+    if(a.provisional){
+      records=subHead('回款记录')+empty('回款记录尚未取得');
+    }else if(a.rich||a.repaid){
+      var cross=rv&&rv.paymentCcy&&rv.paymentCcy!==ccy;
+      var cols=cross?['回款日期','#支付原币金额','#本笔原币计入额','计入情况','所用汇率','汇率生效时间','回款流水号','支付凭证编号','支付凭证']:
+        ['回款日期','#支付／本笔计入金额','计入情况','回款流水号','支付凭证编号','支付凭证'];
+      var receiptRows=[];
+      function receipt(amount,kind,suffix){
+        var files=[mono('TXN-DEMO-'+a.no+suffix),mono('PV-DEMO-'+a.no+suffix),fileRef('PV-DEMO-'+a.no+suffix+'.pdf')];
+        return cross?[day('2026-10-20'),money(rv.payment,rv.paymentCcy),money(amount,ccy),kind,mono(rv.rate),eventTime('2026-10-20T06:00:00Z')].concat(files):
+          [day('2026-10-20'),money(amount,ccy),kind].concat(files);
+      }
+      receiptRows.push(receipt(a.repaid||'20,000.00','最终',''));
+      if(rv&&rv.provisional)receiptRows.push(receipt(rv.provisional,'暂计','-P'));
+      records=sec(subHead('本笔主发票回款')+table(cols,receiptRows));
+    }else records=subHead('回款记录')+empty('暂无回款记录');
+    return card('回款进度','回款进度','',note+facts(rows,3)+records);
+  }
+  function retryRead(){return '<button type="button" class="btn-link" data-toast="演示数据，不执行真实重试。">重试</button>';}
+
+  function core(id, a, ccy, view, scope){
     var rv=REPAY_VIEWS[view];
     if(id==='RA-DEMO-0131')rv={
       tolerance:{status:'已收清',final:'81,576.00',balance:'824.00',note:'仍有 824.00 USD 容差差额。'},
@@ -241,14 +281,14 @@
     var order=card('主合同','主合同','',facts([
       ['主合同编号',mono(contract)],['主合同日期',sp?missing():day(a.contractDate||'2026-06-02')],
       ['主合同金额',sp?missing():moneyFull(a.rich?'80,000.00':a.amt,a.rich?null:a.full,ccy)],['本资产关联主发票',mono(invoiceNo)],
-      ['主合同文件',sp?missing():fileRef(contract+'.pdf')]
+      ['主合同文件',sp?(scope==='M2'?'<span class="missing soft">原件未取得</span>':missing()):fileRef(contract+'.pdf')]
     ]));
     var bills=billFixtures(id,a),policies=policyFixtures(a);
     var delivery=card('车辆、物流与保险','车辆与保险','',
       sec(subHead('车辆清单')+vehicleList(a,bills,policies)));
 
     var invoice=card('主发票','主发票','1 张',table(['主发票编号','主发票日期','#金额','发票文件'],[
-      [mono(invoiceNo),day(a.invoiceDate||a.invoiced||'2026-09-15'),moneyFull(a.amt,a.full,ccy),sp?missing(true):fileRef(invoiceNo+'.pdf')]
+      [mono(invoiceNo),day(a.invoiceDate||a.invoiced||'2026-09-15'),moneyFull(a.amt,a.full,ccy),sp?(scope==='M2'?'<span class="missing">原件未取得</span>':missing(true)):fileRef(invoiceNo+'.pdf')]
     ]));
     var failed=view==='receipt-failed';
     var upstreamState=a.upstream||((a.rich||a.repaid)?'部分收款':'未收款');
@@ -270,6 +310,7 @@
     if(a.provisional)note+='<div class="note warn">回款依据为暂计，原币计入额与 USD 参考值暂时无法计算。</div>';
     if(failed)note+='<div class="note warn">本次回款资料读取失败，以下为最近成功取得的资料。请稍后重试。</div>';
     var repay=card('回款进度','回款进度','',note+repayFacts+records);
+    if(scope==='M2')repay=m2Repayment(a,ccy,rv,view);
     return group('核心信息','债权人与债务人',receivable+order+delivery+invoice+repay);
   }
 
@@ -287,13 +328,27 @@
     return group('补充信息','贸易核查摘要',supplier+buyers);
   }
 
-  function body(id, view){
+  function body(id, view, scope, fetchState){
     var a = ASSETS[id], ccy = a.ccy||'USD';
-    return core(id, a, ccy, view) + supplement(a);
+    var freshness=scope==='M2'?'<div class="detail-group-h" data-asset-freshness><span class="sub">资产资料最近成功获取时间 '+eventTime('2026-10-30T06:30:00Z')+'</span></div>':'';
+    if(scope==='M2'&&fetchState==='failed')freshness='<div class="note warn" role="status">本次资产资料读取失败，以下为最近成功取得的资料。 '+retryRead()+'</div>'+freshness;
+    return freshness+core(id, a, ccy, view, scope) + supplement(a);
   }
 
-  TP.fillAssetDetail = function(){
-    document.querySelectorAll('[data-asset-detail]').forEach(function(el){ el.innerHTML = body(el.dataset.assetDetail, el.dataset.repaymentView||el.dataset.assetDetailState); });
+  TP.fillAssetDetail = function(options){
+    if(options&&options.scope==='M2')TP.addCopy({
+      '资产资料最近成功获取时间':'Asset data last successfully retrieved',
+      '源端已收款比率':'Source repayment ratio','源端已收金额（USD 参考）':'Source received amount (USD reference)',
+      '源端待收金额（USD 参考）':'Source outstanding amount (USD reference)',
+      '暂时无法计算':'Cannot currently be calculated','含暂计':'Includes provisional credit',
+      '本笔主发票回款':'Receipts for this main invoice','支付／本笔计入金额':'Payment / credit to this receivable',
+      '支付原币金额':'Payment in original currency','本笔原币计入额':'Credit to this receivable in original currency',
+      '汇率生效时间':'Exchange rate effective at','最终':'Final',
+      '回款记录尚未取得':'Repayment records have not been obtained',
+      '本次资产资料读取失败，以下为最近成功取得的资料。':'Asset retrieval failed. The last successfully retrieved data is shown below.',
+      '演示数据，不执行真实重试。':'Demo data: no retrieval request is sent.'
+    });
+    document.querySelectorAll('[data-asset-detail]').forEach(function(el){ el.innerHTML = body(el.dataset.assetDetail, el.dataset.repaymentView||el.dataset.assetDetailState, options&&options.scope, el.dataset.assetFetch); });
     // Summary and embedded asset-reference screens share the same fiat identity.
     document.querySelectorAll('.asset-sum .amount-lg').forEach(function(el){
       var ccy=el.querySelector('.ccy');
