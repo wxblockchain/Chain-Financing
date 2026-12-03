@@ -122,10 +122,12 @@
   }
   function policyFixtures(a){
     if(a.sparse)return [];
-    return [
+    var policies=[
       {no:'POL-DEMO-'+a.no,insurer:'Demo Insurance Co.',vins:['LDEMO0X5'+a.no+'00001'],file:'POL-DEMO-'+a.no+'.pdf',state:'available'},
       {no:'POL-DEMO-SHARED-'+a.no,insurer:'Demo Insurance Co.',vins:['LDEMO0X5'+a.no+'00002'],state:'restricted'}
     ];
+    if(a.rich||a.no==='0436')policies.push({no:'POL-DEMO-'+a.no+'-02',insurer:'Demo Insurance Co.',vins:['LDEMO0X5'+a.no+'00001'],file:'POL-DEMO-'+a.no+'-02.pdf',state:'available'});
+    return policies;
   }
   function policyList(policies){
     return '<div data-policy-list>'+(policies.length?policies.map(function(policy){
