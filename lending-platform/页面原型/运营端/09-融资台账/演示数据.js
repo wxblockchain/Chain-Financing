@@ -13,8 +13,8 @@
   const ymd=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,'');
   const seq=(prefix,t,n)=>prefix+ymd(t)+String(n).padStart(6,'0');
 
-  CF.ledgerSeed=function(){
-    const now=Date.now(),today=day(now);
+  CF.ledgerSeed=function(screen="default"){
+    const now=Date.UTC(2026,11,3,10,0),today=day(now); // 固定画面时点，不运行演示时钟
     const TOKEN='ERC-3525-应收账款',TOKEN_B='ERC-3525-演示类型B';
     const SET={[TOKEN]:{pledge:addr('A1P1'),loan:addr('A1L1'),repay:addr('A1R1')},
       [TOKEN_B]:{pledge:addr('B1P1'),loan:addr('B1L1'),repay:addr('B1R1')}};
@@ -23,7 +23,7 @@
     /* ---------------------------------------------------------------- 融资项目 */
     const P=(id,o)=>Object.assign({id,tokenType:TOKEN,network:'eth',ratio:.7,refCcy:'USDT',repayment:REPAY,
       expired:false,closeReason:null,invalid:{value:0,count:0},released:{value:0,count:0},gap:null,inTransit:0,balance:0,available:0,
-      contracts:SET[o.tokenType||TOKEN]},o);
+      contracts:{...SET[o.tokenType||TOKEN],loan:addr(id+'L'),repay:addr(id+'R')}},o);
     const projects=[
       P('FP-26082804',{key:'1',owner:'A',status:'financing',configuredAt:now-130*D,termStart:today-132*D,termEnd:today+90*D,validUntil:today+90*D,
         effective:1000000,total:1000000,coverage:'sufficient',balance:500000,available:200000}),
@@ -33,7 +33,7 @@
         effective:450000,total:450000,coverage:'sufficient',inTransit:250000,available:42500,ratio:.65}),
       P('FP-26092203',{key:'4',owner:'A',status:'available',configuredAt:now-24*D,termStart:today-26*D,termEnd:today+157*D,validUntil:today+157*D,
         effective:400000,total:460000,coverage:'sufficient',inTransit:120000,available:160000}),
-      P('FP-26080512',{key:'5',owner:'B',status:'settled',configuredAt:now-400*D,termStart:today-402*D,termEnd:today+40*D,validUntil:today+40*D,
+      P('FP-26080512',{key:'5',owner:'B',status:'settled',configuredAt:now-400*D,termStart:today-402*D,termEnd:today-9*D,validUntil:today-9*D,expired:true,
         effective:0,total:0,coverage:'sufficient',closeReason:['Settled · pool released','项目结清'],released:{value:160000,count:2}}),
       P('FP-26081907',{key:'6',owner:'C',status:'financing',expired:true,configuredAt:now-330*D,termStart:today-332*D,termEnd:today-6*D,validUntil:today-6*D,
         effective:420000,total:520000,coverage:'short',invalid:{value:100000,count:1},gap:{usdt:46000,usd:65714.29},balance:340000,available:0}),
@@ -120,7 +120,7 @@
     const FUND={F1:addr('F1L0'),F2:addr('F2L0'),F3:addr('F3L0')};
     let qn=0;
     const Q=(demand,o)=>{qn++;const d=demands.find(x=>x.id===demand),at=o.quotedAt===undefined?now-(o.age||1)*D:o.quotedAt;
-      const fx=o.ccy==='USDC'?.9998:1,amount=o.amount||d.amount;
+      const fx=1,amount=o.amount||d.amount;
       const q=Object.assign({id:at?seq('FD',at,qn):null,demand,project:d.project,funder:'F1',amount,ccy:'USDT',fx,settle:r2(amount*fx),rate:.08,
         repayType:REPAY,finalDate:day((at||now)+180*D),status:'pending',lending:false,quotedAt:at,signedAt:(at||now)-5*M,lockedUntil:null,
         rejectAt:null,rejectReason:null,expireAt:null,auth:'authorized'},o);
@@ -147,7 +147,7 @@
       return {id:seq('LN',at,ln),quote:q.id,demand:q.demand,project:q.project,funder:q.funder,amount:q.amount,ccy:q.ccy,disbursed:q.settle,
         fx:q.fx,rate:q.rate,at,valueDate:day(at)+D,finalDate:q.finalDate,
         addrs:{loan:q.loanAddr,receive:addr('AR'+q.project.slice(-2)),repay:q.repayAddr},tx:hash('LN'+ln),
-        status:'repaying',overdue:false,outstanding:q.amount,repaid:0,settledAt:null,planReady:true};});
+        status:'repaying',overdue:false,outstanding:q.amount,repaid:0,repaidPrincipal:0,repaidInterest:0,historyComplete:true,settledAt:null,planReady:true};});
     const loanOf=p=>loans.find(l=>l.project===p);
     loanOf('FP-26100106').planReady=false;loanOf('FP-26100106').valueDate=null;
 
@@ -164,7 +164,7 @@
         if(p.status==='confirming')p.submitTx=hash('RS'+rn);
         if(p.status==='settled'){
           rm++;const at=p.settledAt;
-          p.record={id:seq('RM',at,rm),ccy:loan.ccy,amount:p.settle,at:at-4*M,from:addr('PAY'+loan.project.slice(-2)),to:loan.addrs.repay,tx:hash('RM'+rm),authTx:hash('RA'+rm)};
+          p.record={principal:p.principal,interest:p.interest,successAt:at,id:seq('RM',at,rm),ccy:loan.ccy,amount:p.settle,at:at-4*M,from:addr('PAY'+loan.project.slice(-2)),to:loan.addrs.repay,tx:hash('RM'+rm),authTx:hash('RA'+rm)};
         }
         periods.push(p);from=due;
       }
@@ -182,6 +182,92 @@
       l.overdue=own.some(p=>p.status!=='settled'&&p.overdueDays>0);
       if(own.length&&done.length===own.length){l.status='settled';l.settledAt=own[own.length-1].settledAt;}
     });
+    Object.assign(L2,{repaidPrincipal:160000,repaidInterest:11393.75});
+    Object.assign(L3,{repaidPrincipal:0,repaidInterest:14071.34});
+    /* WS-720：各 screen 是独立、固定的阅读画面，不触发真实业务或数据流转。
+       只补本模块演示事实，未实施融资、销毁、权限或链上规则。 */
+    pledges.forEach((r,i)=>{
+      const p=projects.find(p=>p.id===r.project);
+      Object.assign(r,{source:['Demo issuance platform A','示例发行平台 A'],issuer:'C',pledger:p.owner,
+        holdingCompany:p.owner,chainId:'1',slot:'900719925474099312345678901234567890',
+        beforeTokenIds:[r.chainTokenId],afterTokenIds:[r.chainTokenId],applicationQty:String(r.qty),
+        currentQty:r.dest==='processing'?null:r.dest==='returned'?'0':String(r.qty),
+        correspondingQty:r.dest==='processing'||r.dest==='returned'?null:String(r.qty),
+        unitValue:'100000',valueAt:now-5*M,verifiedAt:now-2*M,
+        location:r.dest==='processing'?null:r.dest==='returned'?r.holder:p.contracts.pledge,
+        historicalValue:r.pledgedAt?r.value:null,burnQty:'0',burnAt:null,
+        identityMissing:false,currentUnknown:false});
+      if(!r.pledgedAt){r.qty=null;r.value=null;}
+      if(r.dest==='returned')r.value=null; // 不从新持仓倒填旧质押的当前价值
+    });
+    // 成功销毁后仍保留该次质押及同项目债务；代币有效性独立表达。
+    const destroyed=pledges[4];
+    Object.assign(destroyed,{currentQty:'0',correspondingQty:'0',burnQty:'1',burnAt:now-D,
+      value:0,dest:'excluded',reasons:['burn'],location:null,holdingCompany:null});
+    destroyed.ops.push({kind:'burn',at:now-D,addr:destroyed.holder,tx:hash('BURN5'),state:null});
+    const partial=PL('FP-26082804',{id:'PR-DEMO-720-PART',age:96,qty:'400.123456',symbol:'COU',value:75.03,token:'T-WS720-PART'});
+    Object.assign(partial,{source:['Demo issuance platform A','示例发行平台 A'],issuer:'C',pledger:'A',holdingCompany:'A',chainId:'1',
+      slot:'900719925474099312345678901234567890',beforeTokenIds:['340282366920938463463374607431768211001'],
+      afterTokenIds:['340282366920938463463374607431768211101','340282366920938463463374607431768211102'],
+      tokenMapping:['340282366920938463463374607431768211101 → 300.123456 COU','340282366920938463463374607431768211102 → 100 COU'],chainTokenId:'340282366920938463463374607431768211101',applicationQty:'400.123456',currentQty:'300.123456',
+      correspondingQty:'300.123456',unitValue:'0.25',valueAt:now-5*M,verifiedAt:now-2*M,
+      location:projects[0].contracts.pledge,historicalValue:100.03,burnQty:'100',burnAt:now-D,identityMissing:false,currentUnknown:false});
+    partial.ops.push({kind:'burn',at:now-D,addr:partial.holder,tx:hash('BURNPART'),state:null});
+    Object.assign(projects[0],{effective:900075.03,total:900075.03,available:130052.52});
+    // 已结清项目中的提取失败：仍待提取，债务和业务结清不回退。
+    const released=pledges.find(r=>r.project==='FP-26080512'&&r.dest==='released');
+    released.ops.push({kind:'redeem',at:now-2*H,addr:released.holder,tx:hash('COLLECTFAIL'),state:'failed'});
+    // 源业务只确认部分信息：保留历史，不猜当前量、单位和主体。
+    const missing=pledges.find(r=>r.project==='FP-26081907'&&r.dest==='counted');
+    Object.assign(missing,{source:null,issuer:null,holdingCompany:null,symbol:null,currentQty:null,correspondingQty:null,
+      value:null,location:null,slot:null,afterTokenIds:[],identityMissing:true,currentUnknown:true});
+    Object.assign(projects[6],{effective:null,total:null,available:null,balance:null,inTransit:0});
+    // 固定场景只替换这一份阅读快照；没有事件推进、计算或持久化。
+    const first=periods.find(p=>p.loan===L1.id&&p.seq===1),last=periods.find(p=>p.loan===L1.id&&p.seq===2);
+    if(screen==='interest-paid'){
+      Object.assign(first,{status:'settled',settledAt:today+H,overdueDays:3,nature:'overdue',submitAt:null,
+        record:{id:'RM-DEMO-720-INTEREST',ccy:'USDC',amount:first.settle,principal:0,interest:first.interest,
+          at:today-D+23*H,successAt:today+H,from:addr('PAY04'),to:L1.addrs.repay,tx:hash('INTPAID'),authTx:hash('INTAUTH')}});
+      Object.assign(L1,{overdue:false,repaidPrincipal:0,repaidInterest:9972.60,outstanding:500000});
+    }
+    if(screen==='principal-zero'||screen==='business-settled'){
+      const early=periods.find(p=>p.loan===L3.id&&p.seq===1),final=periods.find(p=>p.loan===L3.id&&p.seq===3);
+      Object.assign(early,{status:'pending',settledAt:null,record:null,overdueDays:196,nature:null});
+      Object.assign(final,{status:'settled',settledAt:now-H,overdueDays:14,nature:'overdue',
+        record:{id:'RM-DEMO-720-PRINCIPAL',ccy:'USDT',amount:final.settle,principal:340000,interest:final.interest,
+          at:now-2*H,successAt:now-H,from:addr('PAY07'),to:L3.addrs.repay,tx:hash('PRINPAID'),authTx:hash('PRINAUTH')}});
+      Object.assign(L3,{overdue:true,repaidPrincipal:340000,repaidInterest:14071.34,outstanding:0});
+      Object.assign(projects[5],{balance:0,coverage:'sufficient',gap:null});
+      if(screen==='business-settled'){
+        Object.assign(early,{status:'settled',settledAt:now-30*M,nature:'overdue',record:{id:'RM-DEMO-720-LAST-INTEREST',
+          ccy:'USDT',amount:early.settle,principal:0,interest:early.interest,at:now-40*M,successAt:now-30*M,
+          from:addr('PAY07'),to:L3.addrs.repay,tx:hash('ALLPAID'),authTx:hash('ALLAUTH')}});
+        Object.assign(L3,{status:'settled',overdue:false,settledAt:now-30*M,repaidInterest:21107.01});
+        // 另一个成功业务仍未偿；项目结清不能由本业务结清代替。
+        const other=quotes.find(q=>q.project==='FP-26081907'&&q.status==='expired');
+        Object.assign(other,{status:'accepted',expireAt:null,auth:'used',lockedUntil:now-300*D});
+        const earlierDemand=demands.find(d=>d.id===other.demand);
+        Object.assign(earlierDemand,{status:'funded',endReason:null,endedAt:null});
+        loans.push({id:'LN-DEMO-720-OTHER',quote:other.id,demand:other.demand,project:other.project,funder:other.funder,
+          amount:380000,ccy:'USDT',disbursed:380000,fx:1,rate:other.rate,at:now-300*D,valueDate:null,finalDate:other.finalDate,
+          addrs:{loan:other.loanAddr,receive:earlierDemand.receive,repay:other.repayAddr},tx:hash('OTHERLOAN'),
+          status:'repaying',overdue:false,outstanding:380000,repaidPrincipal:0,repaidInterest:0,historyComplete:false,
+          settledAt:null,planReady:false});
+        Object.assign(projects[5],{balance:380000,coverage:'short',gap:{usdt:86000,usd:122857.14}});
+      }
+    }
+    if(screen==='history-gap')L3.historyComplete=false;
+    if(screen==='burn-unknown'){
+      Object.assign(partial,{burnQty:null,burnAt:null,currentQty:null,correspondingQty:null,value:null,location:null,currentUnknown:true});
+      partial.ops=partial.ops.filter(o=>o.kind!=='burn');
+      Object.assign(projects[0],{effective:null,total:null,coverage:null,available:null});
+    }
+    if(screen==='actual-missing')L1.disbursed=null;
+    if(screen==='no-operations')demands.find(d=>!d.id).ops=[];
+    if(screen==='transfer-pending'){
+      Object.assign(released,{dest:'withdrawing'});
+      released.ops.push({kind:'redeem',at:now-10*M,addr:released.holder,tx:hash('COLLECTPENDING'),state:'processing'});
+    }
     /* 需求详情的操作记录：报价授权（每笔报价一条，含已拒绝、已失效）、链上放款、各期还款授权与链上还款。 */
     quotes.forEach((q,i)=>{const d=demands.find(x=>x.id===q.demand);
       d.ops.push({kind:'quoteAuth',at:q.signedAt,addr:q.loanAddr,tx:hash('QA'+(i+1)),state:q.status==='confirming'?'processing':null,ref:q.id});

@@ -28,7 +28,7 @@
   const DEST={processing:['Pledge on-chain in progress','质押上链处理中','accent'],counted:['Counted in effective pledge','已计入有效质押额','ok'],
     excluded:['Pledged · not counted','已质押·不计入有效质押','warn'],withdrawing:['Withdrawal in progress','解押处理中','accent'],
     returned:['Withdrawn and returned','已解押退回','gray'],released:['Released, awaiting withdrawal','已释放待提取','violet']};
-  const REASON={invalid:['Underlying asset invalid','底层资产失效'],recon:['Reconciliation difference','对账差异'],withdraw:['Withdrawal pre-deduction','撤回预扣']};
+  const REASON={invalid:['Underlying asset invalid','底层资产失效'],recon:['Reconciliation difference','对账差异'],withdraw:['Withdrawal pre-deduction','撤回预扣'],burn:['Confirmed burn','已确认销毁']};
   const REMOVAL={withdraw:['Withdrawn by the asset holder','资产方撤回'],invalidOut:['Invalid token cleared','失效代币清出'],
     close:['Released on project closure','项目关闭释放'],settle:['Released on project settlement','项目结清释放']};
   const EXEC={success:['Succeeded','成功','ok'],processing:['In progress','处理中','accent'],unknown:['To be verified','待核实','warn']};
@@ -43,10 +43,10 @@
     withdraw:['Withdraw · unfreeze','撤下 · 解冻'],release:['Platform freeze release','平台解除冻结'],unfreeze:['Platform freeze release','平台解除冻结'],
     quoteAuth:['Quote authorisation','报价授权'],disburse:['On-chain disbursement','链上放款'],
     repayAuth:[n=>`Period ${n} repayment authorisation`,n=>`第 ${n} 期还款授权`],repay:[n=>`Period ${n} on-chain repayment`,n=>`第 ${n} 期链上还款`]};
-  const PLOP={pledge:['Pledge','质押'],unpledge:['Unpledge','解押'],withdraw:['Withdraw','撤回'],redeem:['Collect','提取']};
+  const PLOP={burn:['Burn','销毁'],pledge:['Pledge','质押'],unpledge:['Unpledge','解押'],withdraw:['Withdraw','撤回'],redeem:['Collect','提取']};
   const OPSTATE={processing:['In progress','处理中','accent'],failed:['Not completed','未成功','danger'],unknown:['To be verified','待核实','warn']};
   /* 交易类别对应的交易哈希称谓，用于复制与跳转的可访问名。 */
-  const TXKIND={publish:['freeze','冻结'],resize:['freeze','冻结'],withdraw:['freeze','冻结'],release:['freeze','冻结'],unfreeze:['freeze','冻结'],
+  const TXKIND={burn:['burn','销毁'],publish:['freeze','冻结'],resize:['freeze','冻结'],withdraw:['freeze','冻结'],release:['freeze','冻结'],unfreeze:['freeze','冻结'],
     quoteAuth:['authorisation','授权'],disburse:['disbursement','放款'],repayAuth:['authorisation','授权'],repay:['repayment','还款'],
     pledge:['pledge','质押'],unpledge:['transfer-out','转出'],redeem:['transfer-out','转出']};
   const QUOTE={confirming:['Quote confirming on-chain','报价上链确认中','accent'],pending:['Awaiting acceptance','待接受','accent'],
@@ -59,12 +59,12 @@
   const NATURE={normal:['Normal repayment','正常还款'],overdue:['Overdue repayment','逾期还款']};
 
   /* ---------------------------------------------------------------- 数据 */
-  const A={data:null,tab:'projects',views:{},listView:'default',totalsView:'default',detailView:'default',explorer:true,
+  const A={data:null,screen:'default',tab:'projects',views:{},listView:'default',totalsView:'default',detailView:'default',explorer:true,
     ref:null,type:null,dtab:null,hl:'',kw:'',inner:null,notice:null,stale:false,pageNote:false};
   let routeKey=null,restoreContext=false,returnHash='',lastHash='',onModule=false,wasSigned=false;
   const positions=new Map();
   function load(){
-    const d=CF.ledgerSeed();let n=0;
+    const d=CF.ledgerSeed(A.screen);let n=0;
     ['projects','pledges','demands','quotes','loans','periods'].forEach(k=>d[k].forEach(r=>{r.ref=r.id||(k+'-pending-'+(++n));}));
     d.byProject=Object.fromEntries(d.projects.map(p=>[p.id,p]));
     /* 一轮需求最多成交一笔：放款与还款挂在所属需求下。 */
@@ -75,7 +75,7 @@
   const txt=x=>Array.isArray(x)?L(x[0],x[1]):x;
   const project=id=>A.data.byProject[id];
   const projectName=p=>L('Demo financing project '+p.key,'示例融资项目 '+p.key);
-  const owner=k=>txt(A.data.owners[k]);
+  const owner=k=>A.data.owners[k]?txt(A.data.owners[k]):L('Not obtained','未取得');
   const funder=k=>txt(A.data.funders[k]);
   const ownerOf=r=>owner(project(r.project).owner);
   const periodsOf=id=>A.data.periods.filter(p=>p.loan===id).sort((a,z)=>a.seq-z.seq);
@@ -86,11 +86,11 @@
   const quoteLending=d=>d.quotes.some(q=>q.lending);
 
   /* ---------------------------------------------------------------- 展示 */
-  const now=()=>Date.now();
+  const now=()=>A.data.now;
   const num=v=>v==null?'—':Number(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
-  const amt=(v,ccy)=>v==null?'—':`<span class="num">${num(v)}</span> <span class="lg-unit">${ccy}</span>`;
+  const amt=(v,ccy)=>v==null?`<span class="lg-unavailable">${L('Not obtained','未取得')}</span>`:`<span class="num">${num(v)}</span> <span class="lg-unit">${ccy}</span>`;
   const cents=v=>Math.round(Number(v||0)*100);
-  const sum=(rows,f)=>rows.reduce((s,r)=>s+cents(f(r)),0)/100;
+  const sum=(rows,f)=>rows.some(r=>f(r)==null)?null:rows.reduce((s,r)=>s+cents(f(r)),0)/100;
   const pct=v=>(v*100).toFixed(2).replace(/\.?0+$/,'')+'%';
   const iso=t=>new Date(t).toISOString().slice(0,10);
   const bizDate=t=>t==null?'—':`${E(CF.fmtDate(iso(t)+'T12:00:00Z'))} <span class="lg-zone">UTC</span>`;
@@ -125,7 +125,7 @@
   /* 合约地址只在项目基本信息出现：网络、完整地址、复制、区块链浏览器，并注明归属范围。 */
   const contract=(v,scope)=>v?`<span class="lg-netaddr lg-contract"><span class="lg-contract-top">${network()}<span class="lg-contract-scope">${scope}</span></span>${addrFull(v,L('contract address','合约地址'),explorer('address',v,L('Open the contract in a blockchain explorer (new window)','在区块链浏览器打开该合约（新窗口）')))}</span>`:'—';
   /* 交易哈希：保留开头 6 位与结尾 4 位；点击复制完整值。平台未取得时显示“—”，不给占位值。 */
-  const hashChip=(h,kind)=>{if(!h)return '<span class="lg-pending">—</span>';const name=L(kind[0]+' transaction hash',kind[1]+'交易哈希');
+  const hashChip=(h,kind)=>{if(!h)return '';const name=L(kind[0]+' transaction hash',kind[1]+'交易哈希');
     return `<span class="lg-hash"><button type="button" class="lg-hash-copy" data-act="lg-copy" data-v="${E(h)}" title="${E(h)}" aria-label="${E(L('Copy ','复制')+name+' '+h)}">${E(h.slice(0,6)+'…'+h.slice(-4))}</button>${explorer('tx',h,L('Open the '+name+' in a blockchain explorer (new window)','在区块链浏览器打开该笔交易（新窗口）'))}</span>`;};
   const b=(en,zh,act,value='',cls='',disabled=false)=>`<button type="button" class="btn ${cls}" data-act="lg-${act}" data-v="${E(value)}" ${disabled?'disabled':''}>${L(en,zh)}</button>`;
   const openLink=(type,ref,label,cls='',opts={})=>`<a class="lg-link ${cls}" href="#${E(detailRoute(type,ref,opts))}" data-act="lg-open" data-v="${E(JSON.stringify({type,ref,...opts}))}">${label}</a>`;
@@ -202,8 +202,9 @@
         ['effective',-1,['Effective pledge · high to low','有效质押额 · 从高到低']],['effective',1,['Effective pledge · low to high','有效质押额 · 从低到高']],
         ['inTransit',-1,['In-transit amount · high to low','项目在途金额 · 从高到低']],['inTransit',1,['In-transit amount · low to high','项目在途金额 · 从低到高']],
         ['balance',-1,['Financing balance · high to low','项目融资余额 · 从高到低']],['balance',1,['Financing balance · low to high','项目融资余额 · 从低到高']]],
-      value:(r,k)=>r[k]==null?-Infinity:r[k],
-      totals:rows=>[[L('Projects','项目数'),`<span class="num">${rows.length}</span>`],[L('In-transit amount','项目在途金额合计'),amt(sum(rows,r=>r.inTransit),'USDT')],[L('Financing balance','项目融资余额合计'),amt(sum(rows,r=>r.balance),'USDT')]],
+      value:(r,k)=>r[k],
+      last:['effective','inTransit','balance'],
+      totals:rows=>[[L('Projects','项目数'),`<span class="num">${rows.length}</span>`],[L('In-transit amount','项目在途金额合计'),completeAmount(rows,r=>r.inTransit,'USDT')],[L('Financing balance','项目融资余额合计'),completeAmount(rows,r=>r.balance,'USDT')]],
       /* 按代币编号或原持有地址命中时，进入项目详情的代币质押 tab 并带上同一关键词。 */
       open:(r,q,raw)=>q&&pledgeHit(r,q)&&!eq(r.id,q)&&!eq(r.contracts.pledge,q)?{tab:'pledges',kw:raw}:{},
       get cols(){return [
@@ -236,16 +237,16 @@
       value:(r,k)=>k==='publishedAt'?(r.publishedAt||r.startedAt):k==='outstanding'?outstanding(r):k==='nextDue'?nextDue(r):r[k],
       /* 未偿本金与本期应还日为“—”的排在最后。 */
       last:['outstanding','nextDue'],
-      totals:rows=>{const loans=rows.map(r=>r.loan).filter(Boolean);return [[L('Records','记录数'),`<span class="num">${rows.length}</span>`],[L('Demand amount','需求金额合计'),amt(sum(rows,r=>r.amount),'USDT')],
-        [L('Outstanding principal','未偿本金合计'),amt(sum(loans,l=>l.outstanding),'USDT')],
-        [L('Disbursed · USDT','放款金额合计 · USDT'),amt(sum(loans.filter(l=>l.ccy==='USDT'),l=>l.disbursed),'USDT')],
-        [L('Disbursed · USDC','放款金额合计 · USDC'),amt(sum(loans.filter(l=>l.ccy==='USDC'),l=>l.disbursed),'USDC')]];},
+      totals:rows=>{const loans=rows.map(r=>r.loan).filter(Boolean);return [[L('Records','记录数'),`<span class="num">${rows.length}</span>`],[L('Demand amount','需求金额合计'),completeAmount(rows,r=>r.amount,'USDT')],
+        [L('Outstanding principal','未偿本金合计'),completeAmount(loans,l=>l.outstanding,'USDT')],
+        [L('Disbursed · USDT','放款金额合计 · USDT'),completeAmount(loans.filter(l=>l.ccy==='USDT'),l=>l.disbursed,'USDT')],
+        [L('Disbursed · USDC','放款金额合计 · USDC'),completeAmount(loans.filter(l=>l.ccy==='USDC'),l=>l.disbursed,'USDC')]];},
       totalsNote:['Demand amount includes ended rounds; it is not the projects’ in-transit amount.','需求金额合计含已终结各轮，不等于项目在途金额'],
       open:(r,q)=>q?demandHit(r,q)||{}:{},
       get cols(){return [
         [L('Application number','融资申请编号'),r=>r.id?`<strong class="mono">${E(r.id)}</strong>`:pending()],
         [L('Project number / name','项目编号 / 项目名称'),r=>`<span class="mono">${E(r.project)}</span>${meta(E(projectName(project(r.project))))}`],
-        [L('Project publisher','项目发布方'),r=>E(ownerOf(r))],
+        [L('Project publisher (borrower)','项目发布方（实际融资企业）'),r=>E(ownerOf(r))],
         [L('Demand amount','需求金额')+unit('USDT'),r=>`<span class="num">${num(r.amount)}</span>`,'lg-num'],
         [L('Application status','申请状态'),r=>r.status?tag(DEMAND,r.status):'—'],
         [L('Lending funder / disbursed','放款机构 / 放款金额'),r=>r.loan?`${E(funder(r.loan.funder))}${meta(amt(r.loan.disbursed,r.loan.ccy))}`:'—'],
@@ -267,14 +268,14 @@
   function storeViews(){try{const out={};TABS.forEach(t=>{const v=view(t);out[t]={filter:v.filter,page:v.page,sort:v.sort,dir:v.dir};});sessionStorage.setItem(VIEWS,JSON.stringify(out));}catch(_){}}
   loadViews();
   function params(tab){
-    const v=view(tab),p=new URLSearchParams({tab});
+    const v=view(tab),p=new URLSearchParams({tab});if(A.screen!=='default')p.set('screen',A.screen);
     Object.entries(v.filter).forEach(([k,x])=>{if(x)p.set(k,x);});
     p.set('sort',v.sort);p.set('dir',String(v.dir));p.set('page',String(v.page));
     return p;
   }
   const listRoute=(tab=A.tab)=>ROOT+'?'+params(tab);
   function detailRoute(type,ref,o={}){
-    const p=new URLSearchParams({type,id:ref});
+    const p=new URLSearchParams({type,id:ref});if(A.screen!=='default')p.set('screen',A.screen);
     if(o.tab)p.set('tab',o.tab);if(o.hl)p.set('hl',o.hl);if(o.kw)p.set('kw',o.kw);
     return DETAIL+'?'+p;
   }
@@ -291,7 +292,7 @@
   }
   /* 详情内 tab 的筛选、页码与展开只在本次查看该详情时保留。 */
   function inner(){
-    const key=A.type+'|'+A.ref+'|'+A.kw+'|'+A.hl;
+    const key=A.screen+'|'+A.type+'|'+A.ref+'|'+A.kw+'|'+A.hl;
     if(!A.inner||A.inner.key!==key)A.inner={key,pl:{filter:{dest:'',tokenState:'',q:A.kw||''},edit:{dest:'',tokenState:'',q:A.kw||''},page:1},dm:{page:1},open:new Set(A.hl?[A.hl]:[])};
     return A.inner;
   }
@@ -299,6 +300,8 @@
     if(routeKey===location.hash)return;
     routeKey=location.hash;
     const [route,query]=location.hash.replace(/^#/,'').split('?'),p=new URLSearchParams(query||'');
+    const screen=['interest-paid','principal-zero','business-settled','history-gap','burn-unknown','actual-missing','transfer-pending','no-operations'].includes(p.get('screen'))?p.get('screen'):'default';
+    if(A.screen!==screen){A.screen=screen;load();A.inner=null;}
     if(route===DETAIL){
       A.type=KIND[p.get('type')]?p.get('type'):null;A.ref=p.get('id');
       const tabs=A.type?DTABS[A.type].map(x=>x[0]):[];
@@ -388,6 +391,7 @@
       <div id="lg-advanced" class="ops-filter-fields" ${v.open?'':'hidden'}>${c.more.map(sel).join('')}${range}</div>
       ${applied.length?`<div class="lg-applied" aria-label="${L('Applied conditions','已生效条件')}">${applied.map(label=>CF.tag('gray',label)).join('')}<button type="button" class="btn sm lg-clear" data-act="lg-clear">${L('Clear all conditions','清除全部条件')}</button></div>`:''}</form>`;
   }
+  function completeAmount(rows,field,ccy){const n=rows.filter(r=>field(r)==null).length;return n?`${unavailable()}${meta(L(`${rows.length-n}/${rows.length} records have amounts; ${n} missing`,`${rows.length-n}／${rows.length} 条金额已取得，${n} 条缺失`))}`:amt(sum(rows,field),ccy);}
   function totalsBar(items,note,label=L('Filtered totals','筛选结果合计')){
     let body;
     if(A.listView==='loading'&&S.page===LIST)body=`<span class="lg-total-skel skel" aria-hidden="true"></span><span class="sr-only">${L('Loading','加载中')}</span>`;
@@ -400,10 +404,10 @@
     const head=cols.map(([h,,c])=>`<th scope="col" class="${c||''}">${h}</th>`).join('');
     const body=rows.map(r=>{
       const open=!!opts.expand&&inner().open.has(r.ref),hl=!!opts.hl&&opts.hl(r);
-      const main=`<tr class="${hl?'lg-hl':''}${open?' lg-open':''}">${cols.map(([,cell,c])=>`<td class="${c||''}">${cell(r)}</td>`).join('')}<td class="col-act">${opts.action(r,open)}</td></tr>`;
+      const main=`<tr class="${hl?'lg-hl':''}${open?' lg-open':''}">${cols.map(([,cell,c])=>`<td class="${c||''}">${cell(r)}</td>`).join('')}${opts.action?`<td class="col-act">${opts.action(r,open)}</td>`:''}</tr>`;
       return main+(open?`<tr class="lg-expand-row"><td colspan="${cols.length+1}" id="lg-x-${E(r.ref)}">${opts.expand(r)}</td></tr>`:'');
     }).join('');
-    return `<div class="tablewrap ${opts.box===false?'':'listbox '}lg-table-region" tabindex="0" role="region" aria-label="${E(opts.label||'')}"><table class="tbl lg-table ${cls}"><thead><tr>${head}<th scope="col" class="col-act">${opts.actionHead||L('Action','操作')}</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    return `<div class="tablewrap ${opts.box===false?'':'listbox '}lg-table-region" tabindex="0" role="region" aria-label="${E(opts.label||'')}"><table class="tbl lg-table ${cls}"><thead><tr>${head}${opts.action?`<th scope="col" class="col-act">${opts.actionHead||L('Action','操作')}</th>`:''}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
   const expandBtn=(r,open)=>`<button type="button" class="actlink lg-expand" data-act="lg-expand" data-v="${E(r.ref)}" aria-label="${E((open?L('Hide details for ','收起详情：'):L('Show details for ','展开详情：'))+(r.id||r.ref))}" aria-expanded="${open}" ${open?`aria-controls="lg-x-${E(r.ref)}"`:''}>${open?L('Hide','收起'):L('Show','展开')}<span class="lg-expand-icon" aria-hidden="true">${CF.ICON.caret}</span></button>`;
   function pager(total,page,act='page'){
@@ -447,7 +451,7 @@
     return `<div class="detail-stack lg-stack">`
       +section(L('Project and terms','项目与条款'),facts([
         [L('Blockchain network','区块链网络'),network()],[L('Project number','项目编号'),`<span class="mono">${E(p.id)}</span>`],[L('Project name','项目名称'),E(projectName(p))],
-        [L('Project publisher','项目发布方'),E(owner(p.owner))],[L('Token type','代币类型'),E(p.tokenType)],[L('Project status','项目状态'),`<span class="lg-tags">${tag(PROJECT,p.status)}${p.expired?expiredTag():''}</span>`],
+        [L('Project publisher (borrower)','项目发布方（实际融资企业）'),E(owner(p.owner))],[L('Token type','代币类型'),E(p.tokenType)],[L('Project status','项目状态'),`<span class="lg-tags">${tag(PROJECT,p.status)}${p.expired?expiredTag():''}</span>`],
         [L('Valid until','有效期至'),bizDate(p.validUntil)],[L('Project term','项目期限'),`${bizDate(p.termStart)} ～ ${bizDate(p.termEnd)}`],
         [L('Pledge ratio','项目质押率'),pct(p.ratio)],[L('Reference settlement currency','参考结算币种'),E(p.refCcy)],[L('Repayment method','还款方式'),E(txt(p.repayment))],
         [L('Configuration completed','合约配置完成时间'),time(p.configuredAt)],
@@ -466,17 +470,46 @@
         [L('Repayment contract','还款合约'),contract(p.contracts.repay,L('This project only','仅属于本项目')),true]]))
       +`</div>`;
   }
+  const quantity=(v,symbol)=>v==null?'—':`${E(String(v))} ${symbol?E(symbol):L('(unit not obtained)','（单位未取得）')}`;
+  const missingValue=()=>L('Not obtained','未取得');
   function pledgeExpand(r){
-    return facts([
-      [L('Single application ID','单笔申请标识'),`<span class="mono">${E(r.apply)}</span>`],[L('Submission batch','提交批次编号'),`<span class="mono">${E(r.batch)}</span>`],
-      [L('Application type','申请类型'),E(txt(APPLY[r.applyType]))],[L('On-chain execution','链上执行状态'),`<span class="lg-tags">${tag(EXEC,r.exec)}${r.unknown?unknownTag():''}</span>`],
-      r.pledgedAt?[L('Pledged at','质押时间'),time(r.pledgedAt)]:[L('Initiated at','发起时间'),`${time(r.startedAt)}${meta(E(waited(r.startedAt)))}`],
-      r.dest==='excluded'?[L('Not counted because','不计入有效质押的原因'),r.reasons.map(k=>E(txt(REASON[k]))).join('、')]:null,
-      [L('Removal reason','移出原因'),r.removal?E(txt(REMOVAL[r.removal])):'—'],
-      [L('Business release time','业务释放时间'),time(r.releasedAt)],[L('Transfer-out time','转出时间'),time(r.outAt)],
-      [L('On-chain token ID','链上代币 ID'),`<span class="mono">${E(r.chainTokenId)}</span>`],
-      [L('Original holder','原持有地址'),netAddr(r.holder,ADDR()),true],[L('Token issuing contract','代币发行合约地址'),netContractAddr(r.tokenContract,ADDR()),true]])
-      +`<h3 class="lg-expand-h">${L('Operation records','操作记录')}</h3>${opsTable(r.ops,'lg-ops-pledge')}`;
+    const ids=values=>values&&values.length?values.map(v=>`<span class="mono">${E(v)}</span>`).join('<br>'):missingValue();
+    return `<div class="lg-expand-grid">`
+      +section(L('Parties and business','主体与业务对应'),facts([
+        [L('Issuance platform','来源发行平台'),r.source?txt(r.source):missingValue()],
+        [L('Original issuer','原发行企业'),owner(r.issuer)],[L('Project publisher (borrower)','项目发布方（实际融资企业）'),owner(project(r.project).owner)],
+        [L('Pledging entity','本次质押主体'),owner(r.pledger)],[L('Current holding company','当前持有企业'),r.holdingCompany?owner(r.holdingCompany):missingValue()],
+        [L('Project number','项目编号'),E(r.project)],[L('Pledge record','质押记录编号'),E(r.id||r.apply)],
+        [L('Single pledge application','单笔质押申请标识'),E(r.apply)],[L('Submission batch','提交批次编号'),E(r.batch)],
+        [L('Application type','申请类型'),txt(APPLY[r.applyType])]]))
+      +section(L('Token identity','代币身份'),facts([
+        [L('Business token number','业务代币编号'),E(r.token)],[L('Network / chain ID','网络 / 链 ID'),`${network()} · ${E(r.chainId)}`],
+        [L('Asset slot','资产槽位（slot）'),r.slot?`<span class="mono">${E(r.slot)}</span>`:missingValue(),true],
+        [L('Token IDs before pledge','质押前 token ID'),ids(r.beforeTokenIds),true],
+        [L('Token IDs after pledge','质押后 token ID'),ids(r.afterTokenIds),true],
+        r.tokenMapping?[L('Quantity by token ID','token ID 对应数量'),r.tokenMapping.map(v=>E(v)).join('<br>'),true]:null,
+        [L('Token issuing contract','代币发行合约地址'),netContractAddr(r.tokenContract,ADDR()),true]]))
+      +section(L('Quantity and current value','数量与当前价值'),facts([
+        [L('Application quantity','本次申请数量'),quantity(r.applicationQty,r.symbol)],
+        [L('Historical successful quantity','历史成功质押数量'),quantity(r.qty,r.symbol)],
+        [L('Current unburned quantity in pool','当前在池未销毁数量'),r.currentUnknown?L('To be verified','待核实'):quantity(r.currentQty,r.symbol)],
+        [L('Current corresponding unburned quantity','当前对应未销毁数量'),r.currentUnknown?L('To be verified','待核实'):quantity(r.correspondingQty,r.symbol)],
+        [L('Effective unit value','有效单位价值'),`${E(r.unitValue)} USD`],
+        [L('Current share value','当前份额价值'),r.value==null?L('Cannot price yet','尚无法计价'):amt(r.value,'USD')],
+        [L('Value at pledge success','成功质押时价值'),r.historicalValue==null?missingValue():amt(r.historicalValue,'USD')],
+        [L('Valuation time','计价时点'),time(r.valueAt)],[L('Verified at','核实时点'),time(r.verifiedAt)],
+        [L('Confirmed burned quantity','成功销毁数量'),r.burnQty==null?L('Scope to be verified','对应范围待核实'):quantity(r.burnQty,r.symbol)],
+        [L('Burn succeeded at','销毁成功时间'),time(r.burnAt)],
+        [L('Current location','当前位置'),r.location?netAddr(r.location):r.currentUnknown?L('To be verified','待核实'):r.burnAt?L('Fully burned','已全部销毁'):missingValue(),true]]))
+      +section(L('Execution and movement','执行与去向'),facts([
+        [L('On-chain execution','链上执行状态'),tag(EXEC,r.exec)+(r.unknown?unknownTag():'')],
+        [L('Token validity','代币有效性'),tag(TOKEN_STATE,r.tokenState)],[L('Current destination','当前去向'),tag(DEST,r.dest)],
+        r.dest==='excluded'?[L('Not counted because','不计入有效质押的原因'),r.reasons.map(k=>txt(REASON[k])).join('、')]:null,
+        [L('Pledged at','质押成功时间'),time(r.pledgedAt)],!r.pledgedAt?[L('Initiated at','发起时间'),time(r.startedAt)+meta(waited(r.startedAt))]:null,
+        [L('Business release time','业务释放时间'),time(r.releasedAt)],[L('Actual return time','实际转回成功时间'),time(r.outAt)],
+        [L('Removal reason','移出原因'),r.removal?txt(REMOVAL[r.removal]):'—'],
+        [L('Original holder address','原持有地址'),netAddr(r.holder),true]]))
+      +`</div><h3 class="lg-expand-h">${L('Operation records','操作记录')}</h3>${opsTable(r.ops,'lg-ops-pledge')}`;
   }
   function projectPledges(p){
     const st=inner().pl,f=st.filter,q=f.q.trim().toLowerCase();
@@ -494,16 +527,16 @@
       [L('Pledge record','质押记录编号'),r=>r.id?`<strong class="mono">${E(r.id)}</strong>`:`${pending()}${meta(`<span class="mono">${E(r.apply)}</span>`)}`],
       [L('Token number','代币编号'),r=>`<span class="mono">${E(r.token)}</span>`],
       [L('Original holder','原持有地址'),r=>addrShort(r.holder)],
-      [L('Quantity','质押数量'),r=>E(r.qty+' '+r.symbol)],
-      [L('Share value','份额价值')+unit('USD'),r=>`<span class="num">${num(r.value)}</span>`,'lg-num'],
+      [L('Successful quantity','历史成功数量'),r=>quantity(r.qty,r.symbol)],
+      [L('Current share value','当前份额价值')+unit('USD'),r=>r.value==null?unavailable():`<span class="num">${num(r.value)}</span>`,'lg-num'],
       [L('Token status','代币状态'),r=>tag(TOKEN_STATE,r.tokenState)],
       [L('Current destination','当前去向'),r=>`<span class="lg-tags">${tag(DEST,r.dest)}${r.unknown?unknownTag():''}</span>`],
       [L('Pledged at','质押时间')+zone(),r=>r.pledgedAt?listTime(r.pledgedAt):`—${meta(E(waited(r.startedAt)))}`,'lg-c-date']];
     const body=!own.length?CF.empty(L('This project has no pledge records yet','本项目暂无质押记录'),'')
       :!found.length?CF.empty(L('No records match the current conditions','没有符合当前条件的记录'),L('The current filters did not match any record.','当前筛选条件未匹配到记录。'),b('Clear filters','清除筛选','pl-reset'))
       :table(cols,rows,'lg-t-pledges',{label:L('Token pledges','代币质押'),box:false,actionHead:L('Details','详情'),action:expandBtn,expand:pledgeExpand,hl:r=>!!q&&(eq(r.token,q)||eq(r.holder,q))})+pager(found.length,st.page,'pl-page');
-    return `<section class="card lg-card">${bar}${totalsBar([[L('Records','记录数'),`<span class="num">${found.length}</span>`],[L('Share value','份额价值合计'),amt(sum(found,r=>r.value),'USD')]],
-      ['Includes shares not counted and shares already removed; not this project’s total or effective pledge.','含不计入有效质押与已移出的份额，不等于本项目的总质押额或有效质押额'],L('Totals','合计'))}${body}</section>`;
+    return `<section class="card lg-card">${bar}${totalsBar([[L('Records','记录数'),`<span class="num">${found.length}</span>`],[L('Current value by pledge record','按质押记录的当前价值合计'),completeAmount(found,r=>r.value,'USD')]],
+      ['By historical pledge record, including excluded and removed shares; not deduplicated token quantity, project pledge value or financing principal.','按历次质押记录统计，含不计入及已移出份额；不等于去重代币数量、项目质押额或融资本金'],L('Totals','合计'))}${body}</section>`;
   }
   function projectDemands(p){
     const st=inner().dm,own=A.data.demands.filter(d=>d.project===p.id).sort((a,z)=>(z.publishedAt||z.startedAt)-(a.publishedAt||a.startedAt));
@@ -525,7 +558,7 @@
     const content=A.detailView==='partial'&&A.dtab!=='info'?`<section class="card lg-card">${partError('tab')}</section>`
       :A.dtab==='pledges'?projectPledges(p):A.dtab==='demands'?projectDemands(p):projectInfo(p);
     return heading('project',`${E(projectName(p))}<span class="lg-title-id mono">${E(p.id)}</span>`,`${E(owner(p.owner))} · ${E(p.tokenType)}`,`${tag(PROJECT,p.status)}${p.expired?expiredTag():''}`,tool)
-      +summary([[L('Effective pledge','有效质押额'),p.effective==null?unavailable():amt(p.effective,'USD')],[L('Pledge coverage','质押情况'),p.coverage?tag(COVER,p.coverage):unavailable()],
+      +`<p class="lg-asof">${L('As of','事实时点')} ${time(A.data.now)}</p>`+summary([[L('Effective pledge','有效质押额'),p.effective==null?unavailable():amt(p.effective,'USD')],[L('Pledge coverage','质押情况'),p.coverage?tag(COVER,p.coverage):unavailable()],
         [L('In-transit amount','项目在途金额'),amt(p.inTransit,'USDT')],[L('Financing balance','项目融资余额'),amt(p.balance,'USDT')]])
       +dtabs('project',{pledges:A.data.pledges.filter(r=>r.project===p.id).length,demands:A.data.demands.filter(r=>r.project===p.id).length})+panel(content);
   }
@@ -536,13 +569,13 @@
       +section(L('Demand','需求信息'),facts([
         [L('Application number','融资申请编号'),d.id?`<span class="mono">${E(d.id)}</span>`:pending()],
         [L('Project','所属项目'),openLink('project',d.project,`<span class="mono">${E(d.project)}</span> · ${E(projectName(project(d.project)))}`)],
-        [L('Project publisher','项目发布方'),E(ownerOf(d))],[L('Demand amount','需求金额'),amt(d.amount,'USDT')],
+        [L('Project publisher (borrower)','项目发布方（实际融资企业）'),E(ownerOf(d))],[L('Demand amount','需求金额'),amt(d.amount,'USDT')],
         [L('Application status','申请状态'),d.status?tag(DEMAND,d.status):'—'],
         d.chain?[L('On-chain processing','链上处理中'),`<span class="lg-tags">${chainTag(d.chain)}${d.chainUnknown?unknownTag():''}</span>${meta(`${L('Initiated','发起于')} ${time(d.startedAt)} · ${E(waited(d.startedAt))}`)}`]:null,
         d.publishedAt?[L('Published at','本轮发布时间'),time(d.publishedAt)]:[L('Initiated at','发起时间'),`${time(d.startedAt)}${meta(E(waited(d.startedAt)))}`],
         d.endReason?[L('End reason','终结原因'),E(txt(d.endReason))]:null,d.endReason?[L('Ended at','终结时间'),time(d.endedAt)]:null,
         [L('Quotes this round','本轮报价笔数'),`<span class="num">${d.quotes.length}</span>`]]))
-      +section(L('Receiving address','融资收款地址'),facts([[L('Financing receiving address','融资收款地址'),netAddr(d.receive,ADDR()),true]]))
+      +section(L('Receiving address','融资收款地址'),A.detailView==='partial'?partError('receiving-address'):facts([[L('Financing receiving address','融资收款地址'),netAddr(d.receive,ADDR()),true]]))
       +`</div>`;
   }
   /* 一轮需求一份：本轮及成交后融资业务的全部链上交易，交易哈希在台账中唯一的展示位置。 */
@@ -563,7 +596,7 @@
         [L('On-chain authorisation','本笔链上授权状态'),q.auth?tag(AUTH,q.auth):unavailable()],
         [L('Disbursement address','放款地址'),netAddr(q.loanAddr,ADDR()),true],[L('Repayment receiving address','还款收款地址'),netAddr(q.repayAddr,ADDR()),true]])}</div>`
       +(loan?`<div><h3 class="lg-expand-h">${L('Loan','放款')}</h3>${facts([
-        [L('Loan number','放款编号'),`<span class="mono">${E(loan.id)}</span>`],[L('Disbursed amount','放款金额'),amt(loan.disbursed,loan.ccy)],
+        [L('Successful financing principal','成功融资本金'),amt(loan.amount,'USDT')],[L('Loan number','放款编号'),`<span class="mono">${E(loan.id)}</span>`],[L('Disbursed amount','放款金额'),amt(loan.disbursed,loan.ccy)],
         [L('Disbursed at','放款成功时间'),time(loan.at)],[L('Asset holder receiving address','资产方收款地址'),netAddr(loan.addrs.receive,ADDR()),true]])}</div>`:'')+`</div>`
       +opsPointer(loan?L('Authorisation and disbursement transaction hashes','授权交易哈希与放款交易哈希'):L('The authorisation transaction hash','授权交易哈希'));
   }
@@ -592,6 +625,9 @@
       p.record?[L('Repayment record','还款记录编号'),`<span class="mono">${E(p.record.id)}</span>`]:null,
       p.record?[L('Currency and amount','还款币种与金额'),amt(p.record.amount,p.record.ccy)]:null,
       p.record?[L('Submitted at','提交时间'),time(p.record.at)]:null,
+      p.record?[L('Repayment succeeded at','还款成功时间'),time(p.record.successAt)]:null,
+      p.record?[L('Principal actually repaid','本次实际已还本金'),amt(p.record.principal,'USDT')]:null,
+      p.record?[L('Interest actually repaid','本次实际已还利息'),amt(p.record.interest,'USDT')]:null,
       p.record?[L('Paying address','出账地址'),netAddr(p.record.from,ADDR()),true]:null,
       p.record?[L('Receiving address','收款地址'),netAddr(p.record.to,ADDR()),true]:null,
       ])
@@ -608,17 +644,18 @@
       [L('Amount due','应还合计')+unit('USDT'),p=>`<span class="num">${num(p.sum)}</span>`,'lg-num'],
       [L('Settlement due','应还结算金额'),p=>amt(p.settle,p.ccy),'lg-num'],
       [L('Period status','期次状态'),p=>`<span class="lg-tags">${tag(PERIOD,p.status)}${p.unknown?unknownTag():''}</span>`],
-      [L('Overdue','逾期'),p=>p.overdueDays?overdueTag(p.overdueDays):'—'],
+      [L('Current / historical overdue','当前 / 历史逾期'),p=>p.overdueDays?(p.status==='settled'?L(`Historical ${p.overdueDays} d`,`历史 ${p.overdueDays} 天`):overdueTag(p.overdueDays)):'—'],
       [L('Settled at','期次结清时间')+zone(),p=>listTime(p.settledAt),'lg-c-date']];
     return `<div class="detail-stack lg-stack">`
       +section(L('Repayment summary','还款摘要'),facts([
         [L('Business number','融资业务编号'),`<span class="mono">${E(l.quote)}</span>`],[L('Loan number','放款编号'),`<span class="mono">${E(l.id)}</span>`],
         [L('Business status','业务状态'),`<span class="lg-tags">${tag(LOAN,l.status)}${l.overdue?overdueTag():''}</span>`],
         [L('Earliest overdue period','最早逾期期次'),late[0]?`<span class="mono">${E(late[0].id)}</span>`:'—'],[L('Longest overdue','最长逾期天数'),longest?L(longest+' d',longest+' 天'):'—'],
-        [L('Outstanding principal','未偿本金'),amt(l.outstanding,'USDT')],[L('Principal and interest repaid','累计已还本金与利息'),amt(l.repaid,'USDT')],
+        [L('Successful financing principal','成功融资本金'),amt(l.amount,'USDT')],[L('Outstanding principal','未偿本金'),amt(l.outstanding,'USDT')],[L('Principal repaid','累计已还本金'),amt(l.repaidPrincipal,'USDT')],[L('Interest repaid','累计已还利息'),amt(l.repaidInterest,'USDT')],
+        [L('Historical overdue','历史逾期'),!l.historyComplete?L('History coverage incomplete','历史覆盖不足'):own.some(p=>p.status==='settled'&&p.overdueDays)?own.filter(p=>p.status==='settled'&&p.overdueDays).map(p=>E(p.id)+' · '+L(p.overdueDays+' days (settled)',p.overdueDays+' 天（已结清）')).join('<br>'):L('No overdue records in saved history','已保存范围内无逾期记录')],
         [L('Repayment progress','还款进度'),l.planReady?L(`${done.length} of ${own.length} periods settled`,`已结清 ${done.length}／${own.length} 期`):L('Repayment plan being generated','还款计划生成中')],
         [L('Value date','起息日'),bizDate(l.valueDate)],[L('Final repayment date','最终还款日'),bizDate(l.finalDate)],[L('Settled at','业务结清时间'),time(l.settledAt)]]))
-      +`<section class="card lg-section"><header class="lg-section-head"><h2>${L('Repayment periods','还款期次')}</h2></header>${!l.planReady?`<p class="lg-empty-line">${L('Repayment plan being generated · no periods yet','还款计划生成中，暂无期次')}</p>`
+      +`<section class="card lg-section"><header class="lg-section-head"><h2>${L('Formal repayment plan','正式还款计划')}</h2></header>${!l.planReady?`<p class="lg-empty-line">${L('Repayment plan being generated · no periods yet','还款计划生成中，暂无期次')}</p>`
         :table(cols,own,'lg-t-periods',{label:L('Repayment periods','还款期次'),box:false,actionHead:L('Details','详情'),action:expandBtn,expand:periodExpand,hl:p=>!!A.hl&&p.ref===A.hl})}</section>`
       +`</div>`;
   }
@@ -629,7 +666,7 @@
     const content=A.detailView==='partial'&&A.dtab!=='info'?`<section class="card lg-card">${partError('tab')}</section>`
       :A.dtab==='quotes'?demandQuotes(d):A.dtab==='repay'?demandRepay(d):A.dtab==='ops'?demandOps(d):demandInfo(d);
     return heading('demand',title,sub,tags)
-      +summary([[L('Demand amount','需求金额'),amt(d.amount,'USDT')],[L('Disbursed amount','放款金额'),d.loan?amt(d.loan.disbursed,d.loan.ccy):'—'],
+      +`<p class="lg-asof">${L('As of','事实时点')} ${time(A.data.now)}</p>`+summary([[L('Demand amount','需求金额'),amt(d.amount,'USDT')],[L('Disbursed amount','放款金额'),d.loan?amt(d.loan.disbursed,d.loan.ccy):'—'],
         [L('Outstanding principal','未偿本金'),d.loan?amt(d.loan.outstanding,'USDT'):'—'],[L('Next due date','本期应还日'),bizDate(nextDue(d))]])
       +dtabs('demand',{quotes:d.quotes.length,repay:d.loan&&d.loan.planReady?periodsOf(d.loan.id).length:null,ops:d.ops.length})+panel(content);
   }
@@ -656,18 +693,8 @@
     const sel=(id,value,options)=>`<select class="inp" id="${id}">${options.map(([v,l])=>`<option value="${v}" ${v===value?'selected':''}>${E(l)}</option>`).join('')}</select>`;
     const field=(label,html)=>`<div class="field"><label for="${(html.match(/id="([^"]+)/)||[])[1]||''}">${label}</label>${html}</div>`;
     const mode=accountMode(),acct=(k,en,zh)=>`<button type="button" class="btn ${mode===k?'primary':''}" data-act="lg-grant" data-v="${k}" aria-pressed="${mode===k}">${L(en,zh)}</button>`;
-    return `<h3>${L('Financing ledger · demo tools','融资台账 · 演示工具')}</h3><p class="lg-meta">${L('Local demonstration only. Records are fictional; read states and permissions are simulated.','仅本地演示：记录为虚构数据，读取状态与权限为模拟。')}</p>
-      <h4>${L('Account sample','账号样本')}</h4><div class="lg-demo-actions">${acct('admin','Operations administrator','运营管理员')}${acct('noLedger','Without ledger query','缺融资台账查询')}${acct('noReview','Without project review query','缺融资项目审核查询')}</div>
-      <h4>${L('Read states','读取状态')}</h4><div class="lg-demo">
-        ${S.page===LIST?field(L('List','清单'),sel('lg-demo-list',A.listView,[['default',L('Default','默认')],['loading',L('Loading','读取中')],['empty',L('No records','清单无记录')],['error',L('Load failed','读取失败')]])):''}
-        ${S.page===LIST?field(L('Totals','合计'),sel('lg-demo-totals',A.totalsView,[['default',L('Default','正常')],['error',L('Load failed','读取失败')]])):''}
-        ${S.page===DT?field(L('Detail','详情'),sel('lg-demo-detail',A.detailView,[['default',L('Default','默认')],['loading',L('Loading','读取中')],['partial',L('Partly unavailable','部分读取失败')],['missing',L('Not found or no access','不存在或无权')]])):''}
-        ${S.page===DT?field(L('Blockchain explorer','区块链浏览器入口'),sel('lg-demo-explorer',A.explorer?'on':'off',[['on',L('Available','可用')],['off',L('Unavailable · copy only','暂不可用 · 仅可复制')]])):''}</div>
-      <h4>${L('Edge cases','边界情况')}</h4><div class="lg-demo-actions">
-        ${S.page===LIST?b('Fewer records · page out of range','记录减少 · 页码超出','overflow'):''}
-        ${S.page===DT?b('Source record updated','来源记录已更新','stale','','',!!A.stale):''}
-        ${b('Expire operations session','运营登录失效','expire-session')}${b('Reset demonstration','重置演示','restart')}</div>
-      ${A.stale?`<p class="lg-meta">${L('On return, the list will report that this record no longer matches its conditions.','返回清单时将提示该记录已不再满足筛选条件。')}</p>`:''}`;
+    return `<h3>${L('Financing ledger · screen catalogue','融资台账 · 画面目录')}</h3><p class="lg-meta">${L('Fictional data · fixed reading screens. Business rules, validation and exception branches follow the PRD.','虚构演示数据 · 固定阅读画面。规则、校验与异常分支以 PRD 为准。')}</p>`;
+
   }
 
   /* ---------------------------------------------------------------- 动作 */
@@ -700,7 +727,8 @@
     }
     act=act.slice(3);
     if(!['copy','grant','overflow','stale','expand'].includes(act))A.pageNote=false;
-    if(act==='tab'){
+    if(act==='review-toggle'){showChanges=!showChanges;CF.render();$('lg-review-toggle')?.focus({preventScroll:true});}
+    else if(act==='tab'){
       if(!TABS.includes(value)||value===A.tab)return true;
       A.notice=null;A.listView='default';A.totalsView='default';A.tab=value;location.hash='#'+listRoute(value);
       requestAnimationFrame(()=>$('lg-tab-'+value)?.focus({preventScroll:true}));
@@ -766,39 +794,129 @@
   });
   window.addEventListener('hashchange',()=>{const t=trail();if(t.length&&t[t.length-1]===location.hash){t.pop();setTrail(t);}});
 
-  /* ---------------------------------------------------------------- 评审目录 */
+  /* ---------------------------------------------------------------- 评审目录：独立静态画面，不执行业务规则 */
   const DENIED={id:'denied',label:['No access','无权限'],group:'business'};
-  const sample=(type,test,o={})=>{const r=A.data[TAB_OF[type]].find(test);return r?{route:detailRoute(type,r.ref,typeof o==='function'?o(r):o),id:r.id||r.ref}:null;};
+  const screenRoute=(route,screen='default')=>{
+    const [path,query]=route.split('?'),p=new URLSearchParams(query);
+    if(screen==='default')p.delete('screen');else p.set('screen',screen);
+    return path+'?'+p;
+  };
+  const sample=(type,test,o={},screen='default')=>{const r=A.data[TAB_OF[type]].find(test);return r?{
+    route:screenRoute(detailRoute(type,r.ref,typeof o==='function'?o(r):o),screen),id:r.id||r.ref}:null;};
+  const pledgeSample=(test,screen='default')=>{
+    const pl=A.data.pledges.find(test);return pl?sample('project',p=>p.id===pl.project,{tab:'pledges',hl:pl.ref},screen):null;
+  };
+  const record=(type,id,tab='info',screen='default')=>sample(type,r=>r.id===id,{tab},screen);
+  const scenario=([id,label,s])=>({id,label,available:canLedger()&&!!s,route:s?s.route:null,
+    enter:s&&s.mode?()=>grant(s.mode):undefined,description:s?['Demo record · '+s.id,'演示记录 · '+s.id]:['No matching record','暂无对应记录']});
   CF.review.register(LIST,{group:['Financing ledger','融资台账'],label:['Ledger lists','台账清单'],
     states:['default','loading','empty','noresult','error',{id:'totals',label:['Totals unavailable','合计读取失败']},DENIED],
+    scenarios:()=>['projects','demands'].flatMap(tab=>['default','empty','error','totals'].map(state=>({
+      id:tab+'-'+state,label:[TAB[tab][0]+' · '+state,TAB[tab][1]+' · '+({default:'默认',empty:'空',error:'读取失败',totals:'合计失败'}[state])],
+      route:ROOT+'?tab='+tab,enter(){A.listView=['empty','error'].includes(state)?state:'default';A.totalsView=state==='totals'?'error':'default';}
+    }))),
     route:()=>listRoute(),
     get:()=>!canLedger()?'denied':A.listView!=='default'?A.listView:A.totalsView==='error'?'totals':scope(A.tab).length||!conditions(A.tab).length?'default':'noresult',
     set(value){
       if(value==='denied'){grant('noLedger');return;}
-      if(!canLedger())grant('admin');
-      A.listView='default';A.totalsView='default';
+      if(!canLedger())grant('admin');A.listView='default';A.totalsView='default';
       if(value==='totals')A.totalsView='error';
       else if(value==='noresult'){const v=view(A.tab);v.filter={...blank(A.tab).filter,q:'NO-MATCH-0000'};v.edit={...v.filter};v.page=1;saveContext();}
       else if(value!=='default')A.listView=value;
     },
-    reset(){if(!canLedger())grant('admin');A.listView='default';A.totalsView='default';},
-    beforeChange(proceed){proceed();}});
+    reset(){if(!canLedger())grant('admin');A.listView='default';A.totalsView='default';},beforeChange(proceed){proceed();}});
   CF.review.register(DT,{group:['Financing ledger','融资台账'],label:['Record detail','记录详情'],
     states:['default','loading',{id:'partial',label:['Partly unavailable','部分读取失败']},{id:'missing',label:['Not found or no access','不存在或无权']},DENIED],
     scenarios:()=>[
+      ['project-info',['Project · information','项目 · 基本信息'],record('project','FP-26082804')],
+      ['project-no-review',['Project · ledger query only','项目 · 仅台账查询'],{...record('project','FP-26082804'),mode:'noReview'}],
+      ['project-demands',['Project · demand rounds','项目 · 各轮需求'],record('project','FP-26082804','demands')],
+      ['pledge-partial-burn',['Pledge · quantity and identity','质押 · 部分销毁与完整身份'],pledgeSample(r=>r.id==='PR-DEMO-720-PART')],
+      ['pledge-full-burn',['Pledge · fully burned history','质押 · 全部销毁保留历史'],pledgeSample(r=>r.burnQty==='1')],
+      ['pledge-burn-unknown',['Pledge · burn scope unknown','质押 · 销毁范围待核实'],pledgeSample(r=>r.id==='PR-DEMO-720-PART','burn-unknown')],
+      ['pledge-released',['Pledge · released, withdrawal failed','质押 · 待提取与提取失败'],pledgeSample(r=>r.project==='FP-26080512'&&r.dest==='released')],
+      ['pledge-transfer-pending',['Pledge · withdrawal pending','质押 · 提取处理中'],pledgeSample(r=>r.project==='FP-26080512'&&r.releasedAt&&!r.outAt,'transfer-pending')],
+      ['pledge-returned',['Pledge · actual return','质押 · 实际转回成功'],pledgeSample(r=>r.project==='FP-26080512'&&r.dest==='returned')],
+      ['pledge-repledged-old',['Pledge · previous relationship','质押 · 再质押前的历史'],pledgeSample(r=>r.project==='FP-26071503')],
+      ['pledge-repledged-new',['Pledge · new relationship','质押 · 再质押新记录'],pledgeSample(r=>r.project==='FP-26092203'&&r.token==='T-8821')],
+      ['pledge-data-missing',['Pledge · incomplete facts','质押 · 单位与对应缺失'],pledgeSample(r=>r.identityMissing)],
+      ['project-pledges',['Pledge · chain result unknown','质押 · 链上结果待核实'],pledgeSample(r=>r.unknown)],
       ['project-short',['Project · insufficient pledge','项目 · 质押不足'],sample('project',r=>r.coverage==='short')],
-      ['project-pledges',['Project · pledge to be verified','项目 · 质押链上结果待核实'],sample('project',r=>A.data.pledges.some(x=>x.project===r.id&&x.unknown),{tab:'pledges'})],
-      ['demand-pending',['Demand · number not generated','需求 · 编号尚未生成'],sample('demand',r=>!r.id)],
-      ['demand-lending',['Demand · disbursement in progress','需求 · 链上放款处理中'],sample('demand',r=>quoteLending(r),r=>({tab:'quotes',hl:r.quotes.find(q=>q.lending).ref}))],
-      ['demand-confirming',['Demand · repayment confirming','需求 · 还款上链确认中'],sample('demand',r=>!!r.loan&&periodsOf(r.loan.id).some(p=>p.status==='confirming'),r=>({tab:'repay',hl:periodsOf(r.loan.id).find(p=>p.status==='confirming').ref}))],
-      ['demand-plan',['Demand · plan being generated','需求 · 还款计划生成中'],sample('demand',r=>!!r.loan&&!r.loan.planReady,{tab:'repay'})],
-      ['demand-ops',['Demand · operation records','需求 · 操作记录'],sample('demand',r=>r.ops.some(o=>o.state==='failed'),{tab:'ops'})]
-    ].map(([id,label,s])=>({id,label,available:canLedger()&&!!s,route:s?s.route:null,description:s?['Demo record · '+s.id,'演示记录 · '+s.id]:['No matching record','暂无对应记录']})),
-    route:()=>detailRoute('project',A.data.projects[0].ref),
-    get:()=>!canLedger()?'denied':A.detailView,
+      ['pledges-empty',['Project · no pledges','项目 · 无质押记录'],record('project','FP-26092908','pledges')],
+      ['demands-empty',['Project · no demands','项目 · 无融资需求'],record('project','FP-26092908','demands')],
+      ['demand-info',['Demand · information','需求 · 基本信息'],record('demand','FP-26082804-02')],
+      ['demand-quotes',['Demand · successful loan','需求 · 成功本金与实际结算'],record('demand','FP-26082804-02','quotes')],
+      ['demand-actual-missing',['Demand · settlement missing','需求 · 实际结算缺失'],record('demand','FP-26082804-02','quotes','actual-missing')],
+      ['demand-pending',['Demand · number pending','需求 · 编号尚未生成'],sample('demand',r=>!r.id)],
+      ['quotes-empty',['Demand · no quotes','需求 · 暂无报价'],sample('demand',r=>!r.id,{tab:'quotes'})],
+      ['repay-empty',['Demand · not disbursed','需求 · 尚未放款'],sample('demand',r=>!r.id,{tab:'repay'})],
+      ['ops-empty',['Demand · no sent transaction','需求 · 暂无已发出交易'],sample('demand',r=>!r.id,{tab:'ops'},'no-operations')],
+      ['demand-lending',['Demand · loan pending','需求 · 放款处理中'],sample('demand',r=>quoteLending(r),r=>({tab:'quotes',hl:r.quotes.find(q=>q.lending).ref}))],
+      ['demand-confirming',['Repay · current overdue pending','还款 · 当前逾期处理中'],record('demand','FP-26082804-02','repay')],
+      ['repay-interest-paid',['Repay · interest paid, principal retained','还款 · 仅付息且历史逾期保留'],record('demand','FP-26082804-02','repay','interest-paid')],
+      ['repay-principal-zero',['Repay · zero principal, not settled','还款 · 本金零但业务未结清'],record('demand','FP-26081907-02','repay','principal-zero')],
+      ['repay-business-settled',['Repay · business settled, project active','还款 · 业务已清且项目仍融资中'],record('demand','FP-26081907-02','repay','business-settled')],
+      ['repay-history-gap',['Repay · history incomplete','还款 · 历史覆盖不足'],record('demand','FP-26081907-02','repay','history-gap')],
+      ['repay-all-settled',['Repay · settled with withdrawal failed','还款 · 全部结清仍待提取'],record('demand','FP-26080512-01','repay')],
+      ['demand-plan',['Repay · formal plan generating','还款 · 正式计划生成中'],record('demand','FP-26100106-01','repay')],
+      ['demand-ops',['Demand · operation records','需求 · 操作记录含失败历史'],record('demand','FP-26100106-01','ops')]
+    ].map(scenario),
+    route:()=>detailRoute('project',A.data.projects[0].ref),get:()=>!canLedger()?'denied':A.detailView,
     set(value){if(value==='denied'){grant('noLedger');return;}if(!canLedger())grant('admin');A.detailView=value;},
-    reset(){if(!canLedger())grant('admin');A.detailView='default';},
-    beforeChange(proceed){proceed();}});
+    reset(){grant('admin');A.detailView='default';},beforeChange(proceed){proceed();}});
+
+  /* WS-720：轻量评审标注。仅与本轮修改前的原型对比，不改变业务数据或字号。 */
+  let showChanges=true;
+  const newPledgeFields=['来源发行平台','原发行企业','本次质押主体','当前持有企业','网络 / 链 ID',
+    '资产槽位（slot）','质押前 token ID','token ID 对应数量','本次申请数量',
+    '历史成功质押数量','当前在池未销毁数量','当前对应未销毁数量','有效单位价值','成功质押时价值',
+    '计价时点','核实时点','成功销毁数量','销毁成功时间','当前位置'];
+  const newPledgeFieldsEn=['Issuance platform','Original issuer','Pledging entity','Current holding company','Network / chain ID',
+    'Asset slot','Token IDs before pledge','Quantity by token ID','Application quantity',
+    'Historical successful quantity','Current unburned quantity in pool','Current corresponding unburned quantity',
+    'Effective unit value','Value at pledge success','Valuation time','Verified at','Confirmed burned quantity','Burn succeeded at','Current location'];
+  function reviewMarks(){
+    document.querySelector('.lg-review-tools')?.remove();
+    if(![LIST,DT].includes(S.page))return;
+    const bar=document.createElement('div');bar.className='lg-review-tools';
+    bar.setAttribute('role','group');bar.setAttribute('aria-label',L('Prototype change marks','原型变更标注'));
+    bar.innerHTML=`<span class="lg-review-caption" title="${L('Compared with the previous prototype; the developed version has not been compared.','对照本轮修改前的原型；尚未与已开发版本核对。')}">${L('This update','本轮变更')}</span>`
+      +`<span class="lg-change-pill lg-change-new">${L('Added','新增')}</span><span class="lg-change-pill lg-change-edit">${L('Changed','调整')}</span><span class="lg-change-pill lg-change-remove">${L('Removed','移除')}</span>`
+      +`<button type="button" id="lg-review-toggle" class="lg-review-toggle" data-act="lg-review-toggle" aria-pressed="${showChanges}">${showChanges?L('Hide marks','隐藏标注'):L('Show marks','显示标注')}</button>`;
+    document.querySelector('.topbar')?.prepend(bar);
+    if(!showChanges||!allowed()||A.detailView==='missing')return;
+    const root=$('acontent');
+    const stamp=(el,kind)=>{
+      if(!el||el.querySelector(':scope > .lg-change-pill'))return;
+      const wrap=document.createElement('span');while(el.firstChild)wrap.append(el.firstChild);el.append(wrap);
+      const badge=document.createElement('span');badge.className='lg-change-pill lg-change-'+kind;
+      badge.textContent=kind==='new'?L('Added','新增'):L('Changed','调整');
+      el.append(badge);el.classList.add('lg-marked-label');
+    };
+    const fields=[...root.querySelectorAll('.ops-facts dt')];
+    const markFields=(names,kind)=>fields.filter(el=>names.includes(el.textContent.trim())).forEach(el=>stamp(el,kind));
+    markFields(['项目发布方（实际融资企业）','Project publisher (borrower)'],'edit');
+    root.querySelectorAll('.lg-asof').forEach(el=>stamp(el,'new'));
+    root.querySelectorAll('.lg-totals-label').forEach(el=>stamp(el,'edit'));
+    root.querySelectorAll('.lg-table th').forEach(el=>{
+      const name=el.textContent.trim();
+      if(/历史成功数量|Successful quantity|当前份额价值|Current share value|当前 \/ 历史逾期|Current \/ historical overdue|项目发布方（实际融资企业）|Project publisher \(borrower\)/.test(name))stamp(el,'edit');
+    });
+    if(S.page===DT&&A.type==='project'&&A.dtab==='pledges'){
+      markFields([...newPledgeFields,...newPledgeFieldsEn],'new');
+      markFields(['当前份额价值','Current share value','实际转回成功时间','Actual return time','质押后 token ID','Token IDs after pledge'],'edit');
+    }
+    if(S.page===DT&&A.type==='demand'&&A.dtab==='quotes')markFields(['成功融资本金','Successful financing principal','汇率','Exchange rate'],'edit');
+    if(S.page===DT&&A.type==='demand'&&A.dtab==='repay'){
+      markFields(['累计已还本金','Principal repaid','累计已还利息','Interest repaid'],'edit');
+      markFields(['成功融资本金','Successful financing principal','历史逾期','Historical overdue','本次实际已还本金','Principal actually repaid',
+        '本次实际已还利息','Interest actually repaid','还款成功时间','Repayment succeeded at'],'new');
+      const head=[...root.querySelectorAll('.lg-section-head h2')].find(el=>['还款摘要','Repayment summary'].includes(el.textContent));
+      if(head){const chip=document.createElement('span');chip.className='lg-change-pill lg-change-remove';
+        chip.textContent=L('Combined repaid total replaced','原本息合并项已拆分');head.after(chip);}
+      root.querySelectorAll('.lg-section-head h2').forEach(el=>{if(['正式还款计划','Formal repayment plan'].includes(el.textContent))stamp(el,'edit');});
+    }
+  }
 
   /* ---------------------------------------------------------------- 接入 */
   const dict={
@@ -829,7 +947,7 @@
       if(signed&&!wasSigned&&returnHash){location.hash=returnHash;returnHash='';}
       wasSigned=signed;onModule=[LIST,DT].includes(S.page);
     },
-    afterRender(){OPS.afterRender();restoreView();},
+    afterRender(){OPS.afterRender();reviewMarks();restoreView();},
     onRoute(prev,id){
       restoreContext=true;A.pageNote=false;
       if(OPS_PAGES.includes(id)||OPS_PAGES.includes(prev))OPS.onRoute(prev,id);
@@ -840,5 +958,6 @@
   if(!location.hash.startsWith('#'+ROOT)){
     try{history.replaceState(null,'','#'+listRoute('projects'));}catch(error){location.hash='#'+listRoute('projects');}
   }
+  S.demo=false;
   CF.boot();
 })(window.CF);
