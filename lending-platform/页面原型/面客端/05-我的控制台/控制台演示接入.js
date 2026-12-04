@@ -135,6 +135,50 @@
   };
 })(window.CF);
 
+/* WS-719 · fixed reading screens. These are presentation snapshots, never
+ * written into the marketplace, a wallet, or the persisted lending fixtures.
+ * Amounts below are supplied results; this prototype does not implement burn,
+ * holding, unit-value or collateral calculations. */
+(function(CF){
+  const common={owner:'entity-demo-a',source:'issuance-demo-a',kind:'erc20-ar',network:'ETH',
+    buyer:['Demo international buyer','演示国际买方'],from:'2026-01-01',due:'2027-06-30',
+    issued:'2026-10-01T08:00:00Z',asOf:'2026-12-03T08:00:00Z',
+    logo:{shape:1,hue:1},originalAmount:'123456.78',originalCurrency:'EUR',usdReference:'135802.458',
+    burnAt:null,burnState:'none',pledged:false,projects:[],valid:true};
+  CF.MCTokenScreens=[
+    {...common,id:'mc-partial',number:'TK20261001000101',name:['Demo trade receivables','演示贸易应收代币'],symbol:'ABC',
+      minted:'100.123456789',units:'80.123456789',burned:'20',unitValue:'1.25',value:100.15432098625,
+      burnState:'partial',burnAt:'2026-12-02T09:30:00Z',pledged:true,projects:['FP-MC-001','FP-MC-002']},
+    {...common,id:'mc-burned',number:'TK20261001000102',name:['Demo historical issuance','演示历史发行代币'],symbol:'DEF',
+      minted:'50.00000123',units:'0',burned:'50.00000123',unitValue:'2',value:0,valid:false,
+      burnState:'full',burnAt:'2026-12-01T09:00:00Z',projects:['FP-MC-007']},
+    {...common,id:'mc-void',number:'TK20261001000103',name:['Demo expired receivables','演示失效应收代币'],symbol:'DEF',
+      minted:'50',units:'50',burned:'0',unitValue:'2',value:100,valid:false,pledged:true,projects:['FP-MC-001']},
+    {...common,id:'mc-no-holding',number:'TK20261001000104',name:['Demo historical entitlement','演示历史归属代币'],symbol:'ABC',
+      minted:'40.00000001',units:'40.00000001',burned:'0',unitValue:'2',value:80.00000002,
+      projects:['FP-MC-007'],holding:'none',originalCurrency:'CNY',originalAmount:'288.000000072',usdReference:null},
+    {...common,id:'mc-released',number:'TK20261001000105',name:['Demo released collateral','演示释放后代币'],symbol:'RCV',
+      minted:'25.123456',units:'25.123456',burned:'0',unitValue:'2',value:50.246912,
+      projects:['FP-MC-007'],released:true},
+    {...common,id:'mc-same-number',source:'issuance-demo-b',number:'TK20261001000101',
+      name:['Demo independent issuance','演示另一笔发行代币'],symbol:'ABC',minted:'0.000000001',
+      units:'0.000000001',burned:'0',unitValue:'1000000000.123456789',value:1.000000000123456789,
+      originalAmount:'1',originalCurrency:'USD',usdReference:'1'}
+  ];
+  CF.MCReadingScenes=[
+    ['default','Current records and legal history','当前记录与合法历史'],
+    ['quantity-unknown','Current quantity unavailable','历史保留·当前数量未取得'],
+    ['value-unknown','Unit value unavailable','张数可读·单位价值未取得'],
+    ['validity-unknown','Validity unavailable','有效性未取得'],
+    ['relationship-unknown','Pledge association unavailable','质押关系未取得'],
+    ['coverage-unknown','Burn coverage incomplete','销毁覆盖未完整取得'],
+    ['history-only','No current stock, with legal history','当前存量为零·合法历史仍可读'],
+    ['subject-unknown','Company attribution unavailable','企业主体未确认'],
+    ['identity-error','Identity check unavailable','身份复查异常·保留身份'],
+    ['fund-no-institution','Institution profile required','资金方无机构主体']
+  ];
+})(window.CF);
+
 /* Complete the known demo snapshot, including tokens never linked to a project.
  * This fixture migration is not a fallback for missing production data. */
 (function(CF){

@@ -322,3 +322,23 @@
 @media(max-width:600px){.mc-root .mc-pair .mc-facts{grid-template-columns:1fr}}
 
 .mc-source-progress{margin-top:var(--sp-2);color:var(--accent);font-size:var(--fs-12);line-height:1.6}
+
+/* WS-719 · complete source precision, with the existing visual tokens. */
+.mc-exact{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mc-exact .mc-unit{font-size:var(--fs-12);color:var(--muted)}
+.mc-root .mc-table[data-kind=tokens]{table-layout:fixed}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(1){width:14%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(2){width:9%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(3){width:10%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(4){width:11%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(5){width:10%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(6){width:6%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(7){width:8%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(8){width:9%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(9){width:8%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(10){width:9%}
+.mc-root .mc-table[data-kind=tokens] th:nth-child(11){width:6%}
+.mc-root .mc-table[data-kind=tokens] td{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.mc-root .mc-table[data-kind=tokens] .mc-actions{min-width:0;max-width:none}
+.mc-root .mc-table[data-kind=tokens] .mc-token-identity{min-width:0}
+.mc-root .mc-table[data-kind=tokens] .mc-token-identity>span:last-child{overflow-wrap:anywhere}
