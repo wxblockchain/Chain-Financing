@@ -358,3 +358,8 @@
   .funder-upload{padding:var(--sp-3)}
   .funder-upload .file-row-actions{flex:1 1 100%;justify-content:flex-start;margin-left:0}
 }
+
+/* WS-715 · 单项登录凭据横跨原资料网格；读取状态就地展示。 */
+.login-account:not(.funder-wrap) #login-account-heading + .login-profile-body .login-account-fields{grid-template-columns:minmax(0,1fr)}
+.login-retrieved{margin:var(--sp-3) 0 0}
+.login-profile-body>.note + .btn{margin-block:var(--sp-2) var(--sp-3)}
