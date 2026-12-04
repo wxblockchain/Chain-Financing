@@ -23,7 +23,7 @@
   function isList() { return /^\/assets(\?|$)/.test(hashPath()); }
   var load = null, timer = 0, restoreFrame = 0, restoring = false;
   var intentFrame = 0, touchY = null, restoreListFocus = false, returnFocus = null;
-  var failNext = false, demoLimit = AM.TOKENS.length, hits = [], marketView = "cards";
+  var demoLimit = AM.TOKENS.length, hits = [], marketView = "cards";
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   function number(value, fallback, max, precise) {
     var n = Number(value);
@@ -110,15 +110,15 @@
   function appendBatch() {
     if (!isList() || !load || ["idle", "error"].indexOf(load.phase) < 0 || load.shown >= load.total || S.st !== "default") return;
     rememberPosition();
-    var owner = load, failing = failNext;
-    failNext = false; owner.phase = "append";
+    var owner = load;
+    owner.phase = "append";
     renderBatch();
     timer = setTimeout(function () {
       timer = 0;
       if (load !== owner || !isList()) return;
       rememberPosition();
-      owner.phase = failing ? "error" : "idle";
-      if (!failing) owner.shown = Math.min(owner.total, owner.shown + CF.PAGE_SIZE);
+      owner.phase = "idle";
+      owner.shown = Math.min(owner.total, owner.shown + CF.PAGE_SIZE);
       var v = readView(); v.loaded = owner.shown; replaceView(v);
       renderBatch();
     }, 600);
@@ -138,7 +138,7 @@
       '<button class="btn" data-act="am-more" type="button">' + L("Retry", "重试") + '</button></div>';
     S.shown = load.shown;
     // 正常批次只由内嵌下滑触发；失败保留明确重试，不自动循环失败请求。
-    /* 一条记录是一笔代币（可含多枚），计数单位用「笔」，不与数量单位「枚」混淆。 */
+    /* 一条记录是一笔发行，计数单位用「笔」，数量使用实际符号。 */
     if (load.shown >= total) return '<div class="loadmore done">' + L("End of list · " + total + (total === 1 ? " record" : " records"), "已到末尾 · 共 " + total + " 笔") + "</div>";
     return '<div class="loadmore" role="status">' + L("Scroll down to load more", "下滑自动加载更多") +
       '<span class="tiny">' + L("Showing " + load.shown + " of " + total + " records", "已显示 " + load.shown + " / " + total + " 笔") + '</span></div>';
@@ -177,35 +177,9 @@
       });
     });
   }
-  function renderDemoExtras() {
-    var panel = document.getElementById("demoPanel");
-    if (!panel || document.getElementById("am-demo")) return;
-    if (curTokenId()) {
-      panel.insertAdjacentHTML("beforeend", '<div class="grp" id="am-demo"><h5>' + L("Holders · fictional responses", "持有方 · 虚构响应") + '</h5>' +
-        [["sample", L("Normal", "正常")], ["loading", L("Loading", "加载中")], ["error", L("Load failed", "读取失败")],
-         ["empty", L("No holders", "持有方为空")], ["zero", L("Zero-balance addresses only", "只有零余额地址")],
-         ["mismatch", L("Total ≠ token amount", "合计≠代币数量")], ["missing", L("Holder missing address", "持有方缺地址")],
-         ["conflict", L("Pledge record mismatch", "质押记录核对不上")], ["unavailable", L("Unavailable", "资料不可用")]].map(function (x) {
-          return '<button class="btn" data-act="am-holding-state" data-v="' + x[0] + '">' + x[1] + '</button>';
-        }).join("") + '<h5>' + L("Token value history · fictional responses", "代币价值变动记录 · 虚构响应") + '</h5>' +
-        [["sample", L("Normal", "正常")], ["loading", L("Loading", "加载中")], ["error", L("Load failed", "读取失败")]].map(function (x) {
-          return '<button class="btn" data-act="am-history-state" data-v="' + x[0] + '">' + x[1] + '</button>';
-        }).join("") + '<h5>' + L("Open a sample", "打开样例") + '</h5>' +
-        AM.SHOWCASE.map(function (pid) {
-          var t = AM.TOKENS.filter(function (x) { return x.pid === pid; })[0];
-          var twin = AM.TOKENS.some(function (x) { return x !== t && x.no === t.no; });
-          return '<button class="btn" data-act="am-holding-token" data-v="' + pid + '">' + esc(t.no + (twin ? " · " + nm(AM.PLATFORMS[t.platform]) : "")) + '</button>';
-        }).join("") + '<h5>' + L("Not admitted or unknown", "未准入或不存在") + '</h5>' +
-        [[AM.UNLISTED[0].pid, L("Pending review", "待审核代币")], [AM.UNLISTED[1].pid, L("Returned", "已退回代币")],
-         ["zz-not-a-token", L("Unknown ID", "不存在的标识")]].map(function (x) {
-          return '<button class="btn" data-act="am-holding-token" data-v="' + esc(x[0]) + '">' + x[1] + '</button>';
-        }).join("") + '</div>');
-      return;
-    }
-    panel.insertAdjacentHTML("beforeend", '<div class="grp" id="am-demo"><h5>' + L("Asset list demonstration", "资产列表演示") + '</h5>' +
-      '<button class="btn" data-act="am-fail">' + L("Fail next batch", "下一批失败") + '</button>' +
-      [7, 20, AM.TOKENS.length].map(function (n) { return '<button class="btn" data-act="am-size" data-v="' + n + '">' + L(n + " sample records", n + " 笔样例") + '</button>'; }).join("") + '</div>');
-  }
+  /* 画面统一登记在共享目录；不提供故障注入或核验规则模拟。 */
+  function renderDemoExtras() {}
+  function screenMode() { return new URLSearchParams(hashPath().split("?")[1] || "").get("screen") || ""; }
   function autoAppend(box) {
     if (!isList() || restoring || !box || box !== document.getElementById("am-listbox")) return;
     if (box.scrollHeight - box.clientHeight - box.scrollTop < 80 && load && load.phase === "idle") appendBatch();
@@ -305,13 +279,18 @@
   function dash() { return '<span class="faint">—</span>'; }
 
   function tsTag(t) {
+    if (!t.ts) return CF.tag("warn", L("Not obtained", "未取得"));
     return t.ts === "valid" ? CF.tag("ok", L("Valid", "有效")) : CF.tag("", L("Void", "失效"));
   }
   function tsWhy(t) {
-    return t.ts === "valid"
-      ? L("Underlying receivable falls due on " + t.to, "底层应收账款于 " + t.to + " 到期")
-      : L("Underlying receivable matured on " + t.to, "底层应收账款已于 " + t.to + " 到期");
+    if (!t.dueAt) return L("Maturity basis not obtained", "到期依据未取得");
+    return L("Receivable due: ", "应收到期：") + t.dueAt.replace("T", " ").replace("Z", "") + " (" + t.dueZone + ")";
   }
+  function burnTag(t) {
+    if (t.burned == null) return CF.tag("warn", t.burns.length ? L("Burn history incomplete", "销毁记录不完整") : L("Burn facts not obtained", "销毁事实未取得"));
+    return CF.tag(t.current === "0" ? "" : Number(t.burned) > 0 ? "warn" : "", t.current === "0" ? L("Fully burned", "全部销毁") : Number(t.burned) > 0 ? L("Partially burned", "部分销毁") : L("No successful burn", "无成功销毁"));
+  }
+  function unavailable() { return '<span class="muted">' + L("Not obtained", "未取得") + '</span>'; }
   function shortHash(h) { return h ? h.slice(0, 10) + "…" + h.slice(-8) : ""; }
 
   function copyBtn(value, label) {
@@ -328,88 +307,40 @@
     }
   }
 
-  function cents(value) { return Math.round(value * 100); }
-  function sum(rows, key) { return rows.reduce(function (n, t) { return n + cents(t[key]); }, 0) / 100; }
-  /* 代币价值按完整值相加，展示时再保留两位小数。 */
-  function fullSum(rows, key) { return rows.reduce(function (n, t) { return n + t[key]; }, 0); }
-  function quantity(value) { return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  /* 详情里的金额统一为「币种图标 + 数字 + 小字号币种代码」；数量同样是「数字 + 小字号单位」，不带图标。 */
-  function money(value, ccy) { return CF.market.amount(value, ccy, { icon: true }); }
-  function qty(value) {
-    return '<span class="mk-money am-qty"><span class="mk-money-number">' + quantity(value) +
-      '</span><span class="mk-money-unit">' + L("tokens", "枚") + "</span></span>";
+  /* 数量按来源字符串展示；只添加千分位，不改精度、不补零。 */
+  function quantity(value) {
+    if (value == null) return L("Not obtained", "未取得");
+    var parts = String(value).split(".");
+    return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (parts.length > 1 ? "." + parts[1] : "");
   }
-  /* 持有方：代币发行平台给出当前全部持有方，借贷平台给出质押记录，两者按平台代币标识核对后逐个展示。
-     默认就有数据；加载中、读取失败和各类核对不上的情形留在评审工具里切换。 */
-  var holdingMode = "sample", holdingLoad = null, holdingTimer = 0;
-  function resetHoldings() { clearTimeout(holdingTimer); holdingLoad = null; }
-  var CONTRACTS = Object.keys(AM.PLEDGE_CONTRACT).map(function (k) { return AM.PLEDGE_CONTRACT[k].toLowerCase(); });
-  /* 返回核对后的持有方行；任一项核对不上返回 null，整块按「持有方信息暂不可用」处理。 */
-  function holderRows(t) {
-    var rows = (AM.HOLDINGS[t.pid] || []).map(function (r) { return Object.assign({}, r); });
-    var pledges = (AM.PLEDGES[t.pid] || []).map(function (r) { return Object.assign({}, r); });
-    if (holdingMode === "unavailable") return null;
-    if (holdingMode === "empty") rows = [];
-    if (holdingMode === "zero") rows = rows.map(function (r) { return Object.assign(r, { qty: 0 }); });
-    if (holdingMode === "mismatch" && rows.length) rows[rows.length - 1].qty = Math.round(rows[rows.length - 1].qty * 50) / 100;
-    if (holdingMode === "missing" && rows.length) rows[0].address = "";
-    if (holdingMode === "conflict") {
-      if (pledges.length) pledges.pop();
-      else if (rows.length) rows[0].address = AM.PLEDGE_CONTRACT[AM.PROJECTS[0].id];
-    }
-    var live = rows.filter(function (r) { return typeof r.qty === "number" && r.qty > 0; });
-    if (!live.length || live.length !== rows.length) return null;
-    var seen = {};
-    for (var k = 0; k < rows.length; k++) {
-      var a = String(rows[k].address || "").toLowerCase();
-      if (!/^0x[0-9a-f]{40}$/.test(a) || seen[a]) return null;
-      seen[a] = true;
-    }
-    if (cents(sum(rows, "qty")) !== cents(t.qty)) return null;
-    var out = [];
-    for (k = 0; k < rows.length; k++) {
-      var addr = rows[k].address.toLowerCase();
-      var rec = pledges.filter(function (p) { return p.contract.toLowerCase() === addr; })[0];
-      /* 合约地址持有却无质押记录，或有记录而合约不在持有方中，都核对不上。 */
-      if (CONTRACTS.indexOf(addr) >= 0 && !rec) return null;
-      var pledged = !!rec && (rec.state === "in" || rec.state === "exiting");
-      out.push({ address: rows[k].address, qty: rows[k].qty,
-        value: rows[k].qty * t.val / t.qty,
-        pledged: pledged, project: pledged ? rec.project : null });
-    }
-    if (pledges.some(function (p) { return !seen[p.contract.toLowerCase()]; })) return null;
-    /* 排列：持有数量从多到少，同量按地址，同一条件下顺序稳定。 */
-    return out.sort(function (x, y) { return y.qty - x.qty || (x.address > y.address ? 1 : -1); });
+  function money(value, ccy) { return value == null ? unavailable() : CF.market.amount(value, ccy, { icon: true }); }
+  function qty(value, t) {
+    if (value == null) return unavailable();
+    return '<span class="mk-money am-qty"><span class="mk-money-number">' + esc(quantity(value)) +
+      '</span><span class="mk-money-unit">' + esc(t && t.symbol || L("Unit not obtained", "单位未取得")) + "</span></span>";
   }
+  function currentValue(t) { return t.val == null ? '<span class="muted">' + L("Not yet valued", "尚无法计价") + '</span>' : money(t.val, 'USD'); }
+  function resetHoldings() {}
   function holdingTable(t) {
-    var key = t.pid + ":" + holdingMode;
-    if (!holdingLoad || holdingLoad.key !== key) {
-      resetHoldings(); holdingLoad = { key: key, phase: "loading" };
-      if (holdingMode !== "loading") holdingTimer = setTimeout(function () {
-        if (!holdingLoad || holdingLoad.key !== key || curTokenId() !== t.pid) return;
-        holdingLoad.phase = "done";
-        var y = scrollY; CF.render(); requestAnimationFrame(function () { window.scrollTo(0, y); });
-      }, 400);
-    }
-    var title = L("Holders", "持有方"), body;
-    if (holdingLoad.phase === "loading") body = '<div role="status" aria-live="polite">' + CF.skelTable(2) + '</div>';
-    else if (holdingMode === "error") body = '<div role="alert">' + CF.empty(L("Could not load holders", "持有方信息加载失败"), "",
-      '<button class="btn" data-act="am-holding-retry">' + L("Retry", "重试") + '</button>') + '</div>';
+    var mode = screenMode(), title = L("Holders", "持有方"), body;
+    if (mode === "holders-loading") body = '<div role="status" aria-live="polite">' + CF.skelTable(2) + '</div>';
+    else if (mode === "holders-error") body = '<div role="alert">' + CF.empty(L("Could not load holders", "持有方信息加载失败"), "",
+      '<button class="btn" data-act="am-section-retry">' + L("Retry", "重试") + '</button>') + '</div>';
+    else if (mode === "holders-unavailable" || t.holders == null) body = CF.empty(L("Holder information is temporarily unavailable", "持有方信息暂不可用"), "", "");
+    else if (!t.holders.length) body = CF.empty(L("No current holdings", "无当前持有"), L("All tokens have been burned. Issuance and value history remain available.", "代币已全部销毁，发行与价值历史仍可查看。"), "");
     else {
-      var rows = holderRows(t);
-      if (!rows) body = CF.empty(L("Holder information is temporarily unavailable", "持有方信息暂不可用"), "", "");
-      else {
-        var heads = [L("Holder", "持有方"), L("Holding amount", "持有数量"), L("Corresponding value", "对应价值"), L("Pledge status", "质押状态"), L("Financing project", "所属融资项目")];
-        body = '<div class="tablewrap"><table class="tbl resp am-holdings"><thead><tr>' + heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join("") + '</tr></thead><tbody>' +
-          rows.map(function (r) {
-            var project = !r.pledged ? dash() : !r.project.published ? '<span class="muted">' + L("Not public yet", "所属融资项目尚未公开") + "</span>" :
-              '<a class="btn-link" href="#/project/' + esc(r.project.id) + '" data-act="am-project" data-v="' + esc(r.project.id) + '">' + esc(nm(r.project.name)) + '</a>';
-            var values = [CF.addrCopy(r.address, L("Copy holder address", "复制持有方地址")),
-              qty(r.qty), money(r.value, "USD"),
-              CF.tag(r.pledged ? "accent" : "", r.pledged ? L("Pledged", "已质押") : L("Not pledged", "未质押")), project];
-            return '<tr>' + values.map(function (v, i) { return '<td data-label="' + esc(heads[i]) + '"><div class="cell-wrap">' + v + '</div></td>'; }).join("") + '</tr>';
-          }).join("") + '</tbody></table></div>';
-      }
+      var heads = [L("Holder", "持有方"), L("Holding amount", "持有数量"), L("Corresponding value", "对应价值"), L("Pledge status", "质押状态"), L("Financing project", "所属融资项目")];
+      body = '<div class="tablewrap"><table class="tbl resp am-holdings"><thead><tr>' + heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join("") + '</tr></thead><tbody>' +
+        t.holders.map(function (r) {
+          var statuses = r.parts.map(function (part) { return '<div class="am-allocation">' + qty(part.qty, t) + CF.tag(part.pledged ? "accent" : "", part.pledged ? L("Pledged", "已质押") : L("Not pledged", "未质押")) + (part.released ? '<span class="muted">' + L("Released · awaiting withdrawal", "已释放 · 待提取") + '</span>' : '') + '</div>'; }).join("");
+          var projects = r.parts.map(function (part) {
+            var project = !part.pledged ? dash() : !part.project.published ? '<span class="muted">' + L("Not public yet", "所属融资项目尚未公开") + '</span>' :
+              '<a class="btn-link" href="#/project/' + esc(part.project.id) + '" data-act="am-project" data-v="' + esc(part.project.id) + '">' + esc(nm(part.project.name)) + '</a>';
+            return '<div class="am-allocation">' + (r.parts.length > 1 ? qty(part.qty,t) : '') + project + '</div>';
+          }).join("");
+          var values = [CF.addrCopy(r.address, L("Copy holder address", "复制持有方地址")), qty(r.qty,t), money(r.value,"USD"), statuses, projects];
+          return '<tr>' + values.map(function (v,i) { return '<td data-label="' + esc(heads[i]) + '"><div class="cell-wrap">' + v + '</div></td>'; }).join("") + '</tr>';
+        }).join("") + '</tbody></table></div>';
     }
     return '<section class="card am-sec" id="am-holdings" tabindex="-1"><div class="card-head"><h2>' + title + '</h2></div>' + body + '</section>';
   }
@@ -443,8 +374,11 @@
   function sortRows(list, v) {
     var dir = v.dir === "asc" ? 1 : -1;
     return list.sort(function (a, b) {
-      var x = v.sort === "val" ? a.val : (v.sort === "due" ? a.to : a.at);
-      var y = v.sort === "val" ? b.val : (v.sort === "due" ? b.to : b.at);
+      var x = v.sort === "val" ? a.val : (v.sort === "due" ? a.dueAt : a.at);
+      var y = v.sort === "val" ? b.val : (v.sort === "due" ? b.dueAt : b.at);
+      if (x == null && y != null) return 1;
+      if (y == null && x != null) return -1;
+      if (v.sort === "val" && x != null && y != null) { x = Number(x); y = Number(y); }
       if (x === y) return a.no === b.no ? (a.pid > b.pid ? 1 : -1) : a.no > b.no ? 1 : -1;
       return x > y ? dir : -dir;
     });
@@ -500,8 +434,11 @@
 
     var total = rows.length;
     /* 汇总按当前筛选与搜索的匹配全集求和，只统计有效代币，各笔各计一次；失效代币照常列出。 */
-    var valid = rows.filter(function (t) { return t.ts === "valid"; });
-    var amount = sum(valid, "qty"), value = fullSum(valid, "val");
+    var valid = rows.filter(function (t) { return t.ts === "valid" && t.current !== "0"; });
+    var uncertain = rows.some(function (t) { return t.current !== "0" && (t.ts == null || t.ts === "valid" && t.current == null); });
+    var incomplete = uncertain || valid.some(function (t) { return t.val == null; });
+    var value = valid.filter(function (t) { return t.val != null; }).reduce(function (n,t) { return n + Number(t.val); }, 0);
+    var quantitySummary = uncertain ? L("Not fully obtained", "未完整取得") : valid.length === 1 ? qty(valid[0].current,valid[0]) : valid.length ? L("Not aggregated", "未合计") : '<span class="num">0</span>';
 
     ensureLoad(v, total);
     afterList(v);
@@ -519,11 +456,11 @@
       return '<div class="v">' + html + "</div>";
     }
     var summary = '<div class="mk-overview am-overview"><div class="stat-strip am-summary">' +
-      '<div class="s"><div class="k">' + L("Token value", "代币价值") + '</div>' +
-      statV(CF.market.amount(value,"USD",{compact:true,icon:true})) +
-      '<div class="n">' + L("At each token’s current unit value", "按各笔当前代币单位价值计算") + '</div></div>' +
-      '<div class="s"><div class="k">' + L("Token amount", "代币数量") + '</div>' + statV(qty(amount)) + '</div></div>' +
-      '<p class="am-summary-scope">' + L("Valid tokens only", "仅统计有效代币") + '</p></div>';
+      '<div class="s"><div class="k">' + L("Current token value", "当前代币价值") + '</div>' +
+      statV(incomplete && !valid.some(function(t){return t.val != null;}) ? unavailable() : CF.market.amount(value,"USD",{icon:true})) +
+      '<div class="n">' + L("At each token’s current unit value", "按各笔当前单位价值计算") + (incomplete ? " · " + L("Known portion only; total incomplete", "仅已取得部分，合计未完整取得") : "") + '</div></div>' +
+      '<div class="s"><div class="k">' + L("Current unburned amount", "当前未销毁数量") + '</div>' + statV(quantitySummary) + '<div class="n">' + (valid.length > 1 ? L("Measurement bases not comparable", "计量依据不可比，按发行记录列示") : "") + '</div></div></div>' +
+      '<p class="am-summary-scope">' + L("Valid, unburned supply only", "仅统计有效未销毁存量") + '</p></div>';
 
     var issuers = AM.ISSUERS.map(function (h, i) { return [String(i), nm(h)]; });
     var filters = '<div class="filterbar am-filters"><div class="am-filter-options">' +
@@ -532,8 +469,8 @@
       CF.filterMenu("am-kind", L("Token type", "代币类型"), [["ar", tokenKind()]], list(v.kind)) +
       CF.filterMenu("am-issuer", L("Issuer", "发行方"), issuers, list(v.issuer)) +
       sortField(v) + '</div>' +
-      CF.filterSearch("am-q", L("Token ID, issuer or hash", "代币编号、发行方或哈希"), v.q,
-                      L("Token ID, issuer name or minting transaction hash", "代币编号、发行方名称或铸造交易哈希")) +
+      CF.filterSearch("am-q", L("Token number, issuer or hash", "代币编号、发行方或哈希"), v.q,
+                      L("Token number, issuer name or minting transaction hash", "代币编号、发行方名称或铸造交易哈希")) +
       '<div class="fb-acts">' +
       '<button class="btn" type="button" data-act="clearfilter">' + L("Reset", "重置") + "</button>" +
       '<button class="btn primary" type="button" data-act="am-search">' + L("Search", "查询") + "</button>" +
@@ -561,15 +498,16 @@
         L("Token list", "代币列表") + '"><table class="tbl resp am-tbl"><thead><tr>' +
         '<th scope="col" class="mk-network-col">' + L("Network", "网络") + "</th>" +
         '<th scope="col">' + L("Token", "代币") + "</th>" +
-        '<th scope="col">' + L("Token ID", "代币编号") + "</th>" +
+        '<th scope="col">' + L("Token number", "代币编号") + "</th>" +
         '<th scope="col">' + L("Issuer", "发行方") + "</th>" +
         '<th scope="col" class="am-col-x">' + L("Token type", "代币类型") + "</th>" +
-        '<th scope="col" class="am-r">' + L("Token amount (tokens)", "代币数量（枚）") + "</th>" +
+        '<th scope="col" class="am-r">' + L("Current unburned amount", "当前未销毁数量") + "</th>" +
         sortTh("val", L("Token value", "代币价值"), "am-r") +
-        '<th scope="col">' + L("Token status", "代币状态") + "</th>" +
+        '<th scope="col">' + L("Validity / burn facts", "有效性／销毁事实") + "</th>" +
         sortTh("at", L("Minted at", "铸造时间"), "am-col-x", '<span class="am-tz">' + esc(tzName()) + "</span>") +
         '<th scope="col" class="am-col-x">' + L("Token contract", "代币发行合约") + "</th>" +
         '<th scope="col" class="am-col-x">' + L("Asset slot", "资产槽位") + "</th>" +
+        '<th scope="col" class="am-col-x">' + L("On-chain token ID", "链上代币 ID") + "</th>" +
         "</tr></thead><tbody>" +
         rows.slice(0, load.shown).map(listRow).join("") +
         "</tbody></table>" + tail(total) + "</div>";
@@ -601,21 +539,21 @@
       '<td class="mk-network-cell" data-label="' + esc(L("Network", "网络")) + '">' + network(AM.CHAIN) + '</td>' +
       '<td class="mk-item-cell" data-label="' + esc(L("Token", "代币")) + '"><div class="tok">' + mark +
         '<span class="tok-name">' + esc(tokenName(t)) + "</span></div></td>" +
-      '<td data-label="' + esc(L("Token ID", "代币编号")) + '"><div class="cell-wrap">' +
+      '<td data-label="' + esc(L("Token number", "代币编号")) + '"><div class="cell-wrap">' +
         '<button class="btn-link mono am-id" type="button" data-act="am-copy" data-v="' + esc(t.no) + '" aria-label="' +
         esc(L("Copy token ID: ", "复制代币编号：") + t.no) + '" title="' + L("Copy token ID", "复制代币编号") + '">' + esc(t.no) + "</button></div></td>" +
       '<td data-label="' + esc(L("Issuer", "发行方")) + '">' + esc(issuerName(t)) + "</td>" +
       '<td class="am-col-x" data-label="' + esc(L("Token type", "代币类型")) + '">' + esc(tokenKind()) + "</td>" +
-      /* 单位「枚」写在表头和卡片字段名里，单元格只给数字。 */
-      '<td data-label="' + esc(L("Token amount (tokens)", "代币数量（枚）")) + '" class="am-r"><div class="cell-wrap am-number"><span class="num">' + quantity(t.qty) +
-        '</span></div></td>' +
-      '<td data-label="' + esc(L("Token value", "代币价值")) + '" class="am-r"><div class="cell-wrap am-number">' + CF.market.amount(t.val,"USD") + '</div></td>' +
-      '<td data-label="' + esc(L("Token status", "代币状态")) + '">' + tsTag(t) + "</td>" +
+      /* 单元格展示完整当前量与实际符号。 */
+      '<td data-label="' + esc(L("Current unburned amount", "当前未销毁数量")) + '" class="am-r"><div class="cell-wrap am-number">' + qty(t.current,t) + '</div></td>' +
+      '<td data-label="' + esc(L("Token value", "代币价值")) + '" class="am-r"><div class="cell-wrap am-number">' + currentValue(t) + '</div></td>' +
+      '<td data-label="' + esc(L("Validity / burn facts", "有效性／销毁事实")) + '">' + '<div class="am-statuses">' + tsTag(t) + burnTag(t) + '</div></td>' +
       '<td data-label="' + esc(L("Minted at", "铸造时间")) + '" class="am-at am-col-x"><span class="am-stamp">' + stamp(t.at) + '</span></td>' +
       '<td data-label="' + esc(L("Token contract", "代币发行合约")) + '" class="am-col-x"><div class="cell-wrap">' +
         '<button class="btn-link mono am-id" type="button" data-act="am-copy" data-v="' + esc(AM.CONTRACT.addr) + '" aria-label="' +
         esc(L("Copy token contract address: ", "复制代币发行合约地址：") + AM.CONTRACT.addr) + '" title="' + esc(AM.CONTRACT.addr) + '">' + esc(shortAddr(AM.CONTRACT.addr)) + "</button></div></td>" +
       '<td data-label="' + esc(L("Asset slot", "资产槽位")) + '" class="am-col-x"><span class="mono am-slot">' + esc(t.slot) + "</span></td>" +
+      '<td class="am-col-x" data-label="' + L("On-chain token ID", "链上代币 ID") + '"><div class="am-token-ids">' + t.tokenIds.map(function(id){return '<span class="mono">' + esc(id) + '</span>';}).join("") + '</div></td>' +
       "</tr>";
   }
 
@@ -685,28 +623,36 @@
   });
 
   /* ------------------------------------------------------------ 详情页 */
-  function pick(table, i) { return i == null || !table[i] ? dash() : esc(nm(table[i])); }
-  /* 代币单位价值按上游完整值展示，不补零、不截断：1 COU = X USD。 */
-  function unitValue(value) {
+  function pick(table, i) { return i == null || !table[i] ? unavailable() : esc(nm(table[i])); }
+  /* 代币单位价值按上游完整值展示，不补零、不截断：1 实际符号 = X USD。 */
+  function unitValue(value, t) {
     /* 套用金额组件的数字 + 小字号币种结构；不经金额格式化，保留上游完整值。 */
-    return value == null ? dash() : '<span class="mk-money am-unit" data-currency="USD"><span class="mk-money-number">1 COU = ' + esc(value) +
+    return value == null ? unavailable() : !t.symbol ? unavailable() : '<span class="mk-money am-unit" data-currency="USD"><span class="mk-money-number">1 ' + esc(t.symbol) + ' = ' + esc(value) +
       '</span><span class="mk-money-unit">USD</span></span>';
   }
   /* 代币价值变动记录：从铸造开始，按生效时间倒序；铸造那一条没有调整前的值。 */
-  var historyMode = "sample";
   function valueHistory(t) {
     var title = '<h3 id="am-value-history" tabindex="-1">' + L("Token value history", "代币价值变动记录") + '</h3>';
-    if (historyMode === "loading") return title + '<div role="status" aria-live="polite">' + CF.skelTable(2) + '</div>';
-    if (historyMode === "error") return title + '<div role="alert">' + CF.empty(L("Could not load the token value history", "代币价值变动记录加载失败"), "",
-      '<button class="btn" data-act="am-history-retry">' + L("Retry", "重试") + '</button>') + '</div>';
+    if (screenMode() === "history-loading") return title + '<div role="status" aria-live="polite">' + CF.skelTable(2) + '</div>';
+    if (screenMode() === "history-error") return title + '<div role="alert">' + CF.empty(L("Could not load the token value history", "代币价值变动记录加载失败"), "",
+      '<button class="btn" data-act="am-section-retry">' + L("Retry", "重试") + '</button>') + '</div>';
+    if (!t.hist.length) return title + CF.empty(L("No value history in the retrieved range", "已取得范围内无价值变动记录"), "", "");
+    var coverage = t.historyPartial ? CF.note("warn", L("Only part of the history is available. Historical token amounts and values were not obtained.", "仅取得部分历史；历史数量及对应价值未取得。")) : "";
     var heads = [L("Effective at", "生效时间"), L("Unit value before", "调整前代币单位价值"), L("Unit value after", "调整后代币单位价值"),
       L("Token value before", "调整前代币价值"), L("Token value after", "调整后代币价值"), L("Transaction hash", "链上交易哈希")];
-    return title + '<div class="tablewrap"><table class="tbl resp am-history"><thead><tr>' + heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join("") +
+    return title + coverage + '<div class="tablewrap"><table class="tbl resp am-history"><thead><tr>' + heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join("") +
       '</tr></thead><tbody>' + t.hist.slice().reverse().map(function (r) {
-        var values = [stampTz(r.at), unitValue(r.before), unitValue(r.after),
-          r.before == null ? dash() : money(t.qty * Number(r.before), "USD"), money(t.qty * Number(r.after), "USD"), hashRow(r.tx)];
+        var values = [stampTz(r.at), r.before == null ? dash() : unitValue(r.before,t), unitValue(r.after,t),
+          r.before == null ? dash() : money(r.beforeValue, "USD"), money(r.afterValue, "USD"), hashRow(r.tx)];
         return '<tr>' + values.map(function (v, i) { return '<td data-label="' + esc(heads[i]) + '"><div class="cell-wrap">' + v + '</div></td>'; }).join("") + '</tr>';
       }).join("") + '</tbody></table></div>';
+  }
+  function burnHistory(t) {
+    var title = '<h3>' + L("Successful burns", "成功销毁记录") + '</h3>';
+    if (t.burned == null && !t.burns.length) return '<div class="am-field-group">' + title + unavailable() + '</div>';
+    if (!t.burns.length) return '<div class="am-field-group">' + title + '<p class="muted">' + L("No successful burns", "无成功销毁记录") + '</p></div>';
+    var heads = [L("Burned amount", "成功销毁数量"), L("Successful at", "成功时间"), L("Transaction hash", "链上交易哈希")];
+    return '<div class="am-field-group">' + title + (t.burned == null ? CF.note('warn',L('Only part of the successful burn history is available. Current unburned supply is not confirmed.','仅取得部分成功销毁记录，当前未销毁量暂未能确认。')) : '') + '<div class="tablewrap"><table class="tbl resp"><thead><tr>' + heads.map(function(h){return '<th scope="col">'+h+'</th>';}).join('') + '</tr></thead><tbody>' + t.burns.map(function(r){return '<tr>' + [qty(r.qty,t),stampTz(r.at),hashRow(r.tx)].map(function(v,i){return '<td data-label="'+esc(heads[i])+'">'+v+'</td>';}).join('') + '</tr>';}).join('') + '</tbody></table></div></div>';
   }
   function section(title, inner, id) {
     return '<section class="card am-sec"' + (id ? ' id="' + id + '" tabindex="-1"' : '') + '><div class="card-head"><h2>' + esc(title) + "</h2></div>" +
@@ -732,27 +678,30 @@
       ) + "</div>";
     }
 
+    if (screenMode() === "detail-error") return '<div class="am-detail">' + CF.empty(L("Could not load token details", "代币详情读取失败"), L("Please retry. Your list position is preserved.", "请重试，原列表位置已保留。"), '<button class="btn" data-act="am-section-retry">' + L("Retry", "重试") + '</button>') + '</div>';
     var mark = tokenLogo(t, "am-mark");
 
     /* 顶部只做身份识别：标识图、名称与代币状态同一行，编号与状态依据合为一行；
        发行方、账期、链等事实只在下方分区出现一次，不在顶部重复摘要。 */
     var overview = '<section class="am-ov"><div class="am-ov-top">' + mark + '<div class="am-ov-id">' +
-        '<div class="am-ov-title"><h1 class="page-title">' + esc(tokenName(t)) + "</h1>" + tsTag(t) + "</div>" +
+        '<div class="am-ov-title"><h1 class="page-title">' + esc(tokenName(t)) + "</h1>" + tsTag(t) + burnTag(t) + "</div>" +
         '<div class="am-ov-meta"><span class="am-ov-no"><span class="mono">' + esc(t.no) + "</span>" +
-        copyBtn(t.no, L("Token ID", "代币编号")) + '</span><span class="am-ov-why">' + esc(tsWhy(t)) + "</span></div>" +
-      "</div></div></section>";
+        copyBtn(t.no, L("Token number", "代币编号")) + '</span><span class="am-ov-why">' + esc(tsWhy(t)) + "</span></div>" +
+      "</div></div>" + (t.current === "0" ? CF.note("", L("Historical record · fully burned. Current supply and value are zero.", "历史记录 · 已全部销毁，当前数量与价值为零。")) : "") + "</section>";
 
     /* 成对排布：发行方与注册地、数量与单位价值及代币价值、链与链 ID、合约与资产槽位各自相邻。 */
     var audit = AM.AUDIT;
     var info = section(L("Token information", "代币信息"),
-      '<div class="am-field-group"><h3>' + L("Issuance & valuation", "发行与计价") + '</h3>' + dl([
+      (screenMode() === 'current-retry' ? CF.note('warn', L('Could not refresh current values. The latest successful unit value is retained.', '当前值读取失败，保留最近成功单位价值。') + ' <button class="btn" data-act="am-section-retry">' + L('Retry','重试') + '</button>') : '') + '<div class="am-field-group"><h3>' + L("Issuance & valuation", "发行与计价") + '</h3>' + dl([
       [L("Issuer", "发行方"), esc(issuerName(t))],
       [L("Issuer country or region", "发行方注册国家或地区"), pick(AM.COUNTRIES, t.issuerCountry)],
       [L("Issuance platform", "来源发行平台"), pick(AM.PLATFORMS, t.platform)],
       [L("Token type", "代币类型"), esc(tokenKind())],
-      [L("Token amount", "代币数量"), qty(t.qty)],
-      [L("Unit token value", "代币单位价值"), unitValue(t.unit)],
-      [L("Token value", "代币价值"), money(t.val, "USD")],
+      [L("Successfully minted amount", "成功铸造数量"), qty(t.qty,t)],
+      [L("Current unburned amount", "当前未销毁数量"), qty(t.current,t)],
+      [L("Successfully burned amount", "成功销毁数量"), qty(t.burned,t)],
+      [L("Unit token value", "代币单位价值"), unitValue(t.unit,t)],
+      [L("Token value", "代币价值"), currentValue(t)],
       [L("Token symbol", "代币符号"), t.symbol ? '<span class="mono">' + esc(t.symbol) + "</span>" : dash()],
     ]) + '</div><div class="am-field-group"><h3>' + L("On-chain identifiers", "链上标识") + '</h3>' + dl([
       /* 铸造链：代币铸造所在的链，只读。 */
@@ -764,26 +713,29 @@
         copyBtn(AM.CONTRACT.addr, L("Token contract address", "代币发行合约地址")) + "</span></div>"],
       [L("Asset slot", "资产槽位"), '<span class="am-addr"><span class="mono">' + esc(t.slot) + "</span>" +
         copyBtn(t.slot, L("Asset slot", "资产槽位")) + "</span>"],
-      [L("Decimals", "精度"), '<span class="num">' + esc(String(AM.DECIMALS)) + "</span>"],
+      [L("On-chain token IDs", "链上代币 ID"), '<div class="am-token-ids">' + t.tokenIds.map(function(id) { return '<span class="am-addr"><span class="mono">' + esc(id) + '</span>' + copyBtn(id,L("On-chain token ID", "链上代币 ID")) + '</span>'; }).join("") + '</div>'],
+      [L("Decimals", "精度"), '<span class="num">' + esc(String(t.decimals)) + "</span>"],
       [L("Contract audit", "合约审计"), !audit ? dash() : !audit.done ? esc(L("Not audited", "未审计")) :
         '<div class="am-long"><span>' + esc(L("Audited", "已审计")) + " · " + esc(nm(audit.firm)) + "</span>" +
         '<span class="muted">' + esc(L("Report date ", "报告日期 ")) + '<span class="num">' + esc(audit.date) + "</span></span></div>"],
       [L("Minted at", "铸造时间"), stampTz(t.at)],
       [L("Minting transaction hash", "铸造交易哈希"), hashRow(t.mintTx)]
-    ]) + '</div><div class="am-field-group am-history-group">' + valueHistory(t) + '</div>', 'am-token');
+    ]) + '</div>' + burnHistory(t) + '<div class="am-field-group am-history-group">' + valueHistory(t) + '</div>', 'am-token');
 
     var origin = section(L("Basic information", "基础资料信息"), dl([
       [L("Seller", "卖方企业名"), esc(sellerName(t))],
       [L("Buyer", "买方企业名"), esc(buyerName(t))],
-      [L("Original asset value", "原始资产价值"), money(t.orig, "USD")],
+      [L("Original asset amount", "原始资产原币金额"), money(t.orig, t.origCcy)],
+      [L("USD reference value", "已有 USD 参考值"), t.referenceUsd == null ? esc(L("Not provided", "未提供")) : money(t.referenceUsd,"USD")],
       [L("Buyer country or region", "买方注册国家或地区"), pick(AM.COUNTRIES, t.buyerCountry)],
-      [L("Underlying receivable term", "底层应收账款账期"), esc(t.from) + " – " + esc(t.to)],
+      [L("Receivable formation date", "应收形成日期"), esc(t.from) + " (" + esc(t.dueZone) + ")"],
+      [L("Receivable maturity", "应收到期时点"), esc(t.dueAt.replace("T", " ").replace("Z", "")) + " (" + esc(t.dueZone) + ")"],
       [L("Recourse", "追索安排"), pick(AM.RECOURSE, t.recourse)],
-      [L("Trade type", "贸易类型"), esc(nm(AM.TRADES[t.trade]))],
-      [L("Settlement method", "结算方式"), esc(nm(AM.SETTLES[t.settle]))],
-      [L("Buyer confirmation", "确权情况"), !t.confirm ? dash() : !t.confirm.ok ? esc(L("Not confirmed", "未确权")) :
+      [L("Trade type", "贸易类型"), pick(AM.TRADES,t.trade)],
+      [L("Settlement method", "结算方式"), pick(AM.SETTLES,t.settle)],
+      [L("Buyer confirmation", "确权情况"), !t.confirm ? unavailable() : !t.confirm.ok ? esc(L("Not confirmed", "未确权")) :
         '<div class="am-long"><span>' + esc(L("Confirmed", "已确权")) + "</span><span>" + stampTz(t.confirm.at) + "</span></div>"],
-      [L("Assignment registration", "债权转让登记"), !t.registry ? dash() : !t.registry.done ? esc(L("Not registered", "未登记")) :
+      [L("Assignment registration", "债权转让登记"), !t.registry ? unavailable() : !t.registry.done ? esc(L("Not registered", "未登记")) :
         esc(L("Registered", "已登记")) + " · " + esc(nm(AM.REGISTRIES[t.registry.agency]))]
     ]), 'am-origin');
 
@@ -836,11 +788,13 @@
   CF.marketplaceFooterContent = footerContent;
 
   CF.review.register(LIST, {group:['Assets','资产广场'], states:['default','loading','empty','noresult','error'],
-    route:'/assets', set(value){cancelLoad();S.st=value;}, reset(){cancelLoad();failNext=false;S.st='default';}});
+    scenarios:()=>[{id:'AM-L-BURNED',label:['Burned history remains searchable','全部销毁历史可搜索'],available:true,route:'/assets?q='+AM.TOKENS[1].no},{id:'AM-L-MISSING',label:['Unknown current facts','当前缺值保留历史'],available:true,route:'/assets?q='+AM.TOKENS[8].no},{id:'AM-L-VALUE',label:['Current value sorting','当前价值排序'],available:true,route:'/assets?sort=val&dir=asc'}],
+    route:'/assets', set(value){cancelLoad();S.st=value;}, reset(){cancelLoad();S.st='default';}});
   CF.review.register(DETAIL, {group:['Assets','资产广场'], states:['default'],
-    scenarios:()=>[['valid',['Valid token','有效代币']],['void',['Void token','失效代币']]].map(([st,label])=>{const row=AM.TOKENS.find(r=>r.ts===st);return {id:st,label,available:!!row,route:row?'/assets/'+row.pid:null,description:['Read-only token details','查看已有代币详情']};})
-      .concat([{id:'unlisted',label:['Not admitted','未准入代币'],available:true,route:'/assets/'+AM.UNLISTED[0].pid,description:['Pending or returned tokens show content not found','待审核或已退回代币显示内容不存在']}]),
-    route:()=>'/assets/'+AM.TOKENS[0].pid});
+    scenarios:()=>AM.SCREENS.map(function(scene) {return {id:scene.id,label:scene.label,available:true,
+      route:'/assets/'+scene.pid+(scene.screen?'?screen='+scene.screen:''),description:['Static screen · '+scene.id,'静态画面 · '+scene.id]};})
+      .concat([{id:'AM-D-UNLISTED',label:['Not admitted','未准入或不存在'],available:true,route:'/assets/'+AM.UNLISTED[0].pid}]),
+    route:()=>'/assets/'+AM.TOKENS[4].pid});
 
   CF.define({
     id: "portal-asset-marketplace",
@@ -899,20 +853,16 @@
     var el = e.target.closest("[data-act]");
     if (!el || !curTokenId()) return;
     var act = el.dataset.act, value = el.dataset.v;
-    if (["am-holding-state", "am-holding-token", "am-holding-retry", "am-history-state", "am-history-retry", "am-project"].indexOf(act) < 0) return;
+    if (["am-section-retry", "am-project"].indexOf(act) < 0) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (act === "am-project") {
+      if (CF.AM.moduleReview) { CF.toast(L("Open this project in the full platform prototype.", "请在完整平台原型中打开该项目。")); return; }
       CF.AM.returnDetail = location.hash; location.hash = "#/project/" + value;
-      var project = CF.LS.project(value);
-      if (project && ["closed", "settled"].indexOf(project.state) >= 0) setTimeout(function () {
-        CF.toast(project.state === "closed" ? L("This project is closed.", "该项目已关闭。") : L("This project is settled.", "该项目已结清。"));
-      }, 0);
       return;
     }
-    if (act === "am-history-state" || act === "am-history-retry") { historyMode = act === "am-history-retry" ? "sample" : value; CF.render(); return; }
-    resetHoldings();
-    if (act === "am-holding-token") { holdingMode = historyMode = "sample"; location.hash = "#/assets/" + value + "?return=" + encodeURIComponent(CF.ENTRY[LIST]); }
-    else { holdingMode = act === "am-holding-retry" ? "sample" : value; CF.render(); }
+    var q = new URLSearchParams(hashPath().split("?")[1] || ""); q.delete("screen");
+    location.hash = '#/assets/' + curTokenId() + (q.size ? '?' + q.toString() : '');
+
   }, true);
   document.addEventListener("click", function (e) {
     if (!isList()) return;
@@ -931,7 +881,6 @@
       CF.ENTRY[DETAIL] = "/assets/" + value + "?return=" + encodeURIComponent(CF.ENTRY[LIST]);
       location.hash = "#" + CF.ENTRY[DETAIL];
     } else if (act === "am-more") appendBatch();
-    else if (act === "am-fail") { failNext = true; CF.toast(L("Next batch will fail — demonstration.", "下一批将加载失败 —— 演示。")); }
     else if (act === "am-size") { demoLimit = Number(value); writeView(v); }
     else if (act === "am-sort") {
       if (v.sort === value) v.dir = v.dir === "asc" ? "desc" : "asc";

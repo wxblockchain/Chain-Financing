@@ -75,13 +75,13 @@
   var PROJECTS = [
     { id: "S-FP-26090107", name: ["Receivables pool 26090107", "融资项目 26090107"], published: true },
     { id: "S-FP-26082804", name: ["Receivables pool 26082804", "融资项目 26082804"], published: true },
-    { id: "S-FP-26091502", name: ["Receivables pool 26091502", "融资项目 26091502"], published: false }
+    { published: false }
   ];
   var P0 = PROJECTS[0], P1 = PROJECTS[1], P2 = PROJECTS[2];
   var PLEDGE_CONTRACT = {
     "S-FP-26090107": "0x9c07d41b6a5f2e8043bd17c9e0aa3f55d2618b07",
     "S-FP-26082804": "0x4e82a6d0917cb35fe2d84071aa9c6b3e50f71d28",
-    "S-FP-26091502": "0x2b6f0ac5d34719e8ba05c7d61f4e93028ad5c614"
+    "unpublished": "0x2b6f0ac5d34719e8ba05c7d61f4e93028ad5c614"
   };
 
   /* 两个来源，按平台代币标识核对，页面只展示核对后的结果：
@@ -97,7 +97,7 @@
     AM.HOLDINGS[t.pid] = []; AM.PLEDGES[t.pid] = [];
     spec.forEach(function (x, k) {
       var where = x[1];
-      var address = where ? PLEDGE_CONTRACT[where[0].id] : ent(seed + k * 31);
+      var address = where ? PLEDGE_CONTRACT[where[0].published ? where[0].id : "unpublished"] : ent(seed + k * 31);
       AM.HOLDINGS[t.pid].push({ address: address, qty: x[0] });
       if (where) AM.PLEDGES[t.pid].push({ contract: address, project: where[0], state: where[1] });
     });
@@ -282,6 +282,65 @@
     { pid: hex(80023, 12), state: "returned" }
   ];
 
+  /* WS-717：静态画面事实。金额预置为已确认展示结果，不演示计算、销毁或核验逻辑。 */
+  TOKENS.forEach(function (t, i) {
+    t.current = String(t.qty); t.burned = "0"; t.burns = [];
+    t.decimals = 2; t.origCcy = "USD"; t.referenceUsd = null;
+    t.dueAt = t.to + "T23:59:59Z"; t.dueZone = "UTC";
+    t.tokenIds = [String(900000000000000000n + BigInt(i))];
+    t.hist.forEach(function (r) { r.beforeValue = r.before == null ? null : String(t.qty * Number(r.before)); r.afterValue = String(t.qty * Number(r.after)); });
+    t.holders = (AM.HOLDINGS[t.pid] || []).map(function (h) {
+      var rec = (AM.PLEDGES[t.pid] || []).find(function (r) { return r.contract === h.address; });
+      return {address:h.address, qty:String(h.qty), value:String(h.qty * Number(t.unit)),
+        parts:[{qty:String(h.qty), pledged:!!rec && rec.state !== "released", released:!!rec && rec.state === "released", project:rec && rec.state !== "released" ? rec.project : null}]};
+    });
+  });
+  var normal = TOKENS[0], burned = TOKENS[1], shared = TOKENS[3], unknown = TOKENS[8];
+  normal.qty = "1250000.123456789012345678";
+  normal.current = "1000000.123456789012345678"; normal.burned = "250000"; normal.decimals = 18;
+  normal.orig = "8888888.88"; normal.origCcy = "CNY"; normal.referenceUsd = "1250000.25";
+  normal.val = "900000.1111111101111111102";
+  normal.burns = [{qty:"250000", at:"2026-10-01T08:00:00Z", tx:txHash(70147)}];
+  normal.hist[0].afterValue = "1250000.123456789012345678";
+  normal.hist[1].beforeValue = "1250000.123456789012345678"; normal.hist[1].afterValue = "1187500.1172839495617283941";
+  normal.hist[2].beforeValue = "1187500.1172839495617283941"; normal.hist[2].afterValue = "1125000.1111111101111111102";
+  normal.tokenIds.push("900000000000000100");
+  normal.holders = [
+    {address:PLEDGE_CONTRACT[P0.id], qty:"750000", value:"675000", parts:[{qty:"750000",pledged:true,project:P0}]},
+    {address:ent(1029),qty:"250000.123456789012345678",value:"225000.1111111101111111102",parts:[{qty:"250000.123456789012345678",pledged:false}]}
+  ];
+  burned.current = "0"; burned.burned = String(burned.qty); burned.val = "0"; burned.ts = "valid";
+  burned.burns = [{qty:String(burned.qty),at:"2026-10-02T08:00:00Z",tx:txHash(70092)}]; burned.holders = [];
+  shared.holders = [{address:PLEDGE_CONTRACT[P0.id],qty:"735000.5",value:"749700.51",parts:[
+    {qty:"300000",pledged:true,project:P0}, {qty:"235000.5",pledged:true,project:P1},
+    {qty:"200000",pledged:false,released:true}
+  ]}];
+  TOKENS[4].referenceUsd = "980000";
+  TOKENS[5].hist = []; TOKENS[5].historyEmpty = true;
+  TOKENS[7].unit = null; TOKENS[7].val = null; TOKENS[7].holders.forEach(function (h) { h.value = null; });
+  unknown.current = null; unknown.burned = null; unknown.unit = null; unknown.val = null; unknown.ts = null;
+  unknown.holders = null; unknown.historyPartial = true;
+  unknown.burns = [{qty:"100000",at:"2026-10-03T08:00:00Z",tx:txHash(76288)}];
+  unknown.hist = [{at:"2026-08-01T08:00:00Z",before:"1",after:"0.98",beforeValue:null,afterValue:null,tx:txHash(66288)}];
+  AM.SCREENS = [
+    {id:"AM-D-VOID",label:["Void · holdings retained","失效 · 保留当前持有"],pid:TOKENS.find(function(t){return t.ts === "void";}).pid},
+    {id:"AM-D-HOLDERS-LOADING",label:["Holders loading","持有方加载中"],pid:normal.pid,screen:"holders-loading"},
+    {id:"AM-D-HISTORY-LOADING",label:["Value history loading","价值历史加载中"],pid:normal.pid,screen:"history-loading"},
+    {id:"AM-D-PARTIAL",label:["Partial burn · full precision","部分销毁 · 完整精度"],pid:normal.pid},
+    {id:"AM-D-BURNED",label:["Fully burned · historical record","全部销毁 · 历史记录"],pid:burned.pid},
+    {id:"AM-D-PRIVATE-PROJECT",label:["Unpublished project","项目尚未公开"],pid:TOKENS[2].pid},
+    {id:"AM-D-SHARED",label:["Shared contract · multiple projects","共用合约 · 多项目与待提取"],pid:shared.pid},
+    {id:"AM-D-NORMAL",label:["Normal · latest successful value","正常 · 最近成功价值"],pid:TOKENS[4].pid},
+    {id:"AM-D-HISTORY-EMPTY",label:["No value history","价值历史无记录"],pid:TOKENS[5].pid},
+    {id:"AM-D-SYMBOL-MISSING",label:["Symbol not obtained","实际符号未取得"],pid:TOKENS[6].pid},
+    {id:"AM-D-UNIT-MISSING",label:["Unit value not obtained","单位价值未取得"],pid:TOKENS[7].pid},
+    {id:"AM-D-CURRENT-MISSING",label:["Current facts missing · partial history","当前缺值 · 保留部分历史"],pid:unknown.pid},
+    {id:"AM-D-HOLDERS-ERROR",label:["Holders could not load","持有方读取失败"],pid:normal.pid,screen:"holders-error"},
+    {id:"AM-D-HOLDERS-UNAVAILABLE",label:["Holdings temporarily unavailable","持有与质押暂不可用"],pid:normal.pid,screen:"holders-unavailable"},
+    {id:"AM-D-HISTORY-ERROR",label:["Value history could not load","价值历史读取失败"],pid:normal.pid,screen:"history-error"},
+    {id:"AM-D-DETAIL-ERROR",label:["Details could not load","详情读取失败"],pid:normal.pid,screen:"detail-error"},
+    {id:"AM-D-CURRENT-RETRY",label:["Current read failed · successful value retained","本次读取失败 · 保留成功值"],pid:TOKENS[4].pid,screen:"current-retry"}
+  ];
   AM.PROJECTS = PROJECTS;
   AM.PLEDGE_CONTRACT = PLEDGE_CONTRACT;
   AM.TOKENS = TOKENS;
