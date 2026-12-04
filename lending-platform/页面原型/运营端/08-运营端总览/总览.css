@@ -170,3 +170,11 @@
 }
 @media(pointer:coarse){.ov-view-toggle .btn,.ov-inline{min-height:var(--ctrl-h)}}
 @media(prefers-reduced-motion:reduce){.ov-state .spinner{animation:none}.ov-task-link:active{transform:none}}
+
+/* Scoped additions for incomplete coverage; canonical tokens unchanged. */
+.ov-bar[data-partial]{border:1px dashed var(--warn);background:repeating-linear-gradient(135deg,var(--warn-bg) 0 2px,var(--tone) 2px 5px)}
+.ov-tip{max-width:min(520px,calc(100vw - 32px));white-space:normal;overflow-wrap:anywhere}
+.ov-amount-toggle:disabled{cursor:default}
+.ov-amount-toggle:disabled .ov-amount-action{display:none}
+.ov-amount-today b{overflow-wrap:anywhere}
+.ov-amount-flag{line-height:1.6}
