@@ -15,7 +15,7 @@
 
   const fDefault=()=>({status:'pending',token:'',platform:'',issuer:'',standard:'',dup:'',changed:'',from:'',to:'',q:''});
   let seed=CF.tokenAdmissionSeed();
-  const A={rows:CF.opsOverviewData.restore('tokens',seed.rows),now:seed.now,clock:Date.now(),
+  const A={rows:seed.rows,now:seed.now,clock:Date.now(),
     list:{filter:fDefault(),edit:fDefault(),page:1,sort:'submittedAt',dir:1,open:false},
     view:'default',response:'success',callback:'ok',fileState:'ready',activityState:'default',historyState:'default',
     drafts:{},draft:null,busy:false,error:'',listNote:'',selected:null,file:null,epoch:0};
@@ -29,15 +29,17 @@
   const val=x=>x==null||x===''||(Array.isArray(x)&&!x.length)?blank:E(txt(x));
   /* 数量与金额按上游原值：只加千分位，不截断、不四舍五入。 */
   const raw=s=>{if(s==null||s==='')return blank;const [i,d]=String(s).split('.');return E(i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(d!=null?'.'+d:''));};
-  const qty=s=>s==null?blank:raw(s)+' '+L('tokens','枚');
-  const usd=s=>s==null?blank:raw(s)+' USD';
+  const missing=()=>L('Not obtained','未取得');
+  const qty=(s,r)=>s==null?missing():raw(s)+' '+(r?.symbol?E(r.symbol):L('(unit not obtained)','（单位未取得）'));
+  const money=(v,c)=>v==null?missing():raw(v)+' '+E(c||L('(currency not obtained)','（币种未取得）'));
+  const usd=s=>s==null?L('Not yet valued','尚无法计价'):raw(s)+' USD';
   const submission=n=>L('Submission '+n,'第 '+n+' 次提交');
   const platformName=r=>txt(seed.platforms[r.platform]);
   const networkValue=r=>`<span class="ta-network"><span class="ta-network-icon" aria-hidden="true">${String(r.chainId)==='1'?CF.assetIconSvg('ETH'):CF.ICON.globe}</span><span>${val(txt(r.chain))}</span></span>`;
   const row=id=>A.rows.find(r=>r.id===(id||A.selected));
   const decision=r=>r.decisions[r.decisions.length-1]||null;
   const statusTag=r=>CF.tag(STATUS[r.status][2],txt(STATUS[r.status]));
-  const tokenTag=r=>CF.tag(TOKEN[r.tokenState][2],txt(TOKEN[r.tokenState]));
+  const tokenTag=r=>r.currentIssue?CF.tag('gray',L('Current facts unconfirmed','当前事实未确认')):CF.tag(TOKEN[r.tokenState][2],txt(TOKEN[r.tokenState]));
   const dupTags=r=>[...new Set(r.dupes.map(d=>d.kind))].map(k=>CF.tag('warn',txt(DUP[k]))).join('');
   const changedTag=r=>r.changed?CF.tag('accent',L('Changed after approval','通过后资料有变更')):'';
 
@@ -61,7 +63,7 @@
   /* 同一笔链上代币只能通过一条：链上代币重复的对方已通过时，本条只能退回。 */
   const approvedPeer=r=>r.dupes.filter(d=>d.kind==='chain').map(d=>row(d.other)).find(o=>o&&o.status==='approved');
   const canAct=r=>!!r&&allowed()&&canDecide()&&r.status==='pending';
-  const canApprove=r=>canAct(r)&&r.tokenState==='valid'&&!approvedPeer(r);
+  const canApprove=r=>canAct(r)&&r.tokenState==='valid'&&!approvedPeer(r)&&!r.approvalBlocked;
 
   /* 已等待时长：详情展示的事实值，不是期限；结论生效即停止计时。 */
   const endedAt=r=>r.status==='pending'?null:decision(r)?.at;
@@ -172,8 +174,8 @@
       &&(!f.changed||(f.changed==='yes')===!!r.changed));
   }
   function sortRows(list){
-    const st=A.list,value=r=>st.sort==='waiting'?waited(r):st.sort==='value'?Number(r.value):st.sort==='due'?Date.parse(r.asset.due||'9999-12-31'):r.submittedAt;
-    return list.sort((a,c)=>(value(a)-value(c))*st.dir||a.id.localeCompare(c.id));
+    const st=A.list,value=r=>st.sort==='waiting'?waited(r):st.sort==='value'?Number(r.value):st.sort==='due'?Date.parse(r.asset.dueAt||'9999-12-31'):r.submittedAt;
+    return list.sort((a,c)=>st.sort==='value'&&((a.value==null)!==(c.value==null))?(a.value==null?1:-1):(value(a)-value(c))*st.dir||a.id.localeCompare(c.id));
   }
   const SORTS=[['submittedAt',1,'Submitted · oldest first','本次提交时间 · 最早优先'],['submittedAt',-1,'Submitted · newest first','本次提交时间 · 最新优先'],
     ['waiting',-1,'Waiting · longest first','已等待时长 · 最长优先'],['waiting',1,'Waiting · shortest first','已等待时长 · 最短优先'],
@@ -243,19 +245,19 @@
         <col class="ta-col-network"><col class="ta-col-identifiers"><col class="ta-col-name"><col class="ta-col-issuer"><col class="ta-col-standard"><col class="ta-col-value"><col class="ta-col-due"><col class="ta-col-submitted"><col class="ta-col-status"><col class="ta-col-action">
         </colgroup><thead><tr>
         <th scope="col">${L('Blockchain network','区块链网络')}</th><th scope="col">${L('Platform token ID / token number','平台代币标识 / 代币编号')}</th><th scope="col">${L('Token name','代币名称')}</th><th>${L('Issuance platform / issuer','来源发行平台 / 发行方')}</th><th>${L('Token standard','代币标准')}</th>
-        <th aria-sort="${ariaSort('value')}">${L('Quantity','代币数量（枚）')} / ${sortButton('value','Value (USD)','代币价值（USD）')}</th>
+        <th aria-sort="${ariaSort('value')}">${L('Minted / unburned','铸造量 / 未销毁量')} / ${sortButton('value','Value (USD)','代币价值（USD）')}</th>
         <th aria-sort="${ariaSort('due')}">${sortButton('due','Receivable due date','底层应收账款到期日')}</th>
         <th aria-sort="${ariaSort('submittedAt')}">${sortButton('submittedAt','This submission','本次提交时间')}<span class="ta-meta">${E(S.tz||'UTC')}</span></th>
         <th>${L('Admission / token status','准入状态 / 代币状态')}</th><th class="col-act">${L('Action','操作')}</th></tr></thead><tbody>${page.map(r=>`<tr>
         <td>${networkValue(r)}</td>
-        <td><strong class="mono ta-record-id">${E(r.ptid)}</strong><span class="ta-meta mono ta-record-id">${E(r.tokenNo)}</span>${r.dupes.length||r.changed?`<span class="ta-flags">${dupTags(r)}${changedTag(r)}</span>`:''}</td>
+        <td><a class="btn-link mono ta-record-id" href="#${E(detailRoute(r.id))}" data-act="ta-view" data-v="${E(r.id)}">${E(r.ptid)}</a><span class="ta-meta mono ta-record-id">${E(r.tokenNo)}</span>${r.dupes.length||r.changed?`<span class="ta-flags">${dupTags(r)}${changedTag(r)}</span>`:''}</td>
         <td><span class="ta-list-token"><span class="ta-icon${r.icon?'':' ta-icon-empty'}" ${r.icon?'aria-hidden="true"':`role="img" aria-label="${L('No token logo supplied','未提供代币图标')}"`}>${r.icon?E(r.symbol?r.symbol.slice(0,2):txt(r.name).slice(0,1)):'—'}</span><span class="ta-list-token-name">${val(txt(r.name))}</span></span></td>
         <td>${E(platformName(r))}<span class="ta-meta">${E(txt(r.issuer.name))}</span></td>
         <td>${E(r.standard)}</td>
-        <td class="ta-num">${qty(r.qty)}<span class="ta-meta">${usd(r.value)}</span></td>
-        <td class="ta-num">${val(r.asset.due)}</td>
+        <td class="ta-num">${qty(r.qty,r)}<span class="ta-meta">${L("Unburned ","未销毁 ")}${qty(r.remaining,r)}</span><span class="ta-meta">${usd(r.value)}</span></td>
+        <td class="ta-num">${E(CF.fmtStamp(r.asset.dueAt))}<span class="ta-meta">${E(S.tz||'UTC')}</span></td>
         <td class="ta-num">${E(CF.fmtStamp(r.submittedAt))}<span class="ta-meta">${E(submission(r.seq))}</span></td>
-        <td><span class="ta-tags">${statusTag(r)}${tokenTag(r)}</span>${r.status==='approved'?`<span class="ta-meta">${L('Approved ','通过于 ')}${E(CF.fmtStamp(decision(r)?.at))}</span>`:''}</td>
+        <td><span class="ta-tags">${statusTag(r)}${tokenTag(r)}</span><span class="ta-meta">${E(txt(r.burnProgress))}</span><span class="ta-meta">${L("Burned ","已成功销毁 ")}${r.burned==null?missing():qty(r.burned,r)}</span>${r.status==='approved'?`<span class="ta-meta">${L('Approved ','通过于 ')}${E(CF.fmtStamp(decision(r)?.at))}</span>`:''}</td>
         <td class="col-act"><a class="actlink" href="#${E(detailRoute(r.id))}" data-act="ta-view" data-v="${E(r.id)}">${L('View','查看')}</a></td></tr>`).join('')}</tbody></table></div>${pager(rows.length)}`);
     return heading+metrics+`<section class="card">${filters()}${A.error||note?`<div class="ta-list-note">${A.error?error():''}${note?CF.note('accent',E(txt(note))):''}</div>`:''}${table}</section>`;
   }
@@ -274,18 +276,19 @@
   const entity=c=>c?`${E(txt(c.name))}<span class="ta-meta mono">${E(c.entity||blank)}</span>`:blank;
   const listValue=a=>a&&a.length?a.map(x=>`<span class="mono ta-chip">${E(x)}</span>`).join(''):blank;
   const fileName=f=>E(f.name);
-/* 每份材料均上传入库（用户 2026-10-27）：逐份列出，各自预览、下载。 */
-  function fileRow(f,docMeta){
-    const meta=docMeta?[L('Signed by ','签署方 ')+txt(f.signer),L('Signed ','签署日期 ')+(f.signDate||blank),L('Valid ','有效期 ')+(f.from||blank)+' ～ '+(f.to||L('Open-ended','长期'))].join(' · ')
-      :'';
-    const status=[L('File hash ','文件哈希 ')+(f.hash?f.hash.slice(0,10)+'…'+f.hash.slice(-6):blank),L('Uploaded with ','随')+submission(f.seq)+L('',' 上传')].join(' · ');
-    return CF.fileRow({key:'ta-'+f.id,name:f.name,state:'ready',meta,status,previewable:true,preview:{act:'ta-file',value:f.id},download:{act:'ta-download',value:f.id}});
-  }
-  function fileGroups(cats,files,docMeta){
-    return facts(cats.map(([k,label])=>{
-      const list=files.filter(f=>f.cat===k);
-      return [E(txt(label))+(list.length>1?`<span class="ta-meta">${list.length} ${L('files','份')}</span>`:''),list.length?list.map(f=>fileRow(f,docMeta)).join(''):blank,true];
-    }),true);
+  /* 仅按本次实际文件清单呈现；不从类别目录补空行。 */
+  function fileRow(f){
+    const ready=f.original==='stored';
+    const meta=[txt(f.category),L('Object: ','所属对象：')+(f.object||L('To be verified','待核实')),
+      L('Provided by: ','提供主体：')+txt(f.provider)+' · '+txt(f.providerType)].join(' · ');
+    const status=(ready?L('Original stored','原件已入库'):f.original==='store-failed'?L('Original storage failed','原件入库失败'):L('Original not obtained','原件尚未取得'))
+      +' · '+L('Provided ','提供于 ')+time(f.providedAt)+' · '+submission(f.seq)
+      +(ready?' · '+L('Stored ','入库于 ')+time(f.storedAt):'');
+    return CF.fileRow({key:'ta-'+f.id,name:f.name,state:ready?'ready':'error',meta,status,previewable:ready,
+      preview:{act:'ta-file',value:f.id},download:{act:'ta-download',value:f.id},
+      error:f.refreshFailed?L('Refresh failed; the previously stored original is retained.','重取失败，保留此前已入库原件。'):ready?'':L('No original is available for reading.','暂无可阅读原件。'),
+      retry:!ready||f.refreshFailed?{act:'ta-file-retry-pending',value:f.id}:null})
+      +`<div class="ta-file-hash">${L('File hash','文件哈希')}：${f.hash?hashValue(f.hash,L('file hash','文件哈希')):missing()}</div>`;
   }
 
   /* ---------------------------------------------------------------- 审核详情 */
@@ -298,7 +301,7 @@
       [L('Admission status','准入状态'),statusTag(r)],
       [L('This submission','本次提交'),`${E(submission(r.seq))}<span class="ta-meta">${time(r.submittedAt)}</span>${r.updatedAt&&r.status==='pending'?`<span class="ta-meta">${L('Last updated ','最近更新 ')}${time(r.updatedAt)}</span>`:''}`],
       [L('Waiting','已等待时长'),`<span class="ta-num">${duration(waited(r))}</span>`],
-      [L('Token status','代币状态'),tokenTag(r)+(r.tokenState==='expired'?`<span class="ta-meta">${L('Receivable due date ','对应应收账款到期日 ')}${val(r.asset.due)}</span>`:'')],
+      [L('Token status','代币状态'),tokenTag(r)+(r.currentIssue?`<span class="ta-meta">${L('Last successful result: ','最近成功结果：')}${E(txt(TOKEN[r.tokenState]))} · ${time(r.lastAt)}</span>`:'')+(r.tokenState==='expired'?`<span class="ta-meta">${L('Receivable due date ','对应应收账款到期日 ')}${val(r.asset.dueAt)} · ${val(r.asset.dueZone)}</span>`:'')],
       [L('Decision','审核结论'),d?`${CF.tag(STATUS[d.result][2],txt(STATUS[d.result]))}<span class="ta-meta">${E(txt(d.reviewer))} · ${time(d.at)}</span>`:blank]
     ];
     if(d&&d.result==='returned'&&r.status==='returned')items.push([L('Return reason','退回原因'),`<div class="ta-quote">${CF.clampText(E(txt(d.reason)))}</div>`]);
@@ -310,91 +313,102 @@
     }).join('')+(r.changed?`<div class="ta-alert"><div class="ta-alert-head">${CF.tag('accent',L('Changed after approval','通过后资料有变更'))}<button type="button" class="btn-link" data-act="ta-locate-change">${L('View the change in the activity','在操作记录中查看变更')}</button></div></div>`:'');
     return section('overview','Review overview','审核概况',facts(items)+(alerts?`<div class="ta-alerts"><h3 class="ta-h3">${L('Alerts','提醒')}</h3>${alerts}</div>`:''));
   }
-  /* 代币单位价值按上游完整值展示：1 COU = X USD，不补零、不截断。 */
-  const unitValue=u=>u==null?blank:`<span class="ta-num ta-unit">1 COU = ${E(u)} USD</span>`;
-  const tokenValue=(r,u)=>u==null?blank:`<span class="ta-num">${usd((Number(r.qty)*Number(u)).toFixed(2))}</span>`;
-  /* 代币价值变动记录：从铸造开始，按生效时间倒序；铸造那一条没有调整前的值。不进入操作记录。 */
+  const unitValue=(u,r)=>u==null?missing():`<span class="ta-num ta-unit">1 ${r.symbol?E(r.symbol):L('(unit not obtained)','（单位未取得）')} = ${E(u)} USD</span>`;
   function valueHistory(r){
     if(A.historyState==='loading')return `<p role="status">${L('Loading token value history…','正在加载代币价值变动记录…')}</p>`;
-    if(A.historyState==='error')return `<p role="alert">${L('Token value history could not be loaded.','代币价值变动记录读取失败。')}</p>${b('Retry','重试','history-retry')}`;
-    /* 运营详情主栏较窄：每格先给调整后的值，调整前的值作第二行，铸造那一条调整前为空值。 */
+    if(A.historyState==='error')return `<p role="alert">${L('Token value history could not be loaded. Previously obtained records are retained.','代币价值变动记录读取失败，保留此前已取得记录。')}</p>${b('Retry','重试','history-retry')}`+historyTable(r);
+    return (r.historyIssue?CF.note('warn',E(txt(r.historyIssue))):'')+historyTable(r);
+  }
+  function historyTable(r){
+    if(!r.hist.length)return `<p class="ta-meta">${L('No successful value record has been obtained.','尚未取得成功生效的价值记录。')}</p>`;
     const pair=(after,before)=>`${after}<span class="ta-meta">${L('Before ','调整前 ')}${before}</span>`;
-    const heads=[L('Effective at','生效时间'),L('Unit token value','代币单位价值'),L('Token value','代币价值'),L('Transaction hash','链上交易哈希')];
-    return `<div class="tablewrap"><table class="tbl ta-history"><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${
-      r.hist.slice().reverse().map(h=>`<tr><td>${time(h.at)}</td><td>${pair(unitValue(h.after),unitValue(h.before))}</td><td>${pair(tokenValue(r,h.after),tokenValue(r,h.before))}</td><td>${hashValue(h.tx,L('transaction hash','链上交易哈希'),scan('tx',h.tx))}</td></tr>`).join('')
-    }</tbody></table></div>`;
+    return `<div class="tablewrap"><table class="tbl ta-history"><thead><tr>${[L('Effective at','生效时间'),L('Unit value','单位价值'),L('Value / scope','价值 / 对应范围'),L('Transaction','链上交易')].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${r.hist.slice().reverse().map(h=>`<tr><td>${time(h.at)}</td><td>${pair(unitValue(h.after,r),h.before==null?blank:unitValue(h.before,r))}</td><td>${pair(h.valueAfter==null?L('Historical value not obtained','历史价值未取得'):usd(h.valueAfter),h.before==null?blank:h.valueBefore==null?missing():usd(h.valueBefore))}<span class="ta-meta">${qty(h.quantity,r)}</span></td><td>${hashValue(h.tx,L('transaction hash','链上交易哈希'),scan('tx',h.tx))}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function burnFacts(r){
+    const body=r.burns.length?`<div class="tablewrap"><table class="tbl ta-burns"><thead><tr>${[L('Burn record','销毁记录'),L('Quantity','成功数量'),L('Scope','对应范围'),L('Succeeded at / proof','成功时间 / 凭据')].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${r.burns.map(h=>`<tr><td>${E(h.id)}</td><td>${qty(h.qty,r)}</td><td>slot ${E(h.slot)}<br>token ID ${E(h.tokenId)}</td><td>${time(h.at)}${hashValue(h.tx,L('burn transaction hash','销毁交易哈希'),scan('tx',h.tx))}</td></tr>`).join('')}</tbody></table></div>`:`<p class="ta-meta">${r.currentIssue?L('Successful burn facts are not confirmed for this scope.','本范围成功销毁事实尚未确认。'):L('No successful burn record in this issuance scope.','本次发行范围内无成功销毁记录。')}</p>`;
+    return facts([[L('Burn progress','销毁进度'),val(r.burnProgress)],[L('Successfully burned','已成功销毁数量'),r.currentIssue?missing():qty(r.burned,r)]])+body;
   }
   function tokenInfo(r){
-    const holders=r.holders&&r.holders.length?`<ul class="ta-holders">${r.holders.map(h=>`<li>${h.addr?CF.addrCopy(h.addr):blank}<span class="ta-num">${qty(h.qty)}</span></li>`).join('')}</ul>`:blank;
+    const holders=r.holders==null?missing():!r.holders.length?L('No holding addresses in this query scope.','本次查询范围内无持有地址记录。'):`<ul class="ta-holders">${r.holders.map(h=>`<li>${CF.addrCopy(h.addr)}<span class="ta-num">${qty(h.qty,r)}</span></li>`).join('')}</ul>`;
+    const identities=r.identities?`<div class="tablewrap"><table class="tbl"><thead><tr><th>slot</th><th>token ID</th><th>${L('Associated quantity','关联数量')}</th></tr></thead><tbody>${r.identities.map(i=>`<tr><td>${E(i.slot)}</td><td>${E(i.tokenId)}</td><td>${qty(i.qty,r)}</td></tr>`).join('')}</tbody></table></div>`:'';
     return section('token','Token information','代币基本信息',
-      group('Issuance and issuer','发行与发行方',facts([
-        [L('Issuer','发行方'),E(txt(r.issuer.name))],
-        [L('Issuer entity identifier','发行方主体标识'),`<span class="mono">${val(r.issuer.entity)}</span>`],
-        [L('Issuer country or region','发行方注册国家或地区'),val(r.issuer.region)],
-        [L('Issuer vs receivable seller','发行方与底层资产卖方的关系'),r.sameAsSeller?L('Same entity','一致'):`${L('Different','不一致')}<span class="ta-meta">${L('Issuer: ','发行方：')}${E(txt(r.issuer.name))} · ${L('Seller: ','卖方：')}${E(txt(r.asset.seller.name))}</span>`]
+      group('Issuance identity','发行归属',facts([
+        [L('Original issuing company','原发行企业'),entity(r.issuer)],[L('Registered region','注册国家或地区'),val(r.issuer.region)],
+        [L('Issuance application','发行申请'),E(r.application)],[L('Asset / coverage','资产 / 本次覆盖范围'),E(r.asset.no)+'<span class="ta-meta">'+E(txt(r.coverage))+'</span>'],
+        [L('Current holding company','当前持有企业'),r.currentCompany?entity(r.currentCompany):missing()]
       ]))
-      +group('Token attributes','代币属性',facts([
-        [L('Token number','代币编号'),`<span class="mono">${E(r.tokenNo)}</span>`],
-        [L('Token name','代币名称'),E(txt(r.name))],
-        [L('Token symbol','代币符号'),val(r.symbol)],
-        [L('Token logo','代币标识图'),r.icon?`<span class="ta-icon" aria-label="${L('Logo provided','已提供标识图')}">${E(r.symbol?r.symbol.slice(0,2):'')}</span>`:blank],
-        [L('Token standard','代币标准'),val(r.standard)],
-        [L('Token type','代币类型'),val(r.type)],
-        [L('Asset slot','资产槽位（slot）'),`<span class="mono">${val(r.slot)}</span>`],
-        [L('Token ID','代币 ID（tokenId）'),`<span class="mono">${val(r.tokenId)}</span>`],
-        [L('Decimals','精度'),val(r.decimals)]
+      +group('Token identity','代币身份',facts([
+        [L('Token number','代币编号'),fullAddress(r.tokenNo,L('token number','代币编号'))],
+        [L('Token name / symbol','代币名称 / 符号'),val(r.name)+'<span class="ta-meta">'+(r.symbol?E(r.symbol):L('Symbol not obtained','符号未取得'))+'</span>'],
+        [L('Token standard / type','代币标准 / 类型'),val(r.standard)+'<span class="ta-meta">'+val(r.type)+'</span>'],
+        [L('Asset slot','资产槽位（slot）'),r.slot?fullAddress(r.slot,'slot'):missing()],
+        [L('Token ID','代币 ID（token ID）'),r.identities?L('See associated identities below','见下方逐项关联'):r.tokenId?fullAddress(r.tokenId,'token ID'):missing()],
+        [L('Quantity decimals','数量精度'),val(r.decimals)]
+      ])+identities)
+      +group('Issued amount','发行时金额与到期记录',facts([
+        [L('Original currency amount','原币发行金额'),money(r.issuedAmount,r.issuedCurrency)],
+        [L('Due at','唯一到期时点'),val(r.asset.dueAt)],[L('Determining time zone','到期判定时区'),val(r.asset.dueZone)]
       ]))
-      +group('Quantity and value','数量与价值',facts([
-        [L('Token quantity','代币数量'),`<span class="ta-num">${qty(r.qty)}</span>`],
-        [L('Unit token value','代币单位价值'),unitValue(r.unit)],
-        [L('Token value','代币价值'),`<span class="ta-num">${usd(r.value)}</span>`],
-        [L('Original asset value','原始资产价值'),r.asset.amount?`<span class="ta-num">${usd(r.asset.amount)}</span>`:blank]
-      ]))
+      +group('Quantity and current value','数量与当前价值',
+        (r.currentIssue?CF.note('warn',E(txt(r.currentIssue))+' '+b('Retry','重试','facts-retry')):'')+
+        (r.valueIssue?CF.note('warn',E(txt(r.valueIssue))+' '+b('Retry','重试','facts-retry')):'')+
+        facts([[L('Successfully minted','成功铸造数量'),qty(r.qty,r)],
+          [L('Confirmed unburned quantity','已确认未销毁数量'),qty(r.remaining,r)+(r.lastRemaining?`<span class="ta-meta">${L('Last successful quantity: ','上次成功数量：')}${qty(r.lastRemaining,r)} · ${time(r.lastAt)}</span>`:'')],
+          [L('Current unit value','当前单位价值'),unitValue(r.unit,r)],
+          [L('Current token value','当前代币价值'),usd(r.value)],
+          [L('Quantity query time','数量统计时点'),time(r.queriedAt)],
+          [L('Last successful value query','最近成功价值查询'),r.unitQueriedAt?time(r.unitQueriedAt):missing()],
+          [L('Value effective at','单位价值生效时间'),r.unitAt?time(r.unitAt):missing()]
+        ]))
+      +group('Successful burn facts','成功销毁事实',burnFacts(r))
       +group('Token value history','代币价值变动记录',valueHistory(r))
       +group('On-chain and issuance facts','链上与发行事实',facts([
-        [L('Minting chain','铸造链'),val(r.chain)],
-        [L('Chain ID','链 ID'),`<span class="mono">${val(r.chainId)}</span>`],
-        [L('Token contract','代币发行合约'),`${val(r.contract.name)}${fullAddress(r.contract.address,L('contract address','合约地址'),scan('address',r.contract.address))}`,true],
-        [L('Minting transaction hash','铸造交易哈希'),hashValue(r.mintTx,L('minting transaction hash','铸造交易哈希'),scan('tx',r.mintTx)),true],
-        [L('Minted at','铸造时间'),time(r.mintAt)],
-        [L('Initial receiving address','初始收币地址'),r.initial?CF.addrFull(r.initial):blank,true],
-        [L('Holding addresses','持有地址'),holders,true],
-        [L('Token status','代币状态'),tokenTag(r)],
-        [L('Smart contract audit','智能合约审计'),r.audit&&r.audit.done?`${val(r.audit.done)}<span class="ta-meta">${val(r.audit.firm)} · ${val(r.audit.date)}</span>`:blank]
+        [L('Minting chain / chain ID','铸造链 / 链 ID'),val(r.chain)+' · '+val(r.chainId)],
+        [L('Token contract','代币发行合约'),val(r.contract.name)+fullAddress(r.contract.address,L('contract address','合约地址'),scan('address',r.contract.address)),true],
+        [L('Successful minting transaction','成功铸造交易'),hashValue(r.mintTx,L('minting transaction hash','铸造交易哈希'),scan('tx',r.mintTx)),true],
+        [L('Minting succeeded at','铸造成功时间'),time(r.mintAt)],
+        [L('Initial receiving address','初始收币地址'),r.initial?CF.addrFull(r.initial):missing(),true],
+        [L('Current holding addresses / quantities','当前持有地址 / 数量'),holders,true],
+        [L('Holdings query scope','持有查询范围'),val(r.holdingsScope)],
+        [L('Holdings queried at','持有查询时点'),time(r.queriedAt)],
+        [L('Current validity','当前有效性'),tokenTag(r)+(r.currentIssue?`<span class="ta-meta">${L('Last successful fact: ','最近成功事实：')}${E(txt(TOKEN[r.tokenState]))} · ${time(r.lastAt)}</span>`:'')],
+        [L('Smart contract audit','智能合约审计'),r.audit?.done?val(r.audit.done):L('No audit proof for this contract obtained','尚未取得针对本合约的审计证明')]
       ])));
   }
   function assetInfo(r){
     const a=r.asset,ev=a.evidence||{};
     return section('asset','Underlying asset','底层资产信息',
-      group('Receivable','应收账款要素',facts([
-        [L('Asset type','资产类型'),val(a.type)],
-        [L('Receivable number','应收账款编号'),`<span class="mono">${val(a.no)}</span>`],
-        [L('Seller (creditor)','卖方（债权人）'),entity(a.seller)],
-        [L('Buyer (debtor)','买方（债务人）'),entity(a.buyer)],
-        [L('Buyer country or region','买方注册国家或地区'),val(a.buyer?.region)],
-        [L('Original asset value','原始资产价值'),a.amount?`<span class="ta-num">${usd(a.amount)}</span>`:blank],
-        [L('Tenor','账期'),a.start||a.due?`${val(a.start)} ～ ${val(a.due)}`:blank],
-        [L('Contract numbers','合同号'),listValue(a.contracts)],
-        [L('Invoice numbers','发票号'),listValue(a.invoices)],
-        [L('Trade type','贸易类型'),val(a.trade)],
-        [L('Settlement method','结算方式'),val(a.settle)],
-        [L('Payment terms','付款条件'),val(a.terms)],
-        [L('Recourse','追索安排'),val(a.recourse)]
+      group('Core receivable','核心应收',facts([
+        [L('Asset type / number','资产类型 / 编号'),val(a.type)+'<span class="ta-meta">'+E(a.no)+'</span>'],
+        [L('Creditor','债权人'),entity(a.seller)],[L('Debtor','债务人'),entity(a.buyer)],
+        [L('Debtor registered region','债务人注册国家或地区'),val(a.buyer?.region)],
+        [L('Original receivable amount','原始应收金额'),money(a.amount,a.currency)],
+        [L('Existing USD reference','已有 USD 参考值'),a.usdReference==null?L('Not provided','未提供'):usd(a.usdReference)+'<span class="ta-meta">'+val(a.fxBasis)+'</span>'],
+        [L('Receivable formed at','应收形成日期'),val(a.formed)],[L('Tenor / start basis','账期 / 起算依据'),val(a.tenor)+'<span class="ta-meta">'+val(a.startBasis)+'</span>'],
+        [L('Due at / determining time zone','唯一到期时点 / 判定时区'),val(a.dueAt)+'<span class="ta-meta">'+val(a.dueZone)+'</span>'],
+        [L('Primary invoice / date','主发票 / 日期'),listValue(a.invoices)+'<span class="ta-meta">'+val(a.invoiceDate)+'</span>'],
+        [L('Underlying contract / date','基础合同 / 日期'),listValue(a.contracts)+'<span class="ta-meta">'+val(a.contractDate)+'</span>'],
+        [L('Invoice / contract coverage','单据覆盖范围'),val(r.coverage)],
+        [L('Trade type','贸易类型'),val(a.trade)],[L('Settlement method','结算方式'),val(a.settle)],
+        [L('Payment terms','付款条件'),a.terms?val(a.terms):L('Not provided','未提供')],[L('Recourse','追索安排'),val(a.recourse)],
+        [L('Assignment registration','转让登记摘要'),a.transfer?.done?val(a.transfer.done)+'<span class="ta-meta">'+val(a.transfer.org)+' · '+val(a.transfer.no)+'</span>':L('Not provided','未提供')]
       ]))
-      +group('Confirmation and evidence','确权与存证',facts([
-        [L('Confirmation','确权信息'),a.confirm?`${val(a.confirm.result)}<span class="ta-meta">${L('By ','确权方 ')}${val(a.confirm.party)} · ${time(a.confirm.at)}</span>`:blank],
-        [L('Registration of assignment','债权转让登记'),a.transfer&&a.transfer.done?`${val(a.transfer.done)}<span class="ta-meta">${val(a.transfer.org)} · <span class="mono">${val(a.transfer.no)}</span></span>`:blank],
+      +group('Effective minting basis','有效铸造依据摘要',facts([
+        [L('Effective confirmation','有效确权'),a.confirm?val(a.confirm.result)+'<span class="ta-meta">'+val(a.confirm.party)+' · '+time(a.confirm.at)+'</span>':L('Not obtained','未取得')],
+        [L('Effective operational review','有效运营审核'),a.review?val(a.review.result)+'<span class="ta-meta">'+time(a.review.at)+'</span>':L('Not obtained','未取得')],
+        [L('Minting basis match','本次铸造依据对应结果'),val(a.mintBasis)+'<span class="ta-meta">'+E(r.sourceApplication)+' · '+E(r.application)+'</span>',true],
         [L('Evidence hash','存证哈希'),hashValue(ev.hash,L('evidence hash','存证哈希')),true],
-        [L('Evidence transaction hash','链上存证交易哈希'),hashValue(ev.tx,L('evidence transaction hash','存证交易哈希'),scan('tx',ev.tx)),true],
-        [L('Evidence block height','存证区块高度'),`<span class="mono">${val(ev.block)}</span>`],
-        [L('Evidence chain','存证链'),val(ev.chain)],
-        [L('Evidence time','存证时间'),time(ev.at)],
-        [L('No double financing declaration','重复融资声明'),val(a.declare)]
-      ]))
-      +group('Supporting materials','底层资产佐证材料',fileGroups(seed.proofCats,r.proofs,false)));
+        [L('Evidence transaction','存证交易'),hashValue(ev.tx,L('evidence transaction hash','存证交易哈希'),scan('tx',ev.tx)),true],
+        [L('Evidence block','存证区块高度'),ev.block?val(ev.block):missing()],[L('Evidence chain','存证链'),val(ev.chain)],
+        [L('Evidence time','存证时间'),time(ev.at)]
+      ])));
   }
   function legalDocs(r){
-    return section('docs','Legal documents','法律协议文件',fileGroups(seed.docCats,r.docs,true),`<span class="ta-meta">${r.docs.length} ${L('files','份')}</span>`);
+    const files=[...r.proofs,...r.docs];
+    const messages={none:L('No files in this submission scope.','本次提交范围内无文件。'),na:L('Files are not applicable to this submission.','本次提交文件不适用。'),
+      'not-provided':L('The source has not provided files for this submission.','来源未提供本次提交文件。')};
+    const warning=r.filesIssue?CF.note('warn',E(txt(r.filesIssue))+`<span class="ta-meta">${L('Last obtained ','最近取得 ')}${time(r.filesLastAt)}</span>`+b('Retry','重试','facts-retry')):'';
+    return section('docs','Required issuance files','必要发行文件',warning+(files.length?`<ul class="ta-files">${files.map(f=>`<li>${fileRow(f)}</li>`).join('')}</ul>`:`<p class="ta-meta">${messages[r.fileResult]||L('Files not obtained','文件尚未取得')}</p>`),`<span class="ta-meta">${files.length} ${L('files','份')}</span>`);
   }
   const TONE={approve:'ok',return:'danger','callback-fail':'warn',expire:'gray',change:'accent',ack:'gray',update:'accent'};
   function activity(r){
@@ -409,14 +423,15 @@
         :`<ol class="ta-timeline" aria-label="${L('Activity, newest first','操作记录，最新在前')}">${events.map(e=>{
           const occurred=e.at?`<time datetime="${E(new Date(e.at).toISOString())}">${time(e.at)}</time>`:`<span>${L('Time: to be verified','发生时间：待核实')}</span>`;
           const diff=e.diff?`<table class="tbl ta-diff"><thead><tr><th>${L('Item','信息项')}</th><th>${L('Before','变更前')}</th><th>${L('After','变更后')}</th></tr></thead><tbody>${e.diff.map(([k,a,c])=>`<tr><td>${E(txt(k))}</td><td>${E(txt(a))}</td><td>${E(txt(c))}</td></tr>`).join('')}</tbody></table>`:'';
-          const more=e.text||e.next||diff;
-          return `<li class="ta-event" id="${E(e.id)}" data-kind="${E(e.kind)}" data-tone="${TONE[e.kind]||'neutral'}"><h3>${E(txt(e.title))}</h3><div class="ta-event-meta"><span>${e.actor?E(txt(e.actor)):L('Actor: to be verified','操作主体：待核实')}</span>${occurred}</div><p class="ta-event-result">${E(txt(e.result))}</p>${more?`<div class="ta-event-detail">${e.text?`<p>${E(txt(e.text))}</p>`:''}${diff}${e.next?`<p class="ta-meta">${E(txt(e.next))}</p>`:''}</div>`:''}</li>`;
+          const more=e.text||e.next||diff||e.files;
+          return `<li class="ta-event" id="${E(e.id)}" data-kind="${E(e.kind)}" data-tone="${TONE[e.kind]||'neutral'}"><h3>${E(txt(e.title))}</h3><div class="ta-event-meta"><span>${e.actor?E(txt(e.actor)):L('Actor: to be verified','操作主体：待核实')}</span>${occurred}</div><p class="ta-event-result">${E(txt(e.result))}</p>${more?`<div class="ta-event-detail">${e.text?`<p>${E(txt(e.text))}</p>`:''}${diff}${e.files?`<ul class="ta-files">${e.files.map(f=>`<li>${fileRow(f)}</li>`).join('')}</ul>`:''}${e.next?`<p class="ta-meta">${E(txt(e.next))}</p>`:''}</div>`:''}</li>`;
         }).join('')}</ol>`;
     }
     return section('activity','Activity','操作记录',body);
   }
   function rail(r){
     const peer=approvedPeer(r),blockers=[];
+    if(r.approvalBlocked&&r.status==='pending')blockers.push(E(txt(r.approvalBlocked)));
     if(r.status==='pending'&&r.tokenState==='expired')blockers.push(L('The token is invalid: the receivable was due on ','代币已失效：对应应收账款到期日 ')+E(r.asset.due||blank)+L('. It cannot be approved; it can still be returned.','，不能通过，可退回。'));
     if(r.status==='pending'&&peer)blockers.push(`${L('The same on-chain token is already approved: ','同一链上代币已有记录通过：')}${E(platformName(peer))} · <span class="mono">${E(peer.ptid)}</span>${L('. This record can only be returned. ','，本条只能退回。')}<a class="btn-link" href="#${E(detailRoute(peer.id))}" data-act="ta-view" data-v="${E(peer.id)}">${L('Open it','查看该记录')}</a>`);
     let actions='';
@@ -436,9 +451,9 @@
     if(!r)return CF.empty(L('Record unavailable','记录不可用'),L('Return to the token admission list.','请返回代币准入审核清单。'),b('Back to the list','返回清单','back'));
     S.st=A.view;
     if(A.view!=='default')return `<header class="ta-detail-heading"><h1 class="mono">${E(r.ptid)}</h1></header>`+(CF.surface({errorTitle:L('Could not load this record','详情读取失败'),skelRows:6,backTo:ROOT,backLabel:L('Back to the list','返回清单')})||'');
-    const heading=`<header class="ta-detail-heading"><h1 class="mono">${E(r.ptid)}</h1><p class="ta-detail-name"><span class="ta-name">${r.icon?`<span class="ta-icon" aria-hidden="true">${E(r.symbol?r.symbol.slice(0,2):txt(r.name).slice(0,1))}</span>`:''}${E(txt(r.name))}</span></p>${demoTag()}</header>`;
+    const heading=`<header class="ta-detail-heading"><h1>${E(txt(r.name))}</h1><p class="ta-detail-name"><span class="ta-name">${r.icon?`<span class="ta-icon" aria-hidden="true">${E(r.symbol?r.symbol.slice(0,2):txt(r.name).slice(0,1))}</span>`:''}${E(r.tokenNo)}</span></p>${demoTag()}</header>`;
     return heading+(A.error&&!S.layer?`<div class="ta-page-error">${error()}</div>`:'')
-      +`<div class="ta-grid"><div class="ta-detail-main"><div class="detail-stack ta-stack">${overview(r)}${tokenInfo(r)}${assetInfo(r)}${legalDocs(r)}${activity(r)}</div></div><aside class="ta-rail">${rail(r)}</aside></div>`;
+      +`<nav class="ta-section-nav" aria-label="${L('Detail sections','详情分区')}">${[['overview','Review overview','审核概况'],['token','Token information','代币信息'],['asset','Underlying asset','底层资产'],['docs','Issuance files','发行文件'],['activity','Activity','操作记录']].map(([id,en,zh])=>`<a href="#ta-sec-${id}" data-act="ta-section" data-v="${id}">${L(en,zh)}</a>`).join('')}</nav><div class="ta-grid"><div class="ta-detail-main"><div class="detail-stack ta-stack">${overview(r)}${tokenInfo(r)}${assetInfo(r)}${legalDocs(r)}${activity(r)}</div></div><aside class="ta-rail">${rail(r)}</aside></div>`;
   }
 
   /* ---------------------------------------------------------------- 办理 */
@@ -464,7 +479,7 @@
     const inv=r.asset.invoices||[],next='DEMO-INV-'+r.key+String(inv.length+1).padStart(2,'0');
     const before=inv.length?inv.join(', '):'—';
     r.asset={...r.asset,invoices:[...inv,next]};r.updatedAt=now();
-    r.proofs=[...r.proofs,{id:'p-u'+Date.now(),cat:'invoice',name:next+'.pdf',hash:seed.hash(Date.now()%9999),seq:r.seq}];
+    r.proofs=[...r.proofs,{id:'p-u'+Date.now(),cat:'invoice',category:['Invoice','发票'],name:next+'.pdf',hash:seed.hash(Date.now()%9999),seq:r.seq,object:r.asset.no,provider:r.issuer.name,providerType:['Enterprise','企业'],providedAt:now(),storedAt:now(),original:'stored'}];
     event(r,'update',['Materials updated','资料更新'],[`Pending review · submission ${r.seq}`,`待审核 · 第 ${r.seq} 次提交`],
       {actor:platformActor(r),text:note,diff:[[['Invoice numbers','发票号'],before,[...inv,next].join(', ')],[['Invoice','发票'],'—',next+'.pdf']]});
   }
@@ -507,7 +522,7 @@
         return refuse(['The materials were updated after you opened this page. Review the latest materials, then decide again.','资料已更新：您打开详情后发行平台推送了新资料，请查看最新资料后重新办理。']);
       }
       if(response==='expired'&&d.mode==='approve'){
-        r.tokenState='expired';r.asset={...r.asset,due:new Date(now()).toISOString().slice(0,10)};
+        r.tokenState='expired';r.asset={...r.asset,due:new Date(now()).toISOString().slice(0,10),dueAt:new Date(now()).toISOString(),dueZone:'UTC'};
         event(r,'expire',['Token became invalid','代币变为失效'],['Valid → Invalid','有效 → 失效'],{actor:platformActor(r),text:['The underlying receivable reached its due date.','对应应收账款已到期。']});
         return refuse(['The token has become invalid, so it cannot be approved. It can still be returned.','代币已失效，不能通过；仍可退回。']);
       }
@@ -532,16 +547,21 @@
     if(!d||!r)return {title:L('Unavailable','不可用'),html:'',foot:b('Close','关闭','cancel')};
     const reason=A.drafts[r.id].reason;
     return {title:L('Return','退回'),
-      html:`<div class="ta-form">${identity(r)}<fieldset ${A.busy?'disabled':''}>${field(L('Return reason *','退回原因 *'),`<textarea class="inp" id="ta-reason" maxlength="600" aria-required="true" aria-invalid="${!!A.error}" aria-describedby="ta-form-error ta-count">${E(reason)}</textarea><span class="ta-meta" id="ta-count">${reasonLength(reason)} / 500</span>`)}</fieldset><div id="ta-form-error">${error()}</div>${A.busy?'<p role="status">'+L('Submitting…','正在提交…')+'</p>':''}</div>`,
+      html:`<div class="ta-form">${identity(r)}<fieldset ${A.busy?'disabled':''}>${field(L('Return reason *','退回原因 *'),`<textarea class="inp" id="ta-reason" maxlength="500" aria-required="true" aria-invalid="${!!A.error}" aria-describedby="ta-form-error ta-count">${E(reason)}</textarea><span class="ta-meta">${L('10–500 characters. The reason will be returned to the issuance platform.','10～500 字；原因将原样回传来源发行平台。')}</span><span class="ta-meta" id="ta-count">${reasonLength(reason)} / 500</span>`)}</fieldset><div id="ta-form-error">${error()}</div>${A.busy?'<p role="status">'+L('Submitting…','正在提交…')+'</p>':''}</div>`,
       foot:b('Cancel','取消','cancel','','',A.busy)+b(A.busy?'Submitting…':'Return',A.busy?'正在提交…':'确认退回','submit','','primary',A.busy)};
   }
   function fileLayer(){
-    const r=row(),f=r&&[...r.docs,...r.proofs].find(x=>x.id===A.file);
-    if(!allowed())return {title:L('Sign in to continue','请先完成运营登录'),html:gate(),foot:b('Close','关闭','file-close')};
-    if(!f)return {title:L('File unavailable','文件不可用'),html:'',foot:b('Close','关闭','file-close')};
-    if(A.fileState==='error')return {title:f.name,html:CF.note('red',L('This file could not be opened. Retry, or download it.','该文件打开失败，可重试或下载。')),foot:b('Close','关闭','file-close')+b('Retry','重试','file-retry')+b('Download','下载','download','','',false)};
-    const cat=[...seed.docCats,...seed.proofCats].find(c=>c[0]===f.cat);
-    return {title:f.name,html:`${kv([[L('Category','类别'),E(txt(cat?.[1]))],[L('Uploaded with','随哪次提交上传'),E(submission(f.seq))],...(f.signer?[[L('Signed by','签署方'),E(txt(f.signer))],[L('Signed','签署日期'),val(f.signDate)],[L('Valid','有效期'),E((f.from||blank)+' ～ '+(f.to||L('Open-ended','长期')))]]:[]),[L('File hash','文件哈希'),hashValue(f.hash,L('file hash','文件哈希')),true]])}<div class="ta-preview" role="img" aria-label="${L('Demonstration preview','演示预览')}"><b>${E(f.name)}</b><span>${L('Demonstration file · no real content','演示文件 · 无真实内容')}</span></div>`,
+    const r=row(),f=r&&[...r.docs,...r.proofs,...r.historyFiles].find(x=>x.id===A.file);
+    if(!allowed())return {title:L('Access denied','无权访问'),html:gate(),foot:b('Close','关闭','file-close')};
+    if(!f||f.original!=='stored')return {title:L('Original unavailable','原件不可用'),html:L('The original has not been stored.','原件尚未入库。'),foot:b('Close','关闭','file-close')};
+    if(A.fileState==='error')return {title:f.name,html:CF.note('red',L('This file could not be opened. Retry, or download it.','该文件打开失败，可重试或下载。')),foot:b('Close','关闭','file-close')+b('Retry','重试','file-retry')+b('Download','下载','download',f.id)};
+    if(A.fileState==='download-error')return {title:f.name,html:CF.note('red',L('Download failed. The stored original is retained.','下载失败，已入库原件保留。')),foot:b('Close','关闭','file-close')+b('Retry download','重试下载','file-retry')};
+    return {title:f.name,html:kv([[L('Actual category','真实类别'),val(f.category)],[L('Related object','所属对象'),f.object?E(f.object):L('To be verified','待核实')],
+      [L('Provider','提供主体'),val(f.provider)],[L('Provider type','提供主体类型'),val(f.providerType)],
+      [L('Provided at','提供时间'),time(f.providedAt)],[L('Stored at','入库时间'),time(f.storedAt)],
+      [L('Submission','本次提交'),submission(f.seq)],[L('Original','原件'),L('Stored','已入库')],
+      [L('File hash','已有文件哈希'),f.hash?hashValue(f.hash,L('file hash','文件哈希')):missing(),true]])
+      +`<div class="ta-preview"><b>${E(f.name)}</b><span>${L('Demonstration file · no real content','演示文件 · 无真实内容')}</span></div>`,
       foot:b('Close','关闭','file-close')+b('Download','下载','download',f.id,'primary')};
   }
   const layers={
@@ -628,7 +648,10 @@
     }
     else if(act==='file'){A.file=v;CF.openLayer('modal','ta-file');}
     else if(act==='file-retry'){A.fileState='ready';CF.render();}
-    else if(act==='file-close'){A.file=null;CF.closeLayer();}
+    else if(act==='file-close'){A.file=null;if(A.fixedFileScreen){A.fileState='ready';A.fixedFileScreen=false;}CF.closeLayer();}
+    else if(act==='download'&&A.fileState==='download-error'){A.file=v;CF.openLayer('modal','ta-file');}
+    else if(act==='section'){setTimeout(()=>$('ta-sec-'+v)?.scrollIntoView({block:'start'}));}
+    else if(['facts-retry','file-retry-pending'].includes(act)){CF.toast(L('No new result has been obtained; the current facts are retained.','尚未取得新结果，保留当前资料。'));}
     else if(act==='download')CF.toast(L('Download started (demonstration).','已开始下载（演示）。'));
     /* 公共层在动作后重绘正文，定位放到重绘之后。 */
     else if(act==='locate-change')setTimeout(()=>{
@@ -655,7 +678,7 @@
       CF.render();
     }
     else if(act==='push-expire'&&r?.tokenState==='valid'){
-      r.tokenState='expired';r.asset={...r.asset,due:new Date(now()).toISOString().slice(0,10)};
+      r.tokenState='expired';r.asset={...r.asset,due:new Date(now()).toISOString().slice(0,10),dueAt:new Date(now()).toISOString(),dueZone:'UTC'};
       event(r,'expire',['Token became invalid','代币变为失效'],['Valid → Invalid','有效 → 失效'],{actor:platformActor(r),text:['The underlying receivable reached its due date.','对应应收账款已到期。']});
       CF.render();
     }
@@ -713,8 +736,16 @@
         ['number',['Same token number','代币编号重复'],r=>r.dupes.some(d=>d.kind==='number')&&r.status==='pending'],
         ['changed',['Changed after approval','通过后资料有变更'],r=>r.changed],
         ['returned',['Returned','已退回'],r=>r.status==='returned'],
-        ['approved',['Approved · token invalid','已通过 · 代币失效'],r=>r.status==='approved'&&r.tokenState==='expired']
-      ].map(([key,label2,test])=>{const r=A.rows.find(test);return {id:key,label:label2,available:canQuery()&&!!r,route:r?detailRoute(r.id):null,description:r?['Record '+r.ptid,'记录 '+r.ptid]:['No matching record','暂无对应记录']};}),
+        ['approved',['Approved · token invalid','已通过 · 代币失效'],r=>r.status==='approved'&&r.tokenState==='expired'],
+        ...[['partial','Partial burn · history retained','部分销毁 · 历史保留'],['destroyed','All burned · approved history','全部销毁 · 已通过历史'],
+          ['destroyed-pending','All burned · pending review','全部销毁 · 待审核'],['current-unknown','Current facts not confirmed','必要当前事实未确认'],
+          ['files-failed','File read and storage failures','文件读取与入库失败'],['files-empty','No files in this scope','本范围无文件'],
+          ['files-na','Files not applicable','文件不适用'],['no-wallet-balance','No holding addresses · not all burned','无持有地址 · 非全部销毁'],
+          ['value-stale','Latest value query failed','最近价值查询失败'],['history-partial','Incomplete value history','价值历史不完整'],
+          ['value-unknown','No effective value obtained','未取得有效单位价值'],['multiple-identities','Multiple token IDs','多个 token ID 关联'],
+          ['quantity-conflict','Quantity scope under verification','数量范围矛盾待核实']].map(([key,en,zh])=>[key,[en,zh],r=>r.scenario===key])
+      ].map(([key,label2,test])=>{const r=A.rows.find(test);return {id:key,label:label2,available:canQuery()&&!!r,route:r?detailRoute(r.id):null,description:r?['Record '+r.ptid,'记录 '+r.ptid]:['No matching record','暂无对应记录']};}).concat([{id:'record-unavailable',label:['Record unavailable','记录不可用'],available:canQuery(),route:detailRoute('TA-UNAVAILABLE')}],
+        [['file-open-error','Original open failure','原件打开失败','error'],['file-download-error','Original download failure','原件下载失败','download-error']].map(([key,en,zh,state])=>({id:key,label:[en,zh],available:canQuery(),route:detailRoute('TA-032'),enter(){A.file=row('TA-032').proofs[0].id;A.fileState=state;A.fixedFileScreen=true;CF.openLayer('modal','ta-file');}}))),
       route:()=>id===LIST?ROOT:detailRoute(A.rows[0].id),
       get:()=>canQuery()?A.view:'denied',
       set(value){if(value==='denied'){grant('none');A.view='default';S.st='default';return;}if(!canQuery())grant('admin');A.view=value;S.st=value;},

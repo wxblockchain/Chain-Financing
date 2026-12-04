@@ -156,3 +156,20 @@ table.ta-diff :is(th,td){padding:var(--sp-2) var(--sp-3);text-align:left;vertica
 .ta-history td:nth-child(2),.ta-history td:nth-child(3),.ta-history td :is(.ta-meta,.ta-num){white-space:nowrap;overflow-wrap:normal}
 .ta-history .ta-hash .mono,.ta-unit{white-space:nowrap}
 .ta-history .ta-hash .mono{font-size:var(--fs-12)}
+
+/* WS-716 v0.2：复用既有字段网格与文件行，仅补本模块增量。 */
+.ta-section-nav{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-bottom:var(--sp-5);padding:var(--sp-3) 0;border-bottom:1px solid var(--border)}
+.ta-section-nav a{color:var(--muted);font-size:var(--fs-13);padding-block:var(--sp-1)}
+.ta-section-nav a:hover{color:var(--accent)}
+.ta-section-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:var(--sp-1)}
+.ta-files{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-4)}
+.ta-files li{min-width:0;border-bottom:1px solid var(--row-line);padding-bottom:var(--sp-4)}
+.ta-files li:last-child{border-bottom:0;padding-bottom:0}
+.ta-files .file-row{margin:0}
+.ta-file-hash{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);color:var(--muted);font-size:var(--fs-12);margin-top:var(--sp-2)}
+.ta-burns{width:100%;table-layout:fixed}
+.ta-burns :is(th,td){white-space:normal;overflow-wrap:anywhere;font-size:var(--ui-row-value);vertical-align:top;padding:var(--sp-3)}
+.ta-unit{white-space:normal;overflow-wrap:anywhere}
+.ta-history{table-layout:fixed}
+.ta-history :is(th,td):nth-child(2),.ta-history :is(th,td):nth-child(3),.ta-history td :is(.ta-meta,.ta-num){white-space:normal;overflow-wrap:anywhere}
+.ta-detail-heading h1{font-family:var(--sans);font-variant-numeric:normal}

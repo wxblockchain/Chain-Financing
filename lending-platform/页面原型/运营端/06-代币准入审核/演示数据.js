@@ -44,13 +44,12 @@
   ];
 
   CF.tokenAdmissionSeed=function(){
-    const now=Date.now();
+    const now=Date.parse('2026-12-03T10:00:00Z');
     let fileSeq=0,eventSeq=0;
     const ev=(at,kind,title,result,actor,extra)=>Object.assign({id:'demo-ta-ev-'+(++eventSeq),at,kind,title,result,actor},extra||{});
     const day=t=>new Date(t).toISOString().slice(0,10);
     function doc(cat,name,o){
-      return Object.assign({id:'f'+(++fileSeq),cat,name,signer:['Demo Company Jia; Demo SPV 01','示例企业甲；示例 SPV 01'],
-        signDate:'2026-09-28',from:'2026-09-28',to:null,hash:hash(900+fileSeq),seq:1},o||{});
+      return Object.assign({id:'f'+(++fileSeq),cat,name,hash:hash(900+fileSeq),seq:1},o||{});
     }
     function proof(cat,name,o){return Object.assign({id:'p'+(++fileSeq),cat,name,hash:hash(700+fileSeq),seq:1},o||{});}
 
@@ -78,21 +77,10 @@
           evidence:{hash:hash(s+4),tx:hash(s+5),block:String(21030000+n*37),chain:['Ethereum','Ethereum'],at:now-8*D},
           transfer:{done:['Registered','已登记'],org:['Demo registry','示例登记机构'],no:'DEMO-REG-'+k},
           declare:['Provided','已提供']},
-        proofs:[
-          proof('contract','DEMO-CT-2026-'+k+'.pdf'),proof('invoice','DEMO-INV-'+k+'01.pdf'),proof('invoice','DEMO-INV-'+k+'02.pdf'),
-          proof('delivery','Bill-of-lading-'+k+'.pdf'),proof('confirm','Debtor-confirmation-'+k+'.pdf')],
-        docs:[
-          doc('assign','Receivables-assignment-agreement-'+k+'.pdf'),
-          doc('notice','Notice-and-acknowledgement-'+k+'.pdf',{signer:['Demo SPV 01; Demo Company Yi','示例 SPV 01；示例企业乙']}),
-          doc('prospectus','Token-offering-memorandum-'+k+'.pdf',{signer:['Demo SPV 01','示例 SPV 01']}),
-          doc('rights','Token-holder-rights-'+k+'.pdf',{signer:['Demo SPV 01','示例 SPV 01']}),
-          doc('opinion','Legal-opinion-'+k+'.pdf',{signer:['Demo law firm','示例律师事务所'],signDate:'2026-09-30',from:'2026-09-30'}),
-          doc('incorp','SPV-certificate-of-incorporation.pdf',{signer:['Demo SPV 01','示例 SPV 01'],signDate:'2025-12-01',from:'2025-12-01'}),
-          doc('incorp','SPV-articles.pdf',{signer:['Demo SPV 01','示例 SPV 01'],signDate:'2025-12-01',from:'2025-12-01'}),
-          doc('servicing','Servicing-and-collection-'+k+'.pdf',{to:'2027-06-30'}),
-          doc('audit','Contract-audit-report.pdf',{signer:['Demo audit firm','示例审计机构'],signDate:'2026-09-20',from:'2026-09-20'}),
-          doc('risk','Risk-disclosure-'+k+'.pdf',{signer:['Demo SPV 01','示例 SPV 01']}),
-          doc('declare','No-double-financing-declaration-'+k+'.pdf',{signer:['Demo Company Jia','示例企业甲']})],
+        proofs:[proof('contract','DEMO-CT-2026-'+k+'.pdf'),proof('invoice','DEMO-INV-'+k+'01.pdf'),proof('confirm','Debtor-confirmation-'+k+'.pdf')],
+        docs:[doc('assign','Receivables-assignment-'+k+'.pdf'),
+          doc('opinion','Legal-opinion-'+k+'.pdf'),doc('institution-audit','Institution-audit-material-'+k+'.pdf'),
+          doc('custody','Custody-confirmation-'+k+'.pdf'),doc('servicing','Servicing-and-collection-'+k+'.pdf')],
         status:'pending',seq:1,submittedAt:now-6*H,updatedAt:null,
         decisions:[],dupes:[],changed:false,events:[]
       };
@@ -134,7 +122,7 @@
       asset:{...base(3).asset,start:'2026-04-10',due:day(now-2*D)}});
      r.events=[submitEvent(r,now-9*D,1),ev(now-2*D,'expire',['Token became invalid','代币变为失效'],['Valid → Invalid','有效 → 失效'],platformActor('B'),
        {text:['The underlying receivable reached its due date.','对应应收账款已到期。']})];rows.push(r);}
-    /* 04 部分字段与文件上游没有提供：空值展示，不提示缺失，不影响通过。 */
+    /* 04 局部未提供，不补值；可选资料缺项不自动阻断。 */
     {const b=base(4);rows.push(base(4,{platform:'B',submittedAt:now-30*H,icon:false,symbol:null,tokenId:null,holders:null,audit:{done:null,firm:null,date:null},
       issuer:COMPANIES.c4,
       asset:{...b.asset,seller:COMPANIES.c4,invoices:null,terms:null,transfer:{done:null,org:null,no:null},
@@ -196,6 +184,89 @@
       rows.push(base(n,{platform:n%3?'A':'B',issuer:[COMPANIES.c1,COMPANIES.c3,COMPANIES.c4][n%3],
         submittedAt:now-(n-14)*7*H,qty:amt,holders:[{addr:addr(n*5),qty:amt}],
         asset:{...base(n).asset,amount:amt,due:'2027-0'+(1+n%9)+'-15'}}));
+    }
+    /* 本轮增量为固定画面数据，不计算销毁、汇率或历史快照。 */
+    const sample=(n,scenario,extra={})=>{const r=base(n,extra);r.scenario=scenario;rows.push(r);return r;};
+    const partial=sample(28,'partial',{status:'approved',submittedAt:now-6*D,adj:[[now-4*D,'1.2']]});
+    partial.decisions=[{result:'approved',at:now-5*D,reviewer:LIN}];
+    partial.events.push(approveEvent(now-5*D,LIN));
+    const destroyed=sample(29,'destroyed',{status:'approved',submittedAt:now-6*D});
+    destroyed.decisions=[{result:'approved',at:now-5*D,reviewer:LIN}];destroyed.events.push(approveEvent(now-5*D,LIN));
+    sample(30,'destroyed-pending');sample(31,'current-unknown');sample(32,'files-failed');
+    sample(33,'files-empty');sample(34,'files-na');sample(35,'no-wallet-balance');
+    sample(36,'value-stale',{adj:[[now-4*D,'1.2']]});sample(37,'history-partial',{adj:[[now-4*D,'1.2']]});
+    sample(38,'value-unknown');sample(39,'multiple-identities');sample(40,'quantity-conflict');
+    const categories={...Object.fromEntries(DOC_CATS),...Object.fromEntries(PROOF_CATS),
+      'institution-audit':['Institution audit material','机构审计材料']};
+    for(const r of rows){
+      r.fixtureVersion=2;
+      r.application='ISS-DEMO-'+r.key;r.sourceApplication='SRC-APPLICATION-'+r.key;r.coverage=['One receivable · full issuance scope','单笔应收 · 本次完整发行范围'];
+      r.currentCompany=COMPANIES.c3;r.queriedAt=now-15*MIN;
+      r.asset={...r.asset,currency:'EUR',usdReference:(Number(r.asset.amount)*1.08).toFixed(2),fxBasis:['1 EUR = 1.08 USD · reference dated 2026-09-30','1 EUR = 1.08 USD · 参考时点 2026-09-30'],
+        formed:'2026-10-01',startBasis:['Receivable formation date','应收形成日'],tenor:[Math.round((Date.parse(r.asset.due)-Date.parse(r.asset.start))/D)+' days',Math.round((Date.parse(r.asset.due)-Date.parse(r.asset.start))/D)+' 天'],
+        dueAt:r.asset.due+'T16:00:00+08:00',dueZone:'Asia/Shanghai (UTC+08:00)',invoiceDate:'2026-09-28',contractDate:'2026-09-20',
+        review:{result:['Approved and effective','已通过并生效'],at:now-7*D},mintBasis:['Matched to this issuance and effective application','已对应本次发行及有效申请']};
+      r.issuedAmount=r.asset.amount;r.issuedCurrency=r.asset.currency;
+      r.remaining=r.qty;r.burned='0';r.burns=[];r.burnProgress=['No pending burn request','无进行中的销毁申请'];
+      r.unitAt=r.hist[r.hist.length-1].at;r.unitQueriedAt=now-15*MIN;
+      r.hist=r.hist.map(h=>({...h,quantity:r.qty,valueBefore:h.before==null?null:(Number(r.qty)*Number(h.before)).toFixed(2),valueAfter:(Number(r.qty)*Number(h.after)).toFixed(2),zone:'UTC'}));
+      r.audit=null; // A general institution audit is not a smart-contract audit.
+      r.fileResult='provided';
+      [...r.docs,...r.proofs].forEach(f=>{
+        delete f.signer;delete f.signDate;delete f.from;delete f.to;
+        f.category=f.cat==='custody'?['Custody confirmation','托管确认书']:categories[f.cat]||['Other supplied document','其他已提供文件'];
+        f.object=f.cat==='contract'||f.cat==='invoice'||f.cat==='confirm'?r.asset.no:r.application;
+        f.provider=f.cat==='opinion'?['Demo legal institution','示例法律机构']:f.cat==='institution-audit'?['Demo audit institution','示例审计机构']:r.issuer.name;
+        f.providerType=f.cat==='opinion'?['Legal institution','法律机构']:f.cat==='institution-audit'?['Audit institution','审计机构']:['Enterprise','企业'];
+        f.providedAt=r.submittedAt-H;f.storedAt=r.submittedAt;f.original='stored';
+      });
+      r.holdingsScope=['Current chain addresses in the issuance scope','本次发行范围内当前链上地址'];
+      r.historyFiles=[];
+      if(r.id==='TA-002'){
+        r.holders=[{addr:r.initial,qty:r.qty}];
+        r.historyFiles=[{...r.docs[0],id:'historical-02-01',name:'Receivables-assignment-02-first-submission.pdf',seq:1,providedAt:now-10*D,storedAt:now-10*D}];
+        const previous=r.events.find(e=>e.kind==='submit');if(previous)previous.files=r.historyFiles;
+      }
+      if(r.id==='TA-001'){
+        r.qty='1000000.123456789012345678';r.remaining=r.qty;r.value='950000.12';
+        r.holders=[{addr:r.initial,qty:r.qty}];r.hist=r.hist.map(h=>({...h,quantity:r.qty,valueBefore:h.before==null?null:'1000000.12',valueAfter:h.before==null?'1000000.12':'950000.12'}));
+        r.burnProgress=['Burn request awaiting confirmation · BR-DEMO-01','销毁申请确认中 · BR-DEMO-01'];
+      }
+      if(r.id==='TA-004'){
+        r.currentCompany=null;r.asset.usdReference=null;r.asset.fxBasis=null;r.asset.review=null;r.asset.confirm=null;
+        r.asset.mintBasis=['Effective basis association not obtained','有效依据关联尚未取得'];
+        r.fileResult='not-provided';r.docs=[];r.proofs=[];
+      }
+      if(r.scenario==='partial'){
+        r.burned='250000.00';r.remaining='750000.00';r.value='900000.00';r.holders=[{addr:r.initial,qty:'750000.00'}];
+        r.burns=[{id:'BR-DEMO-28',qty:'250000.00',at:now-D,tx:hash(2828),tokenId:r.tokenId,slot:r.slot}];
+      }
+      if(['destroyed','destroyed-pending'].includes(r.scenario)){
+        r.burned=r.qty;r.remaining='0';r.value='0.00';r.holders=[];
+        r.burns=[{id:'BR-DEMO-'+r.key,qty:r.qty,at:now-D,tx:hash(2900+Number(r.key)),tokenId:r.tokenId,slot:r.slot}];
+        r.approvalBlocked=['All tokens in this issuance have been successfully burned.','本次发行已确认全部销毁。'];
+      }
+      if(['current-unknown','quantity-conflict'].includes(r.scenario)){
+        r.remaining=null;r.value=null;r.currentCompany=null;r.holders=null;
+        r.currentIssue=r.scenario==='quantity-conflict'?['Burn quantity cannot be matched to the confirmed issuance scope. Quantity is under verification.','成功销毁数量与可确认发行范围不一致，涉及数量待核实。']:['Current validity and unburned quantity could not be read. Last successful facts are shown below.','当前有效性及未销毁数量读取失败，下方保留最近成功资料。'];
+        r.burned=null;r.burnProgress=['Current burn progress not obtained','当前销毁进度未取得'];
+        r.approvalBlocked=['Current validity or unburned quantity cannot be confirmed. Approval is temporarily unavailable.','当前有效性或未销毁数量尚无法确认，暂不能通过。'];
+        r.lastRemaining=r.qty;r.lastAt=now-D;
+      }
+      if(r.scenario==='files-failed'){
+        r.filesIssue=['The new file manifest could not be read. Previously stored originals remain available.','最新文件清单读取失败，已入库原件仍可阅读。'];r.filesLastAt=now-5*H;
+        r.docs[0].refreshFailed=true;r.docs[1].original='not-obtained';r.docs[1].storedAt=null;
+        r.docs[2].original='store-failed';r.docs[2].storedAt=null;r.docs[3].object=null;r.docs[3].hash=null;
+      }
+      if(['files-empty','files-na'].includes(r.scenario)){r.docs=[];r.proofs=[];r.fileResult=r.scenario==='files-empty'?'none':'na';}
+      if(r.scenario==='no-wallet-balance'){r.holders=[];r.currentCompany=null;r.holdingsScope=['Demo Company Jia wallet addresses only','仅示例企业甲钱包地址'];}
+      if(r.scenario==='value-stale')r.valueIssue=['Latest query failed. The last successful unit value is retained.','最近查询失败，保留最近成功单位价值，尚未取得新结果。'];
+      if(r.scenario==='history-partial'){
+        r.hist=r.hist.slice(-1).map(h=>({...h,quantity:null,valueBefore:null,valueAfter:null}));
+        r.historyIssue=['Only records since 2026-11-29 were obtained; the initial value and historical quantity are unavailable.','仅取得 2026-11-29 起的记录；铸造初始值及历史数量未取得。'];
+      }
+      if(r.scenario==='value-unknown'){r.unit=null;r.value=null;r.hist=[];r.unitAt=null;r.unitQueriedAt=null;}
+      if(r.scenario==='multiple-identities')r.identities=[{slot:r.slot,tokenId:r.tokenId,qty:'600000.00'},{slot:r.slot,tokenId:'39002',qty:'400000.00'}];
     }
     /* 平台代币标识：形成准入记录时生成，PT + 当天 UTC 日期 + 当日 6 位序号；之后的推送与状态变化都不改变它。 */
     const formed=r=>Math.min(...r.events.filter(e=>e.kind==='submit').map(e=>e.at));
