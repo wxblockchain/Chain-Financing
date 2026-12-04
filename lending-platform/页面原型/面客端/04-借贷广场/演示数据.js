@@ -152,8 +152,8 @@
   };
   /* 只有通过代币准入审核的代币进入本模块；待审核、已退回的在任何地方都不出现。 */
   D.admitted = t => !!t && !['pending','returned'].includes(t.admission);
-  /* 创建时的代币类型候选：本企业在所选网络上持有该类型的已准入代币；组合是否已配置参数另行判断。 */
-  D.kinds = (network) => D.TYPES.filter(x=>D.tokens.some(t=>t.owner===D.me()&&D.admitted(t)&&t.kind===x.id)).map(x=>x.id);
+  /* 创建候选仅按开放网络和已配置融资参数组合，与持币、准入及销毁历史无关。 */
+  D.kinds = (network) => D.TYPES.filter(x=>D.combo(x.id,network||D.PLEDGE_CHAIN)).map(x=>x.id);
   D.selectable = (t,p) => t && t.owner===D.me()&&D.admitted(t)&&t.valid&&t.kind===(p?.kind||'erc20-ar')&&t.pledge==='free'&&!t.pending&&!t.application&&!t.frozen;
   /* 既有演示适配：全量范围是固定的展示事实，不以所选数量或持有余额计算授权。 */
   D.approvalOf = (holder, contract, issuer) => [...D.approvals].reverse().find(a=>a.holder===holder&&a.contract===contract&&a.issuer===issuer);

@@ -1224,3 +1224,22 @@ body:has(#layers [role="dialog"]) #demoBtn{display:none}
 .cq-net{margin-left:var(--sp-2);font-size:var(--fs-12);font-weight:400;color:var(--muted)}
 .cq-turn-hash{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-1)}
 .cq-signed{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);margin:0 0 var(--sp-3)}
+
+/* WS-718 static screen specifications; use the existing shared tokens and shell. */
+.ls-revision{max-width:100%;min-width:0}
+.ls-revision-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-5);flex-wrap:wrap}
+.ls-revision-heading h1{margin-bottom:var(--sp-3)}
+.ls-revision .ls-revision-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-5)}
+.ls-revision .ls-revision-facts>div{min-width:0;display:block;margin:0}
+.ls-revision-facts dt{color:var(--muted);font-size:var(--fs-12);margin-bottom:var(--sp-2)}
+.ls-revision-facts dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ls-revision-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);padding:var(--sp-5) 0;flex-wrap:wrap}
+.ls-revision .ls-revision-table{table-layout:fixed}
+.ls-revision .ls-revision-table th,.ls-revision .ls-revision-table td{white-space:normal;overflow-wrap:anywhere}
+.ls-revision .ls-revision-table td{font-variant-numeric:tabular-nums}
+.ls-revision .ls-row{flex-wrap:wrap}
+.ls-revision .ls-contract-full{overflow-wrap:anywhere}
+@media(max-width:1280px){.ls-revision .ls-revision-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Each static screen already specifies its perspective; keep legacy identity simulations out of its directory. */
+body.ls-spec-active #demoPanel .dock-row:has([data-review-perspective]){display:none}
