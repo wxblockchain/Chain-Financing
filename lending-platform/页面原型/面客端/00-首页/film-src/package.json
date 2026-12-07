@@ -1,0 +1,7 @@
+{
+  "name": "vena-wave-home-film",
+  "private": true,
+  "description": "Source of ../首页-film.js (WS-738). Build: npm install && sh build.sh",
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.24.2" }
+}
