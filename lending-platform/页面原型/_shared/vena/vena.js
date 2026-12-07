@@ -106,6 +106,9 @@
   V.afterRender = function () {
     document.documentElement.setAttribute('data-vena', '');
     mountSpace(); decorateBrand(); decorateAstro();
+    /* 账户类页面自身不渲染页脚：补上统一页脚，避免底部留空带 */
+    var foot = document.getElementById('foot');
+    if (foot && !foot.innerHTML.trim() && foot.offsetParent !== null && CF.marketplaceFooterContent) foot.innerHTML = CF.marketplaceFooterContent();
   };
 
   /* ------------------------------------------------------------ 链上数据：哈希 / 地址 + 复制 + 区块浏览器 */

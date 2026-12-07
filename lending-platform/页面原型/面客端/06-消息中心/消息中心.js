@@ -37,6 +37,10 @@
   const kindOf=biz=>String(biz||'').split('@')[0];
   function category(r){return D.categories[r.category]?r.category:'other';}
   function catName(key){return key==='other'?L('Other','其他'):tr(D.categories[key]);}
+  /* WS-738 · 分类马卡龙色：办理进度蓝、提醒桃、账户安全粉、认证合规紫，其余灰。 */
+  const catTone=key=>({progress:'blue',reminder:'peach',account:'pink',compliance:'lilac'})[key]||'grey';
+  const catPill=r=>'<span class="nc-pill '+catTone(category(r))+'">'+E(catName(category(r)))+'</span>';
+  const unreadDot=r=>'<span class="nc-unread-dot'+(r.read?'':' on')+'" aria-hidden="true"></span>';
   function template(r,part){
     if(r.missing)return part==='title'?L('Notification','通知'):'';
     if(part==='body'&&r.literal)return r.literal;
@@ -83,13 +87,13 @@
   }
   function readLabel(r){return r.read?L('Read','已读'):L('Unread','未读');}
   function readBadge(r){return '<span class="nc-read-state '+(r.read?'is-read':'is-unread')+'">'+readLabel(r)+'</span>';}
-  function meta(r){return '<div class="nc-meta">'+readBadge(r)+'<span>'+E(catName(category(r)))+'</span>'+ (N.expired(r)?'<span>'+L('Expired','已过期')+'</span>':'')+'</div>';}
+  function meta(r){return '<div class="nc-meta">'+readBadge(r)+catPill(r)+ (N.expired(r)?'<span>'+L('Expired','已过期')+'</span>':'')+'</div>';}
   function summary(r){
     const body=template(r,'body');
     if(body)return E(body.split('\n').map(s=>s.trim()).filter(Boolean)[0]||'');
     return r.business?E(tr(r.business.name)):'';
   }
-  N.preview=r=>'<span class="nc-preview-heading"><span class="nc-preview-title">'+E(template(r,'title'))+'</span>'+readBadge(r)+'</span>'+businessContext(r)+'<span class="nc-preview-summary">'+summary(r)+'</span><span class="nc-meta">'+E(catName(category(r)))+(N.expired(r)?' · '+L('Expired','已过期'):'')+'</span><time class="nc-time" datetime="'+r.at+'" title="'+E(CF.fmtTime(r.at))+'">'+CF.relTime(r.at)+'</time>';
+  N.preview=r=>unreadDot(r)+'<span class="nc-preview-heading"><span class="nc-preview-title">'+E(template(r,'title'))+'</span>'+readBadge(r)+'</span>'+businessContext(r)+'<span class="nc-preview-summary">'+summary(r)+'</span><span class="nc-meta">'+catPill(r)+(N.expired(r)?'<span>'+L('Expired','已过期')+'</span>':'')+'</span><time class="nc-time" datetime="'+r.at+'" title="'+E(CF.fmtTime(r.at))+'">'+CF.relTime(r.at)+'</time>';
   function saveRead(ids){
     try{
       const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
@@ -142,10 +146,10 @@
     if(S.st==='error')return CF.empty(L('Failed to load. Please try again','加载失败，请重试'),'',btn('retry',L('Retry','重试')));
     return CF.surface({emptyTitle:L('You have no messages yet','还没有任何消息'),emptyDesc:'',skelRows:5});
   }
-  function listRow(r){return '<article class="nc-row" data-id="'+E(r.id)+'" data-unread="'+!r.read+'"><a class="nc-title nc-message-link" href="#/notification?id='+encodeURIComponent(r.id)+'">'+
+  function listRow(r){return '<article class="nc-row" data-id="'+E(r.id)+'" data-unread="'+!r.read+'"><a class="nc-title nc-message-link" href="#/notification?id='+encodeURIComponent(r.id)+'">'+unreadDot(r)+
     '<span class="nc-message-heading"><span class="nc-message-title">'+E(template(r,'title'))+'</span>'+readBadge(r)+'</span>'+businessContext(r)+
     (summary(r)?'<span class="nc-summary">'+summary(r)+'</span>':'')+
-    '<span class="nc-message-foot"><span class="nc-message-category">'+E(catName(category(r)))+(N.expired(r)?' · '+L('Expired','已过期'):'')+'</span><time class="nc-time" datetime="'+r.at+'" title="'+E(CF.fmtTime(r.at))+'">'+CF.relTime(r.at)+'</time></span></a></article>';}
+    '<span class="nc-message-foot"><span class="nc-message-category">'+catPill(r)+(N.expired(r)?'<span class="nc-expired">'+L('Expired','已过期')+'</span>':'')+'</span><time class="nc-time" datetime="'+r.at+'" title="'+E(CF.fmtTime(r.at))+'">'+CF.relTime(r.at)+'</time></span></a></article>';}
   function renderList(){
     const v=ensureView(),all=N.visible(),rows=rowsInView(),count=all.filter(r=>matches(r,v.f)&&!r.read).length;
     const cats=[...new Set(all.map(category))];
@@ -214,12 +218,17 @@
     const title=E(template(r,'title')),body=r.owner==='fund'&&r.biz==='account.email.changed'&&CF.funder?.support?CF.funder.support.body(template(r,'body')):E(template(r,'body'));
     renderedDetail=r.id;
     const label=check==='pending'?L('Checking…','正在检查…'):changed?L('View original record','查看原记录'):L('View related item','查看相关内容');
-    return '<div class="nc-detail nc-reading"><article class="card"><div class="card-b"><h1>'+title+'</h1><div class="nc-reading-meta">'+meta(r)+'<time class="nc-time" datetime="'+r.at+'">'+CF.fmtTime(r.at)+'</time></div>'+
-      (readError?'<div class="nc-read-feedback" role="alert"><span>'+L('Could not mark as read. Try again.','标为已读失败，请重试。')+'</span>'+btn('nc-read',L('Retry','重试'),r.id,busy?'disabled':'')+'</div>':'')+
-      (body?'<div class="nc-body">'+body+'</div>':'')+comparison(r)+businessInfo(r)+
+    /* WS-738 · Vena 看板版式：主题块（标题 / 分类 / 时间）→ 正文块 + 相关业务块 → 逐期对照块。 */
+    const V=CF.Vena,contract=r.vars&&typeof r.vars.contract_address==='string'&&/^0x[0-9a-f]{40}$/i.test(r.vars.contract_address)?r.vars.contract_address:'';
+    const related=businessInfo(r)+(contract&&V?'<div class="nc-chain"><span>'+L('Pledge contract address','质押合约地址')+'</span>'+V.hashPill(contract,'address',{label:L('contract address','合约地址')})+'</div>':'')+
       /* 不可前往时只说明“相关内容暂不可访问”，不放点不动的按钮（与运营端一致）。 */
       (target?'<footer class="nc-actions">'+(reason?'<p id="nc-reason">'+reason+'</p>':'')+
-        (gone?'':btn('nc-jump',label,r.id,check==='pending'?'disabled':changed?'aria-describedby="nc-reason"':''))+'</footer>':'')+
+        (gone?'':btn('nc-jump',label,r.id,check==='pending'?'disabled':changed?'aria-describedby="nc-reason"':''))+'</footer>':'');
+    return '<div class="nc-detail nc-reading nc-vw"><article><section class="vw-tile nc-hero"><div class="vw-eyebrow">'+L('Message details','消息详情')+'</div><h1>'+title+'</h1><div class="nc-reading-meta">'+meta(r)+'<time class="nc-time" datetime="'+r.at+'">'+CF.fmtTime(r.at)+'</time></div>'+
+      (readError?'<div class="nc-read-feedback" role="alert"><span>'+L('Could not mark as read. Try again.','标为已读失败，请重试。')+'</span>'+btn('nc-read',L('Retry','重试'),r.id,busy?'disabled':'')+'</div>':'')+'</section>'+
+      '<div class="vw-bento nc-bento">'+(body?'<section class="vw-tile '+(related?'vw-span-8':'vw-span-12')+' nc-body-tile"><h2 class="nc-tile-title">'+L('Message','消息正文')+'</h2><div class="nc-body">'+body+'</div></section>':'')+
+      (related?'<section class="vw-tile '+(body?'vw-span-4':'vw-span-12')+' nc-related"><h2 class="nc-tile-title">'+L('Related item','相关内容')+'</h2>'+related+'</section>':'')+
+      (r.installments&&r.installments.actual?'<section class="vw-tile vw-span-12 nc-compare-tile">'+comparison(r)+'</section>':'')+
       '</div></article></div>';
   }
   function mark(ids){

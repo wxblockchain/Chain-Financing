@@ -86,7 +86,14 @@
   const emailCare=()=>L('Use a long-lived company mailbox and verify it with an email code. Review results and account notices are available in the platform message center.','请使用长期有效的企业邮箱并完成验证码验证。审核结果与账号通知请在平台消息中心查看。');
   /* 钱包地址按详情口径：完整地址标签 + 复制（公共 cf-addr-copy）。 */
   function wallet(a=F.account.address,explorer=false){return `<div class="funder-line">${CF.addrFull(a)}${explorer?link('Block explorer ↗','区块浏览器 ↗','explorer',a):''}</div>`;}
-  function head(en,zh,desc='',meta=''){return `<div class="page-head"><div><h1 class="page-title">${L(en,zh)}</h1>${desc?`<p class="page-desc">${desc}</p>`:''}${meta}</div></div>`;}
+  function head(en,zh,desc='',meta=''){return `<div class="page-head"><div><p class="vw-eyebrow login-eyebrow">${L('Account · Funder','账户 · 资金方')}</p><h1 class="page-title">${L(en,zh)}</h1>${desc?`<p class="page-desc">${desc}</p>`:''}${meta}</div></div>`;}
+  /* WS-738 · 资金方账户分段切换：用户信息 / 申请状态与审核记录，与账户菜单同一组入口。 */
+  function funderTabs(current){
+    const tabs=[['account','User information','用户信息'],['status','Application status','申请状态']];
+    return `<nav class="login-tabs" aria-label="${L('Account sections','账户分区')}">${tabs.map(t=>`<button type="button" ${t[0]===current?'aria-current="page"':`data-act="f-${t[0]}"`}>${L(t[1],t[2])}</button>`).join('')}</nav>`;
+  }
+  /* 当前登录钱包的链上地址：复制 + Etherscan（真实字段 F.account.address）。 */
+  function walletPill(a=F.account.address){return CF.Vena?CF.Vena.hashPill(a,'address',{label:L('wallet address','钱包地址')}):CF.addrCopy(a);}
   /* 与资产方用户中心同一骨架：单张资料卡、左列分区标题、右侧内容；事实行为标签 / 值对齐。 */
   function profile(sections){return `<div class="card login-profile funder-profile">${sections.filter(Boolean).join('')}</div>`;}
   function section(id,en,zh,body,required=false){return `<section class="login-profile-section" ${id?`id="${id}"`:''} aria-labelledby="${id||'f-sec-'+en.replace(/\W+/g,'-').toLowerCase()}-title"><h2 id="${id||'f-sec-'+en.replace(/\W+/g,'-').toLowerCase()}-title">${required?CF.fieldLabel(L(en,zh),true):L(en,zh)}</h2><div class="login-profile-body">${body}</div></section>`;}
@@ -356,9 +363,15 @@
       <li><span>${L('Required fields','必填项')}</span>${CF.tag(filled===required.length?'ok':'warn',filled+' / '+required.length)}</li>
       <li><span>${L('Documents','证明材料')}</span>${CF.tag(file[2],L(file[0],file[1]))}</li></ul>`;
   }
+  /* WS-738 · 填写进度条：邮箱已验证 + 必填项 + 已上传材料，与下方三项状态同源。 */
+  function readinessBar(){
+    const a=F.account,required=requiredKeys(),filled=required.filter(k=>String(a.form[k]||'').trim()).length;
+    const total=required.length+2,done=filled+(a.email?1:0)+(docsReady(a.form).length&&!docsUploading(a.form)&&!docsFailed(a.form)?1:0),pct=Math.round(done/total*100);
+    return `<div class="funder-progress"><div class="funder-progress-head"><span>${L('Completion','填写进度')}</span><b>${pct}%</b></div><div class="funder-progress-track" role="progressbar" aria-label="${esc(L('Completion','填写进度'))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div></div>`;
+  }
   function submitSection(){
     const limit=submitLimitCopy();
-    return `<div class="funder-submit" id="registration-submit">
+    return `<div class="funder-submit" id="registration-submit">${readinessBar()}
       ${limit?CF.note('warn',L(...limit)):''}${validationSummary()}${F.submitError?`<div class="note red funder-submit-error" role="alert"><p>${L(...F.submitError)}</p>${F.submitError[0].startsWith('This institution is already registered.')?supportEmail():''}</div>`:''}
       <div class="funder-submit-bar">${readiness()}<div class="funder-actions">${link('Cancel and keep browsing','取消并继续浏览','browse')}${btn(F.busy==='submit'?'Submitting…':'Submit registration',F.busy==='submit'?'正在提交…':'提交注册','submit','','primary',!!F.busy||!!limit)}</div></div>
       <p class="login-caption">${L("You'll review everything once before it's sent. Nothing is saved until you submit; cancelling or leaving discards what you entered.",'提交前会请你核对一次。提交后才会保存，取消或离开将放弃本次填写的内容。')}</p></div>`;
@@ -428,16 +441,16 @@
     const a=F.account;
     if(new URLSearchParams(location.hash.split('?')[1]||'').has('version'))return CF.empty(L('Historical materials unavailable','不再提供历史资料'),L('Open your current submission to view its details and review records.','请进入当前提交查看资料及审核记录。'),btn('View current submission','查看当前提交','status','','primary'));
     const title=['Application status and review records','申请状态与审核记录'],desc=L('View your institution details and verification status.','查看机构资料及认证状态。');
-    if(a.status==='draft')return `<div class="login-account funder-wrap funder-status">${head(...title,desc)}<div class="card login-profile funder-profile">${CF.empty(L('No registration submitted','尚未提交注册'),L('Complete your email and institution details to send your registration for review.','完成邮箱验证并填写机构资料后，即可提交审核。'),btn('Go to registration','去完成注册','register','','primary'))}</div></div>`;
+    if(a.status==='draft')return `<div class="login-account funder-wrap funder-status">${head(...title,desc)}${funderTabs('status')}<div class="card login-profile funder-profile">${CF.empty(L('No registration submitted','尚未提交注册'),L('Complete your email and institution details to send your registration for review.','完成邮箱验证并填写机构资料后，即可提交审核。'),btn('Go to registration','去完成注册','register','','primary'))}</div></div>`;
     const view={...a,fields:a.submittedFields};
     const contactKeys=['contactName','contact','contactPhone'];
     const institutionFields=(view.fields||[]).filter(notDocuments);
     const contacts=institutionFields.filter(row=>contactKeys.includes(row[3]));
-    return `<div class="login-account funder-wrap funder-status">${head(...title,desc)}
+    return `<div class="login-account funder-wrap funder-status">${head(...title,desc)}${funderTabs('status')}
       ${F.downgrade?CF.note('warn',L('Your details are being reviewed again. Funding actions are unavailable until approval.','机构资料正在重新审核，审核通过前暂不可发起出资等操作。')):''}
       ${profile([
         section('f-review-result','Application status','申请状态',reviewBody(a)),
-        section('f-submission-summary','Submission information','提交信息',`${facts([['Application','申请编号',esc('DEMO-REG-001')],['Submitted','提交时间',time(a.submitted)],['Review decision','审核结论时间',time(a.reviewed)]])}<details class="funder-history"><summary>${L('Submission and review activity','提交与审核记录')} · ${reviewEvents(a.records).length}</summary>${reviewTimeline(a.records)}</details>`),
+        section('f-submission-summary','Submission information','提交信息',`${facts([['Application','申请编号',esc('DEMO-REG-001')],['Submitted','提交时间',time(a.submitted)],['Review decision','审核结论时间',time(a.reviewed)],['Applicant wallet','申请钱包地址',walletPill()]])}<details class="funder-history"><summary>${L('Submission and review activity','提交与审核记录')} · ${reviewEvents(a.records).length}</summary>${reviewTimeline(a.records)}</details>`),
         section('f-institution-summary','Institution details','机构资料',profileFields(institutionFields.filter(row=>!contactKeys.includes(row[3])))),
         contacts.length?section('f-contact-summary','Business contact','业务联系人',profileFields(contacts)):'',
         section('f-materials-summary','Supporting documents','机构证明材料',materialList(a.submittedForm,'current'))
@@ -446,7 +459,7 @@
 
   function accountPage(){
     const zones=Array.from(new Set([S.tz||'UTC','UTC','Asia/Shanghai','Asia/Hong_Kong','Asia/Singapore','Europe/London','America/New_York']));
-    return `<div class="login-account funder-wrap funder-account">${head('User information','用户信息',L('Manage your contact details and preferences.','管理联系方式与偏好设置。'))}${profile([
+    return `<div class="login-account funder-wrap funder-account">${head('User information','用户信息',L('Manage your contact details and preferences.','管理联系方式与偏好设置。'))}${funderTabs('account')}${profile([
       section('account-information','Account information','账户信息',facts([
         ['Wallet address','钱包地址',`${wallet(F.account.address,true)}<p class="login-caption">${walletCare()}</p>`],
         ['Account contact email','账户联系邮箱',`<div class="funder-line"><b>${esc(F.account.email)||L('Not set','未填写')}</b>${link('Change','修改','change-email')}</div><p class="login-caption">${emailCare()}</p>`],

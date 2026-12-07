@@ -324,3 +324,7 @@
 .ls-vw-instalments b{font-weight:600;color:#fff}
 .ls-vw-instalments span{color:var(--muted)}
 .vw-chart-tip[hidden]{display:none!important}
+
+/* 与资产广场一致：首屏标题上移，叠在宇航员图层之上 */
+.vw-list .ls-market-page .page-head{margin-top:clamp(12px,2.4vw,36px)}
+@media (max-width:760px){.vw-list .ls-market-page .page-head{margin-top:8px}}

@@ -13,8 +13,8 @@
     'P-L14':['portal','/account/company','Company information','企业信息'],
     'DEMO-L-GATE':['portal','/demo/login/actions','Business actions · demo','业务动作 · 演示页']
   };
-  const dict={en:{navAssets:'Assets Plaza',navPlaza:'Lending Plaza',navConsole:'My console'},
-    zh:{navAssets:'资产广场',navPlaza:'借贷广场',navConsole:'我的控制台'}};
+  const dict={en:{navAssets:'Assets Plaza',navPlaza:'Lending Plaza',navConsole:'My console',navDocs:'Docs'},
+    zh:{navAssets:'资产广场',navPlaza:'借贷广场',navConsole:'我的控制台',navDocs:'文档'}};
   Object.entries(pages).forEach(([id,p])=>{
     CF.PAGES[id]={end:'asset',layout:p[0],navKey:id,auth:['P-L12','P-L14'].includes(id)};
     CF.ENTRY[id]=p[1];dict.en[id]=p[2];dict.zh[id]=p[3];
@@ -49,6 +49,11 @@
   function btn(en,zh,act,value='',kind='',disabled=false){return `<button type="button" class="btn ${kind}" data-act="${act}" data-v="${esc(value)}" ${disabled?'disabled':''}>${L(en,zh)}</button>`;}
   function link(en,zh,act,value=''){return `<button type="button" class="btn-link" data-act="${act}" data-v="${esc(value)}">${L(en,zh)}</button>`;}
   function go(route){S.menu=null;S.layer=null;if(window.LoginReviewOnly&&!Object.values(pages).some(p=>p[1]===route.split('?')[0])){if(S.role==='guest')route='/login';else{CF.toast(L('Open the complete repository prototype to continue to this page.','请从完整仓库原型打开此页面。'));CF.render();return;}}if(location.hash==='#'+route)CF.render();else location.hash='#'+route;}
+  /* WS-738 · 三段式步骤条：页面与两个弹窗共用，当前步 aria-current，已完成步标 data-done。 */
+  function loginSteps(current){
+    const items=[['Connect MetaMask','连接 MetaMask'],['Choose address','选择登录地址'],['Sign message','完成消息签名']];
+    return `<ol class="login-steps" aria-label="${L('Sign-in steps','登录步骤')}">${items.map((x,i)=>`<li ${i+1===current?'aria-current="step"':i+1<current?'data-done':''}><span class="login-step-num">${i+1}</span>${L(x[0],x[1])}</li>`).join('')}</ol>`;
+  }
   function demoStamp(){return `<p class="login-demo-stamp">${L('Demonstration data','演示数据')}</p>`;}
   function cancelPending(){cancelPreferences();}
   /* ---------------------------------------------------------------- 偏好 */
@@ -126,7 +131,7 @@
     };
     if(D.loginError==='funder-disabled')return `<div class="login-flow"><h1 class="page-title">${L('Account disabled','账户已停用')}</h1><p>${L('This account has been disabled. Contact support to restore it.','该账号已被停用，请联系客服恢复。')}</p>${CF.funder?.support.html()||''}${link('Keep browsing','继续浏览','login-home')}${demoStamp()}</div>`;
     return `<div class="login-flow login-flow--entry"><h1 class="page-title">${L('Connect wallet','连接钱包')}</h1><p class="login-intro">${L('Connect your wallet, then sign a message to sign in.','连接钱包后，通过一次消息签名完成登录。')}</p>
-      <ol class="login-steps" aria-label="${L('Sign-in steps','登录步骤')}"><li aria-current="step"><span class="login-step-num">1</span>${L('Connect MetaMask','连接 MetaMask')}</li><li><span class="login-step-num">2</span>${L('Choose address','选择登录地址')}</li><li><span class="login-step-num">3</span>${L('Sign message','完成消息签名')}</li></ol>
+      ${loginSteps(1)}
       <div class="login-requirements"><span>${L('Before you start','开始前')}</span><p>${L('Use the MetaMask desktop browser extension on Ethereum.','请使用桌面浏览器的 MetaMask 插件，登录链为 Ethereum。')}</p></div>
       ${D.loginError?CF.note('red',L(...(errors[D.loginError]||errors['pull-failed']))):''}
       <div class="login-actions">${D.loginError==='pull-failed'?btn('Retry','重试','login-scene','L715-L04','primary'):btn('Connect MetaMask','连接 MetaMask','login-scene','L715-L02','primary')}${link('Keep browsing','继续浏览','login-home')}</div>${demoStamp()}</div>`;
@@ -138,11 +143,17 @@
     ['Relationship to the company','与企业的关系',D.relationship==='other'?L('Other','其他'):L('Authorised representative','授权代表')],
     ['Relationship description','关系说明',D.relationship==='other'?(D.relationMissing?L('Not provided by the Asset Trust Platform','源端未提供关系说明'):'项目联络人（演示）'):'']
   ]);}
-  function pageHead(en,zh,desc=''){return `<div class="page-head"><div><h1 class="page-title">${L(en,zh)}</h1>${desc?`<p class="page-desc">${desc}</p>`:''}</div>${link('Back','返回','login-back')}</div>`;}
+  function pageHead(en,zh,desc='',eyebrow=''){return `<div class="page-head"><div>${eyebrow?`<p class="vw-eyebrow login-eyebrow">${eyebrow}</p>`:''}<h1 class="page-title">${L(en,zh)}</h1>${desc?`<p class="page-desc">${desc}</p>`:''}</div>${link('Back','返回','login-back')}</div>`;}
+  /* WS-738 · 用户中心分段切换：与账户菜单同一组入口（用户信息 / 企业信息 / 企业账户）。 */
+  function accountTabs(current){
+    const tabs=[['P-L12','login-account','User information','用户信息'],['P-L14','login-company','Company information','企业信息'],['P-F-EA-01','login-enterprise-account','Company accounts','企业账户']];
+    return `<nav class="login-tabs" aria-label="${L('Account sections','账户分区')}">${tabs.map(t=>`<button type="button" ${t[0]===current?'aria-current="page"':`data-act="${t[1]}"`}>${L(t[2],t[3])}</button>`).join('')}</nav>`;
+  }
+  const assetEyebrow=()=>L('Account · Asset holder','账户 · 资产方');
   function factsWarning(){return D.facts==='confirmed'?'':CF.note('warn',L('Current eligibility could not be confirmed. Your last confirmed identity is retained. Please retry before starting a financing request.','暂时无法确认当前资格，已保留上次确认的身份。发起融资申请前请重试。'))+btn('Retry','重试','login-facts');}
   function accountPage(){
     if(S.role!=='asset')return unavailable();
-    return `<div class="login-account">${pageHead('User information','用户信息',L('View your information and manage your preferences.','查看账户资料，管理偏好设置。'))}${factsWarning()}
+    return `<div class="login-account">${pageHead('User information','用户信息',L('View your information and manage your preferences.','查看账户资料，管理偏好设置。'),assetEyebrow())}${accountTabs('P-L12')}${factsWarning()}
       <div class="card login-profile"><p class="login-profile-source">${L('This information is maintained by the Asset Trust Platform','这些信息由资产可信平台维护')}</p>
       <section class="login-profile-section" aria-labelledby="login-account-heading"><h2 id="login-account-heading">${L('Account information','账户信息')}</h2><div class="login-profile-body">${identityFields([
       ['Wallet address in use','本次登录钱包地址',D.address?CF.addrFull(D.address):L('Unavailable','暂不可用'),true]],'login-account-fields')}</div></section>
@@ -168,7 +179,7 @@
       ['Company registration number','企业登记号码','DEMO-CR-10001'],
       ['Company email','企业邮箱',D.profileOptionalMissing?'':D.emailUpdated?'updated.login@example.test':'source.login@example.test']
     ]);
-    return `<div class="login-account">${pageHead('Company information','企业信息')}${factsWarning()}
+    return `<div class="login-account">${pageHead('Company information','企业信息','',assetEyebrow())}${accountTabs('P-L14')}${factsWarning()}
       <div class="card login-profile"><p class="login-profile-source">${L('This information is maintained by the Asset Trust Platform','这些信息由资产可信平台维护')}</p>
       <section class="login-profile-section" aria-labelledby="login-company-identity"><h2 id="login-company-identity">${L('Company affiliation','企业归属')}</h2><div class="login-profile-body">${identity}
       ${D.companyCase!=='none'&&D.level==='L0'?`<p class="login-caption">${L('Onboarding is not complete. Complete it on the Asset Trust Platform to use financing.','尚未完成入驻，在资产可信平台完成后可办理融资。')}</p>${link('Complete onboarding ↗','前往完成入驻 ↗','login-leave','onboard')}`:''}</div></section>
@@ -224,8 +235,8 @@
   }
   function returnToGuide(){if(S.layer?.key!=='leave'||!S.layer.under)return false;S.layer=S.layer.under;CF.render();return true;}
   const layers={
-    connect:()=>({title:L('Choose sign-in address','选择登录地址'),html:`<div class="login-wallet-panel"><p>${L('Choose the wallet address used for this sign-in.','请选择本次登录使用的钱包地址。')}</p><div class="login-address-list"><button type="button" class="login-address" data-act="login-scene" data-v="L715-L03"><span>${L('Demo address A','演示地址 A')}</span><span class="mono">${registered}</span></button></div>${demoStamp()}</div>`,foot:btn('Cancel','取消','closelayer','','ghost')}),
-    signature:()=>({title:L('Sign message','完成消息签名'),html:`<div class="login-signature"><p>${L('Confirm the login signature in your wallet.','请在钱包中确认本次登录签名。')}</p><dl class="login-signature-account"><div><dt>${L('Sign-in address','登录地址')}</dt><dd>${registered}</dd></div><div><dt>${L('Message','签名消息')}</dt><dd>${L('Signing proves you own this wallet. It does not send a transaction, cost gas, or transfer or approve assets.','签署消息只用于证明你拥有该钱包，不发起交易、不消耗 gas，也不会转移或授权任何资产。')}</dd></div></dl>${demoStamp()}</div>`,foot:btn('Cancel','取消','closelayer','','ghost')+btn('Confirm signature','确认签名','login-scene','L715-L04','primary')}),
+    connect:()=>({title:L('Choose sign-in address','选择登录地址'),html:`<div class="login-wallet-panel">${loginSteps(2)}<p>${L('Choose the wallet address used for this sign-in.','请选择本次登录使用的钱包地址。')}</p><div class="login-address-list"><button type="button" class="login-address" data-act="login-scene" data-v="L715-L03"><span class="login-address-label">${L('Demo address A','演示地址 A')}<span class="login-address-net">Ethereum</span></span><span class="mono">${registered}</span></button></div>${demoStamp()}</div>`,foot:btn('Cancel','取消','closelayer','','ghost')}),
+    signature:()=>({title:L('Sign message','完成消息签名'),html:`<div class="login-signature">${loginSteps(3)}<p>${L('Confirm the login signature in your wallet.','请在钱包中确认本次登录签名。')}</p><dl class="login-signature-account"><div><dt>${L('Sign-in address','登录地址')}</dt><dd>${registered}</dd></div><div class="login-signature-message"><dt>${L('Message','签名消息')}</dt><dd>${L('Signing proves you own this wallet. It does not send a transaction, cost gas, or transfer or approve assets.','签署消息只用于证明你拥有该钱包，不发起交易、不消耗 gas，也不会转移或授权任何资产。')}</dd></div></dl>${demoStamp()}</div>`,foot:btn('Cancel','取消','closelayer','','ghost')+btn('Confirm signature','确认签名','login-scene','L715-L04','primary')}),
     guide:()=>({title:L('Complete onboarding','完成入驻'),html:`<p>${L('Complete onboarding on the Asset Trust Platform to submit a financing request.','在资产可信平台完成入驻后，即可发起融资申请。')}</p>`,foot:btn('Back','返回','closelayer','','ghost')+btn('Go to Asset Trust Platform','前往资产可信平台','login-leave','onboard','primary')}),
     upstream:()=>layers.guide(),
     leave:()=>({title:L('You are leaving the lending platform','即将离开借贷平台'),html:`<p>${L('Continue on the Asset Trust Platform.','即将前往「资产可信平台」继续操作。')}</p>`,foot:btn('Back','返回','closelayer','','ghost')+btn('Continue','继续前往','login-depart','','primary')}),
