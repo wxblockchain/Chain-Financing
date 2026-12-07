@@ -108,9 +108,10 @@
   D.numbers = p => {
     const rate = p.rate || 0.8;
     const pool = D.tokens.filter(t => t.pool === p.id && t.pledge === 'pledged');
-    const total = pool.reduce((v,t) => v+t.value,0);
+    /* 外部演示接入的份额价值可能是字符串：按数值合计，避免拼接成文本。 */
+    const total = pool.reduce((v,t) => v+(+t.value||0),0);
     const valid = pool.filter(t => t.valid && !t.frozen && !t.pending);
-    const value = valid.reduce((v,t) => v+t.value,0);
+    const value = valid.reduce((v,t) => v+(+t.value||0),0);
     /* 在途含发布或改额冻结处理中的预占：发布按本次金额，改额按新金额。 */
     const fly = p.demands.filter(d => ['open','quoted','funding'].includes(d.state)).reduce((v,d) => v+(d.edit&&d.edit.state==='processing'?d.edit.amount:d.amount),0)
       + (p.attempts||[]).filter(x=>x.state==='processing').reduce((v,x)=>v+x.amount,0);
