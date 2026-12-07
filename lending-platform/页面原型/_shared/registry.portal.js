@@ -20,6 +20,9 @@
     /* 借贷广场。未登录访客可浏览，信息不隐藏，动作需登录。 */
     "P-LS-01": { layout: "portal", navKey: "navPlaza", route: "/marketplace" },
 
+    /* WS-738：Docs（借贷流程、平台特点、存证校验、使用须知），由首页模块渲染。 */
+    "P-DOCS-01": { layout: "portal", navKey: "navDocs", route: "/docs" },
+
     /* 我的控制台。登录后的个人数据聚合页。 */
     "P-MC-01": { layout: "portal", navKey: "navConsole", route: "/console", auth: true },
     "P-F-MC-01": { layout: "portal", crumbKey: "navNotifications", route: "/notifications", auth: true, retainList: true },
@@ -35,5 +38,5 @@
   /* 首页只由左侧品牌图标进入，不占主导航；首页 HTML 自带 /home 入口。
      用户信息与企业／机构信息挂账号下拉，不占主导航位；
      流程页与详情页由列表或深链带出，同样不占导航位。 */
-  CF.NAV.asset = ["P-F-AM-01", "P-LS-01", "P-MC-01"];
+  CF.NAV.asset = ["P-F-AM-01", "P-LS-01", "P-DOCS-01", "P-MC-01"];
 })(window.CF = window.CF || {});
