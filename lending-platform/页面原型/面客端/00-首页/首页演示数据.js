@@ -1,5 +1,5 @@
 /* WS-432 / WS-493: read-only demonstration snapshot for the homepage overview, illustration cards and verifier.
-   Never used by marketplace business logic. Verifier records are copied from the asset marketplace demo data
+   Never used by marketplace business logic. Verifier records are copied from the Assets Plaza demo data
    (03-资产广场/演示数据.js) so every example token number can also be found in the marketplace. */
 window.CF.HomeData = {
   /* 业务概览：代币化资产总值与代币总量同一范围（全部已准入代币，含失效）；代币化资产总值为各笔当前代币价值

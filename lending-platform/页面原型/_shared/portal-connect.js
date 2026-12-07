@@ -18,6 +18,7 @@
       document.getElementById('content').prepend(row);
     }
     CF.Home?.afterRender();
+    CF.Vena?.afterRender();
   };
   N.onBeforeAct = (act, value, event) => A.onBeforeAct?.(act, value, event) || guard?.(act, value, event);
   N.demo = () => /^#\/notification/.test(location.hash) ? demo() : CF.LSView.demo?.() || '';

@@ -84,7 +84,7 @@
     <section class="scr" data-i="2" aria-labelledby="home-title-2"><div class="wrap"><span class="eyebrow rv">${ic('layers', 14)}${L('How it works', '运作机制')}</span>
       <h2 id="home-title-2" tabindex="-1" class="big rv" style="--d:80ms">${L('From a verified asset to a disbursed loan in four steps.', '从可信资产到融资到账，四步完成。')}</h2>
       <div class="hw"><div class="hw-line"><i></i></div>
-        <div class="hw-step"><div class="hw-node" style="--d:200ms">${ic('shield', 20)}</div><div class="hw-card rv" style="--d:200ms"><h3>1 · ${L('Verify', '验真')}</h3><p>${L('Asset facts and on-chain attestations come from the Asset Trust Platform. A token appears in the Asset marketplace only after it passes token admission. Admission does not mean the platform confirms the token’s value, authenticity or the validity of the trade.', '资产的业务事实与链上存证由资产可信平台提供；代币经运营端代币准入审核通过后才出现在资产广场；准入通过不代表平台确认代币价值、真伪或交易有效性。')}</p>
+        <div class="hw-step"><div class="hw-node" style="--d:200ms">${ic('shield', 20)}</div><div class="hw-card rv" style="--d:200ms"><h3>1 · ${L('Verify', '验真')}</h3><p>${L('Asset facts and on-chain attestations come from the Asset Trust Platform. A token appears in the Assets Plaza only after it passes token admission. Admission does not mean the platform confirms the token’s value, authenticity or the validity of the trade.', '资产的业务事实与链上存证由资产可信平台提供；代币经运营端代币准入审核通过后才出现在资产广场；准入通过不代表平台确认代币价值、真伪或交易有效性。')}</p>
           <div class="hw-viz">${steps([L('Asset facts · Asset Trust Platform', '资产事实 · 资产可信平台'), L('On-chain attestation · Asset Trust Platform', '链上存证 · 资产可信平台'), L('Token admission · approved', '代币准入审核 · 通过')])}</div></div></div>
         <div class="hw-step"><div class="hw-node" style="--d:800ms">${ic('layers', 20)}</div><div class="hw-card rv" style="--d:400ms"><h3>2 · ${L('Tokenize', '代币化')}</h3><p>${L('The asset is registered as a token on Ethereum with token type ERC-3525-Receivables. Token amount is counted in tokens. Token value = token amount × unit token value; the unit value follows the latest value in effect on the issuance platform’s chain, and financing limits use the current token value.', '资产以代币形式登记在 Ethereum 上，代币类型为 ERC-3525-应收账款；代币数量以“枚”计；代币价值 = 代币数量 × 代币单位价值，单位价值以代币发行平台链上最近一次生效的值为准，融资额度看当前代币价值。')}</p>
           <div class="hw-viz"><div class="t3">${L('Token amount × unit token value = token value', '代币数量 × 代币单位价值 = 代币价值')}</div><div class="amount" style="font-size:var(--text-h3);margin-top:var(--space-1)">326,050.00 ${L('tokens', '枚')}</div><div class="t3">× 1 COU = 0.95 USD</div><div class="amount pos" style="font-size:var(--text-h3)">= 309,747.50 USD</div></div></div></div>
@@ -115,12 +115,12 @@
     <section class="scr scr-last" data-i="5" aria-labelledby="home-title-5"><div class="wrap" style="flex:1;display:flex;flex-direction:column;justify-content:center"><span class="eyebrow rv">${ic('file', 14)}${L('Before you start', '使用须知')}</span>
       <h2 id="home-title-5" tabindex="-1" class="big rv" style="--d:80ms">${L('Browse in public. Transact once verified.', '公开浏览，认证后办理。')}</h2>
       <ul class="home-notes rv" style="--d:160ms">${[
-        L('Token information in the Asset marketplace is public to everyone.', '资产广场的代币信息对所有访客公开。'),
-        L('The Lending marketplace project list is public; project details depend on who you are — visitors see basic information only.', '借贷广场的项目列表公开；项目详情按身份决定可见范围，游客只看到基本信息。'),
+        L('Token information in the Assets Plaza is public to everyone.', '资产广场的代币信息对所有访客公开。'),
+        L('The Lending Plaza project list is public; project details depend on who you are — visitors see basic information only.', '借贷广场的项目列表公开；项目详情按身份决定可见范围，游客只看到基本信息。'),
         L('Credit, quoting and disbursement are open to verified lenders only.', '授信、报价与放款只对已认证资金方开放。'),
         L('Asset owners register and verify on the Asset Trust Platform; the only way to sign in is Connect wallet.', '资产方在资产可信平台完成注册与认证；登录方式只有连接钱包。')
       ].map((t) => `<li>${ic('check', 14, 'pos')}<span>${t}</span></li>`).join('')}</ul>
-      <div class="rv" style="--d:240ms;margin-top:var(--space-6)"><a class="btn btn-primary btn-lg" href="#/assets">${L('Asset marketplace', '资产广场')}${ic('right')}</a></div></div>${footer()}</section>
+      <div class="rv" style="--d:240ms;margin-top:var(--space-6)"><a class="btn btn-primary btn-lg" href="#/assets">${L('Assets Plaza', '资产广场')}${ic('right')}</a></div></div>${footer()}</section>
     </div>
     <nav class="scr-dots" aria-label="${L('Sections', '分屏')}">${[0, 1, 2, 3, 4, 5].map((i) => `<button type="button" aria-label="${L('Section', '第')} ${i + 1}" data-home-section="${i}"></button>`).join('')}</nav></div>`;
   }

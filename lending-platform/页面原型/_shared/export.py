@@ -48,8 +48,9 @@ def main():
             font = (stylesheet.parent / match.group(1)).resolve()
             if not font.is_relative_to(root):
                 raise ValueError("Font outside prototype root")
-            return 'url("data:font/woff2;base64,' + base64.b64encode(font.read_bytes()).decode('ascii') + '")'
-        return re.sub(r'url\("([^"\n]+\.woff2)"\)', embed, content)
+            mime = {'.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png'}[font.suffix]
+            return 'url("data:' + mime + ';base64,' + base64.b64encode(font.read_bytes()).decode('ascii') + '")'
+        return re.sub(r'url\("([^"\n]+\.(?:woff2|jpg|png))"\)', embed, content)
 
     def standalone(source):
         html = source.read_text(encoding="utf-8")

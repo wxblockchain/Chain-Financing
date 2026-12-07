@@ -224,7 +224,7 @@
   /* ------------------------------------------------------------ 文案 */
   var dict = {
     en: {
-      navAssets: "Asset marketplace", navPlaza: "Lending marketplace",
+      navAssets: "Assets Plaza", navPlaza: "Lending Plaza",
       navConsole: "My console", crumbToken: "Token details"
     },
     zh: {
@@ -444,7 +444,7 @@
     afterList(v);
 
     var head = '<div class="page-head"><div>' +
-      '<h1 class="page-title">' + L("Asset marketplace", "资产广场") + "</h1></div></div>";
+      '<h1 class="page-title">' + L("Assets Plaza", "资产广场") + "</h1></div></div>";
 
     /* 头部汇总：只统计有效代币；空态显示 0，不隐藏整块。
        汇总与列表同批到达，因此加载中时汇总也处在加载中，不先出数再出表。 */
@@ -673,7 +673,7 @@
     if (!t) {
       return '<div class="card am-detail">' + CF.empty(
         L("Content not found", "内容不存在"),
-        L("Check that the link is complete, or go back to the asset marketplace.", "请检查链接是否完整，或返回资产广场查找。"),
+        L("Check that the link is complete, or go back to the Assets Plaza.", "请检查链接是否完整，或返回资产广场查找。"),
         ""
       ) + "</div>";
     }
@@ -757,11 +757,12 @@
 
   /* ------------------------------------------------------------ 页脚 */
   function footerContent() {
-    return '<div class="ft-in">' +
-      '<p class="ft-mark">Harbour Credit</p>' +
+    var V = CF.Vena;
+    return '<div class="ft-in vw-foot">' +
+      '<p class="ft-mark">' + (V ? V.wordmark() + ' · ' + V.slogan() : 'Vena WAVE') + '</p>' +
       '<p class="ft-tag">' + L("Cross-border receivables financing on tokenised assets.",
         "基于代币化资产的跨境应收账款融资。") + "</p>" +
-      '<nav class="ft-links" aria-label="' + L("Footer", "页脚") + '">' +
+      '<nav class="ft-links vw-foot-links" aria-label="' + L("Footer", "页脚") + '">' +
       ["terms:" + L("Terms", "服务协议"), "privacy:" + L("Privacy", "隐私声明"),
        "risk:" + L("Risk disclosure", "风险揭示"), "contact:" + L("Contact", "联系我们")]
         .map(function (s) {
@@ -822,7 +823,7 @@
         return page === LIST ? pageList() : pageDetail();
       }
       return CF.note("", L("This page belongs to another module.", "该页面属于其他模块。") +
-        ' <a href="#' + esc(CF.ENTRY[LIST]) + '">' + L("Back to the asset marketplace", "返回资产广场") + "</a>");
+        ' <a href="#' + esc(CF.ENTRY[LIST]) + '">' + L("Back to the Assets Plaza", "返回资产广场") + "</a>");
     },
     onAct: function (act, v) {
       if (act === "copy") {
@@ -831,7 +832,7 @@
       }
       if (act === "deeplink") {
         if (/^S-FP-/.test(String(v))) {
-          CF.toast(L("Opens this financing request in the lending marketplace, which is outside this prototype.",
+          CF.toast(L("Opens this financing request in the Lending Plaza, which is outside this prototype.",
                      "该链接指向借贷广场的融资需求详情，不在本原型范围内。"));
         } else {
           CF.toast(L("This entry belongs to another module and is outside this prototype.",

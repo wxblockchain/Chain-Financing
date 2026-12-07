@@ -13,7 +13,7 @@
     'P-L14':['portal','/account/company','Company information','企业信息'],
     'DEMO-L-GATE':['portal','/demo/login/actions','Business actions · demo','业务动作 · 演示页']
   };
-  const dict={en:{navAssets:'Asset marketplace',navPlaza:'Lending marketplace',navConsole:'My console'},
+  const dict={en:{navAssets:'Assets Plaza',navPlaza:'Lending Plaza',navConsole:'My console'},
     zh:{navAssets:'资产广场',navPlaza:'借贷广场',navConsole:'我的控制台'}};
   Object.entries(pages).forEach(([id,p])=>{
     CF.PAGES[id]={end:'asset',layout:p[0],navKey:id,auth:['P-L12','P-L14'].includes(id)};

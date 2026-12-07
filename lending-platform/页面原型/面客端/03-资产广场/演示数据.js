@@ -9,8 +9,8 @@
 
   /* 本期唯一的代币发行合约与唯一的铸造链。合约名称与地址属平台自身的公开部署信息。 */
   AM.CONTRACT = {
-    name: ["HC Receivables Token", "HC 应收账款代币"],
-    symbol: "HCAR",
+    name: ["VW Receivables Token", "VW 应收账款代币"],
+    symbol: "VWAR",
     addr: "0x7a41c9f0b2d85e6431cc0a9e7f2b5d8e31047ca6"
   };
   /* 铸造链：代币铸造所在的链。持有方地址、发行合约地址和铸造交易哈希都在这条链上。 */
@@ -139,7 +139,7 @@
   /* —— 手写的几条，覆盖详情页与列表上要看清的分支 —— */
   /* 铸造后两次下调：变动记录共三条，代币价值随之减少，原始资产价值不变。 */
   add({
-    no: "TK20260612000147", logo: { shape: 0, hue: 1 }, name: "HC-AR-2606", issuer: 0, buyer: 0, seller: 0,
+    no: "TK20260612000147", logo: { shape: 0, hue: 1 }, name: "VW-AR-2606", issuer: 0, buyer: 0, seller: 0,
     qty: 1250000.25, ts: "valid", adj: [["2026-07-20T06:00:00", "0.95"], ["2026-08-18T06:00:00", "0.9"]],
     from: "2026-06-12", to: "2026-09-10", at: "2026-06-12T10:20:00",
     trade: 0, settle: 0,
@@ -150,7 +150,7 @@
   /* 代币失效，持有方仍在质押合约内：代币状态失效与持有方已质押各自成立。
      失效后仍有一次调整，单位价值为多位小数，按上游完整值展示。 */
   add({
-    no: "TK20260220000092", logo: { shape: 1, hue: 2 }, name: "HC-AR-2602", issuer: 1, buyer: 1, seller: 1,
+    no: "TK20260220000092", logo: { shape: 1, hue: 2 }, name: "VW-AR-2602", issuer: 1, buyer: 1, seller: 1,
     qty: 460000.75, ts: "void", adj: [["2026-06-03T02:30:00", "0.987654321"]],
     from: "2026-02-20", to: "2026-05-21", at: "2026-02-20T11:15:00",
     trade: 1, settle: 1,
@@ -160,7 +160,7 @@
   hold(TOKENS[TOKENS.length - 1], [[460000.75, [P1, "in"]]], 644);
   /* 所属项目已通过审核但尚未发布：持有方已质押，只提示项目尚未公开。 */
   add({
-    no: "TK20260903000415", logo: { shape: 2, hue: 3 }, name: "HC-AR-2609", issuer: 2, buyer: 2, seller: 2,
+    no: "TK20260903000415", logo: { shape: 2, hue: 3 }, name: "VW-AR-2609", issuer: 2, buyer: 2, seller: 2,
     qty: 1120000, ts: "valid",
     from: "2026-09-03", to: "2027-01-01", at: "2026-09-03T08:30:00",
     trade: 0, settle: 2,
@@ -170,7 +170,7 @@
   hold(TOKENS[TOKENS.length - 1], [[1120000, [P2, "in"]]], 2905);
   /* 两个持有方分属两个融资项目，两份均已质押。铸造后上调一次。 */
   add({
-    no: "TK20260728000534", logo: { shape: 3, hue: 4 }, name: "HC-AR-2607B", issuer: 1, buyer: 3, seller: 5,
+    no: "TK20260728000534", logo: { shape: 3, hue: 4 }, name: "VW-AR-2607B", issuer: 1, buyer: 3, seller: 5,
     qty: 735000.5, ts: "valid", adj: [["2026-09-15T08:00:00", "1.02"]],
     from: "2026-07-28", to: "2026-12-24", at: "2026-07-28T14:06:00",
     trade: 2, settle: 1,
@@ -180,7 +180,7 @@
   hold(TOKENS[TOKENS.length - 1], [[500000.5, [P0, "in"]], [235000, [P1, "in"]]], 3738);
   /* 解押已发起、链上转出尚未成功：仍在质押合约内并属该项目，已质押。 */
   add({
-    no: "TK20260509000276", logo: { shape: 1, hue: 1 }, name: "HC-AR-2605", issuer: 3, buyer: 4, seller: 3,
+    no: "TK20260509000276", logo: { shape: 1, hue: 1 }, name: "VW-AR-2605", issuer: 3, buyer: 4, seller: 3,
     qty: 980000, ts: "valid",
     from: "2026-05-09", to: "2026-11-05", at: "2026-05-09T09:48:00",
     trade: 0, settle: 0,
@@ -190,7 +190,7 @@
   hold(TOKENS[TOKENS.length - 1], [[980000, [P1, "exiting"]]], 1932);
   /* 质押上链处理中：代币仍在企业地址，未质押。 */
   add({
-    no: "TK20260705000288", logo: { shape: 2, hue: 4 }, name: "HC-AR-2607", issuer: 3, buyer: 3, seller: 4,
+    no: "TK20260705000288", logo: { shape: 2, hue: 4 }, name: "VW-AR-2607", issuer: 3, buyer: 3, seller: 4,
     qty: 860000, ts: "valid",
     from: "2026-07-05", to: "2026-11-02", at: "2026-07-05T09:05:00",
     trade: 2, settle: 0,
@@ -210,7 +210,7 @@
   hold(TOKENS[TOKENS.length - 1], [[1224000, null], [816000, null]], 2527);
   /* 已同步的链上存证缺项：该区块按字段显示“—”，不隐藏整块。质押上链失败，代币仍在企业地址。 */
   add({
-    no: "TK20260416000203", logo: { shape: 0, hue: 3 }, name: "HC-AR-2604", issuer: 5, buyer: 0, seller: 5, buyerCountry: null, registry: null,
+    no: "TK20260416000203", logo: { shape: 0, hue: 3 }, name: "VW-AR-2604", issuer: 5, buyer: 0, seller: 5, buyerCountry: null, registry: null,
     qty: 640000, ts: "valid",
     from: "2026-04-16", to: "2026-10-14", at: "2026-04-16T13:52:00",
     trade: 1, settle: 2,
@@ -239,7 +239,7 @@
       var qty = 180 + (i % 17) * 95;
       add({
         no: "TK2026" + pad(mo, 2) + pad(day, 2) + pad(seq, 6),
-        name: "HC-AR-26" + pad(mo, 2) + "-" + pad(i + 1, 2),
+        name: "VW-AR-26" + pad(mo, 2) + "-" + pad(i + 1, 2),
         logo: i % 5 === 4 ? null : { shape: i % 4, hue: (i % 4) + 1 },
         issuer: i % AM.ISSUERS.length, buyer: i % BUYERS.length, seller: (i + 2) % SELLERS.length,
         qty: qty * 1000,
