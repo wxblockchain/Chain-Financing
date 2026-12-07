@@ -258,3 +258,6 @@ body:has(.mc-root) .vw-astro{width:min(300px,26vw);top:clamp(-30px,calc(9vw - 12
   [data-end="asset"] .mc-root .mc-table td.mc-actions>div{justify-content:flex-end;gap:4px 18px}
   [data-end="asset"] .mc-root .mc-table td.mc-actions .actlink{min-height:40px}
 }
+
+/* 第四轮：页头上移后，宇航员缩小并上提，不压住“About these figures” */
+@media(min-width:701px){body:has(.mc-root) .vw-astro{width:min(210px,17vw);top:-22px}}

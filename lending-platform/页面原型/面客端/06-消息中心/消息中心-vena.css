@@ -150,3 +150,11 @@ body:has(.nc-inbox) .vw-astro{width:min(300px,26vw);top:clamp(-26px,calc(9vw - 1
   body:has(.nc-inbox) .vw-astro{width:120px;top:-14px;right:-10px;opacity:.4}
   [data-end="asset"] .nc-inbox .nc-head .page-sub{padding-right:84px}
 }
+
+/* 第四轮：页头上移，与控制台、Docs 同一上边距；标题一行放下，宇航员缩小 */
+[data-end="asset"] .nc-inbox .nc-head{margin-top:clamp(12px,2.4vw,36px)}
+@media(min-width:701px){
+  [data-end="asset"] .nc-inbox .nc-head .page-sub{max-width:min(980px,62vw)}
+  body:has(.nc-inbox) .vw-astro{width:min(210px,17vw);top:-22px}
+}
+@media(max-width:700px){[data-end="asset"] .nc-inbox .nc-head{margin-top:8px}}

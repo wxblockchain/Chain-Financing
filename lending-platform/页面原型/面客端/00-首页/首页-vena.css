@@ -236,3 +236,11 @@ html.hm-film-missing .hm-stage-static .vw-slogan{position:absolute;top:15vh;left
 .hc-verify dd .vw-hashpill{min-width:0;flex:0 1 auto}
 .hc-verify dd .vw-explorer{flex:none}
 @media(min-width:701px){.hc-verify dl{grid-template-columns:max-content minmax(0,1fr);column-gap:var(--sp-5,24px)}.hc-verify dt{white-space:nowrap}}
+
+/* 第四轮：Docs 页头与“我的控制台”同一规格——上边距与列表页一致，标题字号同控制台企业名，一行放下 */
+.hm-docs-hero{padding:clamp(12px,2.4vw,36px) 0 24px;max-width:none}
+.hm-docs .hm-docs-hero h1{margin:14px 0 0;font-size:clamp(34px,4.2vw,60px);line-height:1.04;max-width:min(980px,62vw);text-wrap:balance}
+.hm-docs-hero p{margin-top:14px;font-size:16px;max-width:640px}
+.hm-docs-sec{margin-top:44px}
+body:has(.hm-docs) .vw-astro{width:min(210px,17vw);top:-22px;right:calc((100vw - min(var(--vw-max),92vw))/2)}
+@media(max-width:700px){.hm-docs .hm-docs-hero h1{max-width:none;padding-right:96px}body:has(.hm-docs) .vw-astro{width:132px;top:-8px;right:-12px;opacity:.4}}

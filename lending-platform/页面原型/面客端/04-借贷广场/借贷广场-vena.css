@@ -481,3 +481,7 @@ body.list-full:has(.ls-market-page) .vw-astro{display:none}
 @media(min-width:901px) and (max-width:1280px){
   [data-end="asset"] .ls-vw-detail .ls-operations .ls-pledge-action-group .btn{padding-left:10px;padding-right:10px;font-size:13px;white-space:nowrap}
 }
+
+/* 第四轮：演示数据标记与眉标贴近，眉标与资产广场同一高度起排 */
+.vw-list .ls-demo-mark{margin:0}
+.vw-list .ls-demo-mark+.ls-market-page .page-head{margin-top:8px}

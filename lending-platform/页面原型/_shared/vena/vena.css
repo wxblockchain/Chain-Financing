@@ -45,7 +45,7 @@
   --c-w:#3fb8ff;--c-a:#a8f5df;--c-v:#c7a8ff;--c-e:#ffd09a;
   --pink:#ffb5d8;--mint:#a8f5df;--lilac:#c7a8ff;--peach:#ffd09a;--sky:#9fd8ff;--blue-soft:#a6e3ff;
   --tile:linear-gradient(160deg,rgba(16,27,49,.86),rgba(10,18,34,.86));
-  --vw-max:1280px;
+  --vw-max:1760px; /* 内容区随屏幕放宽，与顶栏 4% 边距对齐 */
 }
 [data-end="asset"] body{background:var(--space-bg);color:var(--text);font-synthesis:none}
 [data-end="asset"] .portal-business{--dialog-foot-bg:rgba(255,255,255,.03)}
@@ -120,7 +120,7 @@
 [data-end="asset"] .page-desc{color:var(--muted)}
 /* 一级列表页：标题收成 736 的小号字距眉标，汇总数字放大并去盒子 */
 .vw-list .page-head .page-title{font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--blue-soft)}
-.vw-list .page-head{margin-top:clamp(40px,9vw,150px)}
+.vw-list .page-head{margin-top:clamp(12px,2.4vw,36px)}
 [data-end="asset"] .stat-strip .k{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:500}
 [data-end="asset"] .stat-strip .v{font-size:32px;font-weight:600;letter-spacing:-.01em;color:#fff}
 [data-end="asset"] .stat-strip .s[data-tone="accent"] .v{color:#fff}
@@ -272,7 +272,22 @@
   [data-end="asset"] .portal-nav{grid-column:1 / -1;grid-row:2;justify-self:center;max-width:100%;overflow-x:auto}
   [data-end="asset"] .portal-nav .nav-item{padding:8px 12px;font-size:12px}
   .vw-astro{width:min(200px,50vw);opacity:.45;top:-6px;right:-20px}
-  .vw-list .page-head{margin-top:56px}
+  .vw-list .page-head{margin-top:8px}
   .vw-foot{grid-template-columns:1fr}.vw-foot .ft-links,.vw-foot .ft-meta{grid-column:1;grid-row:auto}
 }
 @media(prefers-reduced-motion:reduce){.vw-astro,.vw-verify .vw-stream span{animation:none}}
+
+/* ---------------------------------------------------------------- 第四轮（WS-738 评审意见）
+   1. 顶栏各页同高：广场页原有 height:80px，其余页随内容撑到 97px，统一为 84px。
+   2. 资产广场、借贷广场统计数字同一套规格：标签 12px 大写、数值 clamp(26–34px) 白色、币种图标 22px、单位 13px、说明 12px。 */
+[data-end="asset"] .portal-head{height:84px;min-height:84px;padding-top:12px;padding-bottom:12px;align-items:center}
+@media(max-width:700px){[data-end="asset"] .portal-head{height:auto;min-height:0}}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .k{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:500}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .v{margin-top:10px!important;font-size:clamp(26px,2.2vw,34px)!important;font-weight:600!important;line-height:1.15;letter-spacing:-.01em;color:#fff!important}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .v :is(.num,.mk-money-number,summary,.mk-money){font-size:inherit!important;font-weight:inherit!important;color:#fff!important}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .v .mk-money{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .v .mk-money-unit{font-size:13px!important;font-weight:500!important;color:var(--muted)!important;margin-left:0}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .v .mk-coin{width:22px;height:22px;align-self:center}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .n{margin-top:6px;font-size:12px;color:var(--muted)}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .v .mk-money-exact{font-size:16px!important}
+[data-end="asset"] .vw-list .mk-overview .stat-strip .s .v .mk-money-exact .mk-money{font-size:16px!important}
