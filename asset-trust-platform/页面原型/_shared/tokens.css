@@ -245,17 +245,13 @@
   --risk-rule-table-min:1400px; --risk-config-rule-w:248px;
 }
 
-/* M11 UI: explicit module dimensions; A39–A41 baseline consumers retain their values. */
+/* M11: read-only pair list and eight-column history; other modules retain defaults. */
 :root[data-module="ops-fx"]{
-  --fx-dialog-w:720px;
-  --fx-history-min:1152px; --fx-history-min-en:1152px; /* 九列一列一字段：1440 px 完整展示，较窄时表内滚动 */
-  --fx-col-id:144px; --fx-col-rate:164px; --fx-col-time:112px; --fx-col-state:112px;
-  --fx-col-change:88px; --fx-col-by:128px;
-  --fx-col-pair:200px; --fx-col-list-time:220px; --fx-col-list-by:220px; --fx-col-act:120px; /* 币种对列表 */
-  --fx-list-min:720px; /* 币种对列表：汇率列至少约 230 px，较窄时表内滚动 */
-}
-@media(max-width:1280px){
-  :root[data-module="ops-fx"]{--fx-col-pair:120px; --fx-col-list-time:140px; --fx-col-list-by:150px; --fx-col-act:80px}
+  --fx-history-min:1120px; --fx-history-min-en:1120px;
+  --fx-col-id:140px; --fx-col-rate:168px; --fx-col-time:120px; --fx-col-state:128px;
+  --fx-col-change:88px; --fx-col-source-time:152px;
+  --fx-col-pair:112px; --fx-col-list-time:156px; --fx-col-list-state:132px;
+  --fx-list-min:900px;
 }
 
 /* M10: list scanning column; no other module values change. */

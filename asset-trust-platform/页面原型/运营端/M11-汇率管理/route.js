@@ -1,5 +1,5 @@
-/* M11 汇率管理 · 仓库联看路由。只登记本模块已有画面。 */
+/* M11 · 列表与按币种对的业务目标；通知打开时显示当前状态。 */
 TP.registerModule({
   id:'opsFx', end:'ops', file:'汇率管理.html',
-  routes:{fx:{ops:'fx-home'}}
+  routes:{fx:{ops:'fx-home'},'fx-ngn':{ops:'fx-ngn'},'fx-cny':{ops:'fx-cny'}}
 });
