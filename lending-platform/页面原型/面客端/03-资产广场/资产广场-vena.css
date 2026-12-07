@@ -1,1 +1,227 @@
-/* WS-738 · Vena WAVE 模块样式（深空主题之上的本模块看板与布局）。 */
+/* WS-738 · Vena WAVE 模块样式（深空主题之上的本模块看板与布局）。
+   只作用于资产广场列表（.am-market-page）与代币详情（.am-detail）。 */
+
+/* ================================================================ 列表页 · 标题与汇总叠在宇航员图层上
+   宇航员图层（.vw-astro）在最底层；本页不为它预留空白，标题、汇总和筛选直接上移压在图形上。 */
+body:has(.am-market-page) .vw-astro{width:min(400px,30vw);top:-70px;opacity:.6}
+.vw-list .am-market-page .page-head{margin-top:clamp(12px,2.4vw,36px);margin-bottom:18px}
+.am-market-page .page-head .page-title{text-shadow:0 0 18px rgba(63,184,255,.35)}
+[data-market-redesign] .am-market-page .am-overview{display:block;border:0;padding:0;margin:0 0 26px}
+[data-market-redesign] .am-market-page .am-overview .stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;padding:0}
+.am-market-page .am-summary .s{min-width:0;padding:6px 0}
+.am-market-page .am-summary .s+.s{padding-left:0;border-left:0}
+.am-market-page .am-summary .k{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:500;text-shadow:0 1px 8px rgba(5,8,15,.9)}
+[data-market-redesign] .am-market-page .am-summary .v{margin-top:10px;font-size:32px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(5,8,15,.85)}
+[data-market-redesign] .am-market-page .am-summary .s:first-child .v{color:#fff}
+[data-market-redesign] .am-market-page .am-summary .v :is(.num,.mk-money-number){color:#fff}
+.am-market-page .am-summary .v .mk-money{gap:6px;align-items:baseline}
+.am-market-page .am-summary .v .mk-money-number{font-size:inherit;font-weight:inherit;color:inherit}
+.am-market-page .am-summary .v .mk-money-unit{font-size:13px;color:var(--muted);font-weight:500}
+.am-market-page .am-summary .v .mk-coin{width:22px;height:22px;align-self:center}
+.am-market-page .am-summary .n{margin-top:6px;color:var(--faint);font-size:12px;max-width:34ch;text-shadow:0 1px 8px rgba(5,8,15,.9)}
+.am-market-page .am-summary-scope{margin-top:10px;color:var(--faint);font-size:12px;letter-spacing:.3px}
+
+/* ================================================================ 列表页 · 736 工具条 + 表格面板
+   列表框本身去掉卡片底，筛选成一排药丸；只有结果区是半透明面板。 */
+[data-end="asset"] .am-market-page .mk-list-frame{background:transparent;border:0;border-radius:0;padding:0;backdrop-filter:none;box-shadow:none}
+.am-market-page .mk-filter-surface>.filterbar{padding:0 0 6px;flex-wrap:wrap;gap:10px}
+.am-market-page .am-filters .fb-btn,.am-market-page .am-filters select.inp,.am-market-page .am-filters .fb-q .inp{height:40px;border-radius:30px;background:rgba(11,18,32,.72);border:1px solid rgba(255,255,255,.11)}
+.am-market-page .am-filters .fb-btn[aria-expanded="true"],.am-market-page .am-filters .fb-btn.on,.am-market-page .am-filters select.inp[data-on]{border-color:var(--accent-border);color:var(--text);background:rgba(63,184,255,.12)}
+.am-market-page .am-filters .fb-acts .btn{height:40px;border-radius:30px}
+.am-market-page .mk-result-head{padding:12px 0 14px}
+.am-market-page .mk-result-head h2{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-soft);font-weight:600}
+.am-market-page .mk-result-head h2 svg{width:16px;height:16px}
+[data-end="asset"] .am-market-page .mk-views{border-radius:30px;background:rgba(11,18,32,.66);border-color:rgba(255,255,255,.11);padding:3px}
+[data-end="asset"] .am-market-page .mk-views button{border-radius:24px;width:38px;height:32px}
+[data-end="asset"] .am-market-page .mk-views button[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--text)}
+[data-end="asset"] .am-market-page .am-toolbar-end .btn.icon{border-radius:50%}
+
+/* 表格视图：WS-736 table.data —— 面板、轻分隔线、代币圆标 + 名称 + 来源发行平台 */
+[data-market-redesign] .am-market-page .listzone[data-view="table"] .listbox-contained{background:linear-gradient(160deg,rgba(16,27,49,.8),rgba(10,18,34,.82));border:0;border-radius:22px;backdrop-filter:blur(18px)}
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl thead th{background:rgba(11,20,38,.96);color:var(--muted);font-size:12px;font-weight:400;letter-spacing:1px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl thead th.sortable{padding:0}
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl thead th.sortable button{padding:14px 16px;letter-spacing:1px;font-size:12px;color:var(--muted)}
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl thead th[aria-sort="ascending"] button,[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl thead th[aria-sort="descending"] button{color:var(--text)}
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl tbody td{padding:16px;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px;vertical-align:middle}
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl tbody tr{transition:background .15s}
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl tbody tr:hover td{background:rgba(255,255,255,.035)}
+/* 精简态可见 8 列（按新列序覆盖公共列宽；4、9、10、11 为放大态列） */
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(1){width:18%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(2){width:15%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(3){width:9%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(5){width:13%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(6){width:13%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(7){width:13%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(8){width:10%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(12){width:9%}
+.am-market-page .am-tbl .tok{display:flex;align-items:center;gap:12px;min-width:0}
+.am-market-page .am-tok-text{display:flex;flex-direction:column;min-width:0}
+[data-market-redesign] .am-market-page .am-tbl .tok-name{font-size:14px;font-weight:600;color:var(--text)}
+.am-market-page .am-tok-sub{font-size:12px;color:var(--muted);line-height:1.4}
+[data-market-redesign] .am-market-page .am-logo,[data-market-redesign] .am-market-page .am-logo-slot{width:32px;height:32px;border-radius:50%}
+[data-market-redesign] .am-market-page .am-logo{border:0;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.45);background:linear-gradient(135deg,#3fb8ff,#6c7dff)}
+[data-market-redesign] .am-market-page .am-logo[data-hue="2"]{background:linear-gradient(135deg,#c7a8ff,#7b6cff)}
+[data-market-redesign] .am-market-page .am-logo[data-hue="3"]{background:linear-gradient(135deg,#a8f5df,#2fb6a0)}
+[data-market-redesign] .am-market-page .am-logo[data-hue="4"]{background:linear-gradient(135deg,#ffd09a,#ff8f8f)}
+[data-market-redesign] .am-market-page .am-logo svg{width:15px;height:15px}
+[data-market-redesign] .am-market-page .am-tbl .am-id{font-family:var(--code);font-size:12.5px;color:#d9e3f2;letter-spacing:.2px}
+[data-market-redesign] .am-market-page .am-tbl .am-c-contract .am-id{color:var(--sky)}
+.am-market-page .am-tbl .am-number .mk-money-number{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.am-market-page .am-tbl .am-number .mk-money-unit{font-size:11px;color:var(--muted)}
+.am-market-page .listzone[data-view="table"] .am-statuses{flex-direction:row;flex-wrap:wrap;gap:6px}
+[data-end="asset"] .am-market-page .am-tbl .tag{border-radius:20px;padding:3px 10px;font-size:12px;font-weight:500;white-space:normal;max-width:100%}
+.am-market-page .listzone[data-view="table"] .am-tz{display:block;white-space:nowrap}
+.am-market-page .am-stamp{color:var(--text);font-size:13px;font-variant-numeric:tabular-nums}
+.am-market-page .am-c-net .mk-network{font-size:13px;color:var(--text)}
+[data-market-redesign] .am-market-page .loadmore{border-top:1px solid rgba(255,255,255,.06);color:var(--muted);font-size:13px}
+/* 放大态 12 列：按新列序给宽度 */
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(1){width:11%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(2){width:11%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(3){width:6%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(4){width:8%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(5){width:10%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(6){width:9%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(7){width:9%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(8){width:8%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(9){width:7%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(10){width:5%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(11){width:8%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(12){width:8%}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .listzone[data-view="table"] .am-tbl tbody td,
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"][data-view="table"] .am-tbl tbody td{padding:12px 6px;font-size:12px}
+
+/* 卡片视图：WS-736 代币卡 —— 标识 + 名称 / 网络，下面两个大数字，再列编号、发行方、时间与状态。
+   按单元格类名排布，覆盖公共样式中按列序的规则。 */
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody{gap:14px}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;padding:22px;border:0;border-radius:22px;align-items:start;
+  background:linear-gradient(160deg,rgba(16,27,49,.86),rgba(10,18,34,.86));backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody tr:hover{background:linear-gradient(160deg,rgba(22,38,68,.9),rgba(12,22,42,.9));box-shadow:inset 0 0 0 1px var(--accent-border)}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-token,
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-net{grid-area:1 / 1 / 2 / -1;padding:0;border:0;display:block;min-height:0}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-token{padding:0 110px 14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-net{justify-self:end;align-self:start;padding-top:6px;width:auto}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-net::before{display:none}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-qty,
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-val{order:1;grid-column:auto;display:block;padding:8px 0 4px;border:0}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td:is(.am-c-qty,.am-c-val)::before{text-transform:uppercase;letter-spacing:1.2px;font-size:11px;margin-bottom:6px}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl :is(.am-c-qty,.am-c-val) .am-number{align-items:flex-start}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl :is(.am-c-qty,.am-c-val) .mk-money-number{font-size:21px;font-weight:600;color:#fff;letter-spacing:-.01em}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td:is(.am-c-no,.am-c-issuer,.am-c-type,.am-c-at,.am-c-contract,.am-c-slot,.am-c-ids){grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0;border:0;font-size:13px;text-align:right!important}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td:is(.am-c-no,.am-c-issuer,.am-c-type,.am-c-at,.am-c-contract,.am-c-slot,.am-c-ids)::before{margin:0;flex:none;font-size:12px}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-no{order:2;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-issuer{order:3}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-at{order:4}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-type{order:5}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-contract{order:6}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-slot{order:7}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-ids{order:8;align-items:flex-start}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-ids .am-token-ids{align-items:flex-end}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-st{order:9;grid-column:1 / -1;display:block;padding:12px 0 0;border:0;border-top:1px solid rgba(255,255,255,.06)}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-st::before{display:none}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-statuses{flex-direction:row;flex-wrap:wrap;gap:6px}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl .am-id{min-height:28px;padding:0}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td.am-c-at::before{display:block}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="core"] .am-tbl tbody td.am-col-x{display:none!important}
+
+/* ================================================================ 代币详情 · 看板 */
+.am-detail{gap:0}
+.am-detail .vw-hero{margin-bottom:14px}
+.am-detail .am-ov{padding:26px 28px}
+.am-detail .am-ov-top{align-items:center;gap:18px}
+[data-market-redesign] .am-detail .am-mark,.am-detail .am-mark{width:64px;height:64px;border-radius:50%;border:0;color:#fff;background:linear-gradient(135deg,#3fb8ff,#7b6dff);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.am-detail .am-mark[data-hue="2"]{background:linear-gradient(135deg,#c7a8ff,#7b6cff)}
+.am-detail .am-mark[data-hue="3"]{background:linear-gradient(135deg,#a8f5df,#2fb6a0)}
+.am-detail .am-mark[data-hue="4"]{background:linear-gradient(135deg,#ffd09a,#ff8f8f)}
+.am-detail .am-mark svg{width:28px;height:28px}
+[data-market-redesign] .am-detail .am-ov .page-title{font-size:clamp(28px,3vw,42px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.am-detail .am-ov-meta{margin-top:6px;font-size:14px;color:var(--muted)}
+.am-detail .am-ov-no .mono{font-family:var(--code);color:#d9e3f2}
+.am-detail .am-ov-why{border-left-color:rgba(255,255,255,.12)}
+.am-detail .am-ov .vw-tags .tag{border-radius:20px}
+.am-detail .am-ov .note{margin:14px 0 0}
+.am-asof{margin:14px 0 0;font-size:12px;color:var(--faint)}
+.am-detail .vw-verify .vw-vlines{gap:8px}
+.am-vline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.am-vline>span:first-child{color:#9fb6d8}
+.am-vline .vw-explorer{display:none}
+.am-incomplete .vw-verify footer{color:var(--peach)}
+.am-na{font-size:18px;font-weight:500;color:var(--muted)}
+.am-kpi .vw-big{font-size:clamp(28px,2.6vw,40px)}
+.am-kpi .vw-mid small{font-size:12px}
+.am-formula{margin:0 0 14px!important}
+.vw-delta.am-down{color:var(--pink)}
+.am-supply .vw-alloc{height:26px;margin:4px 0 8px}
+.am-supply .vw-legend{margin:0 0 6px}
+.am-supply .vw-rows>div{grid-template-columns:minmax(0,1fr) auto;padding:10px 0;font-size:13px}
+.am-supply .vw-rows dd{text-align:right}
+.am-unit-big{margin:6px 0 4px}
+.am-adj{list-style:none;margin:14px 0 10px;padding:0;display:grid}
+.am-adj li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.05)}
+.am-adj li:first-child{background:rgba(255,255,255,.04);border-radius:10px}
+.am-adj li b{font-weight:600;white-space:nowrap}
+.am-adj li span{color:var(--muted)}
+.am-more-link{font-size:13px;color:var(--sky);padding:0}
+.am-chart-empty{padding:40px 0;text-align:center}
+
+/* 分区导航：深色半透明底，吸顶时不透出下方内容 */
+.am-detail .am-section-nav{margin:6px 0 14px;padding:0 6px;gap:26px;background:rgba(5,8,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);border-radius:0}
+.am-detail .am-section-nav button[aria-current]{color:var(--text);border-bottom-color:var(--accent)}
+
+/* 原有分区改为看板块 */
+.am-detail .am-sections{margin-bottom:0}
+.am-detail .vw-tile.am-sec{padding:24px 26px}
+.am-detail .vw-tile.am-sec .card-b{padding:0}
+.am-detail .am-field-group h3{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-soft);font-weight:600;margin:14px 0 4px}
+.am-detail .am-field-group+.am-field-group{border-top-color:rgba(255,255,255,.07)}
+.am-detail .am-sec .tablewrap{border:0;border-radius:14px;background:rgba(255,255,255,.02)}
+.am-detail .am-sec table.tbl thead th{background:rgba(255,255,255,.04);border-bottom:0}
+.am-detail .am-sec table.tbl thead th:first-child{border-radius:12px 0 0 12px}
+.am-detail .am-sec table.tbl thead th:last-child{border-radius:0 12px 12px 0}
+.am-detail #am-attest .dl{grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.am-detail #am-attest .dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.am-detail #am-attest .am-fact:nth-child(n+4){grid-column:1 / -1}
+.am-records .vw-timeline{max-height:520px;overflow:auto;padding-right:4px}
+.am-records .vw-timeline small{margin-top:6px}
+.vw-timeline li>i.lilac{background:var(--lilac);box-shadow:0 0 0 3px rgba(199,168,255,.18)}
+.am-hold-sum{margin-bottom:8px}
+.am-hold-sum .vw-kpi-row{gap:36px}
+.am-hold-sum .vw-mid{font-size:26px}
+.am-detail .am-holdings{margin-top:6px}
+.am-flow-wrap{overflow-x:auto}
+.am-flow{min-width:620px}
+.am-flow .am-flow-label{fill:#e6edf8;font-size:13px;font-weight:700}
+.am-flow .am-flow-leaf{fill:#c9d6ea;font-size:11.5px;font-weight:600}
+.am-detail .am-state{padding:40px 26px}
+.am-detail.am-state{margin-top:24px}
+
+@media(max-width:1100px){
+  [data-market-redesign] .am-market-page .am-overview .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  body:has(.am-market-page) .vw-astro{width:min(210px,52vw);top:-6px;right:0;opacity:.55}
+  .vw-list .am-market-page .page-head{margin-top:8px}
+  [data-market-redesign] .am-market-page .am-summary .v{font-size:24px}
+  .am-market-page .am-summary .s:first-child{grid-column:1 / -1}
+  .am-detail .am-ov{padding:20px}
+  .am-detail .am-ov-top{align-items:flex-start}
+  [data-market-redesign] .am-detail .am-mark,.am-detail .am-mark{width:48px;height:48px}
+  .am-detail .vw-tile.am-sec{padding:20px}
+  .am-vline{font-size:12px}
+  .am-adj li{flex-direction:column;gap:2px}
+}
+.am-ccy{display:inline;font:inherit;color:inherit;letter-spacing:inherit}
+.am-kpi .vw-kpi .vw-mid{font-size:20px;line-height:1.25}
+/* 叠在宇航员上的文字：加深描边阴影保证可读；重置按钮同为药丸底 */
+.am-market-page .am-summary :is(.k,.n),.am-market-page .am-summary-scope{text-shadow:0 0 3px rgba(5,8,15,.95),0 0 10px rgba(5,8,15,.9),0 0 18px rgba(5,8,15,.8)}
+.am-market-page .am-summary .n{color:var(--muted)}
+.am-market-page .am-filters .fb-acts .btn:not(.primary){background:rgba(11,18,32,.72);border:1px solid rgba(255,255,255,.11)}
+/* 公共图表提示框的 display:grid 会盖过 hidden 属性；本模块内补上隐藏 */
+.am-detail .vw-chart-tip[hidden]{display:none}
+[data-market-redesign] .mk-money.am-ccy{display:inline;gap:0;padding:0;margin:0;font-size:inherit;color:inherit}
+.am-vv{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;text-align:right}
+.am-flow{max-width:1100px;margin:0 auto}
+.am-detail.am-state .tbl-empty{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.vw-list .am-market-page .page-head .page-title{font-size:13px;line-height:1.4;letter-spacing:3px}
+body.list-full .vw-astro{display:none}
+[data-end="asset"] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .tag{font-size:11px;padding:2px 8px}
+.am-market-page .mk-list-frame[data-density="full"] .am-c-net .mk-network{font-size:12px;flex-wrap:wrap}

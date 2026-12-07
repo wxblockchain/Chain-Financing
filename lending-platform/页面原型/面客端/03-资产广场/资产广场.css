@@ -40,33 +40,11 @@ table.tbl.am-tbl th.sortable.am-r button{margin-left:auto;justify-content:flex-e
 .am-stamp{font-size:var(--fs-12);line-height:1.6;color:var(--muted);white-space:normal;overflow-wrap:normal}
 .am-tz{display:block;color:var(--muted);font-size:var(--fs-11);font-weight:400;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
 /* 放大态十二列总宽 100%；完整数量、ID 和状态在各自单元格内换行。 */
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(1){width:8%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(2){width:9%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(3){width:11%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(4){width:5%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(5){width:7%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(6){width:12%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(7){width:10%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(8){width:9%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(9){width:8%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(10){width:7%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(11){width:4%}
-[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(12){width:10%}
 [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl :is(.tag,.am-slot,.am-id){white-space:normal;overflow-wrap:anywhere}
 [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .am-id{padding-inline:0}
 
-/* Card identity: name first, full network on the same line. Labels remain in table view. */
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody tr{column-gap:var(--sp-3);row-gap:var(--sp-2);padding:var(--sp-4);align-items:start}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl td.mk-item-cell{grid-area:1 / 1 / 2 / -1;padding:0 112px var(--sp-3) 0;min-height:44px}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl td.mk-network-cell{grid-area:1 / 1 / 2 / -1;justify-self:end;align-self:start;width:auto;padding-top:6px}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl td.mk-network-cell::before{display:none}
+/* 卡片视图排布见 资产广场-vena.css（按单元格类名，不依赖列序）。 */
 [data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl .mk-network{font-size:var(--fs-12)}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl .tok{justify-content:flex-start}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl .tok-name{text-align:left}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl td:nth-child(3)::before{margin:0}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl :is(td:nth-child(9),td:nth-child(10),td:nth-child(11)){grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3)}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl :is(td:nth-child(10),td:nth-child(11))::before{flex:none;margin:0}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl :is(td:nth-child(10),td:nth-child(11)) .am-id{min-height:32px}
 
 /* Detail reading structure: four sections with two field groups inside token information. */
 .am-detail{width:100%;min-width:0;display:flex;flex-direction:column;gap:var(--sp-5)}
@@ -167,8 +145,6 @@ table.tbl.am-tbl th.sortable.am-r button{margin-left:auto;justify-content:flex-e
 .am-holdings th:first-child{width:18%}
 .am-detail .am-ov-title{flex-wrap:wrap}
 [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl :is(.am-slot,.am-id){white-space:normal}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl td:nth-child(12){grid-column:1 / -1;display:flex;justify-content:space-between;gap:var(--sp-3)}
-[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl td:nth-child(12)::before{margin:0;flex:none}
 .am-summary .n{max-width:40ch}
 
 [data-market-redesign] .am-market-page .am-qty .mk-money-number{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
