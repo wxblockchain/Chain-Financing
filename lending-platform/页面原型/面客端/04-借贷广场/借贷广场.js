@@ -202,7 +202,7 @@
     return '<div class="ls-composition">'+ring(parts,total,{value:pct(n.value),label:L('Eligible','有效占比')},L('Composition of tokens in the pledge contract','质押合约内代币构成'))
       +'<div class="ls-comp-side"><div class="ls-comp-total"><span class="muted">'+L('Total pledged value','总质押额')+'</span><b class="mono">'+usd(total)+'</b></div><ul class="ls-comp-list">'+rows+'</ul></div></div>';
   }
-  function tokenViewTabs(){return '<div class="ls-text-tabs" role="tablist" aria-label="'+L('Pledged token view','质押代币视图')+'">'+[['list','List','列表'],['chart','Chart','图表']].map(([k,en,zh])=>'<button type="button" role="tab" data-act="ls-token-view" data-v="'+k+'" aria-selected="'+(tokenView===k)+'" aria-controls="ls-token-view-panel" id="ls-token-tab-'+k+'">'+L(en,zh)+'</button>').join('')+'</div>';}
+  function tokenViewTabs(){return '<div class="ls-text-tabs ls-icon-tabs" role="tablist" aria-label="'+L('Pledged token view','质押代币视图')+'">'+[['list','List','列表'],['chart','Chart','图表']].map(([k,en,zh])=>'<button type="button" role="tab" data-act="ls-token-view" data-v="'+k+'" aria-selected="'+(tokenView===k)+'" aria-controls="ls-token-view-panel" id="ls-token-tab-'+k+'" title="'+L(en,zh)+'" aria-label="'+L(en,zh)+'">'+CF.market.icon(k)+'</button>').join('')+'</div>';}
   /* 发布处理中与发布未成功的记录只对本企业资产方显示：没有融资申请编号、不算一轮，以金额、发起时间与结果识别。 */
   function demandTable(p){
     const attempts=D.mine(p)?(p.attempts||[]):[];
@@ -466,9 +466,9 @@
   /* 校验卡只写本项目质押合约的事实：地址（复制 + Etherscan）、合约内份数、网络、配置完成时间。 */
   function verifyTile(p,scope){
     const n=D.numbers(p),line=(k,v)=>'<div class="ls-vw-vline"><span>'+k+'</span><b>'+v+'</b></div>';
-    if(scope!=='full')return VN.verifyCard({lines:[line(L('Network','网络'),'Ethereum'),line(L('Token type','代币类型'),E(kindLabel(p.kind))),'<p class="ls-vw-vnote">'+lockCopy(scope)[1]+'</p>'],status:L('ON-CHAIN DETAILS LOCKED','链上明细未开放')});
-    if(!p.contract)return VN.verifyCard({lines:[line(L('Network','网络'),'Ethereum'),'<p class="ls-vw-vnote">'+L('The platform configures this project\'s pledge contract once the review is approved.','审核通过后由平台为本项目配置质押合约。')+'</p>'],status:L('AWAITING CONTRACT CONFIGURATION','待配置质押合约')});
-    return VN.verifyCard({lines:[line(L('Pledge contract','质押合约'),addrPill(p.contract,L('pledge contract address','质押合约地址'))),line(L('In the contract','合约内代币'),L(n.pool.length+(n.pool.length===1?' share':' shares'),n.pool.length+' 份')),line(L('Network','网络'),'Ethereum'),line(L('Configured','配置完成'),time(p.deployedAt))],
+    if(scope!=='full')return VN.verifyCard({lines:[line(L('Network','网络'),VN.net('ETH')),line(L('Token type','代币类型'),E(kindLabel(p.kind))),'<p class="ls-vw-vnote">'+lockCopy(scope)[1]+'</p>'],status:L('ON-CHAIN DETAILS LOCKED','链上明细未开放')});
+    if(!p.contract)return VN.verifyCard({lines:[line(L('Network','网络'),VN.net('ETH')),'<p class="ls-vw-vnote">'+L('The platform configures this project\'s pledge contract once the review is approved.','审核通过后由平台为本项目配置质押合约。')+'</p>'],status:L('AWAITING CONTRACT CONFIGURATION','待配置质押合约')});
+    return VN.verifyCard({lines:[line(L('Pledge contract','质押合约'),addrPill(p.contract,L('pledge contract address','质押合约地址'))),line(L('In the contract','合约内代币'),L(n.pool.length+(n.pool.length===1?' share':' shares'),n.pool.length+' 份')),line(L('Network','网络'),VN.net('ETH')),line(L('Configured','配置完成'),time(p.deployedAt))],
       status:L('CONTRACT CONFIGURED ON CHAIN','合约已链上配置'),right:'<span>'+L('SOURCE · PLEDGE CONTRACT','数据来源 · 质押合约')+'</span>'});
   }
   const GRADE={surplus:[['Surplus','充足'],'mint'],balanced:[['Balanced','持平'],'peach'],short:[['Shortfall','不足'],'pink']};
@@ -526,7 +526,7 @@
     [...new Set([...n.pool,...D.tokens.filter(t=>t.releasedFrom===p.id)].map(D.issuerOf).filter(Boolean))].forEach(a=>rows.push([L('Token issuance contract','代币发行合约'),addrPill(a,L('issuance contract address','发行合约地址'))+note(L('Issues the pledged tokens; full approvals to the pledge contract are recorded here.','发行所质押的代币；对质押合约的全量授权记录在此。'))]));
     if(Q&&Q.data().quotes.some(q=>q.project===p.id&&(D.mine(p)||Q.related(q))))rows.push([L('Loan contract','放款合约'),addrPill(Q.loanContract,L('loan contract address','放款合约地址'))+note(L('Moves the accepted amount from the funder\'s lending address to the receiving address.','把接受的金额从资金方放款地址转到融资收款地址。'))]);
     if(CF.L8?.contractOf&&CF.L8.available(p).some(x=>Q.related(Q.data().quotes.find(q=>q.id===x.id))))rows.push([L('Repayment contract','还款合约'),addrPill(CF.L8.contractOf(p),L('repayment contract address','还款合约地址'))+note(L('Moves each instalment from the paying address to the funder\'s repayment address.','把每期还款从还款地址转到资金方的还款收款地址。'))]);
-    return VN.tile(6,VN.head(L('On-chain contracts','链上合约'),L('Ethereum · copy the full address or open it on Etherscan.','Ethereum · 可复制完整地址或在 Etherscan 打开。'))+(rows.length?VN.rows(rows):'<p class="vw-desc">'+L('Contracts appear here once the platform configures them.','平台配置合约后在此显示。')+'</p>'),'ls-vw-contracts');
+    return VN.tile(6,VN.head(L('On-chain contracts','链上合约'),netChip(D.PLEDGE_CHAIN)+'<span>'+L('Copy the full address or open it on Etherscan.','可复制完整地址或在 Etherscan 打开。')+'</span>')+(rows.length?VN.rows(rows):'<p class="vw-desc">'+L('Contracts appear here once the platform configures them.','平台配置合约后在此显示。')+'</p>'),'ls-vw-contracts');
   }
   /* 质押代币分布：每份一段，颜色同清单的有效性口径；资金方只区分是否计入有效质押。 */
   function allocHead(p){
@@ -557,16 +557,16 @@
   function activityItems(p){
     const mine=D.mine(p),items=[];
     const gas=(fee,cur)=>fee===null||fee===undefined||fee===''?'':+fee===0?L('No gas incurred','未产生 gas'):'Gas '+Number(fee).toFixed(6)+' '+E(cur||'ETH');
-    const add=(at,title,parts,tone)=>{const t=Date.parse(at);if(t)items.push({t,title,sub:parts.filter(Boolean).join('<span class="ls-vw-dot">·</span>'),time:time(at),tone});};
+    const add=(at,title,parts,tone)=>{const t=Date.parse(at);if(t)items.push({t,title,sub:parts.filter(Boolean).map(x=>'<span class="ls-vw-part">'+x+'</span>').join(''),time:time(at),tone});};
     const stateWord=s=>s==='processing'?' · '+L('processing','处理中'):['failure','noFee','failed'].includes(s)?' · '+L('not completed','未成功'):'';
-    if(p.contract&&p.deployedAt)add(p.deployedAt,L('Pledge contract configured','质押合约配置完成'),[addrPill(p.contract),'Ethereum'],'');
+    if(p.contract&&p.deployedAt)add(p.deployedAt,L('Pledge contract configured','质押合约配置完成'),[addrPill(p.contract),netChip(D.PLEDGE_CHAIN)],'');
     /* 质押 / 解押 / 提取：同一提交批次一条（一笔交易）。资金方只看本池当前份额的质押记录。 */
     const batches={};(mine?D.executions.filter(e=>e.project===p.id&&e.tx):[]).forEach(e=>{(batches[e.batch||e.id]=batches[e.batch||e.id]||[]).push(e);});
     Object.values(batches).forEach(list=>{const e=list[0],fees=list.map(x=>x.fee),sum=fees.some(f=>f===null||f===undefined)?null:fees.reduce((a,b)=>a+ +b,0);
-      add(e.done||e.at,txt(opNames[e.kind])+' · '+L(list.length+(list.length>1?' shares':' share'),list.length+' 份')+stateWord(e.state),[list.map(x=>E(D.tokenNo(D.token(x.token)))).join(', '),txPill(e.tx),gas(sum,e.feeCurrency)],['failure','noFee'].includes(e.state)?'pink':e.state==='processing'?'peach':e.kind==='deposit'?'mint':'grey');});
+      add(e.done||e.at,txt(opNames[e.kind])+' · '+L(list.length+(list.length>1?' shares':' share'),list.length+' 份')+stateWord(e.state),[list.map(x=>'<span class="ls-vw-id">'+E(D.tokenNo(D.token(x.token)))+'</span>').join(', '),txPill(e.tx),gas(sum,e.feeCurrency)],['failure','noFee'].includes(e.state)?'pink':e.state==='processing'?'peach':e.kind==='deposit'?'mint':'grey');});
     const deposited=new Set(D.executions.filter(e=>e.project===p.id&&e.kind==='deposit'&&e.state==='success').map(e=>e.batch||e.id)),seeded={};
     D.applications.filter(a=>a.project===p.id&&!deposited.has(a.batch)&&(mine||a.state==='pledged'&&D.token(a.tokens[0])?.pool===p.id)).forEach(a=>{(seeded[a.batch||a.id]=seeded[a.batch||a.id]||[]).push(a);});
-    Object.values(seeded).forEach(list=>{const a=list[0],t=D.token(a.tokens[0]);add(a.submitted,L('Pledged on chain','质押上链成功')+' · '+L(list.length+(list.length>1?' shares':' share'),list.length+' 份'),[list.map(x=>E(D.tokenNo(D.token(x.tokens[0])))).join(', '),txPill(a.tx||t?.tx)],'mint');});
+    Object.values(seeded).forEach(list=>{const a=list[0],t=D.token(a.tokens[0]);add(a.submitted,L('Pledged on chain','质押上链成功')+' · '+L(list.length+(list.length>1?' shares':' share'),list.length+' 份'),[list.map(x=>'<span class="ls-vw-id">'+E(D.tokenNo(D.token(x.tokens[0])))+'</span>').join(', '),txPill(a.tx||t?.tx)],'mint');});
     /* 发布 / 改额 / 撤下的冻结与解冻：由平台执行钱包上链。 */
     p.demands.forEach(d=>{const f=D.freezeOf(p,d);if(!f)return;
       add(f.done||f.at,L('Request published · pledge value frozen','需求发布 · 质押价值冻结'),[E(d.id),usdt(d.amount),L('platform execution wallet','平台执行钱包'),txPill(f.tx)],'');
@@ -632,8 +632,8 @@
       +'<div id="ls-applications" class="mk-fixed-panel" tabindex="-1">'+recordCard('applications',L('Financing applications','融资申请信息'),()=>demandTable(p))+'</div>'
       +'<div id="ls-repayments" class="mk-fixed-panel" tabindex="-1">'+recordCard('repayments',L('Repayment information','还款信息'),()=>repayChart(p)+(CF.L8?.recordTable?CF.L8.recordTable(p):CF.empty(L('No repayment business yet','暂无还款业务'),'')))+'</div>'
       +'<div id="ls-activity" class="mk-fixed-panel" tabindex="-1">'+activityTile(p)+'</div>';
-    const information=vwHero(p,'full')+(warning?'<div class="ls-vw-notes">'+warning+'</div>':'')+kpiTiles(p,'full')+'<div class="vw-bento">'+chartTile(p)+'</div><div class="vw-bento">'+infoTile(p)+contractsTile(p)+'</div>'+sectionNavigation()+records+'<div class="vw-bento ls-vw-tail">'+policyTile()+faqTile(p)+'</div>';
-    return '<div class="ls-stack ls-detail ls-vw-detail'+(!n.pool.length&&!p.demands.length&&!p.balance?' ls-detail-new':'')+'"><div class="portal-cols ls-workspace"><div class="ls-stack ls-detail-main" role="region" aria-label="'+L('Project details','项目详情信息')+'">'+information+'</div><aside class="portal-rail ls-action-rail" aria-label="'+L('Project actions','项目操作')+'">'+actions(p)+'</aside></div></div>';
+    const top=vwHero(p,'full')+(warning?'<div class="ls-vw-notes">'+warning+'</div>':'');const information=kpiTiles(p,'full')+'<div class="vw-bento">'+chartTile(p)+'</div><div class="vw-bento">'+infoTile(p)+contractsTile(p)+'</div>'+sectionNavigation()+records+'<div class="vw-bento ls-vw-tail">'+policyTile()+faqTile(p)+'</div>';
+    return '<div class="ls-stack ls-detail ls-vw-detail'+(!n.pool.length&&!p.demands.length&&!p.balance?' ls-detail-new':'')+'">'+top+'<div class="portal-cols ls-workspace"><div class="ls-stack ls-detail-main" role="region" aria-label="'+L('Project details','项目详情信息')+'">'+information+'</div><aside class="portal-rail ls-action-rail" aria-label="'+L('Project actions','项目操作')+'">'+actions(p)+'</aside></div></div>';
   }
   function eventNote(){return '';}
   function eventHistory(p){const ev=D.events.filter(e=>e.project===p.id);if(!ev.length)return '';const names={created:['Project created','项目已创建'],onChain:['Pledged on chain','质押上链成功'],executionStarted:['Execution started','已发起执行'],executionSuccess:['Transfer completed','转移完成'],executionFailed:['Transfer failed','转移失败'],reconciliation:['Reconciliation discrepancy','对账差异'],coverageShort:['Pledge shortfall triggered','质押不足提醒触发'],coverageRestored:['Pledge shortfall resolved','质押不足提醒解除'],demandVoided:['Request invalidated · pledge water level insufficient','融资需求因质押水位不足自动失效'],demandExpired:['Request ended at project expiry','融资需求因项目到期终结'],published:['Financing request published','融资需求已发布'],publishSigned:['Publish signed · freeze processing','发布已签名 · 冻结处理中'],editSigned:['Amount change signed · freeze processing','改额已签名 · 冻结处理中'],withdrawSigned:['Withdrawal signed · release processing','撤下已签名 · 解冻处理中'],freezeFailed:['Financing request freeze failed','融资需求冻结失败'],amountEdited:['Request amount changed','需求金额已修改'],demandWithdrawn:['Financing request withdrawn','融资需求已撤下'],businessRelease:['Collateral released · awaiting collection','已业务释放 · 待提取'],closed:['Project closed','项目已关闭'],projectExpired:['Project term expired','项目已到期']};return '<details class="ls-history card"><summary>'+L('Activity history','操作记录')+'</summary><div class="card-b">'+dataTable([L('Time','时间'),L('Event','事件'),L('Reference','关联记录')],ev.map(e=>[time(e.at),txt(names[e.key]||[e.key,e.key])+(e.application?eventNote(e):''),e.application?btn('ls-event-record',E(e.token)+' · '+E(e.application),e.application):E(e.ref)||'—']))+'</div></details>';}
@@ -1037,8 +1037,8 @@
   function revTop(en,zh,status,actions=''){return '<div class="ls-revision-heading"><div><h1 class="page-title">'+L(en,zh)+'</h1>'+status+'</div><div class="ls-row">'+actions+'</div></div>';}
   function revProjectInfo(review=false,projectId='FP-DEMO-001'){return card(L('Project information','项目信息'),revFacts([
     [L('Project','项目'),projectId],[L('Financing company','融资企业'),L('Demo financing company B','演示融资企业乙')],
-    [L('Network / token type','网络 / 代币类型'),'Ethereum · '+txt(D.type('erc20-ar').label)],
-    [L('Pledge ratio','项目质押率'),'70%'],[L('Project term','项目期限'),'2026-12-03 → 2027-09-03 (UTC)'],[L('Reference settlement currencies','参考结算币种'),'USDT / USDC']
+    [L('Network / token type','网络 / 代币类型'),netChip('ETH')+' · '+txt(D.type('erc20-ar').label)],
+    [L('Pledge ratio','项目质押率'),'70%'],[L('Project term','项目期限'),'2026-12-03 → 2027-09-03 (UTC)'],[L('Reference settlement currencies','参考结算币种'),CF.market.currency('USDT')+' / '+CF.market.currency('USDC')]
   ])+(review?contractBlock({}):contractBlock(revProject)));}
   function revStats(mode){const empty=['created-empty','project-q'].includes(mode),unknown=['pool-error','burn-unknown'].includes(mode),short=mode==='burn-short';
     return card(L('Financing amount','融资额度'),revFacts([

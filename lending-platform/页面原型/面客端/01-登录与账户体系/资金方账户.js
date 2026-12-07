@@ -85,7 +85,9 @@
   const walletCare=()=>L("This wallet is your only way to sign in, and it can't be changed after linking. Make sure you'll keep long-term access to it.",'该钱包是你唯一的登录方式，绑定后不可更换，请确保长期可访问。');
   const emailCare=()=>L('Use a long-lived company mailbox and verify it with an email code. Review results and account notices are available in the platform message center.','请使用长期有效的企业邮箱并完成验证码验证。审核结果与账号通知请在平台消息中心查看。');
   /* 钱包地址按详情口径：完整地址标签 + 复制（公共 cf-addr-copy）。 */
-  function wallet(a=F.account.address,explorer=false){return `<div class="funder-line">${CF.addrFull(a)}${explorer?link('Block explorer ↗','区块浏览器 ↗','explorer',a):''}</div>`;}
+  function wallet(a=F.account.address,explorer=false){return `<div class="funder-line">${CF.addrFull(a)}${explorer?explorerBtn(a):''}</div>`;}
+  /* 区块浏览器是快捷入口：只留跳转图标，文案进 title / aria-label；点按仍打开同一确认弹窗。 */
+  function explorerBtn(a){const t=L('Block explorer','区块浏览器');return `<button type="button" class="vw-explorer funder-explorer" data-act="f-explorer" data-v="${esc(a)}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>`;}
   function head(en,zh,desc='',meta=''){return `<div class="page-head"><div><p class="vw-eyebrow login-eyebrow">${L('Account · Funder','账户 · 资金方')}</p><h1 class="page-title">${L(en,zh)}</h1>${desc?`<p class="page-desc">${desc}</p>`:''}${meta}</div></div>`;}
   /* WS-738 · 资金方账户分段切换：用户信息 / 申请状态与审核记录，与账户菜单同一组入口。 */
   function funderTabs(current){
@@ -656,7 +658,7 @@
     'f-unknown':()=>({title:L('Confirming submission','确认提交结果'),html:CF.note('warn',L('Check the result before editing or submitting again.','请先查询结果，再继续编辑或提交。'))+error(),foot:btn('Check current status','查询当前状态','resolve-submit','','primary')}),
     'f-gate':()=>({title:L(...({draft:['Complete your institution registration first','请先完成机构注册'],submitted:['Your registration is under review','你的注册正在审核中'],rejected:['Your registration needs changes','你的注册需要修改']}[F.account.status]||['Check your registration','查看注册状态'])),html:`<p>${L(...({draft:['Funding actions are available once your institution is verified. It takes one form and a review.','完成机构认证后即可发起出资等操作，只需填一次表并等待审核。'],submitted:['Review results will appear in the platform message center. Funding actions unlock after approval.','审核结果将在平台消息中心通知。审核通过后即可发起出资等操作。'],rejected:['Check the reason, update your information, and submit again.','查看驳回原因，修改后重新提交即可。']}[F.account.status]||['','']))}</p>`,foot:btn('Back','返回','close')+btn(F.account.status==='draft'?'Go to registration':'View progress',F.account.status==='draft'?'去完成注册':'查看进度','gate-next','','primary')}),
     'f-support':()=>({title:L('Support email','客服邮箱'),html:supportEmail(),foot:btn('Close','关闭','close')}),
-    'f-explorer':a=>({title:L('Open block explorer','打开区块浏览器'),html:`<p>${L('Ethereum · demonstration address','Ethereum · 演示地址')}</p><p class="mono" style="overflow-wrap:anywhere">${esc(a)}</p>`,foot:btn('Cancel','取消','close')+`<a class="btn primary" href="https://etherscan.io/address/${esc(a)}" target="_blank" rel="noopener noreferrer">${L('Open explorer ↗','打开浏览器 ↗')}</a>`})
+    'f-explorer':a=>({title:L('Open block explorer','打开区块浏览器'),html:`<p class="funder-explorer-net">${CF.Vena?CF.Vena.net('ETH'):'Ethereum'}<span>${L('· demonstration address','· 演示地址')}</span></p><p class="mono" style="overflow-wrap:anywhere">${esc(a)}</p>`,foot:btn('Cancel','取消','close')+`<a class="btn primary" href="https://etherscan.io/address/${esc(a)}" target="_blank" rel="noopener noreferrer">${L('Open explorer ↗','打开浏览器 ↗')}</a>`})
   };
   function action(act,v){
     if(!act.startsWith('f-'))return false;

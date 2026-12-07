@@ -16,10 +16,22 @@
     shield:'<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>',
     cube:'<path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.2 8-4.2M12 11.4V21M8 5.1l8 4.2v3"/>',
     layers:'<path d="M12 4l8 4.2-8 4.2-8-4.2z"/><path d="M4 12.2l8 4.2 8-4.2M4 16l8 4.2 8-4.2"/>',
-    case:'<rect x="4" y="8" width="16" height="11" rx="1.5"/><path d="M9 8V5.5h6V8M8 13.5h3M13 13.5h3"/>'
+    case:'<rect x="4" y="8" width="16" height="11" rx="1.5"/><path d="M9 8V5.5h6V8M8 13.5h3M13 13.5h3"/>',
+    pause:'<path d="M9 6v12M15 6v12"/>',
+    play:'<path d="M8 5.5v13l10-6.5z"/>'
   };
   const ic=(n,s=16,cls='')=>`<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
   const wordmark=()=>V?V.wordmark():'Vena WAVE';
+  /* 跳转类文字链接尾部的箭头：统一用图标，不用字符。 */
+  const go=()=>ic('right',14,'hm-go');
+  /* 币种 / 网络：带图标展示（图标取 _shared/asset-icons.js）。coins() 只替换短事实条目里的币种代码，不动整段正文。 */
+  const coin=c=>V?V.coin(c):E(c);
+  const net=c=>V?V.net(c):E(c);
+  const coins=t=>String(t).replace(/(\d[\d,.]*%?\s)?\b(USDT|USDC|USD)\b/g,(m,n,c)=>n?'<span class="hm-nw">'+n+coin(c)+'</span>':coin(c));
+  /* 标题按句读分段：换行只落在标点之后，不把一个短语或词拆到两行。 */
+  /* 正文末行不留孤词 / 孤字：把结尾两个英文词或最后 5 个汉字绑在同一行。 */
+  const tail=t=>{t=String(t);const m=/[\u3400-\u9fff]/.test(t)?t.match(/^([\s\S]*)([\s\S]{5})$/):t.match(/^([\s\S]*\s)(\S+\s+\S+)$/);return m?m[1]+'<span class="hm-nw">'+m[2]+'</span>':t;};
+  const phr=t=>String(t).replace(/([^,.，。]+[,.，。]?)(\s*)/g,'<span class="hm-ph">$1</span>$2');
 
   /* ------------------------------------------------------------ 共用文案（首页与 Docs 同源） */
   const T=D.totals,H=D.hero,ELIGIBLE=H.pledgeValue*H.ratio;
@@ -55,35 +67,35 @@
       L('Asset owners register and verify on the Asset Trust Platform; the only way to sign in is Connect wallet.','资产方在资产可信平台完成注册与认证；登录方式只有连接钱包。')
     ];
   }
-  const ctas=(docs)=>`<div class="hm-cta-row"><a class="hm-cta" href="#/assets">${L('Assets Plaza','资产广场')} →</a><a class="hm-cta ghost" href="#/marketplace">${L('Lending Plaza','借贷广场')} →</a>${docs?`<a class="hm-cta ghost" href="#/docs">${L('Read the Docs','查看文档')} →</a>`:''}</div>`;
+  const ctas=(docs)=>`<div class="hm-cta-row"><a class="hm-cta" href="#/assets">${L('Assets Plaza','资产广场')}${go()}</a><a class="hm-cta ghost" href="#/marketplace">${L('Lending Plaza','借贷广场')}${go()}</a>${docs?`<a class="hm-cta ghost" href="#/docs">${L('Read the Docs','查看文档')}${go()}</a>`:''}</div>`;
 
   /* ------------------------------------------------------------ 首页 */
   function footer(){return `<footer class="site-foot home-footer">${CF.marketplaceFooterContent?CF.marketplaceFooterContent():''}</footer>`;}
   const TONES=['#9fd8ff','#a8f5df','#c7a8ff','#ffb5d8','#ffd09a'];
   function homeContent(){
-    const metric=(label,value,unit,note,cls)=>`<div class="${cls||''}"><span>${label}</span><strong>${value}${unit?` <small>${unit}</small>`:''}</strong>${note?`<small>${note}</small>`:''}</div>`;
-    const tick=D.activity.map((a,i)=>`<span><i style="background:${TONES[i%5]}"></i>${L(a[0],a[1])} · <b>${a[2]}</b></span>`).join('');
+    const metric=(label,value,unit,note,cls)=>`<div class="${cls||''}"><span>${label}</span><strong>${value}${unit?` <small>${unit}</small>`:''}</strong>${note?`<small>${coins(note)}</small>`:''}</div>`;
+    const tick=D.activity.map((a,i)=>`<span><i style="background:${TONES[i%5]}"></i>${L(a[0],a[1])} · <b>${coins(a[2])}</b></span>`).join('');
     const latest=D.tokens.filter(t=>t.at&&t.tx).slice().sort((a,b)=>a.at<b.at?1:-1).slice(0,4);
     const S_=steps(),F=features();
     return `<div class="hm-home">
   <div class="hm-stage"><div class="hm-stage-static"><p class="vw-slogan">${V?V.slogan():''}</p><span class="hm-static-astro" aria-hidden="true"></span></div></div>
   <div class="hm-content" id="hm-content" tabindex="-1" role="region" aria-label="${L('Homepage content','首页内容')}">
   <section class="hm-block" id="hm-overview" aria-labelledby="hm-t-overview"><div class="vw-eyebrow">${L('Business overview · demonstration','业务概览 · 演示')}</div>
-    <h2 id="hm-t-overview">${L('Platform activity anyone can verify.','平台业务数据，任何人都可以核验。')}</h2>
+    <h2 id="hm-t-overview">${phr(L('Platform activity anyone can verify.','平台业务数据，任何人都可以核验。'))}</h2>
     <div class="hm-metrics">
-      ${metric(L('Tokenized asset value','代币化资产总值'),nf(T.value),'USD',L('Incl. matured & invalidated tokens · at each token’s current unit value','含已到期与失效代币 · 按各笔当前代币单位价值计算'),'lead')}
+      ${metric(L('Tokenized asset value','代币化资产总值'),nf(T.value),coin('USD'),L('Incl. matured & invalidated tokens · at each token’s current unit value','含已到期与失效代币 · 按各笔当前代币单位价值计算'),'lead')}
       ${metric(L('Total token amount','代币总量'),nf(T.qty),L('tokens','枚'))}
-      ${metric(L('Cumulative financing','累计融资额'),nf(T.fin),'USD',L('USDT and USDC at 1:1 to USD','USDT、USDC 按 1:1 折算为 USD'))}
+      ${metric(L('Cumulative financing','累计融资额'),nf(T.fin),coin('USD'),L('USDT and USDC at 1:1 to USD','USDT、USDC 按 1:1 折算为 USD'))}
       ${metric(L('Active projects','活跃项目数'),nf(T.active,0))}
       ${metric(L('Partner institutions','合作机构数'),nf(T.inst,0))}
       ${metric(L('On-chain attestations','链上存证笔数'),nf(T.att,0))}
     </div>
     <div class="hm-ticker-row"><div class="hm-ticker" role="region" aria-label="${L('Recent financing activity','近期融资动态')}"><div class="hm-ticker-track">${tick}<span aria-hidden="true" class="hm-dup">${tick}</span></div></div>
-      <button type="button" class="hm-motion" data-home-motion aria-pressed="false">${L('Pause','暂停')}</button></div>
-    <p class="hm-note">${ic('clock',12)} ${L('Illustrative snapshot · source: admitted tokens, financing projects, on-chain disbursements and verified institutions on the platform · network: Ethereum · updated','演示快照 · 来源：平台已准入代币、融资项目、链上放款与已认证资金方记录 · 网络：Ethereum · 更新于')} 2026-10-14 08:30 UTC</p>
+      <button type="button" class="hm-motion" data-home-motion aria-pressed="false" title="${L('Pause activity ticker','暂停播放融资动态')}" aria-label="${L('Pause activity ticker','暂停播放融资动态')}">${ic('pause',16)}</button></div>
+    <p class="hm-note">${ic('clock',12)} ${L('Illustrative snapshot · source: admitted tokens, financing projects, on-chain disbursements and verified institutions on the platform · network:','演示快照 · 来源：平台已准入代币、融资项目、链上放款与已认证资金方记录 · 网络：')} ${net('ETH')} <span class="hm-nw">· ${L('updated','更新于')} 2026-10-14 08:30 UTC</span></p>
     <div class="hm-chain">
       <div class="hm-chain-head"><div><div class="vw-eyebrow">${L('Latest on-chain attestations','最新链上存证')}</div><p>${L('Attestation transactions recorded on Ethereum for admitted tokens. Copy a hash or open it in a block explorer.','已准入代币在 Ethereum 上的存证交易；可复制哈希或在区块浏览器打开。')}</p></div>
-        <button type="button" class="hm-cta ghost sm" data-act="home-verifier">${L('Verify an attestation','校验存证')} →</button></div>
+        <button type="button" class="hm-cta ghost sm" data-act="home-verifier">${L('Verify an attestation','校验存证')}${go()}</button></div>
       <div class="hm-chain-rows" role="table" aria-label="${L('Latest on-chain attestations','最新链上存证')}">
         <div class="hm-chain-row hd" role="row"><span role="columnheader">${L('Token ID','代币编号')}</span><span role="columnheader">${L('Block height','区块高度')}</span><span role="columnheader">${L('Attestation transaction hash','链上存证交易哈希')}</span><span role="columnheader">${L('Attested at','存证时间')}</span></div>
         ${latest.map(t=>`<div class="hm-chain-row" role="row"><span role="cell" class="mono">${E(t.no)}</span><span role="cell">${V?V.hashPill(String(t.block),'block',{label:L('block height','区块高度')}):E(t.block)}</span><span role="cell">${V?V.hashPill(t.tx,'tx',{label:L('transaction hash','交易哈希')}):E(t.tx)}</span><span role="cell" class="faint">${E(t.at)}</span></div>`).join('')}
@@ -91,22 +103,22 @@
     </div>
   </section>
   <section class="hm-block" id="hm-plazas" aria-labelledby="hm-t-plazas"><div class="vw-eyebrow">${L('Two plazas','两大广场')}</div>
-    <h2 id="hm-t-plazas">${L('Browse verified assets. Finance them on-chain.','浏览可信资产，在链上完成融资。')}</h2>
+    <h2 id="hm-t-plazas">${phr(L('Browse verified assets. Finance them on-chain.','浏览可信资产，在链上完成融资。'))}</h2>
     <div class="hm-plaza-grid">
-      <a class="hm-plaza" href="#/assets"><span class="vw-eyebrow c-a">${L('Assets Plaza','资产广场')}</span><h3>${L('Every token, traced to a verified asset.','每一枚代币，都可追溯到可信资产。')}</h3><p>${L('Receivable tokens admitted from the Asset Trust Platform. Token information is public to everyone.','来自资产可信平台、经准入审核的应收账款代币；代币信息对所有访客公开。')}</p><span class="go">${L('Enter Assets Plaza','进入资产广场')} →</span></a>
-      <a class="hm-plaza" href="#/marketplace"><span class="vw-eyebrow c-w">${L('Lending Plaza','借贷广场')}</span><h3>${L('Real assets. On-chain collateral.','真实资产，链上质押。')}</h3><p>${L('Find your next financing opportunity. The project list is public; credit, quoting and disbursement are open to verified lenders.','寻找下一个融资机会。项目列表公开；授信、报价与放款只对已认证资金方开放。')}</p><span class="go">${L('Enter Lending Plaza','进入借贷广场')} →</span></a>
+      <a class="hm-plaza" href="#/assets"><span class="vw-eyebrow c-a">${L('Assets Plaza','资产广场')}</span><h3>${phr(L('Every token, traced to a verified asset.','每一枚代币，都可追溯到可信资产。'))}</h3><p>${L('Receivable tokens admitted from the Asset Trust Platform. Token information is public to everyone.','来自资产可信平台、经准入审核的应收账款代币；代币信息对所有访客公开。')}</p><span class="go">${L('Enter Assets Plaza','进入资产广场')}${go()}</span></a>
+      <a class="hm-plaza" href="#/marketplace"><span class="vw-eyebrow c-w">${L('Lending Plaza','借贷广场')}</span><h3>${phr(L('Real assets. On-chain collateral.','真实资产，链上质押。'))}</h3><p>${L('Find your next financing opportunity. The project list is public; credit, quoting and disbursement are open to verified lenders.','寻找下一个融资机会。项目列表公开；授信、报价与放款只对已认证资金方开放。')}</p><span class="go">${L('Enter Lending Plaza','进入借贷广场')}${go()}</span></a>
     </div>
   </section>
   <section class="hm-block" id="hm-process" aria-labelledby="hm-t-process"><div class="vw-eyebrow">${L('Lending process','借贷流程')}</div>
-    <h2 id="hm-t-process">${L('From a verified asset to a disbursed loan in four steps.','从可信资产到融资到账，四步完成。')}</h2>
-    <ol class="hm-steps">${S_.map(s=>`<li><span class="hm-diamond">${ic(s.icon,32)}</span><span class="hm-num">${s.n}</span><h3>${s.title}</h3><p class="hm-tag">${s.tag}</p><p class="hm-body">${s.body}</p><ul class="hm-ticks">${s.ticks.map(t=>`<li>${t}</li>`).join('')}</ul></li>`).join('')}</ol>
+    <h2 id="hm-t-process">${phr(L('From a verified asset to a disbursed loan in four steps.','从可信资产到融资到账，四步完成。'))}</h2>
+    <ol class="hm-steps">${S_.map(s=>`<li><span class="hm-diamond">${ic(s.icon,32)}</span><span class="hm-num">${s.n}</span><h3>${s.title}</h3><p class="hm-tag">${s.tag}</p><p class="hm-body">${tail(s.body)}</p><ul class="hm-ticks">${s.ticks.map(t=>`<li>${coins(t)}</li>`).join('')}</ul></li>`).join('')}</ol>
   </section>
   <section class="hm-block" id="hm-features" aria-labelledby="hm-t-features"><div class="vw-eyebrow">${L('Platform features','平台特点')}</div>
-    <h2 id="hm-t-features">${L('Built for institutions that verify before they lend.','为“先核验、再放款”的机构而设计。')}</h2>
-    <div class="hm-feature-grid">${F.map(f=>`<article><i class="tone-${f.tone}"></i><h3>${f.title}</h3><p>${f.body}</p><span class="hm-proof">${ic('check',14)}${f.proof}</span>${f.verify?`<div class="hm-feature-act"><button type="button" class="hm-link" data-act="home-verifier">${L('Open attestation verification','打开存证校验')} →</button><a class="hm-link" href="#/docs">${L('Docs','文档')} →</a></div>`:''}</article>`).join('')}</div>
+    <h2 id="hm-t-features">${phr(L('Built for institutions that verify before they lend.','为“先核验、再放款”的机构而设计。'))}</h2>
+    <div class="hm-feature-grid">${F.map(f=>`<article><i class="tone-${f.tone}"></i><h3>${f.title}</h3><p>${f.body}</p><span class="hm-proof">${ic('check',14)}${f.proof}</span>${f.verify?`<div class="hm-feature-act"><button type="button" class="hm-link" data-act="home-verifier">${L('Open attestation verification','打开存证校验')}${go()}</button><a class="hm-link" href="#/docs">${L('Docs','文档')}${go()}</a></div>`:''}</article>`).join('')}</div>
   </section>
   <section class="hm-block" id="hm-partners" aria-labelledby="hm-t-partners"><div class="vw-eyebrow">${L('Partners','合作伙伴')}</div>
-    <h2 id="hm-t-partners">${L('One network across data, assets and capital.','数据、资产与资金，一张网络。')}</h2>
+    <h2 id="hm-t-partners">${phr(L('One network across data, assets and capital.','数据、资产与资金，一张网络。'))}</h2>
     <div class="hm-partner-grid">${[
       [L('Data & verification','数据与验真'),['Chengyuan Trust','Veritas Inspect','PortSync','LedgerAnchor']],
       [L('Asset originators','资产方'),['Carloha Trading','Meridian Receivables','Pacific Auto Supply','Gulf Motors']],
@@ -115,7 +127,7 @@
     <p class="hm-note">${L('Partner names are placeholders for the prototype.','合作伙伴名称为原型占位。')}</p>
   </section>
   <section class="hm-block" id="hm-start" aria-labelledby="hm-t-start"><div class="vw-eyebrow">${L('Before you start','使用须知')}</div>
-    <h2 id="hm-t-start">${L('Browse in public. Transact once verified.','公开浏览，认证后办理。')}</h2>
+    <h2 id="hm-t-start">${phr(L('Browse in public. Transact once verified.','公开浏览，认证后办理。'))}</h2>
     <ul class="hm-start-list">${notes().map(t=>`<li>${t}</li>`).join('')}</ul>
     ${ctas(true)}
   </section>
@@ -128,18 +140,18 @@
     const S_=steps(),F=features();
     return `<div class="hm-docs">
   <section class="hm-docs-hero"><div class="vw-eyebrow">${L('Docs','文档')}</div>
-    <h1>${L(`How ${wordmark()} works.`,`${wordmark()} 如何运作`)}</h1>
+    <h1>${L(`How ${wordmark()} <span class="hm-ph">works.</span>`,`${wordmark()} <span class="hm-ph">如何运作</span>`)}</h1>
     <p>${L('From a verified asset to a disbursed loan in four steps. Browse in public; transact once verified.','从可信资产到融资到账，四步完成。公开浏览，认证后办理。')}</p></section>
   <nav class="hm-docs-tabs" aria-label="${L('On this page','本页目录')}">${[
     ['docs-process',L('Lending process','借贷流程')],['docs-features',L('Platform features','平台特点')],['docs-verify',L('Attestation verification','存证校验')],['docs-start',L('Before you start','使用须知')],['docs-disclaimer',L('Disclaimer','免责声明')]
   ].map(t=>`<button type="button" class="btn sm" data-docs-jump="${t[0]}">${t[1]}</button>`).join('')}</nav>
   <section id="docs-process" class="hm-docs-sec" aria-labelledby="docs-t-process"><h2 class="hm-doc-h" id="docs-t-process">${L('Lending process','借贷流程')}</h2>
-    <div class="hm-docs-steps">${S_.map(s=>`<article class="vw-tile"><span class="hm-diamond sm"><span>${s.n}</span></span><h3>${s.title}</h3><p class="hm-tag">${s.tag}</p><p class="hm-body">${s.body}</p><ul class="hm-ticks">${s.ticks.map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('')}</div></section>
-  <section id="docs-features" class="hm-docs-sec" aria-labelledby="docs-t-features"><h2 class="hm-doc-h" id="docs-t-features">${L('Built for institutions that verify before they lend.','为“先核验、再放款”的机构而设计。')}</h2>
-    <div class="hm-docs-features">${F.map(f=>`<article class="vw-tile"><h3>${f.title}</h3><p class="vw-desc">${f.body}</p><div>${f.verify?`<button type="button" class="btn sm" data-docs-jump="docs-verify">${L('Open attestation verification','打开存证校验')} →</button>`:V?V.chip('● '+f.proof,f.chip):E(f.proof)}</div></article>`).join('')}</div></section>
+    <div class="hm-docs-steps">${S_.map(s=>`<article class="vw-tile"><span class="hm-diamond sm"><span>${s.n}</span></span><h3>${s.title}</h3><p class="hm-tag">${s.tag}</p><p class="hm-body">${tail(s.body)}</p><ul class="hm-ticks">${s.ticks.map(t=>`<li>${coins(t)}</li>`).join('')}</ul></article>`).join('')}</div></section>
+  <section id="docs-features" class="hm-docs-sec" aria-labelledby="docs-t-features"><h2 class="hm-doc-h" id="docs-t-features">${phr(L('Built for institutions that verify before they lend.','为“先核验、再放款”的机构而设计。'))}</h2>
+    <div class="hm-docs-features">${F.map(f=>`<article class="vw-tile"><h3>${f.title}</h3><p class="vw-desc">${f.body}</p><div>${f.verify?`<button type="button" class="btn sm" data-docs-jump="docs-verify">${L('Open attestation verification','打开存证校验')}${go()}</button>`:V?V.chip('● '+f.proof,f.chip):E(f.proof)}</div></article>`).join('')}</div></section>
   <section id="docs-verify" class="hm-docs-sec" aria-labelledby="docs-t-verify"><h2 class="hm-doc-h" id="docs-t-verify">${L('Attestation verification','存证校验')}</h2>
     <div class="vw-tile hm-docs-verify">${verifyForm('docs')}</div></section>
-  <section id="docs-start" class="hm-docs-sec" aria-labelledby="docs-t-start"><h2 class="hm-doc-h" id="docs-t-start">${L('Browse in public. Transact once verified.','公开浏览，认证后办理。')}</h2>
+  <section id="docs-start" class="hm-docs-sec" aria-labelledby="docs-t-start"><h2 class="hm-doc-h" id="docs-t-start">${phr(L('Browse in public. Transact once verified.','公开浏览，认证后办理。'))}</h2>
     <div class="vw-tile"><ul class="hm-start-list one">${notes().map(t=>`<li>${t}</li>`).join('')}</ul>${ctas(false)}</div></section>
   <section id="docs-disclaimer" class="hm-docs-sec" aria-labelledby="docs-t-disclaimer"><h2 class="hm-doc-h" id="docs-t-disclaimer">${L('Disclaimer','免责声明')}</h2>
     <div class="vw-tile"><ul class="hm-ticks muted">${[
@@ -170,7 +182,7 @@
       <dt>${L('Attestation hash','存证哈希')}</dt><dd>${pill(r.hash,null,L('attestation hash','存证哈希'))}</dd>
       <dt>${L('Attestation transaction hash','链上存证交易哈希')}</dt><dd>${pill(r.tx,'tx',L('transaction hash','交易哈希'))}</dd>
       <dt>${L('Block height','区块高度')}</dt><dd>${r.block===null||r.block===undefined?'<span class="faint">—</span>':pill(String(r.block),'block',L('block height','区块高度')).replace(/>(\d+)(<svg)/,(m,n,s)=>'>'+nf(+n,0)+s)}</dd>
-      <dt>${L('Attestation chain','存证链')}</dt><dd>${dash(r.chain)}</dd>
+      <dt>${L('Attestation chain','存证链')}</dt><dd>${r.chain?net(r.chain):dash(r.chain)}</dd>
       <dt>${L('Attested at','存证时间')}</dt><dd>${dash(r.at)}</dd></dl></section>`;
     return `<p class="hc-verify-ok" role="status">✓ ${L('Consistent with the registered attestation record','与登记的存证记录一致')}${rows.length>1?L(` · ${rows.length} records with this token ID (different asset slots)`,` · 该代币编号共 ${rows.length} 笔记录（资产槽位不同）`):''}</p>${rows.map(record).join('')}`;
   }
@@ -183,7 +195,7 @@
       <div class="hc-verify-field"><label for="${id}-input">${L('Value to verify','待校验内容')}</label>
         <div class="hc-verify-line"><input class="inp" id="${id}-input" autocomplete="off" spellcheck="false" value="${E(st.q)}" placeholder="${L('Token ID or 0x attestation hash','代币编号或 0x 开头的存证哈希')}" aria-describedby="${id}-help${err?` ${id}-error`:''}" ${err?'aria-invalid="true"':''} ${st.busy?'readonly':''}>
         <button class="btn primary" type="submit" ${st.busy?'disabled aria-busy="true"':''}>${st.busy?L('Verifying…','校验中…'):L('Verify','校验')}</button></div>
-        <p id="${id}-help" class="hc-verify-help">${L('Token ID, e.g. TK20260612000147 · Attestation hash, e.g. 0x followed by 64 hex characters','代币编号示例：TK20260612000147 · 存证哈希示例：0x 开头的 64 位十六进制字符')}</p>${examples}</div>
+        <p id="${id}-help" class="hc-verify-help">${L('Token ID, e.g. TK20260612000147 · Attestation hash, e.g. 0x followed by 64 hex characters','代币编号示例：TK20260612000147 · 存证哈希示例：0x 开头的 64 位十六进制字符').split(' · ').map(t=>`<span class="hm-ph">${t}</span>`).join(' · ')}</p>${examples}</div>
       <div class="hc-verify-out" aria-live="polite" aria-busy="${st.busy}">${verifyResult(key)}</div></form>`;
   }
   function verifyLayer(){
@@ -254,8 +266,10 @@
     home.classList.toggle('hm-paused',motionPaused);
     const button=home.querySelector('[data-home-motion]');if(!button)return;
     button.setAttribute('aria-pressed',String(motionPaused));
-    button.textContent=motionPaused?L('Resume','继续'):L('Pause','暂停');
-    button.setAttribute('aria-label',motionPaused?L('Resume activity ticker','继续播放融资动态'):L('Pause activity ticker','暂停播放融资动态'));
+    /* 播放控制是快捷操作：只放图标，说明在 title / aria-label。 */
+    const label=motionPaused?L('Resume activity ticker','继续播放融资动态'):L('Pause activity ticker','暂停播放融资动态');
+    button.innerHTML=ic(motionPaused?'play':'pause',16);
+    button.setAttribute('aria-label',label);button.title=label;
     button.hidden=media.matches;
   }
   function afterRender(){

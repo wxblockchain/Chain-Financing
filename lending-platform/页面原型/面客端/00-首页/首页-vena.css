@@ -184,3 +184,55 @@ html.hm-film-missing .hm-stage-static .vw-slogan{position:absolute;top:15vh;left
   .hm-docs-tabs{width:auto;border-radius:20px}
 }
 @media(prefers-reduced-motion:reduce){.hm-ticker-track,.vf-mouse:after{animation:none}.hm-plaza{transition:none}}
+
+/* ---------------------------------------------------------------- WS-738 第二轮：断行、图标与悬停细节
+   标题按句读分段（.hm-ph），正文避免末行只剩一个词；数字与单位不拆行；币种 / 网络带图标。 */
+.hm-block h2,.hm-plaza h3,.hm-doc-h,.hm-docs-hero h1,.hm-steps h3,.hm-feature-grid h3{text-wrap:balance}
+.hm-ph{display:inline-block;max-width:100%}
+.hm-block p,.hm-block li,.hm-docs p,.hm-docs li,.hm-metrics>div>small,.hm-proof{text-wrap:pretty}
+.hm-metrics strong{white-space:nowrap;overflow-wrap:normal}
+.hm-metrics strong small .vw-logo{gap:6px;vertical-align:baseline}
+.hm-metrics strong small .vw-logo>i{width:16px;height:16px;align-self:center}
+.hm-metrics>div{transition:background .2s}
+.hm-metrics>div:hover{background:#0a1326}
+.hm-metrics>div>small .vw-logo,.hm-ticks .vw-logo,.hm-note .vw-logo{gap:4px;vertical-align:-2px}
+.hm-metrics>div>small .vw-logo>i,.hm-ticks .vw-logo>i,.hm-note .vw-logo>i{width:13px;height:13px}
+.hm-note .vw-logo{color:#a9b6c9}
+.hm-nw{white-space:nowrap}
+.hm-ticker-track b{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.hm-ticker-track b .vw-logo{gap:5px;font-weight:400;color:#d5deeb}
+.hm-ticker-track b .vw-logo>i{width:16px;height:16px}
+.hm-motion{display:inline-grid;place-items:center;width:40px;padding:0;transition:border-color .15s,color .15s,background .15s}
+.hm-motion:hover{background:rgba(63,184,255,.12)}
+.hm-motion:focus-visible,.hm-link:focus-visible,.hm-cta:focus-visible,.hm-plaza:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hm-go{flex:none;margin-left:8px;vertical-align:-2px;transition:transform .2s}
+.hm-cta,.hm-link,.hm-plaza .go{white-space:nowrap}
+.hm-cta{transition:background .2s,border-color .2s,color .2s}
+.hm-link{display:inline-flex;align-items:center;transition:color .15s}
+.hm-plaza .go{display:inline-flex;align-items:center}
+.hm-cta:hover .hm-go,.hm-link:hover .hm-go,.hm-plaza:hover .hm-go{transform:translateX(3px)}
+.hm-plaza{transition:transform .25s,box-shadow .25s}
+.hm-plaza:hover{box-shadow:inset 0 0 0 1px rgba(166,227,255,.28)}
+.hm-feature-grid article{transition:transform .25s,border-color .25s}
+.hm-feature-grid article:hover{transform:translateY(-3px);border-color:rgba(166,227,255,.33)}
+.hm-chain-row:not(.hd){transition:background .15s}
+.hm-chain-row:not(.hd):hover{background:rgba(255,255,255,.03)}
+.hm-chain-row>span{min-width:0}
+.hm-chain-row .faint{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-chain-head .hm-cta{flex:none}
+.hm-partner-grid p{text-wrap:balance}
+.hm-docs-tabs .btn,.hc-verify-examples .vw-chip{white-space:nowrap}
+.hm-docs-features .vw-chip{text-align:left}
+.hc-verify-rec dd .vw-logo{vertical-align:middle}
+@media(prefers-reduced-motion:reduce){.hm-go,.hm-feature-grid article,.hm-metrics>div{transition:none}.hm-feature-grid article:hover{transform:none}}
+.hm-metrics .vw-logo{display:inline-flex}
+.hm-metrics .vw-logo>span{display:inline;font-size:inherit;letter-spacing:normal;text-transform:none;color:inherit}
+.hm-ticker-track .vw-logo>i{margin-right:0;border-radius:0}
+.hm-ticker-track b .vw-logo>span{display:inline}
+.hm-block p.hm-tag,.hm-docs p.hm-tag,.hm-block .hm-plaza p,.hm-block .hm-feature-grid p,.hm-block .hm-steps .hm-body,.hm-docs .hm-docs-steps .hm-body,.hm-block .hm-ticks li,.hm-docs .hm-ticks li,.hm-block .hm-start-list li,.hm-docs .hm-start-list li{text-wrap:balance}
+.hc-verify-help{text-wrap:balance}
+.hc-verify p{text-wrap:balance}
+.hc-verify dd .nw{flex-wrap:nowrap;gap:0}
+.hc-verify dd .vw-hashpill{min-width:0;flex:0 1 auto}
+.hc-verify dd .vw-explorer{flex:none}
+@media(min-width:701px){.hc-verify dl{grid-template-columns:max-content minmax(0,1fr);column-gap:var(--sp-5,24px)}.hc-verify dt{white-space:nowrap}}

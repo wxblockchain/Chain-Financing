@@ -95,7 +95,8 @@
 /* ======================================================================
    用户中心 / 资金方三页：736 account（hero 眉标 + pill 分段 + tile 便当格）
    ====================================================================== */
-[data-end="asset"] .login-account,[data-end="asset"] .funder-wrap{max-width:1180px}
+/* 与资产广场 / 借贷广场同一页宽与边距（1440 下 80..1360） */
+[data-end="asset"] .login-account,[data-end="asset"] .funder-wrap,[data-end="asset"] .login-public{max-width:none}
 [data-end="asset"] .login-account>.page-head,[data-end="asset"] .funder-wrap>.page-head{display:flex;justify-content:space-between;margin:clamp(20px,5vw,70px) 0 22px;align-items:flex-end;gap:16px}
 [data-end="asset"] .login-eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:3px}
 [data-end="asset"] .login-account .page-head .page-title{font-size:clamp(32px,4.4vw,56px);font-weight:500;letter-spacing:-.025em;line-height:1.08;margin:0}
@@ -290,3 +291,24 @@
 [data-end="asset"] .funder-status #f-institution-summary{order:4}
 [data-end="asset"] .funder-status #f-materials-summary{order:5}
 [data-end="asset"] .funder-status #f-contact-summary{align-self:start}
+
+/* ---------------------------------------------------------------- 第二轮打磨（WS-738 评审意见）
+   宇航员收进页头留白并让开右侧操作；区块浏览器快捷入口只留图标；网络名带 logo。 */
+body:has(.login-account) .vw-astro,body:has(.funder-wrap) .vw-astro{width:min(280px,24vw);top:-30px;right:calc((100vw - min(var(--vw-max),92vw))/2)}
+body:has(.login-account .page-head>.btn-link) .vw-astro{right:calc(calc((100vw - min(var(--vw-max),92vw))/2) + 200px)}
+@media(min-width:701px){[data-end="asset"] .login-account .page-head .page-title{max-width:min(100%,860px)}}
+[data-end="asset"] .funder-profile .login-account-fields dd>.funder-line{min-height:40px}
+[data-end="asset"] .login-account .page-head .page-title{text-wrap:balance}
+[data-end="asset"] .login-account .page-head .page-desc{text-wrap:pretty}
+[data-end="asset"] .login-account .page-head>.btn-link,[data-end="asset"] .login-account .btn,[data-end="asset"] .login-account .tag{white-space:nowrap}
+[data-end="asset"] button.funder-explorer{padding:0;margin-left:0;cursor:pointer;flex:none}
+[data-end="asset"] .funder-explorer-net{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+[data-end="asset"] .login-address-label>.login-address-net{display:inline-flex;align-items:center}
+[data-end="asset"] .login-address-net .vw-logo{gap:6px;font-size:inherit;color:inherit}
+[data-end="asset"] .login-address-net .vw-logo i,[data-end="asset"] .login-address-net .vw-logo svg{width:14px;height:14px}
+@media(max-width:700px){
+  body:has(.login-account) .vw-astro,body:has(.funder-wrap) .vw-astro{width:120px;top:-18px;right:-10px;opacity:.4}
+  body:has(.login-account .page-head>.btn-link) .vw-astro{right:-10px;top:-44px}
+  [data-end="asset"] .login-intro{text-wrap:pretty}
+  [data-end="asset"] .login-account .page-head .page-title{padding-right:84px}
+}

@@ -60,7 +60,7 @@
  const EXPLORER='https://etherscan.io/';
  /* WS-738：链上地址与交易哈希统一用 Vena 哈希胶囊（点按复制完整值 + Etherscan 新窗口）。 */
  const V=CF.Vena;
- const pill=(v,kind,label,full=false)=>v?'<span class="mc-hash'+(full?' mc-hash-full':'')+'">'+V.hashPill(v,kind,{label,full})+'</span>':'—';
+ const pill=(v,kind,label,full=false)=>v?'<span class="mc-hash'+(full?' mc-hash-full':'')+'">'+V.hashPill(v,kind,{label:String(label||'').replace(/^(Copy |复制)/,''),full})+'</span>':'—';
  const chainRef=(v,kind,copyLabel,openLabel)=>V&&v?pill(v,kind,copyLabel):v?'<span class="mc-chain-ref"><button type="button" class="mc-chain-copy mono" data-act="mc-copy" data-v="'+E(v)+'" title="'+E(v)+'" aria-label="'+E(copyLabel+' '+v)+'">'+E(kind==='tx'?maskTx(v):maskAddr(v))+'</button>'+CF.linkOut(EXPLORER+kind+'/'+encodeURIComponent(v),openLabel)+'</span>':'—';
  const contractRef=v=>chainRef(v,'address',L('Copy contract address','复制合约地址'),L('Open the contract in a blockchain explorer (new window)','在区块链浏览器打开该合约（新窗口）'));
  const txRef=v=>chainRef(v,'tx',L('Copy transaction hash','复制交易哈希'),L('Open the transaction in a blockchain explorer (new window)','在区块链浏览器打开该交易（新窗口）'));

@@ -225,3 +225,122 @@ body:has(.am-market-page) .vw-astro{width:min(400px,30vw);top:-70px;opacity:.6}
 body.list-full .vw-astro{display:none}
 [data-end="asset"] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .tag{font-size:11px;padding:2px 8px}
 .am-market-page .mk-list-frame[data-density="full"] .am-c-net .mk-network{font-size:12px;flex-wrap:wrap}
+
+/* ---------------------------------------------------------------- WS-738 第二轮：断行、图标与悬停细节 */
+/* 数字与单位同行：金额组件默认可折行，这里只在本模块收紧。 */
+[data-market-redesign] :is(.am-market-page,.am-detail) .mk-money:not(.am-qty):not(.am-ccy){flex-wrap:nowrap;white-space:nowrap}
+/* 标签 / 图例里的币种图标：跟随所在文字的字号与颜色。 */
+.am-cur{font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:inherit;gap:.35em;vertical-align:-.15em;line-height:inherit}
+.am-cur .mk-coin{width:1.15em;height:1.15em;min-width:13px;min-height:13px}
+.am-kpi label .am-cur{text-transform:none}
+.am-unit-big small .am-cur .mk-coin{width:16px;height:16px}
+.am-unit .mk-money-unit .am-cur .mk-coin{width:14px;height:14px}
+.vw-legend .am-cur{vertical-align:-.2em}
+/* 网络：摘要行、标签与校验卡都带网络图标。 */
+.am-market-page .am-summary .n .mk-network{font-size:inherit;color:inherit;gap:5px;vertical-align:-3px}
+.am-market-page .am-summary .n .mk-coin{width:15px;height:15px}
+.am-net-chip .mk-network{font-size:inherit;color:inherit;gap:5px;line-height:inherit}
+.am-net-chip .mk-coin{width:14px;height:14px}
+.am-vline .mk-network{font-size:inherit;color:inherit;gap:5px;vertical-align:-3px}
+.am-vline .mk-coin{width:15px;height:15px}
+/* 校验卡：标签与值同行，值靠右；底部只留跳转图标。 */
+.am-vline{flex-wrap:nowrap;align-items:baseline}
+.am-vline>span:first-child{flex:none;white-space:nowrap}
+.am-vline .am-vv{min-width:0;text-align:right;white-space:nowrap}
+.am-vline .am-tz{display:inline;margin-left:4px}
+.vw-verify footer .vw-explorer{flex:none;margin-left:10px}
+/* 指标卡：超长数量缩小字号后整体断行，单位不单独掉行。 */
+.am-kq{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;max-width:100%}
+.am-kq-n{white-space:nowrap}
+.am-kq.am-kq-long{font-size:12.5px;line-height:1.5;letter-spacing:0}
+.am-kpi .vw-mid .am-kq.am-kq-long small{font-size:11px}
+.am-kq.am-kq-long .am-kq-n{white-space:normal;overflow-wrap:anywhere}
+/* 供给明细：标签不拆行，长数值换到下一行右对齐。 */
+.am-supply .vw-rows>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px}
+.am-supply .vw-rows dt{white-space:nowrap}
+.am-supply .vw-rows dd{margin-left:auto;min-width:0;overflow-wrap:anywhere}
+/* 复制 / 跳转图标紧跟在值后面，不单独掉行。 */
+.am-detail :is(.am-hash,.am-addr){gap:2px 4px}
+.am-detail :is(.am-hash,.am-addr)>:is(.mono,.num,a):first-child{margin-right:4px}
+/* 标题与说明的断行 */
+.am-detail :is(h1,h2,h3,summary),.am-market-page :is(h1,h2,h3){text-wrap:balance}
+.am-detail :is(.vw-desc,.vw-faq p,.am-ov-why,.am-asof),.am-market-page .am-summary .n{text-wrap:pretty}
+/* 悬停细节（参考站）：色条提亮、卡片轻抬、行高亮。 */
+.am-detail .vw-alloc span{transition:filter .15s}
+.am-detail .vw-alloc span:hover{filter:brightness(1.2)}
+.am-detail .am-adj li{transition:background .15s}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody tr{transition:transform .2s,border-color .2s,box-shadow .2s}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody tr:hover{transform:translateY(-3px);border-color:rgba(166,227,255,.33)}
+@media(prefers-reduced-motion:reduce){[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody tr{transition:none}[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody tr:hover{transform:none}}
+
+/* 列表列宽：表头、状态标签、金额都不拆行（1440 下核对）。 */
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(1){width:16%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(2){width:13%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(3){width:7%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(5){width:16%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(6){width:13%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(7){width:16%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(8){width:9%}
+[data-market-redesign] .am-market-page .am-tbl th:nth-child(12){width:10%}
+@media(min-width:1101px){
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(1){width:11.8%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(2){width:9%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(3){width:4.5%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(4){width:9.8%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(5){width:9.2%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(6){width:10.3%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(7){width:11.2%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(8){width:6.3%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(9){width:6.5%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(10){width:5.5%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(11){width:9.7%}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl th:nth-child(12){width:6.2%}
+  /* 全部字段视图：十二列放不进常规版心，展开到视口宽度；仍不够时表格横向滚动。 */
+  [data-end="asset"] .portal .portal-main .portal-wrap:has(.mk-list-frame[data-density="full"]){max-width:none;width:auto;margin-inline:0;padding-inline:20px}
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .listzone[data-view="table"] .am-tbl,
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"][data-view="table"] .am-tbl{min-width:1380px}
+}
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl thead th,
+[data-end="asset"] .am-market-page .listzone[data-view="table"] .am-tbl thead th.sortable button{letter-spacing:.4px;text-wrap:balance}
+[data-end="asset"] .am-market-page .am-tbl .tag,
+[data-market-redesign][data-end="asset"] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .tag{white-space:nowrap;overflow-wrap:normal;max-width:none}
+.am-market-page .listzone[data-view="table"] .am-tbl .am-tok-sub{white-space:nowrap}
+.am-market-page .am-tbl .tok-name{text-wrap:balance}
+.am-market-page .am-tbl .am-stamp{font-variant-numeric:tabular-nums}
+.am-market-page .am-tbl th .ar{flex:none}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .am-tok-sub{font-size:11px}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .tok{gap:10px}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .am-c-type{white-space:nowrap}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .mk-money:not(.am-qty){font-size:13px}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .mk-money>.mk-coin{width:16px;height:16px}
+.am-market-page .mk-list-frame[data-density="full"] .am-c-net .mk-network{flex-wrap:nowrap}
+.am-market-page .mk-list-frame[data-density="full"] .am-c-net .mk-coin{width:16px;height:16px}
+.am-nw{white-space:nowrap}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .tok-name{font-size:14px}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .am-c-no{font-size:11.5px}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .am-token-ids{font-size:10.5px}
+[data-end="asset"][data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .listzone[data-view="table"] .am-tbl thead th:not(.sortable),
+[data-end="asset"][data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .listzone[data-view="table"] .am-tbl thead th.sortable button,
+[data-end="asset"] .am-market-page .mk-list-frame[data-density="full"][data-view="table"] .am-tbl thead th:not(.sortable),
+[data-end="asset"] .am-market-page .mk-list-frame[data-density="full"][data-view="table"] .am-tbl thead th.sortable button{padding-inline:6px;letter-spacing:.2px}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .am-tbl .am-c-contract .am-id{white-space:nowrap}
+[data-market-redesign] .am-market-page .listzone[data-view="cards"] .am-tbl tbody td:is(.am-c-qty,.am-c-val)::before{white-space:nowrap;letter-spacing:.8px}
+.am-market-page .am-summary .n{text-wrap:balance}
+/* 存证时间放不下一行时，时区整体换到第二行并右对齐，不拆开日期。 */
+.am-vline .am-vv{flex-wrap:wrap;white-space:normal;gap:0 4px}
+.am-vline .am-vv>*{white-space:nowrap}
+.am-vline .am-vv>.muted{font-size:11.5px}
+.am-kq.am-kq-long{display:block;font-size:12px}
+.am-kq.am-kq-long small{white-space:nowrap}
+/* 长地址在自身内部折行，复制 / 跳转图标留在同一行右侧。 */
+.am-detail .am-fact :is(.am-hash,.am-addr){flex-wrap:nowrap;align-items:center;max-width:100%}
+.am-detail .am-fact :is(.am-hash,.am-addr)>:is(.mono,.num):first-child{min-width:0;overflow-wrap:anywhere}
+.am-detail .am-fact :is(.am-hash,.am-addr)>:is(.btn,a){flex:none}
+.am-detail .am-fact :is(.am-hash,.am-addr) :is(.btn.icon,a.btn){width:28px;height:28px;min-width:0;min-height:0;padding:0}
+.am-detail .am-fact .am-addr>.mono:first-child{font-size:12.5px}
+.am-detail .am-token-ids{gap:2px}
+/* 持有方表：质押状态在前、对应数量紧随其后，同一行左对齐。 */
+.am-detail .am-holdings .am-allocation{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 10px;min-height:0;padding-block:10px}
+.am-detail .am-holdings .am-allocation>.tag{order:-1;flex:none;width:auto;white-space:nowrap}
+.am-detail .am-holdings .am-allocation>.am-qty{justify-content:flex-start;font-size:13px}
+.am-detail .am-holdings .am-allocation>.muted{flex-basis:100%;font-size:12px}

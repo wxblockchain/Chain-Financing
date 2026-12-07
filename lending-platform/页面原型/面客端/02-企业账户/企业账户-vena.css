@@ -221,3 +221,13 @@
 @media(max-width:375px){
   [data-end="asset"] .ea-tabs [role="tab"]{font-size:12px;gap:4px;padding:0 2px}
 }
+
+/* ---------------------------------------------------------------- 第二轮打磨（WS-738 评审意见）
+   宇航员收进页头留白并让开右侧“演示数据”标记，不再压住新增按钮与表格右侧列。 */
+body:has(.ea-head) .vw-astro{width:min(280px,24vw);top:-30px;right:calc(calc((100vw - min(var(--vw-max),92vw))/2) + 210px)}
+[data-end="asset"] .ea-head .page-title{text-wrap:balance}
+[data-end="asset"] .ea-head .page-desc{text-wrap:balance}
+@media(max-width:768px){
+  body:has(.ea-head) .vw-astro{width:120px;top:-18px;right:-10px;opacity:.4}
+  [data-end="asset"] .ea-head .page-title{padding-right:84px}
+}

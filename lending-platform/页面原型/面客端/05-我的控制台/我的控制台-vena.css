@@ -76,7 +76,6 @@
 }
 /* ---------------------------------------------------------------- 状态胶囊：马卡龙色 */
 [data-end="asset"] .mc-root .tag,[data-end="asset"] .modal .mc-revoke .tag{white-space:nowrap;border:0;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;background:rgba(255,255,255,.07);color:var(--gray-fg)}
-[data-end="asset"] .mc-root .mc-table:not([data-kind=tokens]) .tag{white-space:normal;word-break:keep-all;text-align:left;line-height:1.35}
 [data-end="asset"] .mc-root .tag.ok{background:rgba(168,245,223,.1);color:var(--mint)}
 [data-end="asset"] .mc-root .tag.warn{background:rgba(255,208,154,.1);color:var(--peach)}
 [data-end="asset"] .mc-root .tag.accent{background:rgba(159,216,255,.1);color:var(--sky)}
@@ -195,3 +194,35 @@
 .note .mc-hash,.note .mc-hash>.nw{display:inline}
 .note .mc-hash .vw-hashpill{display:inline-flex;vertical-align:middle;padding:2px 8px}
 [data-end="asset"] .mc-root .note.ok,[data-end="asset"] .mc-revoke .note.ok{background:rgba(168,245,223,.08);border-left-color:var(--mint)}
+
+/* ---------------------------------------------------------------- 第二轮打磨（WS-738 评审意见）
+   1. 宇航员收进页头留白：不再压住“About these figures”与右侧概览数字。
+   2. 各分类表格改为自动列宽：状态胶囊、操作、金额、日期不折行；名称类按词折行，不留单字尾行。 */
+body:has(.mc-root) .vw-astro{width:min(300px,26vw);top:clamp(-30px,calc(9vw - 124px),6px);right:calc((100vw - min(var(--vw-max),92vw))/2)}
+.mc-root .mc-hero-name{text-wrap:balance}
+[data-end="asset"] .mc-root .mc-summary .s{text-shadow:none}
+[data-end="asset"] .mc-root .mc-summary .n,[data-end="asset"] .mc-overview .mc-scope{text-wrap:pretty}
+@media(min-width:1101px){
+  [data-end="asset"] .mc-root .mc-table{table-layout:auto}
+  [data-end="asset"] .mc-root .mc-table th{width:auto!important;text-wrap:balance}
+  [data-end="asset"] .mc-root .mc-table td{overflow-wrap:normal;word-break:normal;text-wrap:pretty}
+  [data-end="asset"] .mc-root .mc-table td:first-child{overflow-wrap:anywhere}
+  [data-end="asset"] .mc-root .mc-table :is(.tag,.actlink,.mc-money,.mk-network,.vw-hashpill),
+  [data-end="asset"] .mc-root .mc-table td.num,
+  [data-end="asset"] .mc-root .mc-table .mc-actions .actlink{white-space:nowrap}
+  [data-end="asset"] .mc-root .mc-table[data-kind=tokens] td:is(:nth-child(3),:nth-child(8),:nth-child(10)){text-wrap:balance}
+  /* 代币表以外列数少：除首列名称外整格不折行（企业名、编号、日期不再掉字） */
+  [data-end="asset"] .mc-root .mc-table:not([data-kind=tokens]) td:not(:first-child){text-wrap:balance}
+  @media(min-width:1320px){[data-end="asset"] .mc-root .mc-table:not([data-kind=tokens]) td:not(:first-child){white-space:nowrap}}
+  [data-end="asset"] .mc-root .mc-table:not([data-kind=tokens]) td:first-child{min-width:150px}
+}
+/* 1101–1319px：收紧单元格左右内边距，表格不出现横向滚动 */
+@media(min-width:1101px) and (max-width:1319px){
+  [data-end="asset"] .mc-root table.mc-table thead th,[data-end="asset"] .mc-root table.mc-table tbody td{padding-left:10px;padding-right:10px}
+  [data-end="asset"] .mc-root .mc-table:not([data-kind=tokens]) td:first-child{min-width:120px}
+}
+@media(max-width:700px){
+  body:has(.mc-root) .vw-astro{width:132px;top:-8px;right:-12px;opacity:.4}
+  .mc-root .mc-hero-name{max-width:none;padding-right:96px}
+  [data-end="asset"] .mc-root .mc-small{text-wrap:pretty}
+}

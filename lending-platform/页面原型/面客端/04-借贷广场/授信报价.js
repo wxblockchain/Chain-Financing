@@ -204,11 +204,11 @@
   const status=q=>q.state==='waiting'&&chainState(q)?L(...{processing:['Disbursement processing','放款处理中'],unknown:['On-chain result to be verified','链上结果待核实']}[chainState(q)]):L({waiting:'Awaiting acceptance',funding:'Disbursement processing',funded:'Accepted · disbursed',terminated:'Accepted · business terminated',rejected:'Rejected',expired:'Quote invalidated'}[q.state],{waiting:'待接受',funding:'放款处理中',funded:'已接受 · 已放款',terminated:'已接受 · 业务已终止',rejected:'已拒绝',expired:'报价已失效'}[q.state]);
   const addrLabel=x=>x?E(Array.isArray(x.label)?L(...x.label):x.label||''):'';
   const addrInline=x=>x?CF.addrHead(Array.isArray(x.label)?L(...x.label):x.label||'')+CF.addrFull(x.address):'—';
-  const addrSummary=x=>x?'<b>'+addrLabel(x)+'</b><span class="hint">'+E('Ethereum')+' · '+maskAddress(x.address)+'</span>':'—';
+  const addrSummary=x=>x?'<b>'+addrLabel(x)+'</b><span class="hint cq-addr-line">'+CF.market.network('ETH')+' · '+maskAddress(x.address)+'</span>':'—';
   /* 签名前核对本次交互的放款合约（名称、网络、完整地址，可复制、可在浏览器打开）与本次签名用途；合约读取失败时不能签名。 */
   function signCheck(addr,purpose){
     const contract=contractScene==='error'?'<div class="ls-inline-fail" role="alert"><span>'+L('The lending contract is temporarily unavailable, so you cannot sign right now.','放款合约信息暂时不可用，暂不能签名。')+'</span>'+B('contract-retry','Retry','重试')+'</div>'
-      :'<div class="ls-signing-contract"><dt><span class="ls-signing-label">'+L('Lending contract','放款合约')+'<span class="cq-net">Ethereum</span></span><span class="ls-signing-tools">'+CF.copyBtn('ls-copy',addr,L('Copy lending contract address','复制放款合约地址'))+CF.linkOut('https://etherscan.io/address/'+encodeURIComponent(addr),L('Open the contract in a blockchain explorer (new window)','在区块链浏览器打开该合约（新窗口）'))+'</span></dt><dd><span class="mono ls-signing-address">'+E(addr)+'</span></dd></div>';
+      :'<div class="ls-signing-contract"><dt><span class="ls-signing-label">'+L('Lending contract','放款合约')+'<span class="cq-net">'+CF.market.network('ETH')+'</span></span><span class="ls-signing-tools">'+CF.copyBtn('ls-copy',addr,L('Copy lending contract address','复制放款合约地址'))+CF.linkOut('https://etherscan.io/address/'+encodeURIComponent(addr),L('Open the contract in a blockchain explorer (new window)','在区块链浏览器打开该合约（新窗口）'))+'</span></dt><dd><span class="mono ls-signing-address">'+E(addr)+'</span></dd></div>';
     return '<div class="ls-sign-check cq-sign-check" id="cq-contract"><dl class="ls-signing-facts">'+contract+'</dl><p class="ls-sign-purpose">'+purpose+'</p></div>';
   }
   const contractFail=()=>failure('The lending contract is temporarily unavailable. Your wallet was not opened; retry later.','放款合约信息暂时不可用，未唤起钱包，请稍后重试。');
@@ -229,7 +229,7 @@
     [L('Annual interest rate','年化利率'),E(t.rate)+'%'],[L('Repayment type','还款类型'),L('Quarterly interest; principal and remaining interest at maturity','按季付息；到期还本付息')],
     [L('Final repayment date','最终还款日'),date(t.repay)],[L('Funding address','放款地址'),addrInline(t.lender)],
     [L('Receiving address','融资收款地址'),addrInline(t.receiving)],[L('Repayment address','还款收款地址'),addrInline(t.repayTo)],
-    [L('Network / lending contract','网络 / 放款合约'),'Ethereum · <span class="mono cq-break">'+E(t.contract)+'</span>']
+    [L('Network / lending contract','网络 / 放款合约'),CF.market.network('ETH')+' · <span class="mono cq-break">'+E(t.contract)+'</span>']
   ]);}
   function confirmationView(x){if(!x||!related(x))return '';const c=x.confirmation,t=c?.terms;
     if(!t)return note('The confirmation evidence for this historical example is not available to view.','此历史示例暂无可查阅的条款确认凭证。','warn');

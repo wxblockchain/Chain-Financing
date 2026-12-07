@@ -471,7 +471,7 @@
       '<div class="n">' + L(counts.valid + " valid · " + counts["void"] + " void", "有效 " + counts.valid + " · 失效 " + counts["void"]) +
       (counts.none ? L(" · " + counts.none + " not obtained", " · 未取得 " + counts.none) : "") + '</div></div>' +
       '<div class="s"><div class="k">' + L("Issuers", "发行方") + '</div>' + statV('<span class="num">' + issuerCount + '</span>') +
-      '<div class="n">' + esc(nm(AM.CHAIN_NAME[AM.CHAIN])) + " · " + esc(tokenKind()) + '</div></div></div>' +
+      '<div class="n">' + network(AM.CHAIN) + " · " + esc(tokenKind()) + '</div></div></div>' +
       '<p class="am-summary-scope">' + L("Valid, unburned supply only", "仅统计有效未销毁存量") + '</p></div>';
 
     var issuers = AM.ISSUERS.map(function (h, i) { return [String(i), nm(h)]; });
@@ -562,7 +562,7 @@
       td("am-r am-c-qty", L("Current unburned amount", "当前未销毁数量"), '<div class="cell-wrap am-number">' + qty(t.current,t) + "</div>") +
       td("am-r am-c-val", L("Token value", "代币价值"), '<div class="cell-wrap am-number">' + currentValue(t) + "</div>") +
       td("am-c-st", L("Validity / burn facts", "有效性／销毁事实"), '<div class="am-statuses">' + tsTag(t) + burnTag(t) + "</div>") +
-      td("am-at am-c-at", L("Minted at", "铸造时间"), '<span class="am-stamp">' + stamp(t.at) + "</span>") +
+      td("am-at am-c-at", L("Minted at", "铸造时间"), '<span class="am-stamp">' + stamp(t.at).split(" ").map(function (x) { return '<span class="am-nw">' + x + "</span>"; }).join(" ") + "</span>") +
       td("am-col-x am-c-contract", L("Token contract", "代币发行合约"), '<div class="cell-wrap">' +
         '<button class="btn-link mono am-id" type="button" data-act="am-copy" data-v="' + esc(AM.CONTRACT.addr) + '" aria-label="' +
         esc(L("Copy token contract address: ", "复制代币发行合约地址：") + AM.CONTRACT.addr) + '" title="' + esc(AM.CONTRACT.addr) + '">' + esc(shortAddr(AM.CONTRACT.addr)) + "</button></div>") +
@@ -651,7 +651,7 @@
   function unitValue(value, t) {
     /* 套用金额组件的数字 + 小字号币种结构；不经金额格式化，保留上游完整值。 */
     return value == null ? unavailable() : !t.symbol ? unavailable() : '<span class="mk-money am-unit" data-currency="USD"><span class="mk-money-number">1 ' + esc(t.symbol) + ' = ' + esc(value) +
-      '</span><span class="mk-money-unit">USD</span></span>';
+      '</span><span class="mk-money-unit">' + curIc("USD") + '</span></span>';
   }
   /* 代币价值变动记录：从铸造开始，按生效时间倒序；铸造那一条没有调整前的值。 */
   function valueHistory(t) {
@@ -693,6 +693,8 @@
      不新增评级、刷新周期、托管或密码学证明类说法。 */
   /* 看板标签里的币种代码只是文字：包一层金额类名，避免公共币种装饰在标签里插国旗图标。 */
   function cur(code) { return '<span class="mk-money am-ccy">' + esc(code) + "</span>"; }
+  /* 标签、单位与图例里的币种带币种图标；整句说明文字里仍用 cur()，不在句子中间插图标。 */
+  function curIc(code) { return CF.market.currency(code).replace('class="mk-currency"', 'class="mk-currency am-cur"'); }
   function usd2(v) { return Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function num(v) { var n = Number(v); return v == null || v === "" || !Number.isFinite(n) ? null : n; }
   function ms(iso) { var d = new Date(iso); return isNaN(d) ? null : d.getTime(); }
@@ -712,7 +714,7 @@
         '<h1 class="page-title">' + esc(tokenName(t)) + "</h1>" +
         '<div class="am-ov-meta vw-sub"><span class="am-ov-no">' + L("Token number ", "代币编号 ") + '<span class="mono">' + esc(t.no) + "</span>" +
         copyBtn(t.no, L("Token number", "代币编号")) + '</span><span class="am-ov-why">' + esc(tsWhy(t)) + "</span></div></div></div>" +
-      '<div class="vw-tags">' + tsTag(t) + burnTag(t) + V.chip(esc(tokenKind()), "blue") + V.chip(esc(nm(AM.CHAIN_NAME[AM.CHAIN])), "lilac") +
+      '<div class="vw-tags">' + tsTag(t) + burnTag(t) + V.chip(esc(tokenKind()), "blue") + V.chip(network(AM.CHAIN), "lilac am-net-chip") +
         V.chip(pick(AM.PLATFORMS, t.platform)) + "</div>" +
       (t.current === "0" ? CF.note("", L("Historical record · fully burned. Current supply and value are zero.", "历史记录 · 已全部销毁，当前数量与价值为零。")) : "") +
       (latest ? '<p class="am-asof">' + L("Latest on-chain record: ", "最近链上记录时间：") + stampTz(latest) + "</p>" : "") + "</section>";
@@ -724,10 +726,10 @@
         line(L("Attestation tx", "存证交易"), V.hashPill(a.tx, "tx", { label: L("attestation transaction hash", "存证交易哈希") })),
         line(L("Block height", "区块高度"), a.block ? '<span class="num">#' + esc(Number(a.block).toLocaleString("en-US")) + "</span>" : dash()),
         line(L("Attested at", "存证时间"), a.at ? stampTz(a.at) : dash()),
-        line(L("Chain", "链"), esc(nm(AM.CHAIN_NAME[a.chain || AM.CHAIN] || [a.chain, a.chain])) + ' · ' + L("Chain ID ", "链 ID ") + esc(String(AM.CHAIN_ID)))
+        line(L("Chain", "链"), network(a.chain || AM.CHAIN) + ' · ' + L("Chain ID ", "链 ID ") + esc(String(AM.CHAIN_ID)))
       ],
       status: done ? L("ATTESTED ON CHAIN", "已链上存证") : L("ATTESTATION INCOMPLETE · SEE BELOW", "存证信息不完整 · 见下方"),
-      right: '<a href="' + esc(V.explorerUrl(a.tx ? "tx" : "address", a.tx || AM.CONTRACT.addr)) + '" target="_blank" rel="noopener">Etherscan ↗</a>'
+      right: V.outLink(V.explorerUrl(a.tx ? "tx" : "address", a.tx || AM.CONTRACT.addr), L("View on Etherscan", "在 Etherscan 查看"))
     });
     return '<div class="vw-hero am-hero' + (done ? "" : " am-incomplete") + '">' + hero + verify + "</div>";
   }
@@ -737,11 +739,11 @@
     var ratio = val != null && orig ? val / orig * 100 : null;
     var sym = t.symbol ? '<small>' + esc(t.symbol) + "</small>" : "";
     var kpi = V.tile(3, '<div class="vw-kpi-stack">' +
-      '<div class="vw-kpi"><div class="vw-big">' + (val == null ? '<span class="am-na">' + L("Not yet valued", "尚无法计价") + "</span>" : "<sup>$</sup>" + usd2(val)) + "</div><label><span>" + L("Token value (", "代币价值（") + cur("USD") + L(")", "）") + "</span></label></div>" +
-      V.kpi(L("Current unburned amount", "当前未销毁数量"), t.current == null ? '<span class="am-na">' + L("Not obtained", "未取得") + "</span>" : esc(quantity(t.current)) + sym) +
+      '<div class="vw-kpi"><div class="vw-big">' + (val == null ? '<span class="am-na">' + L("Not yet valued", "尚无法计价") + "</span>" : "<sup>$</sup>" + usd2(val)) + "</div><label><span>" + L("Token value (", "代币价值（") + curIc("USD") + L(")", "）") + "</span></label></div>" +
+      V.kpi(L("Current unburned amount", "当前未销毁数量"), t.current == null ? '<span class="am-na">' + L("Not obtained", "未取得") + "</span>" : '<span class="am-kq' + (quantity(t.current).length > 16 ? " am-kq-long" : "") + '"><span class="am-kq-n">' + esc(quantity(t.current)) + "</span>" + sym + "</span>") +
       V.kpi(L("Token value to original asset", "代币价值 / 原始资产价值"), ratio == null ? '<span class="am-na">' + L("Not comparable", "不可比") + "</span>" : ratio.toFixed(2) + "<small>%</small>") +
       "</div>", "am-kpi");
-    var basis = t.origCcy === "USD" ? L("Original asset value", "原始资产价值") : cur("USD") + L(" reference value", " 参考值");
+    var basis = t.origCcy === "USD" ? L("Original asset value", "原始资产价值") : curIc("USD") + L(" reference value", " 参考值");
     var cmp;
     if (val == null || orig == null) {
       cmp = '<p class="vw-desc">' + (val == null ? L("The token value has not been obtained, so it is not compared.", "代币价值未取得，暂不比较。") :
@@ -750,7 +752,7 @@
     } else {
       var diff = val - orig;
       cmp = '<div class="vw-delta' + (diff < 0 ? " am-down" : "") + '"><span>' + (diff >= 0 ? "+" : "−") + "$" + usd2(Math.abs(diff)) + "</span><span>" + (ratio - 100 >= 0 ? "+" : "") + (ratio - 100).toFixed(2) + "%</span></div>" +
-        V.compare({ label: basis + (t.origCcy === "USD" ? "" : " · " + L("original ", "原币 ") + cur(t.origCcy)), value: orig, display: "$" + usd2(orig), color: "linear-gradient(#3fb8ff,#1f8fd6)" },
+        V.compare({ label: basis + (t.origCcy === "USD" ? "" : " · " + L("original ", "原币 ") + curIc(t.origCcy)), value: orig, display: "$" + usd2(orig), color: "linear-gradient(#3fb8ff,#1f8fd6)" },
           { label: L("Token value", "代币价值"), value: val, display: "$" + usd2(val), color: "linear-gradient(#c7a8ff,#7b6cff)" });
     }
     var compare = V.tile(5, '<p class="vw-desc am-formula">' + L("Token value = current unburned amount × current unit value. The original asset value is fixed at minting.",
@@ -799,9 +801,9 @@
     else body = '<div class="vw-tabs" role="tablist" aria-label="' + esc(L("Chart", "图表")) + '">' +
       '<button type="button" role="tab" data-am-tab="value" aria-selected="true">' + L("Token value", "代币价值") + "</button>" +
       '<button type="button" role="tab" data-am-tab="unit" aria-selected="false">' + L("Unit value", "代币单位价值") + "</button></div>" +
-      '<div data-am-pane="value">' + chartPane(valuePts, { label: L("Token value (", "代币价值（") + cur("USD") + L(")", "）"), aria: L("Token value over time", "代币价值走势"), color: "#3fb8ff" },
+      '<div data-am-pane="value">' + chartPane(valuePts, { label: L("Token value (", "代币价值（") + curIc("USD") + L(")", "）"), aria: L("Token value over time", "代币价值走势"), color: "#3fb8ff" },
         { tip: function (v) { return "$" + usd2(v); } }) + "</div>" +
-      '<div data-am-pane="unit" hidden>' + chartPane(unitPts, { label: L("Unit value (", "代币单位价值（") + cur("USD") + L(")", "）"), aria: L("Unit value over time", "代币单位价值走势"), color: "#9fd8ff" },
+      '<div data-am-pane="unit" hidden>' + chartPane(unitPts, { label: L("Unit value (", "代币单位价值（") + curIc("USD") + L(")", "）"), aria: L("Unit value over time", "代币单位价值走势"), color: "#9fd8ff" },
         { tip: function (v) { return v + " " + cur("USD"); }, axis: function (v) { return (Math.round(v * 1000) / 1000) + ""; } }) + "</div>" +
       '<p class="vw-desc">' + L("Sampled from minting to the latest on-chain record; each step is an effective time in the token value history. The last point is the current value, which also reflects successful burns.",
         "从铸造取样至最近一条链上记录，每个台阶对应代币价值变动记录中的一次生效；末点为当前值，已计入成功销毁。") + "</p>";
@@ -811,7 +813,7 @@
       return "<li><span>" + stampTz(r.at) + '</span><b class="num">' + (r.before == null ? "—" : esc(r.before)) + " → " + esc(r.after) + "</b></li>";
     }).join("");
     var unit = V.tile(4, V.head(L("Unit value", "代币单位价值"), L("Latest value effective on chain", "链上最近一次生效的值")) +
-      '<div class="vw-big am-unit-big">' + (t.unit == null ? '<span class="am-na">' + L("Not obtained", "未取得") + "</span>" : esc(t.unit) + "<small>" + cur("USD") + "</small>") + "</div>" +
+      '<div class="vw-big am-unit-big">' + (t.unit == null ? '<span class="am-na">' + L("Not obtained", "未取得") + "</span>" : esc(t.unit) + "<small>" + curIc("USD") + "</small>") + "</div>" +
       '<p class="vw-desc">' + (t.historyPartial ? L("Only part of the history is available", "仅取得部分历史") : t.hist.length ? L(adj + (adj === 1 ? " adjustment" : " adjustments") + " since minting", "铸造后调整 " + adj + " 次") : L("No value history in the retrieved range", "已取得范围内无价值变动记录")) + "</p>" +
       (recent ? '<ul class="am-adj">' + recent + "</ul>" : "") +
       '<button type="button" class="btn-link am-more-link" data-am-anchor="am-value-history" aria-controls="am-value-history">' + L("Full token value history", "查看完整代币价值变动记录") + " →</button>", "am-unit-tile");
@@ -894,7 +896,7 @@
       time: a.at ? stampTz(a.at) : dash(), tone: "mint" });
     t.hist.forEach(function (r) {
       if (r.before == null) return;
-      items.push({ m: ms(r.at), title: L("Unit value adjusted ", "单位价值调整 ") + '<span class="num">' + esc(r.before) + " → " + esc(r.after) + "</span> " + cur("USD"),
+      items.push({ m: ms(r.at), title: L("Unit value adjusted ", "单位价值调整 ") + '<span class="num">' + esc(r.before) + " → " + esc(r.after) + "</span> " + curIc("USD"),
         sub: V.hashPill(r.tx, "tx", { label: L("transaction hash", "交易哈希") }), time: stampTz(r.at), tone: "lilac" });
     });
     t.burns.forEach(function (r) {

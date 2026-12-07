@@ -217,8 +217,11 @@
 .vw-hashpill{display:inline-flex;align-items:center;gap:8px;font-family:var(--code);font-size:12px;padding:5px 10px;border-radius:8px;background:rgba(63,184,255,.14);color:#c4dcff;border:0;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vw-hashpill:hover{background:rgba(63,184,255,.26)}
 .vw-hashpill svg{width:12px;height:12px;flex:none}
-.vw-explorer{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--sky);margin-left:6px;white-space:nowrap}
-.vw-explorer:hover{color:#fff}
+.vw-explorer{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-left:6px;vertical-align:middle;color:var(--sky);background:rgba(63,184,255,.1);border:1px solid rgba(63,184,255,.22);transition:background .15s,color .15s}
+.vw-explorer:hover{color:#fff;background:rgba(63,184,255,.3)}
+.vw-logo{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;vertical-align:middle}
+.vw-logo>i{display:inline-grid;width:18px;height:18px;flex:none}
+.vw-logo>i svg{width:100%;height:100%;display:block}
 .vw-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--gray-fg);white-space:nowrap}
 .vw-chip.mint{background:rgba(168,245,223,.12);color:var(--mint)}.vw-chip.blue{background:rgba(159,216,255,.12);color:var(--sky)}
 .vw-chip.peach{background:rgba(255,208,154,.12);color:var(--peach)}.vw-chip.pink{background:rgba(255,181,216,.12);color:var(--pink)}.vw-chip.lilac{background:rgba(199,168,255,.12);color:var(--lilac)}

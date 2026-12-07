@@ -83,6 +83,7 @@
   const tail=a=>a?.address?a.address.slice(0,6)+'…'+a.address.slice(-4):'';
   /* 交易哈希：与 WS-446 同一组件——缩写展示，点击复制完整值，另可新窗口打开区块链浏览器；入口不可用时不给死链接。未取得不显示占位。 */
   const hashChip=h=>h?'<span class="ls-hash rp-hash"><button type="button" class="ls-hash-copy mono" data-act="rp-copy" data-v="'+E(h)+'" title="'+E(h)+'" aria-label="'+L('Copy transaction hash ','复制交易哈希 ')+E(h)+'">'+E(h.slice(0,6)+'…'+h.slice(-4))+'</button>'+(explorerReady?CF.linkOut(explorer(h),L('Open the transaction in a blockchain explorer (new window)','在区块链浏览器打开该交易（新窗口）')):'')+'</span>':'';
+  const pageBtn=(arrow,label,v,off)=>'<button type="button" class="btn rp-page-btn" data-act="rp-table-page" data-v="'+E(v)+'" title="'+label+'" aria-label="'+label+'"'+(off?' disabled':'')+'><span aria-hidden="true">'+arrow+'</span></button>';
   const netChip=()=>CF.market?.network?CF.market.network('ETH').replace(/<span>[^<]*<\/span><\/span>$/,'<span>Ethereum</span></span>'):'Ethereum';
   /* 签名旁核对的还款合约：名称、网络、完整地址，可复制、可在区块链浏览器打开；读取失败不能签名，可重试。 */
   function contractCheck(contract){
@@ -184,7 +185,7 @@
     return '<div class="filterbar ls-token-filters rp-list-filters" role="search" data-rp-project="'+E(project.id)+'" aria-label="'+L('Filter repayments','筛选还款业务')+'">'+CF.filterSelect('rp-tf-state',L('Business status','业务状态'),[['',L('All','全部')],['repaying',L('Repaying','还款中')],['settled',L('Settled','已结清')]],view.state)+CF.filterSelect('rp-tf-overdue',L('Overdue?','是否逾期'),[['',L('All','全部')],['yes',L('Overdue','逾期')],['no',L('Not overdue','未逾期')]],view.overdue)+CF.filterSearch('rp-tf-keyword',L('Application / business / disbursement no.','融资申请 / 业务 / 放款编号'),view.query,L('Search application, business or disbursement number','搜索融资申请、业务或放款编号'))+'<div class="fb-acts">'+b('table-reset',L('Reset','重置'),project.id)+'</div></div>'
       +'<div class="rp-record-scroll"><table class="tbl rp-record-table" data-private="'+privateColumns+'"><thead><tr>'+heads.map(([label,cls])=>'<th scope="col" class="'+cls+'">'+label+'</th>').join('')+'</tr></thead><tbody>'+content+'</tbody></table></div>'
       +(!rows.length?CF.empty(L('No repayment information','暂无还款信息'),filtered?L('No repayments match these filters. Adjust or reset them.','没有符合条件的还款业务，请调整或重置筛选。'):L('Repayment schedules and actions become available after a disbursement succeeds.','放款成功后可查看还款计划和办理还款。')):'')
-      +'<div class="rp-pagination"><span class="hint">'+all.length+L(' businesses',' 笔业务')+' · '+L('5 per page','每页 5 条')+'</span><div>'+b('table-page',L('Previous','上一页'),project.id+'|'+(view.page-1),false,view.page===1)+' <span>'+view.page+' / '+pages+'</span> '+b('table-page',L('Next','下一页'),project.id+'|'+(view.page+1),false,view.page===pages)+'</div></div>';
+      +'<div class="rp-pagination"><span class="hint">'+all.length+L(all.length===1?' business':' businesses',' 笔业务')+' · '+L('5 per page','每页 5 条')+'</span><div>'+pageBtn('←',L('Previous page','上一页'),project.id+'|'+(view.page-1),view.page===1)+' <span>'+view.page+' / '+pages+'</span> '+pageBtn('→',L('Next page','下一页'),project.id+'|'+(view.page+1),view.page===pages)+'</div></div>';
   }
   /* 详情：本期应还（含期次、开放时刻与处理中进展）→ 业务信息 → 还款计划（逐期台账与还款记录）→ 资金方还款收款地址 → 操作记录（交易哈希唯一位置）→ 需要帮助（页面最下方）。 */
   function summary(x,p8){const n=p8.periods.length,sum=k=>p8.periods.reduce((t,p)=>t+p[k],0);

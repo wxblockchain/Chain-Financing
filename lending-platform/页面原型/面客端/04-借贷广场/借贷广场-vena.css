@@ -135,10 +135,10 @@
    右侧「项目办理」：736 看板块风格，吸顶、竖向步骤轴（名称常驻）、当前步发光、胶囊按钮
    ========================================================================== */
 [data-end="asset"] .ls-vw-detail .ls-action-rail{position:sticky;top:var(--ls-rail-top,96px)}
-[data-end="asset"] .ls-vw-detail .ls-operations{border:1px solid rgba(63,184,255,.32);border-radius:24px;overflow:hidden;
-  background:radial-gradient(130% 70% at 100% 0%,rgba(42,79,176,.38),transparent 60%),linear-gradient(170deg,rgba(16,27,49,.95),rgba(9,16,31,.95));
-  box-shadow:0 0 0 1px rgba(63,184,255,.08),0 22px 60px rgba(0,0,0,.55),0 0 40px rgba(63,184,255,.12);backdrop-filter:blur(18px)}
-[data-end="asset"] .ls-vw-detail .ls-operations-head{padding:20px 22px 16px;background:transparent;border-bottom:1px solid rgba(255,255,255,.07)}
+[data-end="asset"] .ls-vw-detail .ls-operations{border:1px solid rgba(110,200,255,.55);border-radius:24px;overflow:hidden;
+  background:radial-gradient(120% 60% at 100% 0%,rgba(96,150,255,.5),transparent 62%),radial-gradient(90% 50% at 0% 100%,rgba(150,120,255,.22),transparent 60%),linear-gradient(170deg,#17346f,#102452 55%,#0d1c42);
+  box-shadow:0 0 0 1px rgba(63,184,255,.16),0 24px 70px rgba(0,0,0,.6),0 0 60px rgba(63,184,255,.22)}
+[data-end="asset"] .ls-vw-detail .ls-operations-head{padding:20px 22px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.07)}
 [data-end="asset"] .ls-vw-detail .ls-operations-head:before{display:block;content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--c-w),var(--c-a),var(--c-v),var(--c-e));opacity:.9}
 [data-end="asset"] .ls-vw-detail .ls-operations-head h2{font-size:19px;font-weight:700;color:#fff;letter-spacing:-.01em}
 [data-end="asset"] .ls-vw-detail .ls-flow-todo{font-size:12px;font-weight:700;color:var(--pink);padding:4px 10px;border-radius:30px;background:rgba(255,181,216,.12)}
@@ -158,25 +158,23 @@
 [data-end="asset"] .ls-vw-detail .ls-flow-bar .t span{font-size:12px;color:var(--muted);white-space:normal}
 [data-end="asset"] .ls-vw-detail .ls-flow-flag{background:rgba(255,181,216,.14);color:var(--pink);border:0;font-weight:700}
 [data-end="asset"] .ls-vw-detail .ls-flow-car{color:var(--blue-soft)}
-[data-end="asset"] .ls-vw-detail .ls-flow-open{display:block;border-top:0}
-/* 竖向步骤轴：节点 + 常驻名称，已完成薄荷色，当前步蓝色发光，选中项高亮 */
-[data-end="asset"] .ls-vw-detail .ls-flow-axis{display:flex;flex-direction:column;padding:14px 22px 6px;background:transparent;border:0}
-[data-end="asset"] .ls-vw-detail .ls-flow-node{height:auto;min-height:34px;display:flex;align-items:center;gap:12px;text-align:left;padding:0;border-radius:10px}
-[data-end="asset"] .ls-vw-detail .ls-flow-node::before{left:8px;width:2px;background:rgba(255,255,255,.12);transform:none}
-[data-end="asset"] .ls-vw-detail .ls-flow-node.done::before{background:rgba(168,245,223,.45)}
-[data-end="asset"] .ls-vw-detail .ls-flow-node[aria-selected=true]::after{display:none}
-[data-end="asset"] .ls-vw-detail .ls-node-pt{position:relative;left:auto;top:auto;transform:none;flex:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.28);background:#0b1426;margin:0}
+[data-end="asset"] .ls-vw-detail .ls-flow-open{border-top:1px solid rgba(255,255,255,.1);grid-template-columns:46px minmax(0,1fr)}
+[data-end="asset"] .ls-vw-detail .ls-flow-open.plain{grid-template-columns:minmax(0,1fr)}
+/* 步骤轴：沿用原型的左侧节点轴，名称悬停 / 聚焦时浮出；已完成薄荷色，当前步蓝色发光 */
+[data-end="asset"] .ls-vw-detail .ls-flow-axis{padding:18px 0;background:rgba(4,9,20,.42);border-right:1px solid rgba(255,255,255,.1)}
+[data-end="asset"] .ls-vw-detail .ls-flow-node{height:44px}
+[data-end="asset"] .ls-vw-detail .ls-flow-node::before{background:rgba(255,255,255,.16)}
+[data-end="asset"] .ls-vw-detail .ls-flow-node.done::before{background:rgba(168,245,223,.5)}
+[data-end="asset"] .ls-vw-detail .ls-flow-node[aria-selected=true]::after{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+[data-end="asset"] .ls-vw-detail .ls-node-pt{width:16px;height:16px;border:2px solid rgba(255,255,255,.34);background:#0b1730}
 [data-end="asset"] .ls-vw-detail .ls-flow-node.done .ls-node-pt{background:var(--mint);border-color:var(--mint)}
-[data-end="asset"] .ls-vw-detail .ls-flow-node.done .ls-node-pt::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:8px;border:solid #04121f;border-width:0 2px 2px 0;transform:rotate(45deg)}
-[data-end="asset"] .ls-vw-detail .ls-flow-node.now .ls-node-pt{background:var(--accent);border-color:#bfe8ff;box-shadow:0 0 0 5px rgba(63,184,255,.22),0 0 18px 2px rgba(63,184,255,.75);animation:ls-vw-pulse 2.4s ease-in-out infinite}
-@keyframes ls-vw-pulse{50%{box-shadow:0 0 0 8px rgba(63,184,255,.08),0 0 26px 4px rgba(63,184,255,.55)}}
-[data-end="asset"] .ls-vw-detail .ls-node-tip{position:static;transform:none;opacity:1;background:none;box-shadow:none;padding:0;color:var(--muted);font-size:13px;font-weight:500;white-space:normal;pointer-events:none}
-[data-end="asset"] .ls-vw-detail .ls-node-tip::before{display:none}
-[data-end="asset"] .ls-vw-detail .ls-flow-node.done .ls-node-tip{color:#cfe9df}
-[data-end="asset"] .ls-vw-detail .ls-flow-node.now .ls-node-tip{color:#fff;font-weight:700}
-[data-end="asset"] .ls-vw-detail .ls-flow-node[aria-selected=true] .ls-node-tip{color:#fff;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
-[data-end="asset"] .ls-vw-detail .ls-flow-node:hover .ls-node-tip{color:#fff}
-[data-end="asset"] .ls-vw-detail .ls-flow-info{padding:12px 22px 22px}
+[data-end="asset"] .ls-vw-detail .ls-flow-node.done .ls-node-pt::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:7px;border:solid #04121f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+[data-end="asset"] .ls-vw-detail .ls-flow-node.now .ls-node-pt{background:var(--accent);border-color:#bfe8ff;box-shadow:0 0 0 4px rgba(63,184,255,.22),0 0 16px 2px rgba(63,184,255,.75);animation:ls-vw-pulse 2.4s ease-in-out infinite}
+@keyframes ls-vw-pulse{50%{box-shadow:0 0 0 7px rgba(63,184,255,.08),0 0 24px 4px rgba(63,184,255,.55)}}
+[data-end="asset"] .ls-vw-detail .ls-flow-node[aria-selected=true] .ls-node-pt{border-color:#fff}
+[data-end="asset"] .ls-vw-detail .ls-node-tip{left:40px;background:#eaf3ff;color:#06101f;font-size:12px;font-weight:600;padding:6px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+[data-end="asset"] .ls-vw-detail .ls-node-tip::before{border-right-color:#eaf3ff}
+[data-end="asset"] .ls-vw-detail .ls-flow-info{padding:18px 20px 22px}
 [data-end="asset"] .ls-vw-detail .ls-flow-open.plain .ls-flow-info{padding-top:18px}
 [data-end="asset"] .ls-vw-detail .ls-stage-title{font-size:17px;font-weight:700;color:#fff;margin-bottom:14px}
 [data-end="asset"] .ls-vw-detail .cq-round-summary{padding:14px 16px;border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(5,9,18,.45)}
@@ -282,8 +280,7 @@
   [data-end="asset"] .ls-vw-detail .ls-workspace{display:flex;flex-direction:column;gap:14px}
   [data-end="asset"] .ls-vw-detail .ls-detail-main{display:contents}
   [data-end="asset"] .ls-vw-detail .ls-detail-main>*{order:1;width:100%}
-  [data-end="asset"] .ls-vw-detail .ls-detail-main>.ls-vw-herorow{order:-2}
-  [data-end="asset"] .ls-vw-detail .ls-action-rail{order:-1;position:relative;top:auto;width:100%}
+    [data-end="asset"] .ls-vw-detail .ls-action-rail{order:-1;position:relative;top:auto;width:100%}
   [data-end="asset"] .ls-vw-detail .ls-operations{max-height:none}
   .ls-vw-policy{grid-template-columns:1fr}
 }
@@ -328,3 +325,112 @@
 /* 与资产广场一致：首屏标题上移，叠在宇航员图层之上 */
 .vw-list .ls-market-page .page-head{margin-top:clamp(12px,2.4vw,36px)}
 @media (max-width:760px){.vw-list .ls-market-page .page-head{margin-top:8px}}
+
+/* 首卡 + 校验卡通栏平铺，办理栏在其下方右侧 */
+[data-end="asset"] .ls-vw-detail>.ls-vw-herorow{margin-bottom:0}
+[data-end="asset"] .ls-vw-detail .ls-operations-head h2{display:flex;align-items:center;gap:10px}
+[data-end="asset"] .ls-vw-detail .ls-operations-head h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px 2px var(--accent)}
+[data-end="asset"] .ls-vw-detail .ls-operations .cq-round-summary{background:rgba(4,9,20,.5);border-color:rgba(255,255,255,.12)}
+[data-end="asset"] .ls-vw-detail .ls-flow[data-open=true]>.ls-flow-bar{background:rgba(63,184,255,.16)}
+/* 通栏首行：首卡更矮，校验卡横向两列排布事实 */
+[data-end="asset"] .ls-vw-detail>.ls-vw-herorow.vw-hero{grid-template-columns:minmax(0,1fr) minmax(380px,460px)}
+[data-end="asset"] .ls-vw-detail>.ls-vw-herorow .ls-vw-hero.vw-tile{min-height:0;padding-top:26px;padding-bottom:26px}
+[data-end="asset"] .ls-vw-detail>.ls-vw-herorow .vw-verify{gap:10px;padding-top:20px;padding-bottom:18px}
+[data-end="asset"] .ls-vw-detail>.ls-vw-herorow .vw-vlines{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+[data-end="asset"] .ls-vw-detail>.ls-vw-herorow .vw-vlines>p{grid-column:1 / -1}
+@media(max-width:1180px){[data-end="asset"] .ls-vw-detail>.ls-vw-herorow.vw-hero{grid-template-columns:1fr}}
+
+/* ==========================================================================
+   R2 走查：文案不截断 / 不孤行，表格列宽贴合内容，办理栏更聚焦，图标化快捷入口
+   ========================================================================== */
+/* ---------- 借贷广场：宇航员压到最底层，且不干扰筛选行 */
+body:has(.ls-market-page) .vw-astro{width:min(400px,30vw);top:-70px;opacity:.6;-webkit-mask-image:linear-gradient(#000 52%,transparent 86%);mask-image:linear-gradient(#000 52%,transparent 86%)}
+body.list-full:has(.ls-market-page) .vw-astro{display:none}
+[data-end="asset"] .ls-market-page{position:relative;z-index:1}
+[data-end="asset"] .ls-market-page .ls-toolbar .fb>button,[data-end="asset"] .ls-market-page .ls-toolbar .fb-btn,[data-end="asset"] .ls-market-page .ls-more-toggle,
+[data-end="asset"] .ls-market-page .ls-toolbar .ls-sort select.inp,[data-end="asset"] .ls-market-page .fb-q .inp,[data-end="asset"] .ls-market-page .mk-views{background:rgba(9,15,28,.92)}
+[data-end="asset"] .ls-market-page .ls-toolbar .fb>button:hover,[data-end="asset"] .ls-market-page .ls-more-toggle:hover{border-color:var(--blue-soft);color:#fff}
+[data-end="asset"] .ls-market-page .mk-legend button{background:rgba(8,14,26,.9)}
+/* 表格列宽：项目状态列不再被裁，表头可折行不截断 */
+[data-market-redesign][data-end="asset"] .ls-market-page .ls-market-table thead th{white-space:normal;letter-spacing:.6px;line-height:1.45;overflow:visible;text-overflow:clip}
+[data-market-redesign][data-end="asset"] .ls-market-page .ls-market-table th:nth-child(1){width:10%}
+[data-market-redesign][data-end="asset"] .ls-market-page .ls-market-table th:nth-child(2){width:20%}
+[data-market-redesign][data-end="asset"] .ls-market-page .ls-market-table th:nth-child(3){width:15%}
+[data-market-redesign][data-end="asset"] .ls-market-page .ls-market-table th:nth-child(4){width:14%}
+[data-market-redesign][data-end="asset"] .ls-market-page .ls-market-table th:nth-child(5){width:18%}
+[data-market-redesign][data-end="asset"] .ls-market-page .ls-market-table th:nth-child(6){width:12%}
+[data-market-redesign][data-end="asset"] .ls-market-page .ls-market-table th:nth-child(7){width:11%}
+[data-market-redesign][data-end="asset"] .ls-market-page .mk-list-frame[data-density="full"] .ls-market-table th:nth-child(1){width:9%}
+[data-market-redesign][data-end="asset"] .ls-market-page .mk-list-frame[data-density="full"] .ls-market-table th:nth-child(2){width:16%}
+[data-market-redesign][data-end="asset"] .ls-market-page .mk-list-frame[data-density="full"] .ls-market-table th:nth-child(3){width:15%}
+[data-market-redesign][data-end="asset"] .ls-market-page .mk-list-frame[data-density="full"] .ls-market-table th:nth-child(4){width:12%}
+[data-market-redesign][data-end="asset"] .ls-market-page .mk-list-frame[data-density="full"] .ls-market-table th:nth-child(5){width:17%}
+[data-market-redesign][data-end="asset"] .ls-market-page .mk-list-frame[data-density="full"] .ls-market-table th:nth-child(6){width:11%}
+[data-market-redesign][data-end="asset"] .ls-market-page .mk-list-frame[data-density="full"] .ls-market-table th:nth-child(7){width:10%}
+[data-market-redesign][data-end="asset"] .ls-market-page .mk-list-frame[data-density="full"] .ls-market-table th:nth-child(8){width:10%}
+[data-end="asset"] .ls-market-page .mk-list-frame[data-view="table"] .ls-market-table .tag{font-size:11.5px;max-width:none}
+[data-end="asset"] .ls-market-page .mk-list-frame[data-view="table"] .ls-market-table .mk-money{white-space:nowrap;flex-wrap:nowrap}
+[data-end="asset"] .ls-market-page .ls-market-table .ls-stamp{white-space:normal;overflow-wrap:normal}
+[data-end="asset"] .ls-market-page .ls-market-table .ls-table-tz{display:block;letter-spacing:.3px;white-space:nowrap}
+
+/* ---------- 详情看板：对齐、不裁切、不孤行 */
+.ls-vw-kpis{align-items:start}
+[data-market-redesign][data-end="asset"] .ls-vw-detail .mk-project-info{height:auto;min-height:0;overflow:visible}
+.ls-vw-detail .vw-rows dd,.ls-vw-detail .vw-tile h2,.ls-vw-detail .ls-stage-title,.ls-vw-detail .ls-flow-bar .t b{text-wrap:balance}
+.ls-vw-detail p,.ls-vw-detail .ls-flow-alert-note,.ls-vw-detail .cq-turn,.ls-vw-detail .hint,.ls-vw-detail .cell-sub,.ls-note-body,
+[data-end="asset"] :is(.modal,.drawer) :is(p,.hint,.ls-flow-alert-note,dd),[data-end="asset"] .ls-form :is(p,.hint){text-wrap:pretty}
+.ls-vw-detail .tag,[data-end="asset"] :is(.modal,.drawer) .tag{white-space:nowrap}
+.ls-vw-contracts .vw-tile-head .vw-desc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.ls-vw-contracts .vw-tile-head .vw-desc .mk-network{color:#dbe6f5;font-weight:500}
+/* 链上记录：分段之间用行尾分隔点，折行后不再以点开头；Gas 与数值之间保留空格 */
+.ls-vw-activity .vw-timeline small{display:block;line-height:2.1}
+.ls-vw-part{display:inline}
+.ls-vw-part .ls-vw-id{white-space:nowrap}
+.ls-vw-part>*{vertical-align:middle}
+.ls-vw-part:not(:last-child)::after{content:"·";margin:0 8px;color:var(--faint)}
+.ls-vw-part .mk-network{font-size:inherit}
+/* 质押代币视图切换：图标按钮 */
+[data-end="asset"] .ls-vw-detail .ls-icon-tabs{gap:2px;padding:3px;border-radius:30px;background:rgba(5,9,18,.55);border:1px solid var(--border-strong)}
+[data-end="asset"] .ls-vw-detail .ls-icon-tabs button{display:grid;place-items:center;width:34px;height:30px;min-height:30px;padding:0;border-radius:30px;color:#c3cede;box-shadow:none}
+[data-end="asset"] .ls-vw-detail .ls-icon-tabs button .mk-icon{width:16px;height:16px}
+[data-end="asset"] .ls-vw-detail .ls-icon-tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
+[data-end="asset"] .ls-vw-detail .ls-icon-tabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+/* 清单表格：在看板列宽内完整展示，不再横向滚动藏列（窄屏沿用原有卡片式折叠） */
+@media(min-width:769px){
+  .ls-vw-detail #ls-pledged-tokens .ls-token-table.ls-token-columns,.ls-vw-detail #ls-pledged-tokens .ls-token-columns[data-owner="true"],.ls-vw-detail #ls-applications .ls-demand-table{width:100%;min-width:0;table-layout:auto}
+  .ls-vw-detail #ls-pledged-tokens .ls-token-columns :is(th,td),.ls-vw-detail #ls-pledged-tokens .ls-token-columns[data-owner="true"] :is(th,td),.ls-vw-detail #ls-applications .ls-demand-table :is(th,td){width:auto;padding-left:8px;padding-right:8px;font-size:12.5px}
+  .ls-vw-detail #ls-pledged-tokens .ls-token-columns :is(th,td):first-child,.ls-vw-detail #ls-applications .ls-demand-table :is(th,td):first-child{padding-left:14px}
+  .ls-vw-detail #ls-pledged-tokens .ls-token-columns :is(th,td):last-child,.ls-vw-detail #ls-applications .ls-demand-table :is(th,td):last-child{padding-right:14px}
+  .ls-vw-detail #ls-pledged-tokens .ls-token-columns thead th,.ls-vw-detail #ls-applications .ls-demand-table thead th{white-space:normal;letter-spacing:.2px;line-height:1.4;font-size:11.5px;vertical-align:middle}
+  .ls-vw-detail :is(#ls-pledged-tokens,#ls-applications) .ls-table td :is(.mono,.mk-network,.ls-token-id,.addr-copy,.ls-demand-link,.ls-stamp,.mk-money){white-space:nowrap}
+  .ls-vw-detail #ls-pledged-tokens .ls-token-columns .mk-network{gap:5px;font-size:12.5px}
+  .ls-vw-detail :is(#ls-pledged-tokens,#ls-applications) .ls-table .tag{font-size:11.5px;padding-left:8px;padding-right:9px}
+  .ls-vw-detail #ls-pledged-tokens .ls-token-columns th.ls-token-col-counted{min-width:92px}
+  .ls-vw-detail #ls-pledged-tokens .ls-token-columns th.ls-token-col-going{min-width:92px}
+}
+/* 还款信息表 */
+[data-end="asset"] .ls-vw-detail .rp-record-scroll{padding:0}
+[data-end="asset"] .ls-vw-detail .rp-record-table{width:100%;table-layout:auto}
+[data-end="asset"] .ls-vw-detail .rp-record-table :is(th,td){width:auto;padding-left:8px;padding-right:8px;font-size:12.5px}
+[data-end="asset"] .ls-vw-detail .rp-record-table :is(th,td):first-child{padding-left:14px}
+[data-end="asset"] .ls-vw-detail .rp-record-table thead th{white-space:normal;line-height:1.4;font-size:11.5px;vertical-align:middle}
+[data-end="asset"] .ls-vw-detail .rp-record-table td :is(.mono,strong,.mk-money,.rp-cell-value>span){white-space:nowrap}
+[data-end="asset"] .ls-vw-detail .rp-record-table td.rp-col-funder .rp-cell-value{text-wrap:balance}
+[data-end="asset"] .ls-vw-detail .rp-pagination .rp-page-btn,[data-end="asset"] .ls-vw-detail .ls-detail-main .pager .btn{width:44px;min-width:44px;height:40px;padding:0;border-radius:30px;font-size:16px}
+
+/* ---------- 浮层 / 抽屉：网络标识、复选框、不孤行 */
+[data-end="asset"] .cq-net{display:inline-flex;align-items:center;vertical-align:middle}
+[data-end="asset"] .cq-net .mk-network,[data-end="asset"] .cq-addr-line .mk-network{font-size:inherit;color:inherit;gap:5px}
+[data-end="asset"] .cq-addr-line{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+[data-end="asset"] .cq-net .mk-coin,[data-end="asset"] .cq-addr-line .mk-coin{width:16px;height:16px}
+[data-end="asset"] :is(.modal,.drawer,.ls-form) input[type="checkbox"]{accent-color:var(--accent);color-scheme:dark;width:16px;height:16px}
+.ls-vw-detail .mk-project-info .vw-rows>div{grid-template-columns:minmax(96px,128px) minmax(0,1fr)}
+[data-end="asset"] .ls-vw-detail .rp-record-table th.rp-col-funder{min-width:118px}
+[data-end="asset"] .ls-vw-detail .rp-record-table th.rp-col-request{min-width:124px}
+.ls-vw-detail .ls-table td .cell-wrap,.ls-vw-detail .ls-table thead th,.ls-vw-detail .rp-record-table thead th,.ls-vw-faq .vw-faq p,[data-end="asset"] .rp-fact dd,[data-end="asset"] .ls-market-page .ls-project-name,[data-end="asset"] .ls-market-page .ls-market-table td .cell-wrap{text-wrap:balance}
+@media(min-width:769px){.ls-vw-detail #ls-pledged-tokens>.card{padding-left:20px;padding-right:20px}.ls-vw-detail #ls-pledged-tokens .ls-token-columns[data-owner="true"] :is(th,td){padding-left:6px;padding-right:6px}}
+/* R2 走查 · 弹窗步骤条与底部摘要条：补回内边距，文字垂直居中 */
+[data-end="asset"] .modal .ls-steps li{padding:8px 12px}
+[data-end="asset"] .modal .modal-f .ls-sign-bar.ls-sign-bar{padding:10px 14px;border:1px solid rgba(63,184,255,.25)}
+[data-end="asset"] .rp-drawer .rp-fact dd{word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:769px){.ls-vw-detail #ls-applications .ls-demand-table td .tag{white-space:nowrap}}
