@@ -113,7 +113,9 @@
 
   /* ------------------------------------------------------------------ 总览 */
   function head(){
-    return '<div class="page-head ea-head"><div><h1 class="page-title">'+E(title())+'</h1>'+
+    /* Vena WAVE：736 账户页的 hero（眉标 + 大号细体标题）；眉标按侧显示资产方 / 资金方。 */
+    const side=S.role==='fund'?L('Funder','资金方'):S.role==='asset'?L('Asset holder','资产方'):'';
+    return '<div class="page-head ea-head"><div><p class="ea-eyebrow">'+L('Account','账户')+(side?' · '+side:'')+'</p><h1 class="page-title">'+E(title())+'</h1>'+
       '<p class="page-desc">'+L('Your company\'s crypto and bank accounts. In financing, you choose from the crypto accounts saved here.',
         '本企业自己的数币账户与法币账户。办理融资业务时，从这里已登记的数币账户中选用。')+'</p></div>'+
       '<div class="page-actions">'+CF.tag('',L('Demonstration data','演示数据'))+'</div></div>';
@@ -147,9 +149,9 @@
   const list=kind=>V.scene==='empty'?[]:EA.accounts(owner(),kind);
   function tabs(){
     const current=tab();
-    return '<div class="card-tabs ea-tabs" role="tablist" aria-label="'+L('Account types','账户类别')+'">'+
+    return '<div class="card-tabs ea-tabs"><div class="ea-seg" role="tablist" aria-label="'+L('Account types','账户类别')+'">'+
       KINDS.map(k=>'<button type="button" role="tab" id="ea-tab-'+k+'" aria-controls="ea-panel" aria-selected="'+(k===current)+'" tabindex="'+(k===current?0:-1)+
-        '" data-act="ea-tab" data-v="'+k+'">'+kindIcon(k)+kindName(k)+' <span class="ea-count">'+list(k).length+'</span></button>').join('')+
+        '" data-act="ea-tab" data-v="'+k+'">'+kindIcon(k)+kindName(k)+' <span class="ea-count">'+list(k).length+'</span></button>').join('')+'</div>'+
       '<div class="ea-tab-actions">'+(list(current).length?b('add',current==='fiat'?'Add fiat account':'Add crypto account',
         current==='fiat'?'新增法币账户':'新增数币账户',current,true):'')+'</div></div>';
   }
@@ -175,7 +177,7 @@
       '<th scope="col">'+L('Added','登记时间')+'<span class="ea-th-zone">'+zone()+'</span></th><th scope="col" class="col-act"><span class="sr-only">'+L('Actions','操作')+'</span></th></tr></thead><tbody>'+
       /* 账户列：备注名为主标识，下方是平台带出的账户名称。 */
       rows.map(a=>'<tr><td data-label="'+h[0]+'"><div class="cell-wrap"><span class="cell-main">'+EA.name(a)+'</span><span class="cell-sub">'+(EA.holderName(a)||'—')+'</span>'+incomplete(a)+'</div></td>'+
-        '<td data-label="'+h[1]+'">'+(a.accountType?'<span class="ea-type">'+E(EA.typeName(a))+'</span>':'<span class="faint">—</span>')+'</td>'+
+        '<td data-label="'+h[1]+'">'+(a.accountType?'<span class="ea-type ea-type-'+E(a.accountType)+'">'+E(EA.typeName(a))+'</span>':'<span class="faint">—</span>')+'</td>'+
         '<td data-label="'+h[2]+'">'+currencyTags(a,true)+'</td>'+
         '<td data-label="'+h[3]+'"><div class="cell-wrap"><span>'+E(a.bank)+'</span><span class="cell-sub">'+E(a.bankCity||'')+'</span></div></td>'+
         '<td data-label="'+h[4]+'" class="nw"><span class="mono">'+EA.maskTail(EA.compact(a.iban))+'</span></td>'+
@@ -188,7 +190,7 @@
       '<th scope="col">'+L('Added','登记时间')+'<span class="ea-th-zone">'+zone()+'</span></th><th scope="col" class="col-act"><span class="sr-only">'+L('Actions','操作')+'</span></th></tr></thead><tbody>'+
       rows.map(a=>'<tr><td data-label="'+h[0]+'"><span class="cell-main">'+EA.name(a)+'</span></td>'+
         '<td data-label="'+h[1]+'">'+networkTag(a.chain)+'</td>'+
-        '<td data-label="'+h[2]+'" class="nw">'+CF.addrCopy(a.address)+'</td>'+
+        '<td data-label="'+h[2]+'" class="nw">'+CF.Vena.hashPill(a.address,'address',{label:L('wallet address','钱包地址')+' '+a.address})+'</td>'+
         '<td data-label="'+h[3]+'">'+tokenTags(true)+'</td>'+
         '<td data-label="'+L('Added','登记时间')+'" class="nw muted"><span class="num">'+E(CF.fmtStamp(a.at))+'</span></td>'+actions(a)+'</tr>').join('')+'</tbody></table>';
   }
@@ -282,7 +284,8 @@
         '已登记过相同账号与 SWIFT / BIC 的账户。')+'</span>'+b('view','View it','查看该账户',f.duplicate)+'</div>'):'')+'</div>';
   }
   function steps(step){
-    return '<ol class="ea-steps" aria-label="'+L('Progress','进度')+'">'+[[1,'Address','填写地址'],[2,'Verify ownership','签名确认地址所有权']]
+    return '<div class="ea-steps-line" aria-hidden="true">'+[1,2].map(n=>'<span'+(step>=n?' class="on"':'')+'></span>').join('')+'</div>'+
+      '<ol class="ea-steps" aria-label="'+L('Progress','进度')+'">'+[[1,'Address','填写地址'],[2,'Verify ownership','签名确认地址所有权']]
       .map(s=>'<li data-complete="'+(step>s[0])+'"'+(step===s[0]?' aria-current="step"':'')+'><span class="ea-step-no" aria-hidden="true">'+(step>s[0]?'✓':s[0])+'</span>'+L(s[1],s[2])+'</li>').join('')+'</ol>';
   }
   function cryptoForm(){
@@ -304,7 +307,15 @@
         [L(...EA.labels.address),'<span class="mono ea-break">'+E(f.form.address)+'</span>']])+'</div>'+
       '<p class="ea-lead">'+L('Sign a message with this address in your wallet to confirm you own it. This doesn\'t send a transaction, change how you sign in, or switch your login wallet.',
         '请用这个地址在钱包中签名，确认它归你所有。此次签名不会发起交易，不会改变你的登录方式，也不会更换登录钱包。')+'</p>'+
+      signMessage(f.form)+
       (f.problem?notice('red',E(f.problem)):'')+'</div>';
+  }
+  /* 待签名消息预览：只由本次填写的地址、网络与备注名组成，不含任何链上哈希。 */
+  function signMessage(form){
+    return '<figure class="ea-signmsg"><figcaption>'+L('Message to sign','待签名消息')+'</figcaption><pre>'+
+      E(L('Vena WAVE · Verify address ownership','Vena WAVE · 确认地址所有权')+'\n'+
+        L('Address: ','地址：')+form.address+'\n'+L('Network: ','网络：')+EA.chainName(form.chain)+'\n'+
+        L('Account nickname: ','账户备注名：')+form.label)+'</pre></figure>';
   }
   function formTitle(){
     const f=F();
@@ -406,7 +417,7 @@
     const times=[[L('Added','登记时间'),stamp(a.at)]].concat(a.updated?[[L('Last updated','最近修改'),stamp(a.updated)]]:[]);
     if(a.kind==='crypto')return section(L('Account','账户信息'),[[L(...EA.labels.label),EA.name(a)],[L(...EA.labels.chain),networkTag(a.chain)],
         [L(...EA.labels.tokens),tokenTags()]])+
-      section(L('Wallet address','数币地址'),[[L(...EA.labels.address),CF.addrFull(a.address)],
+      section(L('Wallet address','数币地址'),[[L(...EA.labels.address),CF.Vena.hashPill(a.address,'address',{full:true,label:L('wallet address','钱包地址')+' '+a.address})],
         [L(...EA.labels.ownership),CF.tag('ok',L('Confirmed by signature','已签名确认'))]])+section(L('Record','记录'),times);
     return section(L('Account','账户信息'),[[L(...EA.labels.label),EA.name(a)],[L(...EA.labels.holder),EA.holderName(a)||'—'],
         [L(...EA.labels.accountType),a.accountType?E(EA.typeName(a)):'<span class="faint">—</span>'],[L(...EA.labels.ccy),currencyTags(a)]])+

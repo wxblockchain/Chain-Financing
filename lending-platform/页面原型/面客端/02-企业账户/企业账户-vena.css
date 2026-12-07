@@ -1,1 +1,223 @@
-/* WS-738 · Vena WAVE 模块样式（深空主题之上的本模块看板与布局）。 */
+/* WS-738 · Vena WAVE 模块样式（深空主题之上的本模块看板与布局）。
+   企业账户 / 机构账户：外形取自 WS-736 account.html —— hero 眉标 + 大号细体标题、无边框 tile、
+   胶囊分段 Tab、table.data 表格、马卡龙状态胶囊、.drawer-body/.facts/.group-title 详情、.modal-body 对话框、
+   .steps-line 两段进度条与等宽待签名消息。只覆盖外观，不改字段、状态与交互。 */
+
+/* —— 页头：736 .hero（眉标 + 大号细体标题 + 说明） —— */
+[data-end="asset"] .ea-head{margin:clamp(28px,5vw,64px) 0 30px;align-items:flex-end;gap:24px}
+[data-end="asset"] .ea-eyebrow{margin:0;font-size:12px;letter-spacing:3px;color:var(--blue-soft);text-transform:uppercase;font-weight:600}
+[data-end="asset"] .ea-head .page-title{margin:14px 0 12px;font-weight:400;font-size:clamp(34px,4.4vw,60px);letter-spacing:-.03em;line-height:1.06;color:#fff}
+[data-end="asset"] .ea-head .page-desc{margin:0;max-width:560px;color:var(--muted);line-height:1.7;font-size:15px}
+[data-end="asset"] .ea-head .page-actions{align-self:flex-end}
+
+/* —— 状态胶囊：736 .pill（半径 20、6px 发光圆点、10% 马卡龙底） —— */
+[data-end="asset"] :is(.ea-card,.ea-head,.ea-drawer,.ea-form,.ea-confirm,.ea-gate) .tag,
+[data-end="asset"] .ea-type{display:inline-flex;align-items:center;gap:6px;height:auto;border:0;border-radius:20px;padding:4px 10px;
+  font-size:12px;font-weight:500;line-height:1.4;background:rgba(255,255,255,.07);color:var(--gray-fg)}
+[data-end="asset"] :is(.ea-card,.ea-head,.ea-drawer,.ea-form,.ea-confirm,.ea-gate) .tag .dot{width:6px;height:6px;box-shadow:0 0 6px currentColor}
+[data-end="asset"] .ea-type::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;flex:none}
+[data-end="asset"] .ea-type-general{color:var(--sky);background:rgba(159,216,255,.1)}
+[data-end="asset"] .ea-type-supervised{color:var(--lilac);background:rgba(199,168,255,.1)}
+[data-end="asset"] :is(.ea-card,.ea-drawer,.ea-form) .tag.ok{color:var(--mint);background:rgba(168,245,223,.1)}
+[data-end="asset"] :is(.ea-card,.ea-drawer,.ea-form) .tag.warn{color:var(--peach);background:rgba(255,208,154,.1)}
+[data-end="asset"] .ea-head .tag{color:var(--muted)}
+
+/* —— 返回原办理横幅 · 认证引导 · 加载失败 —— */
+[data-end="asset"] .ea-return{padding:14px 16px 14px 0;border-radius:18px;background:var(--tile);margin-bottom:14px}
+[data-end="asset"] .ea-return .note{background:transparent;border-left:3px solid var(--accent);border-radius:0;color:var(--text)}
+[data-end="asset"] .ea-gate{padding:30px 32px}
+[data-end="asset"] .ea-gate h2{font-size:22px;font-weight:500;color:#fff;margin-bottom:8px}
+[data-end="asset"] .ea-gate p{max-width:620px;line-height:1.7}
+[data-end="asset"] .tbl-empty{padding:60px 24px;color:var(--muted)}
+[data-end="asset"] .tbl-empty b{font-size:17px;font-weight:500;color:#fff;margin-bottom:8px}
+[data-end="asset"] :is(.ea-panel,.ea-card,.portal-wrap>.card) .tbl-empty .btn{display:flex;width:max-content;margin:20px auto 0}
+
+/* —— 列表 tile：无边框、半径 22 —— */
+[data-end="asset"] .ea-card{background:var(--tile);border:0;border-radius:22px;overflow:hidden}
+
+/* 卡片头：736 胶囊分段 Tab（左）+ 新增按钮（右） */
+[data-end="asset"] .ea-tabs{display:flex;align-items:center;gap:14px;padding:22px 24px 8px;border-bottom:0;flex-wrap:wrap}
+[data-end="asset"] .ea-seg{display:inline-flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.12);border-radius:30px;background:rgba(11,18,32,.65)}
+[data-end="asset"] .ea-tabs [role="tab"]{min-height:38px;padding:0 16px;gap:8px;border:0;border-radius:24px;background:transparent;
+  color:var(--muted);font-size:13px;font-weight:500;margin:0}
+[data-end="asset"] .ea-tabs [role="tab"]:hover{color:var(--text);background:rgba(255,255,255,.05)}
+[data-end="asset"] .ea-tabs [role="tab"][aria-selected="true"]{background:rgba(255,255,255,.09);color:var(--text);font-weight:600;border:0}
+[data-end="asset"] .ea-tabs [role="tab"]:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:24px}
+[data-end="asset"] .ea-tabs .ea-kind-icon{width:16px;height:16px;opacity:.85}
+[data-end="asset"] .ea-tabs .ea-count{min-width:20px;height:18px;padding:0 6px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--muted);font-size:11px}
+[data-end="asset"] .ea-tabs [aria-selected="true"] .ea-count{background:rgba(63,184,255,.18);color:var(--sky)}
+[data-end="asset"] .ea-tab-actions{padding:0}
+[data-end="asset"] .ea-tab-actions .btn{height:40px;padding:0 18px;font-size:14px}
+
+/* —— 表格：736 table.data —— */
+[data-end="asset"] .ea-card .tablewrap{border:0;border-radius:0;background:transparent}
+[data-end="asset"] .ea-card .ea-table thead th{background:transparent;color:var(--muted);font-size:12px;font-weight:400;letter-spacing:1px;
+  padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);text-transform:none;vertical-align:bottom}
+[data-end="asset"] .ea-card .ea-table td{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+[data-end="asset"] .ea-card .ea-table tbody tr:last-child td{border-bottom:0}
+[data-end="asset"] .ea-card .ea-table tbody tr{transition:background .15s}
+[data-end="asset"] .ea-card .ea-table tbody tr:hover td,
+[data-end="asset"] .ea-card .ea-table tbody tr:focus-within td{background:rgba(255,255,255,.03)}
+[data-end="asset"] .ea-card .ea-table :is(th,td):first-child{padding-left:26px}
+[data-end="asset"] .ea-card .ea-table :is(th,td):last-child{padding-right:22px}
+[data-end="asset"] .ea-card .ea-table-fiat :is(th,td){padding-inline:14px}
+[data-end="asset"] .ea-card .ea-table-fiat td:nth-child(4) .cell-wrap>span:first-child{white-space:nowrap}
+@media(min-width:769px){[data-end="asset"] .ea-table-crypto th.col-act{width:220px}}
+[data-end="asset"] .ea-table .cell-main{font-weight:600;color:#fff}
+[data-end="asset"] .ea-table .cell-sub{color:var(--muted);font-size:12px}
+[data-end="asset"] .ea-th-zone{color:var(--faint);letter-spacing:0}
+[data-end="asset"] .ea-table td.muted{color:var(--muted)}
+[data-end="asset"] .ea-table .mono{font-family:var(--code);font-size:13px;color:#d6e2f3}
+[data-end="asset"] .ea-table .col-act .actlink{border-radius:20px;padding:0 12px;color:var(--sky);font-weight:500}
+[data-end="asset"] .ea-table .col-act .actlink:hover{background:rgba(159,216,255,.1);color:#fff}
+[data-end="asset"] .ea-table [data-act="ea-remove"]{color:var(--muted)}
+[data-end="asset"] .ea-table [data-act="ea-remove"]:hover{color:var(--pink);background:rgba(255,181,216,.1)}
+[data-end="asset"] .ea-table .vw-hashpill{font-size:12.5px}
+/* 宽屏下表格不溢出，操作列不需要粘性底色；窄一些时保留粘性列并用不透明的 tile 色防止透字。 */
+@media(min-width:769px){
+  [data-end="asset"] .ea-card .ea-table .col-act{background:#0d172b}
+  [data-end="asset"] .ea-card .ea-table thead .col-act{background:#0e192e}
+  [data-end="asset"] .ea-card .ea-table tbody tr:hover .col-act{background:#121c30}
+}
+@media(min-width:1320px){
+  [data-end="asset"] .ea-card .ea-table .col-act,
+  [data-end="asset"] .ea-card .ea-table thead .col-act,
+  [data-end="asset"] .ea-card .ea-table tbody tr:hover .col-act{position:static;background:transparent}
+  [data-end="asset"] .ea-card .ea-table tbody tr:hover td.col-act{background:rgba(255,255,255,.03)}
+}
+
+/* 币种 / 代币图标叠放：描边取 tile 实色，避免半透明边 */
+[data-end="asset"] .ea-icon-stack>.ea-asset-icon,[data-end="asset"] .ea-more-icon{border-color:#0d172b}
+[data-end="asset"] .ea-more-icon{background:#1a2540;color:var(--muted)}
+[data-end="asset"] .ea-currency-peek{border-radius:20px}
+[data-end="asset"] .ea-currency-peek:hover{background:rgba(255,255,255,.06)}
+[data-end="asset"] .ea-asset-label{color:var(--text)}
+.ea-currency-tooltip{background:#0d1628!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:12px!important;color:#eef3fb!important;box-shadow:0 18px 50px rgba(0,0,0,.55)!important}
+.ea-currency-tooltip .ea-asset-label{color:#eef3fb}
+
+/* —— 对话框：736 .modal-body（#0d1628、半径 22、内边距 28） —— */
+[data-end="asset"] .modal:has(:is(.ea-form,.ea-confirm,.ea-wallet,.ea-copy-value)){background:#0d1628;border:1px solid rgba(255,255,255,.16);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+[data-end="asset"] .modal:has(:is(.ea-form,.ea-confirm,.ea-wallet,.ea-copy-value)) .modal-h{padding:26px 28px 6px;border-bottom:0;font-size:22px;font-weight:500;color:#fff;letter-spacing:-.01em}
+[data-end="asset"] .modal:has(:is(.ea-form,.ea-confirm,.ea-wallet,.ea-copy-value)) .modal-h .modal-x{color:var(--muted)}
+[data-end="asset"] .modal:has(:is(.ea-form,.ea-confirm,.ea-wallet,.ea-copy-value)) .modal-b{padding:16px 28px 22px;color:var(--text)}
+[data-end="asset"] .modal:has(:is(.ea-form,.ea-confirm,.ea-wallet,.ea-copy-value)) .modal-f{padding:16px 28px 26px;border-top:1px solid rgba(255,255,255,.06);background:transparent;border-radius:0 0 22px 22px;gap:10px}
+[data-end="asset"] .modal:has(:is(.ea-form,.ea-confirm,.ea-wallet,.ea-copy-value)) .modal-f .btn{height:44px;padding:0 20px}
+
+/* 表单：736 .form（标签 13px 弱色、输入框高 44 / 半径 12 / 深底） */
+[data-end="asset"] .ea-form{gap:22px}
+[data-end="asset"] .ea-form .field>label,[data-end="asset"] .ea-form .field-label,
+[data-end="asset"] :is(.ea-ccys,.ea-chains)>legend{font-size:13px;font-weight:500;color:var(--muted)}
+[data-end="asset"] .ea-form .inp,[data-end="asset"] .ea-copy-value{height:44px;border-radius:12px;padding:0 14px;font-size:14px}
+[data-end="asset"] .ea-form .inp:not([readonly]):not(:disabled),[data-end="asset"] .ea-copy-value{background:#05080f;border:1px solid rgba(255,255,255,.2);color:var(--text)}
+[data-end="asset"] .ea-form .inp:not([readonly]):not(:disabled):focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(63,184,255,.18)}
+[data-end="asset"] .ea-form .inp[aria-invalid="true"]{border-color:var(--danger)!important}
+[data-end="asset"] .ea-form .inp::placeholder{color:var(--faint)}
+[data-end="asset"] .ea-form :is(.field-static,.inp[readonly]){min-height:44px;border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.2);color:var(--text)}
+[data-end="asset"] .ea-form .inp:disabled{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--faint)}
+[data-end="asset"] .ea-form .hint{color:var(--faint);font-size:12px}
+[data-end="asset"] .ea-form .err-msg{color:var(--danger);font-size:12px}
+[data-end="asset"] .ea-required{color:var(--pink)}
+[data-end="asset"] .ea-readonly-label{border-radius:20px;padding:0 8px;background:rgba(255,255,255,.07);color:var(--muted)}
+/* 分组标题：736 .group-title（小号字距、浅蓝） */
+[data-end="asset"] .ea-group>legend{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-soft);margin-bottom:4px}
+[data-end="asset"] .ea-group+.ea-group{border-top:1px solid rgba(255,255,255,.08);padding-top:22px}
+/* 多选币种 / 单选账户类型：深底圆角块，选中为 accent 软底 */
+[data-end="asset"] .ea-chip,[data-end="asset"] .ea-chain{background:#05080f;border:1px solid rgba(255,255,255,.16);border-radius:12px;color:var(--text)}
+[data-end="asset"] .ea-chip:hover,[data-end="asset"] .ea-chain:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.28)}
+[data-end="asset"] .ea-chip:has(input:checked),[data-end="asset"] .ea-chain:has(input:checked){border-color:var(--accent);background:rgba(63,184,255,.13);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-end="asset"] .ea-types .ea-chain{min-height:44px}
+[data-end="asset"] .ea-chain b{color:var(--text)}
+[data-end="asset"] :is(.ea-ccys,.ea-chains)[aria-invalid="true"] :is(.ea-chip,.ea-chain){border-color:var(--danger)}
+
+/* 两步进度：736 .steps-line（4px 分段条，当前及之前为蓝） */
+[data-end="asset"] .ea-steps-line{display:flex;gap:8px;margin:0 0 -8px}
+[data-end="asset"] .ea-steps-line span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1)}
+[data-end="asset"] .ea-steps-line span.on{background:var(--accent);box-shadow:0 0 10px rgba(63,184,255,.45)}
+[data-end="asset"] .ea-steps{border-bottom:0;padding:0;color:var(--faint);font-size:13px}
+[data-end="asset"] .ea-step-no{border-color:rgba(255,255,255,.2);width:22px;height:22px}
+[data-end="asset"] .ea-steps li[aria-current="step"]{color:#fff}
+[data-end="asset"] .ea-steps li[aria-current="step"] .ea-step-no{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+[data-end="asset"] .ea-steps li[data-complete="true"]{color:var(--mint)}
+[data-end="asset"] .ea-steps li[data-complete="true"] .ea-step-no{background:var(--mint);border-color:var(--mint);color:#04121f}
+
+/* 已选摘要与字段：736 .facts（标签 12px 弱色在上、值 14px 在下） */
+[data-end="asset"] .ea-chosen{background:rgba(255,255,255,.035);border:0;border-radius:14px;padding:18px 20px}
+[data-end="asset"] .ea-chosen .ea-fact:has(.ea-break){grid-column:1/-1}
+[data-end="asset"] .ea-dl dt{font-size:12px;color:var(--muted);font-weight:400;margin:0}
+[data-end="asset"] .ea-dl dd{margin:0;font-size:14px;font-weight:500;color:var(--text)}
+[data-end="asset"] .ea-dl .mono,[data-end="asset"] .ea-wallet .mono{font-family:var(--code);font-size:13px;color:#c4dcff}
+[data-end="asset"] .ea-lead{color:var(--muted)}
+/* 待签名消息：等宽块 */
+.ea-signmsg{margin:0;display:grid;gap:8px}
+.ea-signmsg figcaption{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-soft);font-weight:600}
+.ea-signmsg pre{margin:0;padding:14px 16px;border-radius:12px;background:#05080f;border:1px solid rgba(255,255,255,.1);
+  font-family:var(--code);font-size:12.5px;line-height:1.75;color:#c4dcff;white-space:pre-wrap;word-break:break-all}
+[data-end="asset"] .ea-notice .note{border-radius:14px}
+[data-end="asset"] .ea-notice-row .btn{height:36px;padding:0 14px;font-size:13px}
+
+/* —— 只读详情：736 .drawer-body + .facts + .group-title —— */
+[data-end="asset"] .drawer:has(.ea-drawer){width:min(720px,100vw);background:linear-gradient(rgba(13,22,40,.97),rgba(8,16,32,.98));border-left:1px solid rgba(255,255,255,.1)}
+[data-end="asset"] .drawer:has(.ea-drawer) .drawer-h{padding:28px 34px 8px;border-bottom:0}
+[data-end="asset"] .drawer:has(.ea-drawer) .drawer-h b{font-size:24px;font-weight:500;letter-spacing:-.01em;color:#fff}
+[data-end="asset"] .drawer:has(.ea-drawer) .drawer-b{padding:8px 34px 30px}
+[data-end="asset"] .drawer:has(.ea-drawer) .drawer-f{padding:16px 34px 22px;border-top:1px solid rgba(255,255,255,.08);background:transparent;gap:10px}
+[data-end="asset"] .drawer:has(.ea-drawer) .drawer-f .btn{height:42px;padding:0 20px}
+[data-end="asset"] .drawer:has(.ea-drawer) .drawer-f>[data-act="ea-remove"]{color:var(--pink);background:transparent;border-color:transparent}
+[data-end="asset"] .drawer:has(.ea-drawer) .drawer-f>[data-act="ea-remove"]:hover{background:rgba(255,181,216,.1)}
+[data-end="asset"] .ea-drawer{gap:0}
+[data-end="asset"] .ea-view-section h3{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-soft)}
+[data-end="asset"] .ea-view-section{padding:22px 0 6px}
+[data-end="asset"] .ea-view-section+.ea-view-section{border-top:1px solid rgba(255,255,255,.08);padding-top:22px}
+[data-end="asset"] .ea-drawer .ea-incomplete+.ea-view-section{margin-top:12px}
+[data-end="asset"] .ea-drawer .ea-dl{gap:18px 24px}
+[data-end="asset"] .ea-drawer .ea-fact:has(.vw-hashpill){grid-column:1/-1}
+[data-end="asset"] .ea-drawer .nw:has(>.vw-hashpill){display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;white-space:normal;max-width:100%}
+[data-end="asset"] .ea-drawer .vw-hashpill{font-size:13px;padding:6px 12px;max-width:100%;white-space:normal;word-break:break-all;text-align:left;overflow:visible}
+[data-end="asset"] .ea-drawer .vw-explorer{margin-left:0}
+[data-end="asset"] .ea-drawer .copy-pair .mono{font-family:var(--code);font-size:13px;color:#c4dcff}
+[data-end="asset"] .ea-drawer .copy-pair .btn.icon{color:var(--sky)}
+
+/* —— 确认、签名、复制对话框 —— */
+[data-end="asset"] .ea-confirm-target{border:0;border-radius:14px;background:rgba(255,255,255,.04);padding:14px 16px}
+[data-end="asset"] .ea-confirm-target b{color:#fff;font-weight:600}
+[data-end="asset"] .ea-confirm-target .hint{color:var(--muted)}
+[data-end="asset"] .ea-confirm-target .mono{font-family:var(--code);color:#c4dcff}
+[data-end="asset"] .ea-consequences{color:#b4c0d0;line-height:1.6}
+[data-end="asset"] .ea-consequences li::marker{color:var(--pink)}
+[data-end="asset"] .ea-confirm p{color:#b4c0d0;line-height:1.7}
+[data-end="asset"] .ea-wallet-box{border:0;border-radius:12px;background:#05080f;padding:14px 16px}
+[data-end="asset"] .ea-wallet-head{font-weight:600}
+[data-end="asset"] .ea-wallet .hint{color:var(--muted)}
+[data-end="asset"] .ea-sim{border-top:1px dashed rgba(255,255,255,.16)}
+[data-end="asset"] .ea-sim-label{letter-spacing:1.5px;text-transform:uppercase;color:var(--peach)}
+[data-end="asset"] .ea-sim .btn{border-radius:20px}
+[data-end="asset"] .ea-demo .hint{color:var(--muted)}
+
+/* —— 窄屏 —— */
+@media(max-width:768px){
+  [data-end="asset"] .ea-head{flex-direction:column;align-items:flex-start;margin-top:18px;margin-bottom:22px}
+  [data-end="asset"] .ea-head .page-actions{align-self:flex-start}
+  [data-end="asset"] .ea-tabs{display:grid;grid-template-columns:minmax(0,1fr);padding:16px 16px 6px;gap:12px}
+  [data-end="asset"] .ea-seg{display:grid;grid-template-columns:1fr 1fr;width:100%;box-sizing:border-box}
+  [data-end="asset"] .ea-tabs [role="tab"]{justify-content:center;padding:0 6px;font-size:13px;white-space:nowrap}
+  [data-end="asset"] .ea-tab-actions{grid-column:auto;padding:0}
+  [data-end="asset"] .ea-card .ea-table td{padding:8px 18px;border-bottom:0}
+  [data-end="asset"] .ea-card .ea-table tbody tr{padding:14px 0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  [data-end="asset"] .ea-card .ea-table :is(th,td):first-child{padding-left:18px}
+  [data-end="asset"] .ea-card .ea-table :is(th,td):last-child{padding-right:18px}
+  [data-end="asset"] .ea-card .ea-table tbody tr:hover td{background:transparent}
+  [data-end="asset"] .ea-card .ea-table tbody tr+tr{border-top:1px solid rgba(255,255,255,.07)}
+  [data-end="asset"] .ea-card .ea-table td::before{color:var(--muted);font-size:12px;letter-spacing:.5px}
+  [data-end="asset"] .ea-table th:first-child,[data-end="asset"] .ea-table td:first-child{padding-left:18px}
+  [data-end="asset"] .ea-table td:last-child{padding-right:18px}
+  [data-end="asset"] .ea-card .ea-table td.col-act{background:transparent;padding-top:12px}
+  [data-end="asset"] .drawer:has(.ea-drawer) :is(.drawer-h,.drawer-b,.drawer-f){padding-left:20px;padding-right:20px}
+}
+@media(max-width:600px){
+  [data-end="asset"] .modal:has(:is(.ea-form,.ea-confirm,.ea-wallet,.ea-copy-value)) :is(.modal-h,.modal-b,.modal-f){padding-left:18px;padding-right:18px}
+  [data-end="asset"] .modal:has(:is(.ea-form,.ea-confirm,.ea-wallet,.ea-copy-value)) .modal-h{font-size:19px}
+  [data-end="asset"] .ea-gate{padding:22px 20px}
+}
+@media(max-width:375px){
+  [data-end="asset"] .ea-tabs [role="tab"]{font-size:12px;gap:4px;padding:0 2px}
+}
