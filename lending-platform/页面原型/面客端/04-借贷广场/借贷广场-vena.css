@@ -172,8 +172,9 @@
 [data-end="asset"] .ls-vw-detail .ls-flow-node.now .ls-node-pt{background:var(--accent);border-color:#bfe8ff;box-shadow:0 0 0 4px rgba(63,184,255,.22),0 0 16px 2px rgba(63,184,255,.75);animation:ls-vw-pulse 2.4s ease-in-out infinite}
 @keyframes ls-vw-pulse{50%{box-shadow:0 0 0 7px rgba(63,184,255,.08),0 0 24px 4px rgba(63,184,255,.55)}}
 [data-end="asset"] .ls-vw-detail .ls-flow-node[aria-selected=true] .ls-node-pt{border-color:#fff}
-[data-end="asset"] .ls-vw-detail .ls-node-tip{left:40px;background:#eaf3ff;color:#06101f;font-size:12px;font-weight:600;padding:6px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-[data-end="asset"] .ls-vw-detail .ls-node-tip::before{border-right-color:#eaf3ff}
+[data-end="asset"] .ls-node-float{background:#eaf3ff;color:#06101f;font-size:12px;font-weight:600;padding:6px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(110,200,255,.4)}
+[data-end="asset"] .ls-node-float.side::after{border-left-color:#eaf3ff}
+[data-end="asset"] .ls-node-float.above::after{border-top-color:#eaf3ff}
 [data-end="asset"] .ls-vw-detail .ls-flow-info{padding:18px 20px 22px}
 [data-end="asset"] .ls-vw-detail .ls-flow-open.plain .ls-flow-info{padding-top:18px}
 [data-end="asset"] .ls-vw-detail .ls-stage-title{font-size:17px;font-weight:700;color:#fff;margin-bottom:14px}
@@ -344,7 +345,9 @@
    R2 走查：文案不截断 / 不孤行，表格列宽贴合内容，办理栏更聚焦，图标化快捷入口
    ========================================================================== */
 /* ---------- 借贷广场：宇航员压到最底层，且不干扰筛选行 */
-body:has(.ls-market-page) .vw-astro{width:min(400px,30vw);top:-70px;opacity:.6;-webkit-mask-image:linear-gradient(#000 52%,transparent 86%);mask-image:linear-gradient(#000 52%,transparent 86%)}
+/* R3：缩小并移到标题行右侧、“创建融资项目”按钮左边的空白处，不压在状态图例、按钮或任何文字后面 */
+body:has(.ls-market-page) .vw-astro{width:136px;top:0;right:calc((100vw - min(var(--vw-max),92vw)) / 2 + 232px);opacity:.9;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+@media(max-width:1100px){body:has(.ls-market-page) .vw-astro{width:84px;top:0;right:calc((100vw - min(var(--vw-max),92vw)) / 2 + 4px);opacity:.7}}
 body.list-full:has(.ls-market-page) .vw-astro{display:none}
 [data-end="asset"] .ls-market-page{position:relative;z-index:1}
 [data-end="asset"] .ls-market-page .ls-toolbar .fb>button,[data-end="asset"] .ls-market-page .ls-toolbar .fb-btn,[data-end="asset"] .ls-market-page .ls-more-toggle,
@@ -434,3 +437,47 @@ body.list-full:has(.ls-market-page) .vw-astro{display:none}
 [data-end="asset"] .modal .modal-f .ls-sign-bar.ls-sign-bar{padding:10px 14px;border:1px solid rgba(63,184,255,.25)}
 [data-end="asset"] .rp-drawer .rp-fact dd{word-break:keep-all;overflow-wrap:anywhere}
 @media(min-width:769px){.ls-vw-detail #ls-applications .ls-demand-table td .tag{white-space:nowrap}}
+
+/* R3：额度块与右侧覆盖对比图等高——四项统计在剩余高度内上下铺开，不在卡片底部留空 */
+.ls-vw-main{display:flex;flex-direction:column}
+.ls-vw-main>.ls-vw-kpis{flex:1 1 auto;align-items:start;align-content:space-evenly;row-gap:18px}
+/* 表内“暂无有效报价”等空值不折行 */
+.ls-vw-none,.ls-no-quote{white-space:nowrap}
+/* R3：创建项目表单——原生下拉改为主题深色样式（自定义箭头、Vena 色板），日期 / 数字输入同一外观 */
+[data-end="asset"] #content .ls-form select.inp{-webkit-appearance:none;appearance:none;color-scheme:dark;cursor:pointer;padding-right:44px;
+  background-color:rgba(12,20,36,.74);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2373c8ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 18px center;background-size:12px 8px;transition:border-color .15s,box-shadow .15s}
+[data-end="asset"] .ls-form select.inp:hover:not(:disabled),[data-end="asset"] .ls-form input.inp:hover:not(:disabled){border-color:rgba(110,200,255,.55)}
+[data-end="asset"] .ls-form :is(select,input).inp:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(63,184,255,.22)}
+[data-end="asset"] .ls-form select.inp:invalid,[data-end="asset"] .ls-form select.inp:has(option[value=""]:checked){color:var(--muted)}
+[data-end="asset"] .ls-form select.inp option{background:#0b1426;color:#eef3fb}
+[data-end="asset"] .ls-form select.inp option:disabled{color:#6b7a90}
+[data-end="asset"] .ls-form input.inp[type=date],[data-end="asset"] .ls-form input.inp[type=number]{color-scheme:dark;font-variant-numeric:tabular-nums}
+[data-end="asset"] .ls-form input.inp[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.75;filter:invert(68%) sepia(53%) saturate(560%) hue-rotate(170deg)}
+[data-end="asset"] .ls-form input.inp[type=date]::-webkit-calendar-picker-indicator:hover{opacity:1}
+[data-end="asset"] .ls-form :is(select,input).inp:disabled{opacity:.55;cursor:not-allowed}
+/* R3 390 / 中文走查：gas 金额不拆行；窄屏项目副标题逐行排列，不留行尾孤立的“·” */
+.ls-vw-gas{white-space:nowrap}
+@media(max-width:600px){
+  .ls-vw-hero .ls-vw-title .vw-sub{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .ls-vw-hero .ls-vw-title .vw-sub>.ls-vw-dot{display:none}
+}
+.ls-keep{white-space:nowrap}
+/* 签名确认块：外层一个带内边距的框，内部合约 / 事实不再各自叠一层底色与圆角 */
+[data-end="asset"] .ls-sign-check{padding:14px 16px;border:1px solid rgba(63,184,255,.22)}
+[data-end="asset"] .ls-sign-check :is(.ls-signing-facts,.ls-signing-contract){background:none;border:0;border-radius:0}
+/* 窄屏：代币 / 还款筛选——下拉铺满一行，搜索框与“重置”同一行，不让“重置”单独掉一行 */
+@media(max-width:600px){
+  body .ls-detail .ls-token-filters.filterbar>.fb{flex:1 1 calc(50% - 4px);min-width:0}
+  body .ls-detail .ls-token-filters.filterbar>.fb select{width:100%}
+  body .ls-detail .ls-token-filters.filterbar>.fb-q{flex:1 1 0;min-width:0}
+  body .ls-detail .ls-token-filters.filterbar>.fb-acts{flex:none}
+}
+/* 融资申请表：表头按词换行，不再逐字母拆开（1180 宽度下“Disbursement information”被拆成单字母竖排） */
+[data-end] .ls-detail-main table.tbl.ls-demand-table thead th{overflow-wrap:normal;word-break:normal}
+/* 额度块统计：卡片变窄（约 1100–1280px）时自动改单列，金额与单位不互相压住 */
+.ls-vw-main>.ls-vw-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))}
+/* 办理栏较窄（1100–1280px）时，“追加质押 / 解除质押”按钮收窄内边距，文案保持单行 */
+@media(min-width:901px) and (max-width:1280px){
+  [data-end="asset"] .ls-vw-detail .ls-operations .ls-pledge-action-group .btn{padding-left:10px;padding-right:10px;font-size:13px;white-space:nowrap}
+}

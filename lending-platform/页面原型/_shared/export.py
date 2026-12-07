@@ -79,6 +79,8 @@ def main():
             content = re.sub(r"</" + tag, lambda m: "<\\/" + m[0][2:], content, flags=re.I)
             return "<%s>\n%s\n</%s>" % (tag, content, tag)
 
+        # 按需加载的大脚本（如首页三维动画）在源文件里用惰性占位声明，导出时才内联执行。
+        html = re.sub(r'<script type="text/plain" data-export-inline="([^"]+)"></script>', lambda m: inline(m, "script"), html)
         html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: inline(m, "style"), html)
         html = re.sub(r'<script src="([^"]+)"></script>', lambda m: inline(m, "script"), html)
         if re.search(r'<(?:script\b[^>]*\bsrc=|link\b[^>]*\bhref=)', html, re.I):

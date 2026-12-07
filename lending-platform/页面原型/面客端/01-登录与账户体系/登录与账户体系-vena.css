@@ -312,3 +312,13 @@ body:has(.login-account .page-head>.btn-link) .vw-astro{right:calc(calc((100vw -
   [data-end="asset"] .login-intro{text-wrap:pretty}
   [data-end="asset"] .login-account .page-head .page-title{padding-right:84px}
 }
+/* 钱包地址整串换行时，区块浏览器按钮跟在地址右侧，不单独掉到下一行 */
+[data-end="asset"] .funder-line:has(>.funder-explorer){flex-wrap:nowrap;align-items:flex-start}
+[data-end="asset"] .funder-line:has(>.funder-explorer)>.addr-full{flex:1 1 auto;min-width:0}
+[data-end="asset"] .funder-line>.funder-explorer{margin-top:5px}
+@media(max-width:600px){
+  /* 完整地址必须两行时，末四位随前缀连续换行，避免出现单字符孤行 */
+  [data-end="asset"] .funder-line .addr-full{display:block}
+  [data-end="asset"] .funder-line .addr-full .addr-end{display:inline;white-space:normal}
+  [data-end="asset"] .funder-line .addr-full .addr-end .btn.icon{display:inline-flex;vertical-align:middle}
+}

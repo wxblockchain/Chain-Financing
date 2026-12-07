@@ -344,3 +344,28 @@ body.list-full .vw-astro{display:none}
 .am-detail .am-holdings .am-allocation>.tag{order:-1;flex:none;width:auto;white-space:nowrap}
 .am-detail .am-holdings .am-allocation>.am-qty{justify-content:flex-start;font-size:13px}
 .am-detail .am-holdings .am-allocation>.muted{flex-basis:100%;font-size:12px}
+
+/* 表头不折行：长标题在表头用短标签（完整名见 title），放大态 12 列收紧字距与内边距；
+   较窄视口由 .tablewrap 横向滚动承接，不压缩成两行。 */
+[data-market-redesign] .am-market-page .listzone[data-view="table"] .am-tbl thead th,
+[data-market-redesign] .am-market-page .listzone[data-view="table"] .am-tbl thead th .am-th-l{white-space:nowrap}
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .listzone[data-view="table"] .am-tbl thead th,
+[data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .listzone[data-view="table"] .am-tbl thead th.sortable button{letter-spacing:.2px;padding-inline:6px;font-size:11.5px}
+@media (max-width:1280px){
+  [data-market-redesign] .am-market-page .mk-list-frame[data-density="full"] .listzone[data-view="table"] .am-tbl{min-width:1240px}
+}
+/* 窄屏汇总：首格独占一行后，末格“发行方”也横跨两列，网络 · 代币类型不再挤在半栏里断开 “ERC-3525”。 */
+@media(max-width:700px){
+  .am-market-page .am-summary .s:last-child:nth-child(even){grid-column:1 / -1}
+}
+/* 详情首屏“代币编号”标签不拆成两行；窄屏时编号整体换到下一行 */
+.am-detail .am-ov-no{flex-wrap:wrap;column-gap:6px}
+.am-detail .am-ov-k{white-space:nowrap}
+/* 窄屏价值历史卡片：交易哈希格改为标签在上、哈希与复制/浏览器按钮同一行，不再把两个图标甩到下一行居中 */
+@media(max-width:768px){
+  .am-detail .am-history td:has(.am-hash){flex-direction:column;align-items:flex-start;gap:6px}
+  .am-detail .am-history td .am-hash{flex-wrap:nowrap;justify-content:flex-start}
+}
+.am-detail .am-ov-v{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+/* 详情首屏主卡：被右侧校验卡撑高时内容垂直居中，不再底对齐留出上方空带 */
+.am-detail .vw-hero>.vw-tile.am-ov{justify-content:center}

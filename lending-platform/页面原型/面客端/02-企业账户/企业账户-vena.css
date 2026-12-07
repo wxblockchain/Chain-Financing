@@ -23,8 +23,18 @@
 [data-end="asset"] .ea-head .tag{color:var(--muted)}
 
 /* —— 返回原办理横幅 · 认证引导 · 加载失败 —— */
-[data-end="asset"] .ea-return{padding:14px 16px 14px 0;border-radius:18px;background:var(--tile);margin-bottom:14px}
-[data-end="asset"] .ea-return .note{background:transparent;border-left:3px solid var(--accent);border-radius:0;color:var(--text)}
+/* 返回横幅：整条淡青色调 + 圆点提示，不再用贴边竖线；按钮改描边次级样式，避免与“新增账户”两个主按钮抢焦点 */
+[data-end="asset"] .ea-return{padding:10px 10px 10px 20px;border-radius:18px;margin-bottom:14px;gap:16px;
+  background:linear-gradient(90deg,rgba(63,184,255,.12),rgba(63,184,255,.04));box-shadow:inset 0 0 0 1px rgba(63,184,255,.22)}
+[data-end="asset"] .ea-return .note{background:transparent;border:0;border-radius:0;padding:0;color:var(--text);display:flex;align-items:center;gap:12px;line-height:1.5}
+[data-end="asset"] .ea-return .note::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+[data-end="asset"] .ea-return .btn.primary{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-border,rgba(63,184,255,.5));flex:none;white-space:nowrap}
+[data-end="asset"] .ea-return .btn.primary:hover{background:rgba(63,184,255,.12)}
+@media(max-width:820px){
+  [data-end="asset"] .ea-return{padding:14px 14px 12px 16px;gap:12px}
+  [data-end="asset"] .ea-return .note{align-items:flex-start}
+  [data-end="asset"] .ea-return .note::before{margin-top:7px}
+}
 [data-end="asset"] .ea-gate{padding:30px 32px}
 [data-end="asset"] .ea-gate h2{font-size:22px;font-weight:500;color:#fff;margin-bottom:8px}
 [data-end="asset"] .ea-gate p{max-width:620px;line-height:1.7}
@@ -230,4 +240,8 @@ body:has(.ea-head) .vw-astro{width:min(280px,24vw);top:-30px;right:calc(calc((10
 @media(max-width:768px){
   body:has(.ea-head) .vw-astro{width:120px;top:-18px;right:-10px;opacity:.4}
   [data-end="asset"] .ea-head .page-title{padding-right:84px}
+}
+/* 窄屏卡片：含图标的格（网络、代币、地址胶囊）按基线对齐会让标签与值上下错开，改为垂直居中 */
+@media(max-width:768px){
+  [data-end="asset"] .ea-card .ea-table td{align-items:center}
 }

@@ -512,13 +512,13 @@
         '<th scope="col">' + L("Token number", "代币编号") + "</th>" +
         '<th scope="col">' + L("Issuer", "发行方") + "</th>" +
         '<th scope="col" class="am-col-x">' + L("Token type", "代币类型") + "</th>" +
-        '<th scope="col" class="am-r">' + L("Current unburned amount", "当前未销毁数量") + "</th>" +
+        '<th scope="col" class="am-r" title="' + esc(L("Current unburned amount", "当前未销毁数量")) + '">' + L("Unburned amount", "未销毁数量") + "</th>" +
         sortTh("val", L("Token value", "代币价值"), "am-r") +
-        '<th scope="col">' + L("Validity / burn facts", "有效性／销毁事实") + "</th>" +
+        '<th scope="col" title="' + esc(L("Validity / burn facts", "有效性／销毁事实")) + '">' + L("Validity / burn", "有效性／销毁") + "</th>" +
         sortTh("at", L("Minted at", "铸造时间"), "am-c-at", '<span class="am-tz">' + esc(tzName()) + "</span>") +
-        '<th scope="col" class="am-col-x">' + L("Token contract", "代币发行合约") + "</th>" +
-        '<th scope="col" class="am-col-x">' + L("Asset slot", "资产槽位") + "</th>" +
-        '<th scope="col" class="am-col-x">' + L("On-chain token ID", "链上代币 ID") + "</th>" +
+        '<th scope="col" class="am-col-x" title="' + esc(L("Token contract", "代币发行合约")) + '">' + L("Contract", "发行合约") + "</th>" +
+        '<th scope="col" class="am-col-x" title="' + esc(L("Asset slot", "资产槽位")) + '">' + L("Slot", "槽位") + "</th>" +
+        '<th scope="col" class="am-col-x" title="' + esc(L("On-chain token ID", "链上代币 ID")) + '">' + L("Token ID", "链上 ID") + "</th>" +
         '<th scope="col" class="mk-network-col">' + L("Network", "网络") + "</th>" +
         "</tr></thead><tbody>" +
         rows.slice(0, load.shown).map(listRow).join("") +
@@ -712,8 +712,8 @@
     var V = CF.Vena, a = t.attest || {}, latest = latestRecord(t), done = attestComplete(a);
     var hero = '<section class="vw-tile am-ov"><div class="am-ov-top vw-title">' + tokenLogo(t, "am-mark vw-mark") + '<div class="am-ov-id">' +
         '<h1 class="page-title">' + esc(tokenName(t)) + "</h1>" +
-        '<div class="am-ov-meta vw-sub"><span class="am-ov-no">' + L("Token number ", "代币编号 ") + '<span class="mono">' + esc(t.no) + "</span>" +
-        copyBtn(t.no, L("Token number", "代币编号")) + '</span><span class="am-ov-why">' + esc(tsWhy(t)) + "</span></div></div></div>" +
+        '<div class="am-ov-meta vw-sub"><span class="am-ov-no"><span class="am-ov-k">' + L("Token number", "代币编号") + '</span> <span class="am-ov-v"><span class="mono">' + esc(t.no) + "</span>" +
+        copyBtn(t.no, L("Token number", "代币编号")) + '</span></span><span class="am-ov-why">' + esc(tsWhy(t)) + "</span></div></div></div>" +
       '<div class="vw-tags">' + tsTag(t) + burnTag(t) + V.chip(esc(tokenKind()), "blue") + V.chip(network(AM.CHAIN), "lilac am-net-chip") +
         V.chip(pick(AM.PLATFORMS, t.platform)) + "</div>" +
       (t.current === "0" ? CF.note("", L("Historical record · fully burned. Current supply and value are zero.", "历史记录 · 已全部销毁，当前数量与价值为零。")) : "") +

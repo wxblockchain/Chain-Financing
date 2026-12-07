@@ -15,7 +15,9 @@
  const nm=k=>k==='credits'&&S.role==='fund'?L('Credit summary','授信汇总'):text(names[k]);
  const status=k=>text(labels[k]||[k,k]);
  const badge=k=>CF.tag(k==='pledged'?'violet':['valid','settled','effective','surplus','granted'].includes(k)?'ok':['repaying','due'].includes(k)?'accent':['short','unreadable'].includes(k)?'warn':['waiting','offerPending','disbursing','repayPending','generating','granting','revoking'].includes(k)?'accent':'',status(k));
- const money=(n,c='USD',icon=false)=>n==null?'—':'<span class="mc-money'+(icon?' mc-stat-money':'')+'">'+(icon?CF.assetIcon(c):'')+'<span class="mc-number">'+CF.fmtAmt(n)+'</span> <span class="mc-unit">'+E(c)+'</span></span>';
+ /* 列表金额格：数字前放一枚 14px 币种图标（无图标的币种只显示文字单位），右对齐不变。 */
+const cellMoney=(n,c='USD')=>n==null?'—':'<span class="mc-money mc-cell-money">'+(CF.assetIconSvg&&CF.assetIconSvg(c)?CF.assetIcon(c,'mc-cell-icon'):'')+'<span class="mc-number">'+CF.fmtAmt(n)+'</span> <span class="mc-unit">'+E(c)+'</span></span>';
+const money=(n,c='USD',icon=false)=>n==null?'—':'<span class="mc-money'+(icon?' mc-stat-money':'')+'">'+(icon?CF.assetIcon(c):'')+'<span class="mc-number">'+CF.fmtAmt(n)+'</span> <span class="mc-unit">'+E(c)+'</span></span>';
  const statMoney=(n,c='USD')=>money(n,c,true);
  const exact=(n,c)=>n==null?'<span class="mc-muted">'+L('Unavailable','未取得')+'</span>':'<span class="mc-exact"><span class="mc-number">'+E(String(n))+'</span>'+(c?' <span class="mc-unit">'+E(c)+'</span>':'')+'</span>';
  const quantity=r=>exact(r.units,r.symbol);
@@ -328,8 +330,8 @@
    if(!x)return '';
    return '<span class="mc-chain">'+E(x[0])+(x[1]?' · '+L('waited ','已等待 ')+elapsed(now()-Date.parse(new Date(x[1]).toISOString())):'')+'</span>'+(x[2]?small(E(SUPPORT())):'');
  }
- function rowValues(k,r){const object=t=>'<a class="mc-object" href="'+E(detailHref(k,r.id))+'" data-act="mc-detail" data-v="'+k+'|'+E(r.id)+'">'+E(t)+'</a>';
-   if(k==='tokens')return [object(r.number||r.id),tokenNetwork(r),tokenIdentity(r),quantity(r),currentValue(r),badge(r.status),pledgeBadge(r),E(burnLabel(r)),date(r.due),destinations(k,r).projects.map(p=>E(text(p.name))).join('<br>')||'—'];
+ function rowValues(k,r){const money=cellMoney;const object=t=>'<a class="mc-object" href="'+E(detailHref(k,r.id))+'" data-act="mc-detail" data-v="'+k+'|'+E(r.id)+'">'+E(t)+'</a>';
+   if(k==='tokens')return [object(r.number||r.id),tokenNetwork(r),tokenIdentity(r),quantity(r),r.value==null?currentValue(r):money(r.value),badge(r.status),pledgeBadge(r),E(burnLabel(r)),date(r.due),destinations(k,r).projects.map(p=>E(text(p.name))).join('<br>')||'—'];
    if(k==='projects'){
      const d=D.current(r),busy=(r.attempts||[]).find(x=>x.state==='processing');
      const request=d?money(r.amount,'USDT')+small('<span class="mono">'+E(d.id)+'</span>'):busy?money(busy.amount,'USDT')+small(L('No application number yet','尚无融资申请编号')):'<span class="mc-muted">'+L('No current request','暂无当前需求')+'</span>';

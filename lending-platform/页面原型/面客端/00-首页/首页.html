@@ -57,6 +57,9 @@
 <aside class="demo-panel" id="demoPanel" hidden aria-label="Demo tools"></aside>
 
 <script>if (!location.hash || location.hash === '#/') location.hash = '#/home';</script>
+<!-- 三维动画在仓库原型里由 首页.js 按需加载；这一占位只给 _shared/export.py 用：导出时内联为普通脚本，
+     单文件评审件也能播放动画。须放在 portal-entry.js 之前，首次渲染时 VenaFilm 已就绪。 -->
+<script type="text/plain" data-export-inline="首页-film.js"></script>
 <script src="../../_shared/portal-entry.js"></script>
 
 <!-- 共享运行时缺失时的兜底提示：整份原型依赖 _shared/ 下的样式与脚本，单独复制出的 HTML 无法运行。 -->

@@ -226,3 +226,35 @@ body:has(.mc-root) .vw-astro{width:min(300px,26vw);top:clamp(-30px,calc(9vw - 12
   .mc-root .mc-hero-name{max-width:none;padding-right:96px}
   [data-end="asset"] .mc-root .mc-small{text-wrap:pretty}
 }
+
+/* 列表金额格的币种图标：14px，与数字基线居中，不改变右对齐与等宽数字。 */
+.mc-root .mc-table .mc-cell-money{display:inline-flex;align-items:center;justify-content:flex-end;gap:0 5px;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.mc-root .mc-table .mc-cell-money .mc-cell-icon{width:14px;height:14px;flex:none;display:inline-flex;border-radius:50%;overflow:hidden}
+.mc-root .mc-table .mc-cell-money .mc-cell-icon svg{width:14px;height:14px;display:block}
+.mc-root .mc-table .mc-cell-money .mc-unit{margin-inline-start:-1px}
+
+/* 详情首屏紧凑化：右侧指标改两列网格，压低看板高度；左侧主卡不再被拉高后底对齐留出大片空带，
+   内容垂直居中、最小高度随内容。 */
+.mc-detail .vw-hero>.vw-tile.mc-hero-main{min-height:0;justify-content:center}
+@media(min-width:1101px){
+  .mc-detail .vw-hero.mc-hero{grid-template-columns:minmax(0,1fr) minmax(300px,420px)}
+  .mc-detail .mc-hero-side .vw-kpi-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+  .mc-detail .mc-hero-side .vw-kpi>div{font-size:19px}
+}
+@media(min-width:1101px){
+  /* 授信：对比柱压低、两个指标并排 */
+  .mc-detail .mc-hero-side .vw-compare{height:84px}
+  .mc-detail .mc-hero-side .mc-hero-kpis{flex-wrap:nowrap;gap:14px}
+  .mc-detail .mc-hero-side .mc-hero-kpis .vw-kpi{min-width:0;flex:1 1 0}
+  .mc-detail .mc-hero-side .mc-hero-kpis .vw-kpi>div{font-size:15px}
+  /* 链上授权校验卡：合约与交易并排 */
+  .mc-detail .vw-hero .vw-verify{gap:10px}
+  .mc-detail .vw-hero .vw-verify .vw-vlines{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+}
+/* 窄屏卡片：操作行不再单挂“操作”标签、链接掉到下一行；改为卡片底部一条分隔后的按钮行，靠右。 */
+@media(max-width:1100px){
+  [data-end="asset"] .mc-root .mc-table td.mc-actions{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.06)}
+  [data-end="asset"] .mc-root .mc-table td.mc-actions:before{display:none}
+  [data-end="asset"] .mc-root .mc-table td.mc-actions>div{justify-content:flex-end;gap:4px 18px}
+  [data-end="asset"] .mc-root .mc-table td.mc-actions .actlink{min-height:40px}
+}

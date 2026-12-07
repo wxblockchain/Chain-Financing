@@ -214,7 +214,7 @@
       if(x)return ['<span class="muted">—</span>','<span class="mono">'+usdt(x.amount)+'</span>',x.state==='processing'?CF.tag('warn',L('Publishing · freeze processing','发布处理中 · 冻结处理中'))+small(waitText(x.at)):CF.tag('danger',L('Not published · freeze failed','发布未成功 · 冻结失败'))+(x.tx?small(hashChip(x.tx)):''),'<span class="muted">—</span>',stampCell(x.at),'<span class="muted">—</span>'];
       /* 放款编号和成功时间独立成列；沿用本企业 / 本笔资金方的可见范围。 */
       const q=Q?.currentQuote(p,d.id),loan=d.state==='funded'&&q&&Q.loanRecord?.(q),loanInfo=loan&&(D.mine(p)||Q.related(q))?'<span class="mono">'+E(loan.id)+'</span>'+small(stampCell(loan.at)):'<span class="muted">—</span>';
-      return ['<span class="ls-demand-link">'+E(d.id)+' ↗</span>','<span class="mono">'+usdt(d.amount)+'</span>'+editing(d),tag(d.state)+(d.state==='ended'?small(txt(D.END_REASONS[d.reason])):''),q?E(Q.institution(q.fund))+(Q.related(q)||D.mine(p)?small(q.rate+' %'):''):L('No active quote','暂无有效报价'),stampCell(d.at),loanInfo];}),
+      return ['<span class="ls-demand-link">'+E(d.id)+' ↗</span>','<span class="mono">'+usdt(d.amount)+'</span>'+editing(d),tag(d.state)+(d.state==='ended'?small(txt(D.END_REASONS[d.reason])):''),q?E(Q.institution(q.fund))+(Q.related(q)||D.mine(p)?small(q.rate+' %'):''):'<span class="muted ls-no-quote">'+L('No active quote','暂无有效报价')+'</span>',stampCell(d.at),loanInfo];}),
       list.map(({x,d})=>x?'':' class="ls-financing-row" tabindex="0" data-act="cq-request" data-v="'+E(d.id)+'" aria-label="'+L('Open application ','查看融资申请 ')+E(d.id)+'"'),'ls-demand-table')+tail;
   }
   const applicationAmount=a=>a.tokens.reduce((sum,id)=>sum+(D.token(id)?.value||0),0);
@@ -428,6 +428,22 @@
     if(nav.dataset.activeSection!==active||Number(nav.dataset.navWidth)!==nav.clientWidth){nav.dataset.activeSection=active;nav.dataset.navWidth=String(nav.clientWidth);const button=nav.querySelector('[aria-current]'),bounds=nav.getBoundingClientRect(),rect=button?.getBoundingClientRect();if(rect){if(rect.left<bounds.left)nav.scrollLeft-=bounds.left-rect.left;else if(rect.right>bounds.right)nav.scrollLeft+=rect.right-bounds.right;}}
   }
   document.addEventListener('click',e=>{const button=e.target.closest('[data-ls-anchor]');if(!button)return;e.preventDefault();const id=button.dataset.lsAnchor;if(window.innerWidth<=900&&railExpanded){railExpanded=false;CF.render();sizeWorkspace();}const target=document.getElementById(id);target?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});target?.focus({preventScroll:true});});
+  /* 弹层标题里的编号（FP-DEMO-001、TK-MH-2610-01 等）不在连字符处断行，窄屏时整段换到下一行。 */
+  function keepIds(){document.querySelectorAll('#layers .drawer-h>b,#layers .modal-h>span,#layers .modal-h:not(.has-x)').forEach(h=>{if(h.children.length)return;const t=h.textContent;if(!/[A-Za-z0-9]-[A-Za-z0-9]/.test(t))return;h.innerHTML=E(t).replace(/[A-Za-z0-9#]+(?:-[A-Za-z0-9#]+)+/g,m=>'<span class="ls-keep">'+m+'</span>');});}
+  /* 节点名称浮窗挂到 body 上、放在办理栏外侧左边，不再压住栏内的办理内容；左侧放不下（窄屏）时改到办理栏上方。 */
+  const nodeTip={el:null,node:null};
+  function showNodeTip(node){const src=node.querySelector('.ls-node-tip');const rail=node.closest('.ls-operations');if(!src||!rail)return;
+    if(!nodeTip.el){nodeTip.el=document.createElement('div');nodeTip.el.className='ls-node-float';nodeTip.el.setAttribute('aria-hidden','true');document.body.appendChild(nodeTip.el);}
+    const t=nodeTip.el;nodeTip.node=node;t.textContent=src.textContent;t.className='ls-node-float';t.style.left='0px';t.style.top='0px';
+    const n=node.getBoundingClientRect(),r=rail.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,cy=n.top+n.height/2;
+    if(r.left-w-14>=8){t.classList.add('side');t.style.left=Math.round(r.left-w-12)+'px';t.style.top=Math.round(cy-h/2)+'px';}
+    else{t.classList.add('above');t.style.left=Math.round(Math.max(8,Math.min(r.left+8,window.innerWidth-w-8)))+'px';t.style.top=Math.round(Math.max(8,r.top-h-10))+'px';}
+    t.classList.add('on');}
+  function hideNodeTip(){if(nodeTip.el)nodeTip.el.classList.remove('on');nodeTip.node=null;}
+  document.addEventListener('mouseover',e=>{const node=e.target.closest?.('.ls-flow-node');if(node){if(node!==nodeTip.node)showNodeTip(node);}else if(nodeTip.node)hideNodeTip();});
+  document.addEventListener('focusin',e=>{const node=e.target.closest?.('.ls-flow-node');if(node&&node.matches(':focus-visible'))showNodeTip(node);else hideNodeTip();});
+  document.addEventListener('focusout',e=>{if(e.target.closest?.('.ls-flow-node'))hideNodeTip();});
+  window.addEventListener('scroll',()=>{const n=nodeTip.node;if(n&&n.isConnected&&n.matches(':hover,:focus-visible'))showNodeTip(n);else hideNodeTip();},{passive:true,capture:true});
   document.addEventListener('click',e=>{document.querySelectorAll('.ls-detail :is(.mk-contract-inline,.ls-stat-more)[open]').forEach(el=>{if(!el.contains(e.target))el.open=false;});});
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||S.layer)return;const open=document.querySelector('.ls-detail :is(.mk-contract-inline,.ls-stat-more)[open]');if(open){open.open=false;open.querySelector('summary')?.focus({preventScroll:true});e.preventDefault();}});
   /* 登录未绑定角色：只看项目基本信息，其余区域统一说明仅供资金方查看并给出申请入口。 */
@@ -556,7 +572,7 @@
   const ACT_EVENTS={closed:['Project closed','项目已关闭'],settled:['Project settled','项目已结清'],businessRelease:['Collateral released · awaiting collection','整池释放 · 待提取'],projectExpired:['Project term expired','项目已到期'],coverageShort:['Pledge shortfall triggered','质押不足提醒触发'],coverageRestored:['Pledge shortfall resolved','质押不足提醒解除'],demandVoided:['Request invalidated · pledge water level insufficient','需求因质押水位不足自动失效']};
   function activityItems(p){
     const mine=D.mine(p),items=[];
-    const gas=(fee,cur)=>fee===null||fee===undefined||fee===''?'':+fee===0?L('No gas incurred','未产生 gas'):'Gas '+Number(fee).toFixed(6)+' '+E(cur||'ETH');
+    const gas=(fee,cur)=>fee===null||fee===undefined||fee===''?'':'<span class="ls-vw-gas">'+(+fee===0?L('No gas incurred','未产生 gas'):'Gas '+Number(fee).toFixed(6)+' '+E(cur||'ETH'))+'</span>';
     const add=(at,title,parts,tone)=>{const t=Date.parse(at);if(t)items.push({t,title,sub:parts.filter(Boolean).map(x=>'<span class="ls-vw-part">'+x+'</span>').join(''),time:time(at),tone});};
     const stateWord=s=>s==='processing'?' · '+L('processing','处理中'):['failure','noFee','failed'].includes(s)?' · '+L('not completed','未成功'):'';
     if(p.contract&&p.deployedAt)add(p.deployedAt,L('Pledge contract configured','质押合约配置完成'),[addrPill(p.contract),netChip(D.PLEDGE_CHAIN)],'');
@@ -927,6 +943,7 @@
   function enhance(){const modal=document.querySelector('#layers .modal:has(.ls-flow,.cq-flow,.rp-drawer,.rp-confirm)');if(modal&&!modal.querySelector('.ls-modal-close')){const close=document.createElement('button');close.className='btn icon bare ls-modal-close';close.dataset.act='closelayer';close.type='button';close.setAttribute('aria-label',L('Close','关闭'));close.innerHTML=CF.ICON.close;modal.querySelector('.modal-h')?.append(close);}if(CF.AM && ![LIST,DETAIL,NEW].includes(S.page))return;
     /* 关闭 / 撤下无需额外合约摘要；其他模块继承原展示，质押签名正文保留目标合约。 */
     const lp=S.page===DETAIL?project():null,layerBody=document.querySelector('#layers .drawer-b, #layers .modal-b');
+    keepIds();
     if(lp&&lp.contract&&layerBody&&S.layer&&!['discard','copy','handoff','pledge','release','publish','fees','execute','tokenHistory','cq-flow','close','endDemand','pledgeNotifications'].includes(S.layer.key)&&!S.layer.key.startsWith('rp-')&&!layerBody.querySelector('.ls-layer-contract'))layerBody.insertAdjacentHTML('afterbegin','<div class="ls-layer-contract"><span class="muted">'+L('Pledge contract','质押合约')+' · '+netName(D.PLEDGE_CHAIN)+'</span><span class="mono">'+E(lp.contract)+'</span>'+copyIcon(lp.contract,L('Copy pledge contract address','复制质押合约地址'))+'</div>');footer();tools();if(Q){Q.enhance();Q.organizeTools();}document.getElementById('portal').inert=!!S.layer;sizeWorkspace();if(focusReview&&S.layer?.key==='review'){const heading=document.querySelector('#layers .drawer-h, #layers .modal-h');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});document.querySelector('#layers .drawer-b, #layers .modal-b').scrollTop=0;}focusReview=false;}else if(S.layer?.key==='review'){const body=document.querySelector('#layers .drawer-b, #layers .modal-b');if(body)body.scrollTop=reviewScroll;}document.querySelectorAll('.nav-item').forEach(a=>{if(a.getAttribute('href')==='#/marketplace'&&[LIST,DETAIL,NEW].includes(S.page))a.setAttribute('aria-current','page');});if(!document.querySelector('.ls-demo-mark')){const el=document.createElement('p');el.className='ls-demo-mark';el.textContent=L('Demonstration data','演示数据');document.getElementById('content').prepend(el);}if(refocus){document.getElementById(refocus)?.focus({preventScroll:true});refocus=null;}sizeWorkspace();}
   function externalEvent(value){const p=project()||D.projects[0];if(value==='reset'){reviewLoad='default';reviewFilter={};executionGate='normal';D.seed();S.layer=null;selection=[];location.hash='#/marketplace';return;}
     if(value==='twoDays'||value==='eightDays')D.offset+=(value==='twoDays'?2:8)*86400000;

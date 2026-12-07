@@ -103,17 +103,33 @@
     if (!astro) { astro = document.createElement('span'); astro.className = 'vw-astro'; astro.setAttribute('aria-hidden', 'true'); main.prepend(astro); }
     document.body.classList.toggle('vw-list', isListPage());
   }
+  /* 演示入口在 vena.css 里收成纯图标：文案仍是可访问名称，这里同步成 title 作悬停提示。
+     shell 在 afterRender 之后才写按钮文案，所以挂一次 observer 跟随后续改写。 */
+  var demoObserved = null;
+  function syncDemoTitle() {
+    var btn = document.getElementById('demoBtn');
+    if (!btn || demoObserved === btn) return;
+    demoObserved = btn;
+    var sync = function () { var t = btn.textContent.trim(); if (t && btn.title !== t) btn.title = t; };
+    sync();
+    new MutationObserver(sync).observe(btn, { childList: true, characterData: true, subtree: true });
+  }
   V.afterRender = function () {
     document.documentElement.setAttribute('data-vena', '');
-    mountSpace(); decorateBrand(); decorateAstro();
+    mountSpace(); decorateBrand(); decorateAstro(); syncDemoTitle();
     /* 账户类页面自身不渲染页脚：补上统一页脚，避免底部留空带 */
     var foot = document.getElementById('foot');
-    if (foot && !foot.innerHTML.trim() && foot.offsetParent !== null && CF.marketplaceFooterContent) foot.innerHTML = CF.marketplaceFooterContent();
+    var lang = (CF.S && CF.S.lang) || '';
+    if (foot && foot.offsetParent !== null && CF.marketplaceFooterContent &&
+        (!foot.innerHTML.trim() || (foot.hasAttribute('data-vw-foot') && foot.getAttribute('data-vw-foot') !== lang))) {
+      foot.innerHTML = CF.marketplaceFooterContent(); foot.setAttribute('data-vw-foot', lang); /* 切换语言时重绘补上的页脚 */
+    }
   };
 
   /* ------------------------------------------------------------ 链上数据：哈希 / 地址 + 复制 + 区块浏览器 */
   var COPY_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
   var OUT_ICO = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+  var EXPLORER_ICO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>';
   V.short = function (v) { v = String(v || ''); return v.length > 14 ? v.slice(0, 6) + '…' + v.slice(-4) : v; };
   /* kind: 'tx' | 'address' | 'block' | null */
   V.explorerUrl = function (kind, value) {
@@ -131,6 +147,11 @@
   /* 只有图标的外链（区块浏览器等）：文案进 title / aria-label */
   V.outLink = function (href, label) {
     return href ? '<a class="vw-explorer" href="' + esc(href) + '" target="_blank" rel="noopener" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + OUT_ICO + '</a>' : '';
+  };
+  /* 弹窗底栏里的"去区块浏览器"主按钮：图标打头，文案保持简短 */
+  V.explorerBtn = function (href, label, cls) {
+    return href ? '<a class="btn ' + (cls || 'primary') + ' vw-btn-ico" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+      EXPLORER_ICO + '<span>' + esc(label || L('Open explorer', '打开浏览器')) + '</span>' + OUT_ICO + '</a>' : '';
   };
   /* 网络 / 币种：logo + 名称，图标取全平台唯一来源 asset-icons.js */
   V.net = function (code) {

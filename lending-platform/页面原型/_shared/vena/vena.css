@@ -67,7 +67,10 @@
 
 /* ---------------------------------------------------------------- 顶栏 */
 [data-end="asset"] .portal-head{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--sp-4);padding:18px 4%;min-height:84px;
-  background:linear-gradient(rgba(5,8,15,.92),rgba(5,8,15,0));border:0;backdrop-filter:none}
+  background:rgba(6,10,19,.94);border:0;border-bottom:1px solid rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+[data-end="asset"] .portal-head :is(.dd-btn,.btn,.portal-nav .nav-item){white-space:nowrap}
+[data-end="asset"] .portal-head .dd-btn>svg{flex:none}
 [data-end="asset"] .portal-head .brand{justify-self:start}
 .vw-brand{font-weight:700;font-size:23px;letter-spacing:-.8px;color:#fff;white-space:nowrap;line-height:1}
 .vw-brand .vena{color:#fff;text-shadow:0 0 18px rgba(255,255,255,.25)}
@@ -140,7 +143,16 @@
 [data-end="asset"] .modal{background:#0d1628;border:1px solid var(--border-strong);border-radius:22px;box-shadow:var(--shadow-lg)}
 [data-end="asset"] .drawer{background:linear-gradient(rgba(13,22,40,.98),rgba(8,16,32,.99));border-left:1px solid var(--border)}
 [data-end="asset"] .toast{background:#0d1628;color:var(--text);border:1px solid var(--accent);border-radius:30px;box-shadow:0 10px 40px rgba(0,0,0,.55)}
-[data-end="asset"] .demo-btn{background:#0d1628;color:var(--text);border-color:var(--border-strong)}
+/* 演示入口（非产品功能）：收成左下角的小圆图标，降低视觉权重，避免压住右侧操作栏与表格边缘；
+   文案仍是按钮的可访问名称（字号归零隐藏），title 由 vena.js 同步。 */
+[data-end="asset"] .demo-btn{left:max(12px,env(safe-area-inset-left));right:auto;bottom:max(12px,env(safe-area-inset-bottom));
+  width:36px;height:36px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;
+  font-size:0;line-height:0;color:var(--muted);background:rgba(13,22,40,.82);border:1px solid var(--border);
+  box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:.6;transition:opacity .15s,color .15s,border-color .15s}
+[data-end="asset"] .demo-btn::before{content:"";width:16px;height:16px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1'/%3E%3Ccircle cx='15' cy='6' r='2'/%3E%3Ccircle cx='9' cy='12' r='2'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1'/%3E%3Ccircle cx='15' cy='6' r='2'/%3E%3Ccircle cx='9' cy='12' r='2'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3C/svg%3E") center/contain no-repeat}
+[data-end="asset"] .demo-btn:is(:hover,:focus-visible,[aria-expanded="true"]){opacity:1;color:var(--text);border-color:var(--accent-border)}
 [data-end="asset"] .demo-panel{background:#0b1426;color:var(--text)}
 
 /* ---------------------------------------------------------------- 页脚 */
@@ -219,6 +231,8 @@
 .vw-hashpill svg{width:12px;height:12px;flex:none}
 .vw-explorer{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-left:6px;vertical-align:middle;color:var(--sky);background:rgba(63,184,255,.1);border:1px solid rgba(63,184,255,.22);transition:background .15s,color .15s}
 .vw-explorer:hover{color:#fff;background:rgba(63,184,255,.3)}
+.vw-btn-ico{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.vw-btn-ico svg{flex:none}.vw-btn-ico svg:last-child{opacity:.75}
 .vw-logo{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;vertical-align:middle}
 .vw-logo>i{display:inline-grid;width:18px;height:18px;flex:none}
 .vw-logo>i svg{width:100%;height:100%;display:block}
@@ -246,7 +260,15 @@
 @media(max-width:700px){
   .vw-span-3,.vw-span-2{grid-column:span 12}.vw-tile{padding:20px}.vw-rows>div{grid-template-columns:1fr;gap:4px}
   .vw-compare{height:110px}
-  [data-end="asset"] .portal-head{grid-template-columns:auto 1fr;padding:14px 4%;row-gap:10px}
+  [data-end="asset"] .portal-head{grid-template-columns:auto minmax(0,1fr);padding:10px 4%;row-gap:10px;column-gap:10px}
+  [data-end="asset"] .portal-head .vw-brand{font-size:20px}
+  [data-end="asset"] .portal-tools{flex-basis:auto;min-width:0;justify-content:flex-end;gap:6px}
+  [data-end="asset"] .portal-tools :is(.dd-btn,.btn){height:36px;min-height:36px;padding:0 10px;gap:4px}
+  [data-end="asset"] .portal-tools .bell{width:36px;height:36px;min-width:36px}
+  [data-end="asset"] .portal-tools .dd-btn>svg:first-child:not(:only-child){display:none}
+  [data-end="asset"] .portal-account{min-width:0}
+  [data-end="asset"] .portal-account>.dd-btn{max-width:118px}
+  [data-end="asset"] .portal-account>.dd-btn>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
   [data-end="asset"] .portal-nav{grid-column:1 / -1;grid-row:2;justify-self:center;max-width:100%;overflow-x:auto}
   [data-end="asset"] .portal-nav .nav-item{padding:8px 12px;font-size:12px}
   .vw-astro{width:min(200px,50vw);opacity:.45;top:-6px;right:-20px}

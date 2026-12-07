@@ -256,7 +256,7 @@
     filmState='loading';
     const script=document.createElement('script');script.src=FILM_SRC;script.async=true;
     script.onload=()=>{filmState='ready';if(S.page===PAGE&&window.VenaFilm)window.VenaFilm.mount(filmOpts());};
-    /* 单文件导出件（_shared/export.py 只内联 portal-entry.js 登记的文件）里没有动画脚本：退回静态首屏。 */
+    /* 首页导出件会经 首页.html 的 data-export-inline 占位内联动画；其他模块的导出件不带动画脚本，加载失败即退回静态首屏。 */
     script.onerror=()=>{filmState='failed';script.remove();document.documentElement.classList.add('hm-film-missing');};
     document.head.append(script);
   }

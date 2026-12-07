@@ -156,6 +156,15 @@ body:has(#layers [role="dialog"]) #demoBtn{display:none}
 .ls-node-tip::before{content:"";position:absolute;left:-4px;top:50%;margin-top:-4px;
   border:4px solid transparent;border-right-color:var(--text)}
 .ls-flow-node:hover .ls-node-tip,.ls-flow-node:focus-visible .ls-node-tip{opacity:1}
+/* 栏内浮窗只保留为节点的可读名称；可见浮窗由脚本挂到 body，放在办理栏外侧，不压住栏内内容 */
+.ls-flow-node .ls-node-tip{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;opacity:0}
+.ls-node-float{position:fixed;z-index:var(--z-toast,1200);white-space:nowrap;background:var(--text);color:var(--bg-elev);font-size:var(--fs-11);line-height:1.5;padding:5px 10px;
+  border-radius:var(--radius-xs);box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--dur-fast) var(--ease-out)}
+.ls-node-float.on{opacity:1}
+.ls-node-float::after{content:"";position:absolute;border:5px solid transparent}
+.ls-node-float.side::after{right:-10px;top:50%;margin-top:-5px;border-left-color:var(--text)}
+.ls-node-float.above::after{left:14px;bottom:-10px;border-top-color:var(--text)}
+@media(prefers-reduced-motion:reduce){.ls-node-float{transition:none}}
 @media(prefers-reduced-motion:reduce){.ls-node-tip{transition:none}}
 
 /* 信息与按钮同一页：按钮跟在内容后面，不另起固定底栏。 */
