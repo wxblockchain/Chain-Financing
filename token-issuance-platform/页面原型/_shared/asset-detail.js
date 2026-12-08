@@ -91,17 +91,33 @@
   function dueTime(dayIso){ var t=dueInstant(dayIso); return '<time data-minute data-instant="'+t+'" datetime="'+t+'"></time> <span class="faint" data-zone></span>'; }
   function eventTime(iso){ return '<time data-minute data-instant="'+iso+'" datetime="'+iso+'"></time> <span class="faint" data-zone></span>'; }
 
+  // Static voyage summaries per bill of lading (M2 only): in transit with / without ETA, arrived, no tracking data.
+  var VOYAGE_UPDATED='2026-10-28T02:00:00Z';
+  var VOYAGE={
+    arrived:{status:'已到港',arrived:'2026-10-24',updated:VOYAGE_UPDATED},
+    transit:{status:'在途',eta:'2026-11-12',updated:VOYAGE_UPDATED},
+    transitNoEta:{status:'在途',updated:VOYAGE_UPDATED},
+    untracked:null
+  };
+  function voyageFields(v){
+    var none='-';
+    if(!v)return [['航程状态',none+' <span class="faint">无航程跟踪数据</span>'],['到港日期',none],['预计到港日期',none],['跟踪数据更新时间',none]];
+    var rows=[['航程状态',v.status],['到港日期',v.arrived?day(v.arrived):'未到港']];
+    if(v.status==='在途')rows.push(['预计到港日期',v.eta?day(v.eta):none]);
+    rows.push(['跟踪数据更新时间',eventTime(v.updated)]);
+    return rows;
+  }
   // Static bill-of-lading fixtures: zero / one / multiple, including per-file outcomes.
   // Only VINs belonging to the current asset appear, including for shared originals.
   function billFixtures(id, a){
     if(a.sparse)return [];
     var first='LDEMO0X5'+a.no+'00001', second='LDEMO0X5'+a.no+'00002';
-    var bills=[{no:'BL-DEMO-'+a.no,vins:[first,second],file:'BL-DEMO-'+a.no+'.pdf',state:'available'}];
-    if(a.rich)bills.push({no:'BL-DEMO-'+a.no+'-02',vins:[first],file:'BL-DEMO-'+a.no+'-02.pdf',state:'available'});
+    var bills=[{no:'BL-DEMO-'+a.no,vins:[first,second],file:'BL-DEMO-'+a.no+'.pdf',state:'available',voyage:VOYAGE.arrived}];
+    if(a.rich)bills.push({no:'BL-DEMO-'+a.no+'-02',vins:[first],file:'BL-DEMO-'+a.no+'-02.pdf',state:'available',voyage:VOYAGE.transit});
     if(id==='RA-DEMO-0131')bills.push(
-      {no:'BL-DEMO-'+a.no+'-02',vins:[first],state:'missing'},
-      {no:'BL-DEMO-'+a.no+'-03',vins:[first,second],file:'BL-DEMO-'+a.no+'-03.pdf',state:'failed'},
-      {no:'BL-DEMO-SHARED-'+a.no,vins:[second],state:'restricted'}
+      {no:'BL-DEMO-'+a.no+'-02',vins:[first],state:'missing',voyage:VOYAGE.transitNoEta},
+      {no:'BL-DEMO-'+a.no+'-03',vins:[first,second],file:'BL-DEMO-'+a.no+'-03.pdf',state:'failed',voyage:VOYAGE.untracked},
+      {no:'BL-DEMO-SHARED-'+a.no,vins:[second],state:'restricted',voyage:VOYAGE.transit}
     );
     return bills;
   }
@@ -110,14 +126,16 @@
       document.state==='restricted'?'<span class="faint">无权读取完整原件</span>':
       fileRef(document.file)+(document.state==='failed'?'<br><span class="missing">读取失败，请稍后重试</span>':'');
   }
-  function documentFields(rows){
-    return '<dl class="facts single vehicle-document-record">'+rows.map(function(row){
-      return '<div><dt>'+row[0]+'</dt><dd>'+row[1]+'</dd></div>';
+  function documentFields(rows, extraClass){
+    return '<dl class="facts single vehicle-document-record'+(extraClass?' '+extraClass:'')+'">'+rows.map(function(row){
+      return '<div'+(row[2]?' class="'+row[2]+'"':'')+'><dt>'+row[0]+'</dt><dd>'+row[1]+'</dd></div>';
     }).join('')+'</dl>';
   }
-  function billList(bills){
+  // M2 adds the per-bill voyage summary; other modules keep the bill number and file only.
+  function billList(bills, scope){
     return '<div data-bill-list>'+(bills.length?bills.map(function(bill){
-      return documentFields([['提单编号',mono(bill.no)],['提单文件',originalFile(bill)]]);
+      if(scope!=='M2')return documentFields([['提单编号',mono(bill.no)],['提单文件',originalFile(bill)]]);
+      return documentFields([['提单编号',mono(bill.no),'wide']].concat(voyageFields(bill.voyage)).concat([['提单文件',originalFile(bill),'wide']]),'bill-voyage-record');
     }).join(''):empty('暂无关联提单'))+'</div>';
   }
   function policyFixtures(a){
@@ -139,7 +157,7 @@
     copy[text]=n+' '+(label==='提单'?(n===1?'bill of lading':'bills of lading'):(n===1?'policy':'policies'));
     TP.addCopy(copy);return '<span>'+text+'</span>';
   }
-  function vehicleList(a,bills,policies){
+  function vehicleList(a,bills,policies,scope){
     if(a.sparse)return empty('未提供');
     var headings=['','VIN','品牌／型号','数量','当前物流节点','关联资料'];
     return '<div class="vehicle-list" data-vehicle-list><div class="vehicle-grid vehicle-list-head" aria-hidden="true">'+headings.map(function(label){return '<span>'+label+'</span>';}).join('')+'</div>'+
@@ -153,7 +171,7 @@
           '<span class="num"><span class="sr-only">数量 </span>1</span>'+
           '<span><span class="sr-only">当前物流节点 </span>'+(index===0?'已入库':'已到港')+'</span>'+
           '<span class="vehicle-document-count" data-bill-count="'+linkedBills.length+'" data-policy-count="'+linkedPolicies.length+'"><span class="sr-only">关联资料 </span>'+documentCount('提单',linkedBills.length)+documentCount('保单',linkedPolicies.length)+'</span></summary>'+
-          '<div class="vehicle-documents"><section class="vehicle-document-group">'+subHead('运输信息')+billList(linkedBills)+'</section>'+
+          '<div class="vehicle-documents"><section class="vehicle-document-group">'+subHead('运输信息')+billList(linkedBills,scope)+'</section>'+
           '<section class="vehicle-document-group">'+subHead('保险信息')+policyList(linkedPolicies)+'</section></div></details>';
       }).join('')+'</div>';
   }
@@ -287,7 +305,7 @@
     ]));
     var bills=billFixtures(id,a),policies=policyFixtures(a);
     var delivery=card('车辆、物流与保险','车辆与保险','',
-      sec(subHead('车辆清单')+vehicleList(a,bills,policies)));
+      sec(subHead('车辆清单')+vehicleList(a,bills,policies,scope)));
 
     var invoice=card('主发票','主发票','1 张',table(['主发票编号','主发票日期','#金额','发票文件'],[
       [mono(invoiceNo),day(a.invoiceDate||a.invoiced||'2026-09-15'),moneyFull(a.amt,a.full,ccy),sp?(scope==='M2'?'<span class="missing">原件未取得</span>':missing(true)):fileRef(invoiceNo+'.pdf')]
@@ -348,7 +366,10 @@
       '汇率生效时间':'Exchange rate effective at','最终':'Final',
       '回款记录尚未取得':'Repayment records have not been obtained',
       '本次资产资料读取失败，以下为最近成功取得的资料。':'Asset retrieval failed. The last successfully retrieved data is shown below.',
-      '演示数据，不执行真实重试。':'Demo data: no retrieval request is sent.'
+      '演示数据，不执行真实重试。':'Demo data: no retrieval request is sent.',
+      '航程状态':'Voyage status','到港日期':'Arrival date','预计到港日期':'Estimated arrival date',
+      '跟踪数据更新时间':'Tracking data updated','在途':'In transit','未到港':'Not arrived',
+      '无航程跟踪数据':'No voyage tracking data'
     });
     document.querySelectorAll('[data-asset-detail]').forEach(function(el){ el.innerHTML = body(el.dataset.assetDetail, el.dataset.repaymentView||el.dataset.assetDetailState, options&&options.scope, el.dataset.assetFetch); });
     // Summary and embedded asset-reference screens share the same fiat identity.

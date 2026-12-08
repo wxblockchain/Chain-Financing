@@ -801,6 +801,8 @@ body:has(.institution-form:not([hidden]) .anchored-actions) .demo-panel{bottom:c
 .vehicle-documents .facts>div{padding:0;border:0}
 .vehicle-documents .vehicle-document-record+.vehicle-document-record{margin-top:var(--sp-5);padding-top:var(--sp-5);border-top:1px solid var(--row-line)}
 .vehicle-documents .sub-empty{margin:0;padding:0}
+/* M2 提单航程摘要：提单编号与文件占整行，航程字段两两并列。 */
+.vehicle-documents .facts.bill-voyage-record{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-5)}
 @container asset-content (min-width:762px){
   .vehicle-documents{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
