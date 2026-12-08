@@ -17,6 +17,9 @@
   D.combo = (kind, network) => D.COMBOS.find(c=>c.kind===kind&&c.network===(network||D.PLEDGE_CHAIN)) || null;
   D.REPAY = ['Quarterly interest, principal at maturity','按季付息、到期还本付息'];
   D.SETTLE = [['USDT','USDT'],['USDC','USDC']];
+  /* 市场概览 · 全平台累计（演示快照）：累计成功融资与首页“累计融资额”演示值一致（USDT 1,100,000.00 + USDC 250,000.00，各按 1:1 折为 USD）；
+     累计已还本金只含本金。累计成立项目数不在快照里，按已配置质押合约的演示项目计数。 */
+  D.PLATFORM_TOTALS = {loans:5, financed:1350000, repaidPrincipal:450000};
   /* 一笔质押或释放交易可容纳的份数由研发按链上能力确定；演示取 8 份。 */
   D.BATCH_MAX = 8;
   /* 平台执行钱包（演示）：执行发布与改额的冻结、撤下与业务终结时的解冻，gas 由该钱包承担。 */

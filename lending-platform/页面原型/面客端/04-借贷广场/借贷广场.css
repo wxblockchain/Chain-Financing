@@ -1068,10 +1068,21 @@ body:has(#layers [role="dialog"]) #demoBtn{display:none}
 .ls-flow-alert-note{display:block;margin-top:var(--sp-1);font-size:var(--fs-12);color:var(--muted);font-weight:400}
 .ls-release-due{flex-direction:column;gap:0}
 
-/* 市场概览两项（待报价需求金额、有效质押额）并排，各宽度不留空列；项目状态分布中“可用”用 ok 色区分。 */
-[data-market-redesign] .mk-overview .stat-strip.ls-market-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:768px){[data-market-redesign] .mk-overview .stat-strip.ls-market-stats .s:first-child{grid-column:auto}}
-@media(max-width:360px){[data-market-redesign] .mk-overview .stat-strip.ls-market-stats{grid-template-columns:minmax(0,1fr)}}
+/* 市场概览两组：上排为当前结果（待报价需求金额单项 + 项目状态分布，随筛选与搜索变化）；
+   下排为通栏的“全平台累计”三项（累计成功融资、累计已还本金、累计成立项目数）与统计时点，不随筛选变化。
+   全平台三项同级，不沿用首项放大的样式；读取失败的一项显示“不可用”。项目状态分布中“可用”用 ok 色区分。 */
+[data-market-redesign] .mk-overview .stat-strip.ls-market-stats{grid-template-columns:minmax(0,1fr)}
+.ls-platform{grid-column:1 / -1;padding-top:var(--sp-6);border-top:1px solid var(--border)}
+.ls-platform-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);margin-bottom:var(--sp-4)}
+.ls-platform-head h2{display:flex;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--fs-14);font-weight:500}
+.ls-platform-head h2 svg{color:var(--accent)}
+.ls-platform-at{font-size:var(--fs-12);color:var(--muted);font-variant-numeric:tabular-nums}
+[data-market-redesign] .mk-overview .stat-strip.ls-platform-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-market-redesign] .mk-overview .stat-strip.ls-platform-stats .s:first-child{grid-column:auto}
+[data-market-redesign] .mk-overview .ls-platform .stat-strip.ls-platform-stats .s .v,[data-market-redesign] .mk-overview .ls-platform .stat-strip.ls-platform-stats .s:first-child .v{font-size:var(--market-stat-size);color:var(--text)}
+.ls-stat-unit{margin-left:var(--sp-1);font-size:var(--fs-12);font-weight:400;color:var(--muted);letter-spacing:0}
+.ls-stat-off{font-size:var(--fs-14);font-weight:400;color:var(--muted);letter-spacing:0}
+@media(max-width:600px){[data-market-redesign] .mk-overview .stat-strip.ls-platform-stats{grid-template-columns:repeat(2,minmax(0,1fr))}[data-market-redesign] .mk-overview .stat-strip.ls-platform-stats .s:first-child{grid-column:1 / -1}}
 .mk-stackbar [data-tone="ok"],.mk-legend i[data-tone="ok"]{background:var(--ok)}
 .fb-range.is-invalid{flex-wrap:wrap}
 .fb-range.is-invalid .inp{border-color:var(--danger)}

@@ -160,24 +160,37 @@
   function listHead(){return '<thead><tr>'+listColumns().map((h,i)=>'<th scope="col" class="'+(i===0?'mk-network-col':i===7?'ls-col-x':[3,4].includes(i)?'ls-num':'')+'">'+h+(i===7?'<span class="ls-table-tz">'+E(S.tz||'UTC')+'</span>':'')+'</th>').join('')+'</tr></thead>';}
   /* 排序只有三种：发布时间倒序（默认）、需求金额、有效质押额；不按列表不展示的量排序。 */
   function sortControl(){const cur=['amount','limit'].includes(filter.sort)?filter.sort:'newest';return '<span class="fb ls-sort"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.6 2.8v10.4M2.4 10.8l2.2 2.4 2.2-2.4M11.4 13.2V2.8M9.2 5.2l2.2-2.4 2.2 2.4"/></svg><select class="inp" id="ls-sort" aria-label="'+L('Sort','排序')+'"'+(cur!=='newest'?' data-on="1"':'')+'>'+[['newest','Newest first','最新发布'],['amount','Largest request','需求金额最高'],['limit','Largest eligible borrowing limit','有效质押额最高']].map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+L(o[1],o[2])+'</option>').join('')+'</select></span>';}
-  /* 广场汇总：按当前筛选结果实时合计，数字全部来自演示数据，不额外引入口径。
-     已融资余额属于项目统计，按项目详情可见范围（F-LS-82）不对所有身份公开，概览不做合计。 */
-  function marketStats(rows,available){
+  /* 市场概览两组：当前结果组（待报价需求、项目状态分布）按当前筛选与搜索匹配的全部项目合计；
+     全平台累计组读演示快照，不随筛选、搜索、排序与继续加载变化，四种身份相同。
+     已融资余额属于项目统计，按项目详情可见范围（F-LS-82）不对所有身份公开，概览不做合计。
+     某一项读取失败只把该项显示为“不可用”，不显示 0，其他项照常；演示状态 overview-partial 取累计已还本金失败。 */
+  function marketStats(rows){
+    const loading=S.st==='loading',listDown=['error','denied'].includes(S.st),none=S.st==='empty';
+    const off='<span class="ls-stat-off">'+L('Unavailable','不可用')+'</span>';
+    const cell=(k,v,note)=>'<div class="s"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(note?'<div class="n">'+note+'</div>':'')+'</div>';
+    const shown=(fail,v)=>loading?'—':fail?off:v;
     const open=rows.filter(p=>{const d=D.current(p);return d&&d.state==='open';});
-    const demand=open.reduce((n,p)=>n+(D.current(p).amount||0),0),pool=rows.reduce((n,p)=>n+D.numbers(p).limit,0);
-    const cell=(k,v,note)=>'<div class="s"><div class="k">'+k+'</div><div class="v">'+(available?v:'—')+'</div><div class="n">'+note+'</div></div>';
-    const stats='<div class="stat-strip ls-market-stats">'+
-      cell(L('Amount awaiting quotes','待报价需求金额'),CF.market.amount(demand,'USDT',{compact:true,icon:true}),L(open.length+' requests awaiting quotes',open.length+' 笔待报价需求'))+
-      cell(L('Eligible borrowing limit','有效质押额'),CF.market.amount(pool,'USD',{compact:true,icon:true}),'')+'</div>';
+    const demand=open.reduce((n,p)=>n+(D.current(p).amount||0),0);
+    const current='<div class="stat-strip ls-market-stats">'+
+      cell(L('Amount awaiting quotes','待报价需求金额'),shown(listDown,CF.market.amount(demand,'USDT',{compact:true,icon:true})),loading||listDown?'':L(open.length+' requests awaiting quotes',open.length+' 笔待报价需求'))+'</div>';
     const parts=[['available','Available','可用','ok'],['raising','Fundraising','募集中','accent'],['locked','Locked','已锁定','violet'],['financing','Financing','融资中','info'],['closed','Closed','已关闭','muted'],['settled','Settled','已结清','warn']].map(x=>({key:x[0],label:L(x[1],x[2]),value:rows.filter(p=>p.state===x[0]).length,tone:x[3]}));
-    return '<div class="mk-overview">'+stats+(available?CF.market.distribution(L('Projects by status','项目状态分布'),parts,'ls-chart-status',filter.status,L('projects','个项目')):'<div class="mk-distribution muted">'+L('Composition unavailable','构成暂不可用')+'</div>')+'</div>';
+    const status=!loading&&!listDown?CF.market.distribution(L('Projects by status','项目状态分布'),parts,'ls-chart-status',filter.status,L('projects','个项目')):'<div class="mk-distribution muted">'+(loading?L('Loading project status','项目状态分布加载中'):L('Project status unavailable','项目状态分布不可用'))+'</div>';
+    const T=none?{loans:0,financed:0,repaidPrincipal:0}:D.PLATFORM_TOTALS,established=none?0:D.projects.filter(p=>p.deployedAt).length;
+    const at=new Date(Math.floor(D.now()/3600000)*3600000).toISOString();
+    const platform='<section class="ls-platform" aria-labelledby="ls-platform-title"><div class="ls-platform-head"><h2 id="ls-platform-title">'+CF.market.icon('clock')+L('Platform-wide cumulative','全平台累计')+'</h2><span class="ls-platform-at">'+L('As of ','统计时点 ')+(loading?'—':time(at))+'</span></div>'
+      +'<div class="stat-strip ls-market-stats ls-platform-stats">'
+      +cell(L('Cumulative successful financing','累计成功融资'),shown(false,CF.market.amount(T.financed,'USD',{compact:true})),loading?'':L(T.loans+' financings',T.loans+' 笔'))
+      +cell(L('Cumulative principal repaid','累计已还本金'),shown(S.st==='overview-partial',CF.market.amount(T.repaidPrincipal,'USDT',{compact:true})),'')
+      +cell(L('Projects established','累计成立项目数'),shown(false,'<span class="mono">'+established+'</span><span class="ls-stat-unit">'+L(' projects','个')+'</span>'),'')
+      +'</div></section>';
+    return '<div class="mk-overview">'+current+status+platform+'</div>';
   }
   function listPage(){
     const rows=['empty','noresult'].includes(S.st)?[]:matching();
     let content=CF.surface({emptyTitle:L('No financing projects yet','暂无融资项目'),emptyDesc:L('Published projects will appear here.','融资项目发布后会出现在这里。'),backTo:'/marketplace'});
     const counted=content===null;
     if(content===null)content=rows.length?'<div class="tablewrap listbox listbox-contained ls-market-zone" tabindex="0" role="region" aria-label="'+L('Financing projects','融资项目列表')+'"><table class="tbl resp ls-market-table">'+listHead()+'<tbody>'+rows.slice(0,S.shown).map(projectRow).join('')+'</tbody></table>'+CF.moreFoot(rows.length)+'</div>':CF.empty(L('No results match these filters','筛选无结果'),L('Try widening or clearing the filters.','请放宽筛选条件或清空筛选。'),btn('ls-clear',L('Clear filters','清空筛选')));
-    return '<div class="ls-market-page"><div class="page-head"><div><h1 class="page-title">'+L('Lending marketplace','借贷广场')+'</h1><p class="page-desc">'+L('Real assets. On-chain collateral. Find your next financing opportunity.','以真实资产为基础，查看质押池与融资机会。')+'</p></div>'+(S.role==='asset'?'<div class="page-actions">'+btn('ls-new',L('Create financing project','创建融资项目'),'',true)+'</div>':'')+'</div>'+marketStats(rows,S.st!=='loading'&&S.st!=='error'&&S.st!=='denied')+CF.market.listFrame({view:marketView,filters:filters(counted?rows.length:null),title:L('Financing pools','融资项目'),viewAction:'ls-view',tools:'<div class="ls-toolbar-end"><span class="ls-total" role="status">'+(counted?L(rows.length+' projects','共 '+rows.length+' 个'):'')+'</span>'+fullButton()+'</div>',content:content})+'</div>';
+    return '<div class="ls-market-page"><div class="page-head"><div><h1 class="page-title">'+L('Lending marketplace','借贷广场')+'</h1><p class="page-desc">'+L('Real assets. On-chain collateral. Find your next financing opportunity.','以真实资产为基础，查看质押池与融资机会。')+'</p></div>'+(S.role==='asset'?'<div class="page-actions">'+btn('ls-new',L('Create financing project','创建融资项目'),'',true)+'</div>':'')+'</div>'+marketStats(rows)+CF.market.listFrame({view:marketView,filters:filters(counted?rows.length:null),title:L('Financing pools','融资项目'),viewAction:'ls-view',tools:'<div class="ls-toolbar-end"><span class="ls-total" role="status">'+(counted?L(rows.length+' projects','共 '+rows.length+' 个'):'')+'</span>'+fullButton()+'</div>',content:content})+'</div>';
   }
   function fullButton(){const text=S.listFull?L('Back to the compact list','收起，回到精简列表'):L('Expand to show all fields','放大，查看全部信息');return '<button class="btn icon" type="button" id="ls-full" data-act="list-full" data-v="ls-full" aria-pressed="'+!!S.listFull+'" title="'+E(text)+'" aria-label="'+E(text)+'">'+(S.listFull?CF.ICON.close:CF.ICON.expand)+'</button>';}
   /* 额度五项：沿用原有的开放式数字条（不加卡片框），常驻四项核心数字、整行不折断；总质押额放在下方一行。 */
@@ -984,7 +997,7 @@
       description:['Resets the example, switches to the asset holder and opens approve & repay','重置示例，切为资产方并打开授权还款页'],
       enter(){setTimeout(()=>CF.L8.startDemo(),0);}
     }])),
-    states:()=>revKey()?[]:id===LIST?['default','loading','empty','noresult','error','denied']:['default','loading','empty','error','denied'],
+    states:()=>revKey()?[]:id===LIST?['default','loading','empty','noresult','error','denied',{id:'overview-partial',label:['Overview · one item unavailable','市场概览 · 单项读取失败']}]:['default','loading','empty','error','denied'],
     route:()=>id===LIST?'/marketplace':id===NEW?'/project/new':'/project/'+D.projects.find(p=>!['review','returned','available'].includes(p.state)).id,
     beforeChange(proceed){if(busy||S.layer){CF.toast(L('Finish or cancel the current operation first.','请先完成或取消当前操作。'));return;}proceed();},
     reset(){S.st='default';reviewLoad='default';submitFail=false;closeRace=false;}
