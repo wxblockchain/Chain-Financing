@@ -4,13 +4,12 @@
 (function(){
   var alerts = {
     'W-DEMO-0009':'a-block', 'W-DEMO-0007':'a-party', 'W-DEMO-0011':'a-repay', 'W-DEMO-0012':'a-tip',
-    'W-DEMO-0006':'a-auto', 'W-DEMO-0005':'a-off', 'W-DEMO-0013':'a-fail', 'W-DEMO-0015':'a-name', 'W-DEMO-0010':'a-policy', 'W-DEMO-0110':'a-core'
+    'W-DEMO-0006':'a-auto', 'W-DEMO-0005':'a-off', 'W-DEMO-0013':'a-fail', 'W-DEMO-0015':'a-name', 'W-DEMO-0010':'a-policy', 'W-DEMO-0110':'a-core', 'W-DEMO-0116':'a-container', 'W-DEMO-0117':'a-customs-date'
   };
   var rules = {'RK-01':'r-detail', 'RK-16':'r-detail-adjusted', 'RK-26':'r-detail-off'};
   var routes = {
     alerts:{ops:'a-list'},
     rules:{ops:'r-list'},
-    sources:{ops:'s-info'},
     'alertsOf:AR-DEMO-0012':{ops:'a-list-ar'},
     'alertsOfRule:RK-01':{ops:'a-list-rule'}
   };
