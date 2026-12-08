@@ -33,8 +33,8 @@
     var h = isList() ? hashPath() : CF.ENTRY[LIST] || "/assets";
     var q = new URLSearchParams(h.split("?")[1] || "");
     var v = { ts: "", kind: "", issuer: "", q: "", sort: "at", dir: "desc",
-      loaded: 20, scroll: 0, outer: 0, anchor: "", offset: 0 };
-    ["ts", "kind", "issuer", "q", "sort", "dir", "anchor"].forEach(function (key) {
+      loaded: 20, scroll: 0, outer: 0, anchor: "", offset: 0, screen: "" };
+    ["ts", "kind", "issuer", "q", "sort", "dir", "anchor", "screen"].forEach(function (key) {
       if (q.has(key)) v[key] = q.get(key);
     });
     if (["at", "val", "due"].indexOf(v.sort) < 0) v.sort = "at";
@@ -52,6 +52,7 @@
     if (v.loaded > 20) q.set("loaded", v.loaded);
     ["scroll", "outer", "offset"].forEach(function (key) { if (v[key]) q.set(key, key === "offset" ? Math.round(v[key] * 1000) / 1000 : Math.round(v[key])); });
     if (v.anchor) q.set("anchor", v.anchor);
+    if (v.screen) q.set("screen", v.screen);
     return "/assets" + (q.size ? "?" + q.toString() : "");
   }
   function replaceView(v) {
@@ -85,7 +86,7 @@
   }
   function writeView(v) {
     rememberPosition(); cancelLoad();
-    v.loaded = 20; v.scroll = v.outer = v.offset = 0; v.anchor = "";
+    v.loaded = 20; v.scroll = v.outer = v.offset = 0; v.anchor = ""; v.screen = "";
     var h = viewHash(v), now = Date.now();
     hits.push(now); hits = hits.filter(function (t) { return now - t < 6000; });
     S.st = "default"; S.toTop = false;
@@ -433,12 +434,12 @@
     var rows = S.st === "noresult" ? [] : sortRows(base.filter(function (t) { return match(t, v); }), v);
 
     var total = rows.length;
-    /* 汇总按当前筛选与搜索的匹配全集求和，只统计有效代币，各笔各计一次；失效代币照常列出。 */
-    var valid = rows.filter(function (t) { return t.ts === "valid" && t.current !== "0"; });
-    var uncertain = rows.some(function (t) { return t.current !== "0" && (t.ts == null || t.ts === "valid" && t.current == null); });
-    var incomplete = uncertain || valid.some(function (t) { return t.val == null; });
-    var value = valid.filter(function (t) { return t.val != null; }).reduce(function (n,t) { return n + Number(t.val); }, 0);
-    var quantitySummary = uncertain ? L("Not fully obtained", "未完整取得") : valid.length === 1 ? qty(valid[0].current,valid[0]) : valid.length ? L("Not aggregated", "未合计") : '<span class="num">0</span>';
+    /* 头部汇总：累计上架笔数与累计上架价值，均为历史发生额。范围是当前筛选与搜索匹配的全部已准入代币，
+       含失效、部分销毁和全部销毁的代币；按各笔成功铸造数量 × 铸造时初始单位价值求和，不随调价或销毁变化。
+       累计上架笔数即列表的匹配笔数。初始单位价值未取得的笔仍计笔数，不当零计入价值。 */
+    var priced = rows.filter(function (t) { return t.initUnit != null && t.qty != null; });
+    var unpriced = total - priced.length;
+    var value = priced.reduce(function (n, t) { return n + Number(t.qty) * Number(t.initUnit); }, 0);
 
     ensureLoad(v, total);
     afterList(v);
@@ -446,21 +447,25 @@
     var head = '<div class="page-head"><div>' +
       '<h1 class="page-title">' + L("Asset marketplace", "资产广场") + "</h1></div></div>";
 
-    /* 头部汇总：只统计有效代币；空态显示 0，不隐藏整块。
-       汇总与列表同批到达，因此加载中时汇总也处在加载中，不先出数再出表。 */
+    /* 头部汇总与列表同批到达：加载中给骨架，首批或汇总读取失败不给 0、也不沿用上一次的数值。 */
     var wait = S.st === "loading" || (S.st === "default" && load.phase === "initial");
+    var summaryFailed = S.st === "error" || S.st === "default" && v.screen === "summary-error";
     function statV(html) {
       if (wait) return '<div class="v"><span class="skel am-skel-v"></span></div>';
-      // 首批没读到就没有可信的合计：给横线，不拿上一次的数字冒充当前结果。
-      if (S.st === "error") return '<div class="v">' + dash() + "</div>";
+      if (summaryFailed) return '<div class="v am-summary-failed">' + L("Unavailable", "读取失败") + "</div>";
       return '<div class="v">' + html + "</div>";
     }
+    var valueHtml = !priced.length && unpriced ? unavailable() : CF.market.amount(value, "USD", { icon: true });
+    var valueNote = '<div class="n">' + L("At each token’s initial unit value when minted", "按各笔铸造时初始单位价值计算") + "</div>" +
+      (!wait && !summaryFailed && unpriced ? '<div class="n am-summary-gap">' + CF.tag("warn", L("Not fully obtained", "未完整取得")) +
+        "<span>" + L(unpriced + (unpriced === 1 ? " record" : " records") + " not included in the value", unpriced + " 笔未纳入价值合计") + "</span></div>" : "");
     var summary = '<div class="mk-overview am-overview"><div class="stat-strip am-summary">' +
-      '<div class="s"><div class="k">' + L("Current token value", "当前代币价值") + '</div>' +
-      statV(incomplete && !valid.some(function(t){return t.val != null;}) ? unavailable() : CF.market.amount(value,"USD",{icon:true})) +
-      '<div class="n">' + L("At each token’s current unit value", "按各笔当前单位价值计算") + (incomplete ? " · " + L("Known portion only; total incomplete", "仅已取得部分，合计未完整取得") : "") + '</div></div>' +
-      '<div class="s"><div class="k">' + L("Current unburned amount", "当前未销毁数量") + '</div>' + statV(quantitySummary) + '<div class="n">' + (valid.length > 1 ? L("Measurement bases not comparable", "计量依据不可比，按发行记录列示") : "") + '</div></div></div>' +
-      '<p class="am-summary-scope">' + L("Valid, unburned supply only", "仅统计有效未销毁存量") + '</p></div>';
+      '<div class="s"><div class="k">' + L("Cumulative listed value", "累计上架价值") + "</div>" + statV(valueHtml) + valueNote + "</div>" +
+      '<div class="s"><div class="k">' + L("Cumulative listings", "累计上架笔数") + "</div>" +
+      statV('<span class="num">' + total + '</span><span class="am-summary-unit">' + L(total === 1 ? "record" : "records", "笔") + "</span>") + "</div></div>" +
+      (S.st === "default" && v.screen === "summary-error" ? '<div class="am-summary-retry" role="alert"><span>' +
+        L("Couldn’t load the totals. The list below is unaffected.", "汇总读取失败，下方列表不受影响。") + "</span>" +
+        '<button class="btn" type="button" data-act="am-summary-retry">' + L("Retry", "重试") + "</button></div>" : "") + "</div>";
 
     var issuers = AM.ISSUERS.map(function (h, i) { return [String(i), nm(h)]; });
     var filters = '<div class="filterbar am-filters"><div class="am-filter-options">' +
@@ -520,10 +525,11 @@
 
     return '<div class="am-market-page">' + head + summary + limit +
       CF.market.listFrame({view:marketView,filters:filters,title:L('Token registry','代币清单'),viewAction:'am-view',
-        tools:fullBar(wait || S.st === "error" ? null : total),content:body}) + '</div>';
+        tools:fullBar(wait || S.st === "error" || !S.listFull ? null : total),content:body}) + '</div>';
   }
 
-  /* 列表可放大到整窗，便于连续核对长列表；再次点击或 Esc 还原。 */
+  /* 列表可放大到整窗，便于连续核对长列表；再次点击或 Esc 还原。
+     匹配笔数在默认态由头部「累计上架笔数」承载；放大态头部汇总收起，由工具栏给出同一数值。 */
   function fullBar(total) {
     return '<div class="am-toolbar-end">' + (total === null ? '' : '<span class="am-total" role="status">' +
       esc(L(total + (total === 1 ? " record" : " records"), "共 " + total + " 笔")) + '</span>') +
@@ -788,7 +794,7 @@
   CF.marketplaceFooterContent = footerContent;
 
   CF.review.register(LIST, {group:['Assets','资产广场'], states:['default','loading','empty','noresult','error'],
-    scenarios:()=>[{id:'AM-L-BURNED',label:['Burned history remains searchable','全部销毁历史可搜索'],available:true,route:'/assets?q='+AM.TOKENS[1].no},{id:'AM-L-MISSING',label:['Unknown current facts','当前缺值保留历史'],available:true,route:'/assets?q='+AM.TOKENS[8].no},{id:'AM-L-VALUE',label:['Current value sorting','当前价值排序'],available:true,route:'/assets?sort=val&dir=asc'}],
+    scenarios:()=>[{id:'AM-L-BURNED',label:['Burned history remains searchable','全部销毁历史可搜索'],available:true,route:'/assets?q='+AM.TOKENS[1].no},{id:'AM-L-MISSING',label:['Unknown current facts','当前缺值保留历史'],available:true,route:'/assets?q='+AM.TOKENS[8].no},{id:'AM-L-VALUE',label:['Current value sorting','当前价值排序'],available:true,route:'/assets?sort=val&dir=asc'},{id:'AM-L-INITIAL-MISSING',label:['Totals · initial unit value missing','汇总 · 初始单位价值未取得'],available:true,route:'/assets?issuer=5'},{id:'AM-L-TOTALS-ERROR',label:['Totals could not load','汇总读取失败'],available:true,route:'/assets?screen=summary-error'}],
     route:'/assets', set(value){cancelLoad();S.st=value;}, reset(){cancelLoad();S.st='default';}});
   CF.review.register(DETAIL, {group:['Assets','资产广场'], states:['default'],
     scenarios:()=>AM.SCREENS.map(function(scene) {return {id:scene.id,label:scene.label,available:true,
@@ -881,6 +887,7 @@
       CF.ENTRY[DETAIL] = "/assets/" + value + "?return=" + encodeURIComponent(CF.ENTRY[LIST]);
       location.hash = "#" + CF.ENTRY[DETAIL];
     } else if (act === "am-more") appendBatch();
+    else if (act === "am-summary-retry") { v.screen = ""; replaceView(v); CF.render(); }
     else if (act === "am-size") { demoLimit = Number(value); writeView(v); }
     else if (act === "am-sort") {
       if (v.sort === value) v.dir = v.dir === "asc" ? "desc" : "asc";

@@ -322,6 +322,9 @@
   unknown.holders = null; unknown.historyPartial = true;
   unknown.burns = [{qty:"100000",at:"2026-10-03T08:00:00Z",tx:txHash(76288)}];
   unknown.hist = [{at:"2026-08-01T08:00:00Z",before:"1",after:"0.98",beforeValue:null,afterValue:null,tx:txHash(66288)}];
+  /* 铸造时初始单位价值：取价值变动记录中的铸造条目；记录缺铸造条目（无记录或仅取得部分历史）即未取得，
+     头部累计上架价值不把这些笔当零。 */
+  TOKENS.forEach(function (t) { t.initUnit = t.hist[0] && t.hist[0].before == null ? t.hist[0].after : null; });
   AM.SCREENS = [
     {id:"AM-D-VOID",label:["Void · holdings retained","失效 · 保留当前持有"],pid:TOKENS.find(function(t){return t.ts === "void";}).pid},
     {id:"AM-D-HOLDERS-LOADING",label:["Holders loading","持有方加载中"],pid:normal.pid,screen:"holders-loading"},
