@@ -145,7 +145,7 @@ TP.addCopy({
 "主合同卖方名称": "Main contract seller name", "主合同买方名称": "Main contract buyer name",
 "主合同日期自": "Main contract date from", "主合同日期至": "Main contract date to",
 "主合同币种": "Main contract currency", "主合同币种 · 全部": "Main contract currency · All",
-"主合同币种 · USD": "Main contract currency · USD", "主合同币种 · NGN": "Main contract currency · NGN",
+"主合同币种 · USD": "Main contract currency · USD", "主合同币种 · NGN": "Main contract currency · NGN", "主合同币种 · CNY": "Main contract currency · CNY",
 "主合同金额": "Main contract amount", "主合同金额（美元）": "Main contract amount (USD)",
 "主合同已开票（美元）": "Main invoiced (USD)", "主合同未开票（美元）": "Main contract uninvoiced (USD)",
 "主合同已收款（美元）": "Main contract received (USD)", "主合同未收款（美元）": "Main contract outstanding (USD)",
@@ -158,7 +158,7 @@ TP.addCopy({
 "外采供应商": "Purchase supplier", "外采供应商名称": "Purchase supplier name",
 "外采合同日期自": "Purchase contract date from", "外采合同日期至": "Purchase contract date to",
 "外采合同币种": "Purchase contract currency", "外采合同币种 · 全部": "Purchase contract currency · All",
-"外采合同币种 · USD": "Purchase contract currency · USD", "外采合同币种 · NGN": "Purchase contract currency · NGN",
+"外采合同币种 · USD": "Purchase contract currency · USD", "外采合同币种 · NGN": "Purchase contract currency · NGN", "外采合同币种 · CNY": "Purchase contract currency · CNY",
 "外采合同金额": "Purchase contract amount", "外采合同金额（美元）": "Purchase contract amount (USD)",
 "外采已开票（美元）": "Purchase invoiced (USD)", "外采未开票（美元）": "Purchase not invoiced (USD)",
 "外采已开票金额（美元）": "Purchase invoiced amount (USD)", "外采未开票金额（美元）": "Purchase not-invoiced amount (USD)",
@@ -183,4 +183,9 @@ TP.addCopy({
 "外销合同号或 VIN": "Export contract no. or VIN",
 "外采供应商 → 采购公司": "Purchase supplier → purchasing company",
 "外销卖方 → 外销客户": "Export seller → customer"
+});
+/* 2026-12-08 WS-748：外销列表“更多筛选”的币种标签与分页补译。 */
+TP.addCopy({
+"外销币种": "Export currency",
+"第 4 页": "Page 4"
 });

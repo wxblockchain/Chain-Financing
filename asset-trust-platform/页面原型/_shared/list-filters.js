@@ -24,15 +24,45 @@
         panel.addEventListener('input',reflect);panel.addEventListener('change',reflect);
       }
       // 列表范围（如“待审核”“待处理 / 已处理”）作为筛选项：选中的项有对应画面时切换过去，其余条件为静态筛选。
+      // 表单带 data-scope-keep 时，查找词与目标画面同名（aria-label）的筛选条件随之带过去，只属于原范围的条件不带；目标画面即第 1 页。
       form.addEventListener('change',function(event){
-        var opt=event.target.selectedOptions && event.target.selectedOptions[0];
-        if(opt && opt.dataset.go && TP.show) TP.show(opt.dataset.go);
+        var sel=event.target, opt=sel.selectedOptions && sel.selectedOptions[0];
+        if(!(opt && opt.dataset.go && TP.show)) return;
+        var kept=form.hasAttribute('data-scope-keep') ? fieldValues(form,sel) : null;
+        Array.from(sel.options).forEach(function(o){o.selected=o.defaultSelected;});
+        TP.show(opt.dataset.go);
+        var target=kept && document.getElementById(opt.dataset.go);
+        var to=target && target.querySelector('form.asset-filters');
+        if(to) applyValues(to,kept);
       });
       form.addEventListener('reset',function(){requestAnimationFrame(reflect);});
       form.addEventListener('submit',function(event){event.preventDefault();TP.toast('演示数据，查询不改变列表结果。');});
       reflect();
     });
   };
+  function fieldKey(el){return el.type==='search' ? 'search' : el.getAttribute('aria-label');}
+  function fieldValues(form,except){
+    var out={};
+    form.querySelectorAll('input,select').forEach(function(el){
+      var key=fieldKey(el);
+      if(el!==except && key) out[key]=el.value;
+    });
+    return out;
+  }
+  function applyValues(form,values){
+    form.querySelectorAll('input,select').forEach(function(el){
+      var key=fieldKey(el);
+      if(el.closest('.filter-scope') || !key) return;
+      if(!Object.prototype.hasOwnProperty.call(values,key)){
+        if(el.tagName==='SELECT') Array.from(el.options).forEach(function(o){o.selected=o.defaultSelected;});
+        else el.value=el.defaultValue;
+        return;
+      }
+      if(el.tagName==='SELECT' && !Array.from(el.options).some(function(o){return o.value===values[key];})) return;
+      el.value=values[key];
+    });
+    form.dispatchEvent(new Event('change'));
+  }
   TP.addCopy({'更多筛选':'More filters','查询':'Search','重置':'Reset','全部':'All','至':'to',
     '演示数据，查询不改变列表结果。':'Demo data: searching does not change the list.'});
 })(window.TP=window.TP||{});

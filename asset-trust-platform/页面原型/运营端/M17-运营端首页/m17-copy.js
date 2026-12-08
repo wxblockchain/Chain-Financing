@@ -275,8 +275,6 @@ TP.addCopy({
   "外销 · USD": "Sold · USD",
   "外采环比": "Purchased change",
   "外销环比": "Sold change",
-  "只比较车价": "Vehicle prices only",
-  "从上游交货到外销出库": "Upstream delivery to sales dispatch",
   "总体 11.80%": "Overall 11.80%",
   "最低 −10.00%": "Lowest −10.00%",
   "最高 20.00%": "Highest 20.00%",
@@ -285,7 +283,6 @@ TP.addCopy({
   "最长 211 天": "Longest 211 days",
   "低于": "Below", "0%—": "0%–", "10%—": "10%–", "20%—": "20%–", "30%—": "30%–", "40%—": "40%–", "及以上": "and above",
   "0—30": "0–30", "31—60": "31–60", "61—90": "61–90", "91—120": "91–120", "121—150": "121–150", "151—180": "151–180", "181 天": "181+", "以上": "days",
-  "应收账款的发生、余额与账期": "Receivables raised, outstanding and tenor",
   "应收账款余额 · 当前": "Outstanding balance · current",
   "月末余额走势": "Month-end balance",
   "月末余额 · 2025-12": "Month-end balance · 2025-12",
@@ -301,7 +298,6 @@ TP.addCopy({
   "年发生额 · USD": "Yearly receivables raised · USD",
   "发生额与余额数值": "Receivables raised and balance values",
   "发生额与余额趋势图": "Receivables raised and balance chart",
-  "逾期中与逾期已收清的历史记录": "History of overdue and late-collected receivables",
   "笔": "occurrences",
   "平台色调 · 可视化统计": "Platform palette · visual statistics",
   "浅色 · 平台主题": "Light · platform theme",
@@ -315,3 +311,29 @@ TP.addCopy({
 
 
 TP.addCopy({"演示仅提供标准样本的趋势切换画面":"Trend switching is available for the standard sample only.","最低 -":"Lowest -","最高 -":"Highest -","最短 - 天":"Shortest - days","最长 - 天":"Longest - days"});
+
+/* 2026-12-08 WS-748：指标名称按 PRD 01 §6、§8、§10 原文。 */
+TP.addCopy({
+  "累计外采数量": "Purchased (all time)",
+  "累计外销数量": "Sold (all time)",
+  "供应商数量": "Suppliers",
+  "终端客户数": "End customers",
+  "本月外采成本": "Purchase cost (MTD)",
+  "本月外采数量": "Vehicles purchased (MTD)",
+  "本月外销收入": "Sales revenue (MTD)",
+  "本月外销数量": "Vehicles sold (MTD)",
+  "当年度外采数量": "Vehicles purchased",
+  "当年度外采成本": "Purchase cost",
+  "当年度外销数量": "Vehicles sold",
+  "当年度外销收入": "Sales revenue",
+  "最低盈利水平 −10.00%": "Lowest return −10.00%",
+  "最高盈利水平 20.00%": "Highest return 20.00%",
+  "总体盈利水平 11.80%": "Overall return 11.80%",
+  "最低盈利水平 -": "Lowest return -",
+  "最高盈利水平 -": "Highest return -",
+  "最短时间 60 天": "Shortest 60 days",
+  "最长时间 211 天": "Longest 211 days",
+  "平均周期 112.0 天": "Average cycle 112.0 days",
+  "最短时间 - 天": "Shortest - days",
+  "最长时间 - 天": "Longest - days"
+});

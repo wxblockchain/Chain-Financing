@@ -15,10 +15,8 @@ TP.addCopy({
 "筛选无结果": "No matching results",
 "列表加载失败": "List load failed",
 "详情 · 暂无物流记录、外采发票不在合同中": "Details · no logistics records, purchase invoice not in a contract",
-"所用汇率": "Rate used",
 "暂计": "Provisional",
-"各笔收款美元值之和": "Sum of the USD values of each collection",
-"查看折算说明": "View conversion note",
+"返回来源位置": "Back to source",
 "合同未列本车的外采发票": "Purchase invoices not in a contract vehicle list",
 "合同未列本车的主发票": "Main invoices not in a contract vehicle list",
 "详情 · 价格链加载失败": "Details · price chain failed to load",
@@ -209,7 +207,7 @@ TP.addCopy({
 "明细导航": "Details navigation",
 "详情 · 已外销出库": "Details · dispatched for sale",
 "详情 · 转运两张提单、销售退库后批售": "Details · transshipped on two B/Ls, resold wholesale after a sales return",
-"详情 · 在途、外采币种无法折算、主合同未开票": "Details · in transit, purchase currency not convertible, main contract not invoiced",
+"详情 · 在途、外采合同为 CNY、主合同未开票": "Details · in transit, purchase contract in CNY, main contract not invoiced",
 "详情 · 外销出库后销售退库（已入库、在库）": "Details · sales return after dispatch (stocked in, in stock)",
 "详情 · 已入库、调拨出库后不在库": "Details · stocked in, not in stock after a transfer out"
 });

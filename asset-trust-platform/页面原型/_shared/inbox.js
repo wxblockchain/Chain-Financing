@@ -1,7 +1,7 @@
 /* ==========================================================================
    inbox.js — 消息入口（M10 消息中心）：顶栏铃铛的未读数与最近消息预览，以及两端的演示消息。
    基线：代币发行平台 _shared/inbox.js（M7 消息通知）。本平台改动：分类按 M10 PRD §4.2（四类，另有“其他”兜底）；
-   消息取自现行来源模块 03 消息通知册（M7a-NT01～03、M7b-NT01～03、M8-NT01～02、M9-NT01、M9-NT03、M15-NT01）；无“认证引导”“固定页面”去向。
+   消息取自现行来源模块 03 消息通知册（M7a-NT01～03、M7b-NT01～03、M8-NT01～02、M9-NT01、M9-NT03、M11-NT01、M15-NT01）；无“认证引导”“固定页面”去向。
    各模块在 menu.*.js 之后加载，由 frame.js 渲染到顶栏；入驻未完成、受限登录（首登改密）不显示消息入口。
    不发送、不计算、不保存已读：未读数取本份演示数据，画面可用 data-unread 指定本屏的值。
    规则（收件范围、送达、已读、全部已读、前往原业务）以 PRD 两端共用/M10-消息中心 为准。
@@ -26,7 +26,7 @@
   function m7a01(id, app, creditor, inv, ar, amt, at, read){
     return {id:id, cat:'pending', at:at, read:read,
       t:['收到新的确权申请','New confirmation request received'],
-      b:[creditor+' 就发票 '+inv+'（应收账款编号 '+ar+'，金额 '+amt+' USD）向贵企业发起确权申请，申请编号 '+app+'。贵企业在这笔业务中是债务人，请核对后确认或驳回。',
+      b:[creditor+' 就主发票 '+inv+'（应收账款编号 '+ar+'，金额 '+amt+' USD）向贵企业发起确权申请，申请编号 '+app+'。贵企业在这笔业务中是债务人，请核对后确认或驳回。',
          creditor+' has submitted a confirmation request to your company for main invoice '+inv+' (receivable '+ar+', amount '+amt+' USD). Request number: '+app+'. Your company is the debtor in this transaction. Please review it and confirm or reject.'],
       ref:appRef(app, inv), go:{key:'m7b-'+app}};
   }
@@ -35,7 +35,7 @@
     var en = stage==='待运营审核' ? 'awaiting operations review' : 'awaiting debtor confirmation';
     return {id:id, cat:'progress', at:at, read:read,
       t:['确权申请已到期关闭','Confirmation request closed on expiry'],
-      b:['贵企业就发票 '+inv+'（应收账款编号 '+ar+'）发起的确权申请 '+app+' 在'+stage+'期间，因应收账款已到期，已自动关闭。贵企业在这笔业务中是债权人。该应收账款已到期，不能再发起确权申请。',
+      b:['贵企业就主发票 '+inv+'（应收账款编号 '+ar+'）发起的确权申请 '+app+' 在'+stage+'期间，因应收账款已到期，已自动关闭。贵企业在这笔业务中是债权人。该应收账款已到期，不能再发起确权申请。',
          'Confirmation request '+app+' submitted by your company for main invoice '+inv+' (receivable '+ar+') was closed automatically while '+en+', because the receivable has passed its due date. Your company is the creditor in this transaction. A new confirmation request cannot be submitted for this receivable.'],
       ref:appRef(app, inv), go:{key:'m7a-'+app}};
   }
@@ -43,7 +43,7 @@
   function m7a03(id, app, creditor, inv, ar, at, read){
     return {id:id, cat:'progress', at:at, read:read, done:true,
       t:['待确认的确权申请已到期关闭','Pending confirmation request closed on expiry'],
-      b:[creditor+' 就发票 '+inv+'（应收账款编号 '+ar+'）发给贵企业的确权申请 '+app+'，因应收账款已到期，已自动关闭。贵企业在这笔业务中是债务人，无需再处理。',
+      b:[creditor+' 就主发票 '+inv+'（应收账款编号 '+ar+'）发给贵企业的确权申请 '+app+'，因应收账款已到期，已自动关闭。贵企业在这笔业务中是债务人，无需再处理。',
          'Confirmation request '+app+' sent to your company by '+creditor+' for main invoice '+inv+' (receivable '+ar+') was closed automatically because the receivable has passed its due date. Your company is the debtor in this transaction; no further action is needed.'],
       ref:appRef(app, inv), go:{key:'m7b-'+app}};
   }
@@ -127,12 +127,13 @@
   }
   /* M15-NT01 数据接入异常（运营告警，全体运营）→ M15 该接口的调用记录。接口名称、数据来源、承接模块随界面语言；
      失败原因按原文，但不出现接口地址、账号与密钥只显示遮盖后的内容（M15 PRD dcb9f2cd）。接口与 M15 原型演示清单一致；
-     第 5、6 项为数据来源（默认客户 ERP；航运跟踪为外部航运跟踪，M15 PRD d6231c4b）。 */
+     第 5、6 项为数据来源（默认客户 ERP；航运跟踪为外部航运跟踪，M15 PRD d6231c4b）。
+     承接模块按 M15 PRD 9ce95f9a 接口清单全部列出，用“、”分隔（主发票 M3、M4；外采合同 M4、M5）。 */
   var IFACE = {BL:['提单','Bills of lading','提单信息（M12）','Bills of lading (M12)'],
     PL:['保单','Insurance policies','保单信息（M13）','Policy information (M13)'],
     PM:['付款','Payments','资金收付（M14）','Payments & receipts (M14)'],
-    PC:['外采合同','Purchase contracts','合同信息（M4）','Contracts (M4)'],
-    DI:['主发票','Main invoices','应收账款（M3）','Receivables (M3)'],
+    PC:['外采合同','Purchase contracts','合同信息（M4）、车辆履约（M5）','Contracts (M4), Vehicle fulfilment (M5)'],
+    DI:['主发票','Main invoices','应收账款（M3）、合同信息（M4）','Receivables (M3), Contracts (M4)'],
     ST:['航运跟踪','Shipment tracking','三方数据源（M16）','Third-party data sources (M16)','外部航运跟踪','external shipment tracking']};
   function m15(id, code, reason, failAt, lastOk, read){
     var I = IFACE[code], src = [I[4]||'客户 ERP', I[5]||'customer ERP'];
@@ -141,6 +142,18 @@
       b:[src[0]+(/[A-Za-z]$/.test(src[0])?' ':'')+'接口“'+I[0]+'”（承接模块：'+I[2]+'）于 {t:'+failAt+'} 调用失败，原因：'+reason+'。最近成功时间：{t:'+lastOk+'}。接口恢复前，这类新数据不会进入平台，请查看调用记录。',
          'The '+src[1]+' interface "'+I[1]+'" (used by: '+I[3]+') failed at {t:'+failAt+'}. Reason: '+reason+'. Last successful call: {t:'+lastOk+'}. New data of this type will not reach the platform until the interface recovers. Please review the call records.'],
       ref:[['接口名称',I[0],'text'],['数据来源',src[0],'text']], go:{key:'interface:'+code}};
+  }
+  /* M11-NT01 汇率获取失败（运营告警，全体运营）→ M11 该币种对的汇率详情（当前汇率与获取情况）。
+     文案按 M11 03 册“已有当前汇率时”；失败原因随界面语言，汇率值按来源原值，时间按本人时区。
+     去向用 M11 登记的 fx-ngn：打开时看当下状态，不固定到历史失败画面（M11 README）。演示值与 M11 D5 一致。 */
+  var FX_REASON = {unavailable:['来源不可用','Source unavailable'], pair:['未提供该币种对','Pair not provided'], invalid:['数据异常','Invalid data']};
+  function m11(id, pair, day, lastAt, reason, rate, effAt, read){
+    var R = FX_REASON[reason];
+    return {id:id, cat:'alert', at:lastAt, read:read,
+      t:['汇率获取失败：'+pair, 'Exchange rate fetch failed: '+pair],
+      b:[day+'（UTC+1）'+pair+' 汇率当日获取全部失败，最后一次尝试时间 {t:'+lastAt+'}，原因：'+R[0]+'。当前仍在适用的汇率为 '+rate+'（生效时间 {t:'+effAt+'}），各模块继续使用该汇率；平台将于次日按时再次获取。',
+         'All attempts to fetch the '+pair+' rate on '+day+' (UTC+1) failed. Last attempt: {t:'+lastAt+'}. Reason: '+R[1]+'. The rate still in use is '+rate+' (effective {t:'+effAt+'}); all modules continue to use it. The platform will fetch again at the scheduled time tomorrow.'],
+      ref:[['币种对',pair]], go:{key:'fx-'+pair.split('/')[1].toLowerCase()}};
   }
   var REASON = '【演示意见】销售清单中第 2 辆车的 VIN 与我方收货记录不一致，请核对后重新发起';
 
@@ -161,8 +174,8 @@
       m7b01('c10','AP-DEMO-0021',NG,'INV-0005','AR-DEMO-0005','2026-09-12T03:00:00Z',true),
       m9a('c11','AP-DEMO-0021',NG,'INV-0005','AR-DEMO-0005','2026-09-15T06:00:00Z',true)
     ],
-    /* 运营端 · 全体运营（各自记录已读）。24 条，6 条未读，第一批 20 条（o23 未读，属于尚未加载的部分）。
-       预警、规则、接口与 M8、M15 原型的演示数据一致；申请与 M7b、M9 一致。 */
+    /* 运营端 · 全体运营（各自记录已读）。25 条，6 条未读，第一批 20 条（o01–o04、o25、o05–o19；o23 未读，属于尚未加载的部分）。
+       预警、规则、接口、汇率与 M8、M15、M11 原型的演示数据一致；申请与 M7b、M9 一致。 */
     ops: [
       m8level('o01','RK-16','运营示例账号','预警','阻断','外销倒挂多为垫资套现信号，按风控会议要求在运营审核前拦截',[1],'2026-12-14T04:10:00Z',false),
       m8off('o02','RK-26','运营示例账号','外部航程跟踪数据航次编号规则与船公司不同，误报较多，待研发核对数据源后再启用','2026-12-14T03:00:00Z',true),
@@ -173,6 +186,8 @@
       m8('o04','W-DEMO-0011','warn','RK-10',['应收账款 AR-DEMO-0012 · 回款','Receivable AR-DEMO-0012 · Collections'],
         ['剩余天数 7，终端回款进度 67.22%','7 days remaining, end-sales collection progress 67.22%'],
         ['AR-DEMO-0012','AR-DEMO-0012'],'2026-12-12T00:05:00Z',true),
+      /* USD/NGN 2026-12-07 当日获取全部失败，沿用 2026-12-06 的汇率（M11 D5）。按发生时间排在此处；编号取 o25，其余消息编号不变 */
+      m11('o25','USD/NGN','2026-12-07','2026-12-07T11:00:08Z','unavailable','1 USD = 1,540.20 NGN','2026-12-06T09:00:08Z',true),
       m8('o05','W-DEMO-0110','block','RK-36',['应收账款 AR-DEMO-0019','Receivable AR-DEMO-0019'],
         ['金额 47,500.00 USD 等 2 处','amount 47,500.00 USD and 1 more'],
         ['AR-DEMO-0019','AR-DEMO-0019'],'2026-10-26T06:00:00Z',true),
@@ -277,7 +292,7 @@
     '最近消息读取失败':'Could not load recent messages','暂时无法读取，请稍后重试。':'Unable to load right now. Please try again later.','重试':'Retry',
     '还没有消息':'No messages yet','业务有新的进展时，会在这里通知你。':'You will be notified here when there is an update on your business.',
     '申请编号':'Request number','发票号':'Invoice number','内销发票号':'Invoice number','主发票号':'Main invoice No.','预警编号':'Alert number',
-    '规则名称':'Rule name','规则编号':'Rule number','接口名称':'Interface name','数据来源':'Data source','客户 ERP':'Customer ERP','外部航运跟踪':'External shipment tracking',
+    '规则名称':'Rule name','规则编号':'Rule number','币种对':'Currency pair','接口名称':'Interface name','数据来源':'Data source','客户 ERP':'Customer ERP','外部航运跟踪':'External shipment tracking',
     '时区':'Time zone','消息通知':'Notifications'
   });
   /* 原业务识别信息中随界面语言展示的值：规则名称、接口名称 */

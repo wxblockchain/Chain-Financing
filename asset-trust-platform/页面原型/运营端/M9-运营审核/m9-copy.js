@@ -106,7 +106,7 @@ TP.addCopy({
 "关闭": "Close",
 "平台": "Platform",
 "关闭原因：应收账款已到期": "Closed because: receivable overdue",
-"关闭前环节：运营审核": "Stage before closing: Operations review",
+"关闭前环节：待运营审核": "Stage before closing: Pending operator review",
 "审核说明：": "Review note: ",
 "审核时关联预警：无": "Related alerts at review: none",
 "审核时关联预警：未处理 1 · 已处理 0": "Related alerts at review: open 1 · processed 0",
@@ -312,6 +312,7 @@ TP.addCopy({
 "币种 · 全部": "Currency · All",
 "币种 · USD": "Currency · USD",
 "币种 · NGN": "Currency · NGN",
+"币种 · CNY": "Currency · CNY",
 "应收账款金额": "Receivable amount",
 "账期（主发票）": "Payment term (main invoice)",
 "车辆数量": "Number of vehicles",
@@ -320,5 +321,10 @@ TP.addCopy({
 "债务人确认结论": "Debtor confirmation result",
 "债务人确认时间": "Debtor confirmed at",
 "运营审核结论": "Operations review result",
-"审核提交时间": "Review submitted at"
+"审核提交时间": "Review submitted at",
+"已售 2 辆／共 2 辆": "2 of 2 vehicles sold",
+"应收账款保险金额 66,000.00 USD": "Insured amount 66,000.00 USD",
+"账款到期日不一致（RK-09）": "Receivable due date mismatch (RK-09)",
+"账款到期日不一致：2026-10-30 ≠ 2026-10-31": "Receivable due date mismatch: 2026-10-30 ≠ 2026-10-31",
+"已自动解除": "Auto-resolved"
 });

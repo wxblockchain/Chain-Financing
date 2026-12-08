@@ -17,9 +17,9 @@ TP.addCopy({
 "币种 · NGN": "Currency · NGN",
 "币种 · CNY": "Currency · CNY",
 "交易流水号": "Transaction no.",
-"收付日期": "Date",
-"收付日期自": "Date from",
-"收付日期至": "Date to",
+"收付日期": "Transaction date",
+"收付日期自": "Transaction date from",
+"收付日期至": "Transaction date to",
 "付款方 → 收款方": "Payer → Payee",
 "金额": "Amount",
 "金额（美元）": "Amount (USD)",
@@ -30,6 +30,7 @@ TP.addCopy({
 "暂无凭证（同号记录之一）": "No vouchers (one of two records with the same transaction no.)",
 "同一交易流水号的另一条记录": "Another record with the same transaction no.",
 "交易流水号未提供": "Transaction no. not provided",
+"交易流水号未提供 · CNY 收款": "Transaction no. not provided · CNY receipt",
 "列表 · 不限收付类型": "List · All types",
 "只看主发票收款": "Main invoice receipts only",
 "只看外采付款 · 该类暂无记录": "Overseas purchase payments only · None yet",
@@ -83,6 +84,6 @@ TP.addCopy({
 "）": ")",
 "交易流水号、关联业务编号或付款方 / 收款方名称": "Transaction no., related document no. or payer / payee name",
 "外销收款 · 无可用汇率": "Export sales receipt · No rate available",
-"外销收款 · 按收付日期的汇率确定": "Export sales receipt · Rate fixed by payment date",
+"外销收款 · 按收付日期的汇率确定": "Export sales receipt · Rate fixed by transaction date",
 "主发票收款 · 当天收付（暂计）": "Main invoice receipt · Today (provisional)"
 });

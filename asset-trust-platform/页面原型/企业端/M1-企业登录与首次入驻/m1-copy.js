@@ -117,7 +117,7 @@ TP.addCopy({
   '钱包当前地址与填写的地址不一致。请在钱包中切换到填写的地址后重新连接，或修改填写的地址。':'The current wallet address does not match the entered address. Switch to the entered address in your wallet and reconnect, or change the entered address.',
   '签名只用于证明你控制该地址，不发起交易、不消耗 gas，也不转移或授权任何资产。':'The signature only proves that you control this address. It does not start a transaction, use gas, or transfer or authorize any assets.',
   '签名消息中包含要绑定的完整地址，请在钱包中核对。':'The signature message includes the full address to bind. Check it in your wallet.',
-  '组织资料':'Organization documents','上传文件':'Upload files','选择文件':'Choose files','添加文件':'Add files','下载文件':'Download file','移除文件':'Remove file','已移除':'Removed',
+  '组织资料':'Organization documents','组织资料文件':'Organization document files','选择文件':'Choose files','添加文件':'Add files','下载文件':'Download file','移除文件':'Remove file','已移除':'Removed',
   '注册证书或营业执照、公司章程、授权书等企业证明文件；支持 PDF、JPG、JPEG、PNG，单份不超过 10 MB，1～10 份。':'Company documents such as a certificate of incorporation or business licence, articles of association, or authorization letter. PDF, JPG, JPEG or PNG, up to 10 MB each, 1–10 files.',
   '请上传至少 1 份组织资料。':'Upload at least 1 organization document.','上传中 60%':'Uploading 60%','上传进度':'Upload progress','取消上传':'Cancel upload',
   '组织资料上传完成后才能提交。':'You can submit once the documents finish uploading.',

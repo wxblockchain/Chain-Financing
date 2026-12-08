@@ -243,7 +243,6 @@ TP.addCopy({
   "涉及车辆": "Vehicles",
   "状态": "Status",
   "状态更新时间": "Status updated at",
-  "申请关闭": "Request closed",
   "申请概要": "Request summary",
   "申请状态": "Request status",
   "申请状态 · 债务人已驳回": "Request status · Rejected by debtor",
