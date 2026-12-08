@@ -102,3 +102,11 @@
  .m12-ui .demo-panel{left:var(--sp-4);right:auto}
  .m12-ui .nav{padding-bottom:calc(var(--ctrl-h-sm) + var(--sp-5) + var(--sp-3))}
 }
+/* 航程与到港（PRD e5638f6e）：跟踪状态、到港日期、预计到港日期、跟踪数据更新时间在宽容器下一行四项；无跟踪数据时卡头航程状态为“-”并在下方注明。 */
+@container facts (min-width:900px){
+ .m12-ui .bl-voyage-facts:not(.single){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .m12-ui .bl-voyage-facts:not(.single)>div{border-top:0}
+}
+.m12-ui .bl-voyage-facts .btn-link{margin-left:calc(-1 * var(--sp-1))}
+.m12-ui .confirmation-ref .bl-voyage-na{align-items:flex-end}
+.m12-ui .bl-track td:nth-child(4){white-space:nowrap}
