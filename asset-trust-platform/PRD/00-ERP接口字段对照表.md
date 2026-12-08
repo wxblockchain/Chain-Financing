@@ -77,33 +77,33 @@
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 列表 F-M3-02／概要 6.2 | 应收账款编号 | 平台生成 | PI | PI.seller_id＋PI.billno（识别键）；PI.id | 每张已审核主发票（srcbillid 指向 DO）按主合同卖方＋主发票号识别，首次取得时生成，一一对应不变 | 🔷 平台生成 | 识别键明确为卖方＋主发票号；外采发票不形成应收账款 |
-| 列表 F-M3-02／概要 6.2 | 债权人 | 平台计算 | PI＋平台·M2 | PI.seller_id；PI.seller_name | seller_id 按 M2 关联取平台企业名称；未关联时展示 seller_name，概要另标“未对应平台企业”，列表不标 | ✅ 有值 | 11-30 新增：债权人、债务人分两列（V1.6 合并为“债权人 → 债务人”） |
-| 列表 F-M3-02／概要 6.2 | 债务人 | 平台计算 | PI＋平台·M2 | PI.buyer_id；PI.buyer_name | buyer_id 按 M2 关联取平台企业名称；未关联时展示 buyer_name，概要另标“未对应平台企业”，列表不标 | ✅ 有值 | 11-30 新增：单独一列 |
-| 列表 F-M3-02／概要 6.2 | 应收账款金额 | ERP 直取 | PI | PI.totalamount；PI.currency_number | 主发票原币金额＋币种代码，不折算；totalamount 为最终金额 | ✅ 有值 | 11-30 新增：两端都按原币展示；美元值只在进度与核对展示 |
-| 列表 F-M3-02／概要 6.2／F-M3-04 | 应收账款到期日 | 平台计算 | PI＋BL | 应收账款起算日；PI.paymentterms | 应收账款起算日＋账期（日历日）；起算日未确定或无账期为“未确定”；临近到期突出显示 | ✅ 有值 | 11-30 新增：与剩余天数分列 |
-| 列表 F-M3-02／概要 6.2 | 剩余天数 | 平台计算 | 平台·M3 | — | 未到期“剩余 N 天”＝到期日−今天（UTC+1）；已到期“已到期 N 天”；0—7 天突出；到期日未确定为“-” | ✅ 有值 | 11-30 新增：单独一列（V1.6 附在到期日后） |
-| 列表 F-M3-02／概要 6.2／F-M3-04 | 到期状态 | 平台计算 | 平台·M3 | — | 到期日未确定／未到期（今天 UTC+1 ≤ 到期日）／已到期 | ✅ 有值 | 列表也展示此列 |
+| 列表 F-M3-02／概要 6.2 | 债权人 | 平台计算 | PI＋平台·M2 | PI.seller_id；PI.seller_name | seller_id 按 M2 关联取平台企业名称；未关联时展示 seller_name，并标“未对应平台企业” | ✅ 有值 | — |
+| 列表 F-M3-02／概要 6.2 | 债务人 | 平台计算 | PI＋平台·M2 | PI.buyer_id；PI.buyer_name | buyer_id 按 M2 关联取平台企业名称；未关联时展示 buyer_name，并标“未对应平台企业” | ✅ 有值 | — |
+| 列表 F-M3-02／概要 6.2 | 应收账款金额 | ERP 直取 | PI | PI.totalamount；PI.currency_number | 主发票原币金额＋币种代码，不折算；totalamount 为最终金额 | ✅ 有值 | 11-30 新增：两端都按原币展示 |
+| 列表 F-M3-02／概要 6.2／F-M3-04 | 应收账款到期日 | 平台计算 | PI＋BL | 应收账款起算日；PI.paymentterms | 应收账款起算日＋账期（日历日）；起算日未确定或无账期为“未确定”；标出临近到期（0—7 天） | ✅ 有值 | — |
+| 列表 F-M3-02／概要 6.2 | 剩余天数 | 平台计算 | 平台·M3 | — | 未到期“剩余 N 天”＝到期日−今天（UTC+1）；已到期“已到期 N 天”；标出临近到期（0—7 天）；到期日未确定为“-” | ✅ 有值 | — |
+| 列表 F-M3-02／概要 6.2／F-M3-04 | 到期状态 | 平台计算 | 平台·M3 | — | 到期日未确定／未到期（今天 UTC+1 ≤ 到期日）／已到期 | ✅ 有值 | — |
 | 列表 F-M3-02 | 预警 | 平台生成 | 平台·M8 | — | M8 未处理关联预警条数（“N 条”，可进 M8）或“无”；同口径供“预警（有／无）”筛选 | 🔷 平台生成 | 由“预警／预警信息”改名 |
 | 概要 6.2／F-M3-04 | 应收账款起算日 | 平台计算 | PI＋BL | PI.vehicles.vin；BL.vehicles.vin；BL.shipment_date | 每车取初始提单（含该 VIN、装船日期最早的已审核 BL）的装船日期，全部车中取最晚；缺车为“未确定（尚有 N 辆车未装船）” | ✅ 有值 | — |
 | 概要 6.2／F-M3-04 | 账期 | ERP 直取 | PI | PI.paymentterms | 主发票账款天数（Long，天），按原值展示 | ✅ 有值 | — |
 | 概要 6.2（F-M3-03） | 已收款金额（美元） | 平台计算 | PAY＋PI＋平台·M11 | PAY.pi_id；PAY.amount；PAY.currency_number；PAY.bizdate | pi_id＝本主发票的已审核 PAY 逐条计入原币（异币按收付日期汇率），合计按本页汇率折美元；无回款 0.00 USD | ✅ 有值 | 11-30 新增：以 USD 展示；PAY 只有单个 pi_id，无分配金额字段（见 notes） |
 | 概要 6.2（F-M3-03） | 待收款金额（美元） | 平台计算 | PI＋PAY＋平台·M11 | — | 应收账款金额（美元）− 已收款金额（美元），小于 0 取 0.00 USD；容差内已收清时注明 | ✅ 有值 | 11-30 新增：以 USD 展示 |
-| 概要 6.2／回款状态 8.2（F-M3-05） | 回款状态 | 平台计算 | PAY＋PI | — | 无回款＝未收款；已收款比率≥99.00%＝已收清；其余（含无法计算）＝部分收款；按原币判定 | ✅ 有值 | 收清容差 1%；列表只作筛选 |
+| 概要 6.2／回款状态 8.2（F-M3-05） | 回款状态 | 平台计算 | PAY＋PI | — | 无回款＝未收款；已收款比率≥99.00%＝已收清；其余（含无法计算）＝部分收款；按原币判定 | ✅ 有值 | 收清容差 1%；可按回款状态筛选 |
 | 概要 6.2（F-M3-14） | 关联预警 | 平台生成 | 平台·M8 | — | 未处理 N 条（可进 M8）、已处理 M 条；无任何关联预警为“无” | 🔷 平台生成 | 由“关联风控预警”改名 |
 | 概要 6.2（F-M3-10） | 确权申请结果 | 平台生成 | 平台·M7a | — | 最近一笔申请的申请状态＋申请编号；驳回、关闭附原因；无申请为“未申请” | 🔷 平台生成 | 替代 V1.6 列表“申请状态” |
 | 概要 6.2（F-M3-15） | 资料校验 | 平台计算 | PI＋DO＋ATT | PI.bizdate、paymentterms、totalamount、currency_number、vehicles.vin／amount；DO.contract_date、contact_price、currency_number；ATT | 按 F-M3-15 校验项判缺失／无效，结果为通过／不通过（列问题项）／暂无法判断 | ✅ 有值 | 新增；主合同付款条件、账期不是校验项 |
-| 进度与核对 9.1（F-M3-11） | 应收账款金额（美元） | 平台计算 | PI＋平台·M11 | PI.totalamount；PI.currency_number | USD 取原值；NGN、CNY ÷ 本页 M11 对应币种对的当前汇率；无汇率或其他币种为“无法折算” | ✅ 有值 | 11-30 新增：只用于核验，仅在此展示（V1.6 在概要） |
+| 进度与核对 9.1（F-M3-11） | 应收账款金额（美元） | 平台计算 | PI＋平台·M11 | PI.totalamount；PI.currency_number | USD 取原值；NGN、CNY ÷ 本页 M11 对应币种对的当前汇率；无汇率或其他币种为“无法折算” | ✅ 有值 | 11-30 新增：只用于核验 |
 | 进度与核对 9.1（F-M3-11） | 所用汇率 | 平台生成 | 平台·M11 | — | 本页取一次 M11 当前汇率，展示“1 USD = R NGN”或“1 USD = R CNY”及生效时间；原币为 USD 时不展示 | 🔷 平台生成 | 新增 |
-| 进度与核对·资产健康度 F-M3-11 | 已收款比率 | 平台计算 | PAY＋PI＋平台·M11 | PAY.amount；PI.totalamount | 回款计入金额合计（原币）÷ PI.totalamount；向下截取两位；并列已收款（美元）／应收账款（美元） | ✅ 有值 | V1.6 列表也展示，现只在详情 |
+| 进度与核对·资产健康度 F-M3-11 | 已收款比率 | 平台计算 | PAY＋PI＋平台·M11 | PAY.amount；PI.totalamount | 回款计入金额合计（原币）÷ PI.totalamount；向下截取两位；同时给出已收款（美元）／应收账款（美元） | ✅ 有值 | — |
 | 进度与核对·资产健康度 F-M3-11 | 终端销售进度 | 平台计算 | PI＋IM＋平台·M5 | PI.vehicles.vin；IM.vehicles.vin；IM.biztype（H 销售出库／I 销售退库）；IM.bizdate | M5 当前物流节点为“已外销出库”的车辆数 ÷ 本发票车辆数；退库后不计，多次出库计 1 辆 | ✅ 有值 | 判定改为按 M5 当前节点（V1.6 按是否有出库记录） |
 | 进度与核对·资产健康度 F-M3-11 | 终端回款金额（美元） | 平台计算 | REC＋SO＋WO＋PI＋平台·M11 | REC.sourcebillid；REC.entry.amountreceived；REC.currency_number；SO.vehicle_vin；WO.vehicles.vins.vehicle_vin、deal_price | 每车当前有效外销合同去重：零售计全部收款；批售×本发票车辆外销单价合计÷合同金额 | ✅ 有值 | 已确认（11-30）：WO deal_price 为单车价 |
 | 进度与核对·资产健康度 F-M3-11 | 终端回款进度 | 平台计算 | REC＋SO＋WO＋PI＋平台·M11 | 见终端回款金额（美元） | 终端回款金额（美元）÷ 应收账款金额（美元）；有分摊时注明“含 N 份批售合同按外销单价比例分摊” | ✅ 有值 | 批售分摊依赖 WO.deal_price 口径 |
 | 进度与核对·资产健康度 F-M3-11 | 应收账款保险金额（美元） | 平台计算 | INS＋BL＋PI＋平台·M11 | INS.sum_insured；INS.currency_number；INS.bls.bl_id；BL.vehicles.vin；PI.vehicles.amount | 本发票各车车辆保险金额（美元，按 M13 F-M13-05）合计；无保单按 0 | ✅ 有值 | — |
-| 进度与核对·资产健康度 F-M3-11 | 保险覆盖率 | 平台计算 | INS＋BL＋PI＋平台·M11 | 见应收账款保险金额（美元） | 应收账款保险金额（美元）÷ 应收账款金额（美元）；任一车在多张保单时“无法计算”并注明 N 辆 | ✅ 有值 | V1.6 列表也展示，现只在详情 |
+| 进度与核对·资产健康度 F-M3-11 | 保险覆盖率 | 平台计算 | INS＋BL＋PI＋平台·M11 | 见应收账款保险金额（美元） | 应收账款保险金额（美元）÷ 应收账款金额（美元）；任一车在多张保单时“无法计算”并注明 N 辆 | ✅ 有值 | — |
 | 基础交易·主发票 10.1（F-M3-12） | 主发票号 | ERP 直取 | PI | PI.billno | 本笔对应的已审核主发票（srcbillid 指向 DO） | ✅ 有值 | — |
 | 基础交易·主发票 10.1（F-M3-12） | 主发票日期 | ERP 直取 | PI | PI.bizdate | 发票日期，原样展示 | ✅ 有值 | — |
 | 基础交易·主发票 10.1（F-M3-12） | 主发票金额 | ERP 直取 | PI | PI.totalamount；PI.currency_number | 原币金额＋币种，即应收账款金额 | ✅ 有值 | 由“主发票金额及币种”改名 |
-| 基础交易·主发票 10.1（F-M3-12） | 主发票金额（美元） | 平台计算 | PI＋平台·M11 | PI.totalamount；PI.currency_number | USD 取原值；NGN、CNY ÷ 本页 M11 对应币种对的当前汇率；无汇率或其他币种为“无法折算” | ✅ 有值 | 11-30 新增：主发票并列原币金额、美元金额、账期 |
+| 基础交易·主发票 10.1（F-M3-12） | 主发票金额（美元） | 平台计算 | PI＋平台·M11 | PI.totalamount；PI.currency_number | USD 取原值；NGN、CNY ÷ 本页 M11 对应币种对的当前汇率；无汇率或其他币种为“无法折算” | ✅ 有值 | 11-30 新增 |
 | 基础交易·主发票 10.1（F-M3-12） | 账期 | ERP 直取 | PI | PI.paymentterms | 主发票账款天数，与概要相同 | ✅ 有值 | — |
 | 基础交易·主发票 10.1（F-M3-12） | ERP 账款起算日 | ERP 直取 | PI | PI.paymentstartdate | 只供对照，不替代平台计算的起算日 | ✅ 有值 | — |
 | 基础交易·主发票 10.1（F-M3-12） | ERP 账款到期日 | ERP 直取 | PI | PI.paymentduedate | 只供对照，不改变平台到期日和到期状态 | ✅ 有值 | — |
@@ -112,37 +112,37 @@
 | 基础交易·主合同摘要 10.2（F-M3-12） | 主合同号 | ERP 直取 | PI＋DO | PI.srcbillid → DO.id；DO.contract_number | 按 PI.srcbillid 找已审核 DO；未取得时整部分为“主合同未取得” | ✅ 有值 | — |
 | 基础交易·主合同摘要 10.2（F-M3-12） | 主合同日期 | ERP 直取 | DO | DO.contract_date | 合同签订日期，原样展示 | ✅ 有值 | — |
 | 基础交易·主合同摘要 10.2（F-M3-12） | 主合同金额 | ERP 直取 | DO | DO.contact_price；DO.currency_number | 合同自身原币金额＋币种；覆盖多张主发票时不等于应收账款金额 | ✅ 有值 | 由“主合同金额及币种”改名 |
-| 基础交易·主合同摘要 10.2（F-M3-12） | 主合同金额（美元） | 平台计算 | DO＋平台·M11 | DO.contact_price；DO.currency_number | USD 取原值；NGN、CNY ÷ 本页 M11 对应币种对的当前汇率；无汇率或其他币种为“无法折算” | ✅ 有值 | 11-30 新增：主合同并列原币金额、美元金额、账期 |
+| 基础交易·主合同摘要 10.2（F-M3-12） | 主合同金额（美元） | 平台计算 | DO＋平台·M11 | DO.contact_price；DO.currency_number | USD 取原值；NGN、CNY ÷ 本页 M11 对应币种对的当前汇率；无汇率或其他币种为“无法折算” | ✅ 有值 | 11-30 新增 |
 | 基础交易·主合同摘要 10.2（F-M3-12） | 价格条款 | ERP 直取 | DO | DO.incoterms | 按 ERP 原值展示，与付款条件放在一起 | ✅ 有值 | 已确认（11-30）：删除合同账期，改为展示价格条款 |
 | 基础交易·主合同摘要 10.2（F-M3-12） | 主合同付款条件 | ERP 直取 | DO | DO.paycondition | 按 ERP 原值展示 | ✅ 有值 | — |
 | 基础交易·主合同摘要 10.2（F-M3-12） | 主合同附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill06, businessId=DO.id)；rows[].attachmentId、name | 该主合同单据下全部附件，展示名称与取得时间 | ✅ 有值 | 已确认（11-30）：abd_custbill06 即主合同（DO） |
-| 车辆清单 F-M3-13·默认显示 | VIN | ERP 直取 | PI | PI.vehicles.vin | 主发票车辆明细每车一行，按 ERP 顺序；可进 M5 | ✅ 有值 | — |
-| 车辆清单 F-M3-13·默认显示 | 物流节点 | 平台计算 | 平台·M5＋BL＋CC＋IM＋EXT | PO.vehicles.deliverydate；BL.shipment_date；CC.bizdate；IM.biztype／bizdate | 原样展示 M5 判定的当前物流节点；无记录为“暂无物流记录” | ✅ 有值 | 节点判定见 M5 |
-| 车辆清单 F-M3-13·价格对比（默认显示） | 外采单价（美元） | 平台计算 | PI＋PO＋平台·M11 | 外采发票 PI.vehicles.amount＋PI.currency_number；PO.vehicles.amount＋PO.currency_number | 按 M5 价格链：含本车的外采发票（srcbillid 指向 PO）单价，最近一张；无则取 PO 单价标“合同价”；再折美元 | ✅ 有值 | — |
-| 车辆清单 F-M3-13·价格对比（默认显示） | 主发票单价（美元） | 平台计算 | PI＋平台·M11 | PI.vehicles.amount；PI.currency_number | 取本主发票车辆明细中本车 amount，按本页汇率折美元 | ✅ 有值 | 改为取本主发票（V1.6 为多张取最近） |
-| 车辆清单 F-M3-13·价格对比（默认显示） | 外销单价（美元） | 平台计算 | SO＋WO＋平台·M11 | SO.vehicle_vin、deal_price、deal_currency_number；WO.vehicles.vins.vehicle_vin、vehicles.deal_price、deal_currency_number | 当前有效外销合同（已审核外销合同中合同日期最新的一份）：零售取 SO.deal_price；批售取含本车的 vehicles 行 deal_price；再折美元 | ✅ 有值 | 已确认（11-30）：WO deal_price 为单车价 |
-| 车辆清单 F-M3-13·默认显示 | 外销收款金额（美元） | 平台计算 | REC＋SO＋WO＋平台·M11 | REC.sourcebillid；REC.entry.amountreceived；REC.currency_number | 当前有效外销合同下已审核 REC 逐笔折美元合计；批售为整份合同合计并标“合同合计” | ✅ 有值 | REC.sourcebillid＝SO／WO 订单 |
-| 车辆清单 F-M3-13·采购（展开） | 外采合同号 | ERP 直取 | PO | PO.vehicles.vin；PO.contract_number | 按 VIN 找含本车的已审核 PO；未取得为“未取得” | ✅ 有值 | 11-30 新增：展开按采购→主合同→运输与保险→外销分组 |
-| 车辆清单 F-M3-13·采购（展开） | 外采供应商 | ERP 直取 | PO | PO.supplier_name | 按 M4 名称遮盖规则遮盖后展示，企业、个人都遮盖 | ✅ 有值 | 11-30 新增：遮盖展示 |
-| 车辆清单 F-M3-13·采购（展开） | 外采交货日期 | ERP 直取 | PO | PO.vehicles.deliverydate | 按 VIN 取采购明细行 deliverydate；无为“未交货” | ✅ 有值 | 由“外采收货日期”改名；deliverydate 视为实际交货日期 |
-| 车辆清单 F-M3-13·采购（展开） | 外采合同附件 | ERP 直取 | ATT | ATT.list(entityNumber=vm_purchaseorder, businessId=PO.id)；rows[].name | 放在采购分组，只展示附件名称，不展示取得时间 | ✅ 有值 | 11-30 新增：附件归所属单据分组 |
-| 车辆清单 F-M3-13·主合同（展开） | 主合同号 | ERP 直取 | PI＋DO | PI.srcbillid → DO.id；DO.contract_number | 同基础交易主合同号；未取得为“未取得” | ✅ 有值 | — |
-| 车辆清单 F-M3-13·主合同（展开） | 主合同买方 | ERP 直取 | PI | PI.buyer_name | 按 ERP 原值展示，不遮盖 | ✅ 有值 | — |
-| 车辆清单 F-M3-13·运输与保险（展开） | 初始提单号 | ERP 直取 | BL | BL.vehicles.vin；BL.billno；BL.shipment_date | 含本车 VIN 的已审核 BL 中装船日期最早的一张；无或无装船日期为“未装船” | ✅ 有值 | 由“提单号”改名，只列初始提单；BL.billno 即提单号 |
-| 车辆清单 F-M3-13·运输与保险（展开） | 装船日期 | ERP 直取 | BL | BL.shipment_date | 初始提单的装船日期；无为“未装船” | ✅ 有值 | — |
-| 车辆清单 F-M3-13·运输与保险（展开） | 提单附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill05, businessId=BL.id)；rows[].name | 初始提单的附件，只展示名称 | ✅ 有值 | 11-30 新增：由“附件：提单、保单”拆出 |
-| 车辆清单 F-M3-13·运输与保险（展开） | 保单号 | ERP 直取 | INS＋BL | INS.bls.bl_id → BL.id；INS.billno | 按 M13：关联提单含本车 VIN 的已审核保单，多张全部列出；保单号取 billno，无保单为“未投保” | ✅ 有值 | 已确认（2026-12-02）：billno 即保单号；V1.8 删除 policy_no 后取 billno |
-| 车辆清单 F-M3-13·运输与保险（展开） | 车辆保险金额（美元） | 平台计算 | INS＋BL＋PI＋平台·M11 | INS.sum_insured；INS.currency_number；BL.vehicles.vin；PI.vehicles.amount | 按 M13：主发票单价（美元）× 该保单保险覆盖率；多张保单与保单号逐一对应 | ✅ 有值 | — |
-| 车辆清单 F-M3-13·运输与保险（展开） | 保单附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill07, businessId=INS.id)；rows[].name | 与保单号逐一对应，只展示名称 | ✅ 有值 | 11-30 新增：由“附件：提单、保单”拆出 |
-| 车辆清单 F-M3-13·外销（展开） | 外销合同号 | ERP 直取 | SO＋WO | SO.vehicle_vin、contractno；WO.vehicles.vins.vehicle_vin、contractno | 当前有效外销合同：已审核外销合同中合同日期最新的一份，见 M3 当前有效外销合同的判定；无为“暂无外销” | ✅ 有值 | — |
-| 车辆清单 F-M3-13·外销（展开） | 外销客户 | ERP 直取 | SO＋WO | SO.customer_name；WO.customer_name | 按 M4 名称遮盖规则遮盖后展示，企业、个人都遮盖 | ✅ 有值 | 11-30 新增：遮盖展示 |
-| 车辆清单 F-M3-13·外销（展开） | 外销出库日期 | ERP 直取 | IM | IM.vehicles.vin；IM.biztype＝H；IM.bizdate | 当前节点为“已外销出库”时取最近一次销售出库日期；否则为“未出库” | ✅ 有值 | 改为只展示最近一次（V1.6 全部列出） |
-| 车辆清单 F-M3-13·外销（展开） | 外销收款日期 | 平台计算 | REC | REC.sourcebillid；REC.entry.receiveddate | 当前有效外销合同下最后一笔外销收款的收款日期；无为“未收款” | ✅ 有值 | — |
-| 车辆清单 F-M3-13·外销（展开） | 外销合同附件 | ERP 直取 | ATT | ATT.list(entityNumber=vm_saleorder／vm_wholesaleorder, businessId=SO.id／WO.id)；rows[].name | 当前有效外销合同的附件，只展示名称 | ✅ 有值 | 11-30 新增：附件归所属单据分组 |
+| 车辆清单 F-M3-13 | VIN | ERP 直取 | PI | PI.vehicles.vin | 主发票车辆明细每车一行，按 ERP 顺序；可进 M5 | ✅ 有值 | — |
+| 车辆清单 F-M3-13 | 物流节点 | 平台计算 | 平台·M5＋BL＋CC＋IM＋EXT | PO.vehicles.deliverydate；BL.shipment_date；CC.bizdate；IM.biztype／bizdate | 原样展示 M5 判定的当前物流节点；无记录为“暂无物流记录” | ✅ 有值 | 节点判定见 M5 |
+| 车辆清单 F-M3-13·价格对比 | 外采单价（美元） | 平台计算 | PI＋PO＋平台·M11 | 外采发票 PI.vehicles.amount＋PI.currency_number；PO.vehicles.amount＋PO.currency_number | 按 M5 价格链：含本车的外采发票（srcbillid 指向 PO）单价，最近一张；无则取 PO 单价标“合同价”；再折美元 | ✅ 有值 | — |
+| 车辆清单 F-M3-13·价格对比 | 主发票单价（美元） | 平台计算 | PI＋平台·M11 | PI.vehicles.amount；PI.currency_number | 取本主发票车辆明细中本车 amount，按本页汇率折美元 | ✅ 有值 | 改为取本主发票（V1.6 为多张取最近） |
+| 车辆清单 F-M3-13·价格对比 | 外销单价（美元） | 平台计算 | SO＋WO＋平台·M11 | SO.vehicle_vin、deal_price、deal_currency_number；WO.vehicles.vins.vehicle_vin、vehicles.deal_price、deal_currency_number | 当前有效外销合同（已审核外销合同中合同日期最新的一份）：零售取 SO.deal_price；批售取含本车的 vehicles 行 deal_price；再折美元 | ✅ 有值 | 已确认（11-30）：WO deal_price 为单车价 |
+| 车辆清单 F-M3-13 | 外销收款金额（美元） | 平台计算 | REC＋SO＋WO＋平台·M11 | REC.sourcebillid；REC.entry.amountreceived；REC.currency_number | 当前有效外销合同下已审核 REC 逐笔折美元合计；批售为整份合同合计并标“合同合计” | ✅ 有值 | REC.sourcebillid＝SO／WO 订单 |
+| 车辆清单 F-M3-13·采购 | 外采合同号 | ERP 直取 | PO | PO.vehicles.vin；PO.contract_number | 按 VIN 找含本车的已审核 PO；未取得为“未取得” | ✅ 有值 | 11-30 新增 |
+| 车辆清单 F-M3-13·采购 | 外采供应商 | ERP 直取 | PO | PO.supplier_name | 按 M4 名称遮盖规则遮盖后展示，企业、个人都遮盖 | ✅ 有值 | 11-30 新增：遮盖展示 |
+| 车辆清单 F-M3-13·采购 | 外采交货日期 | ERP 直取 | PO | PO.vehicles.deliverydate | 按 VIN 取采购明细行 deliverydate；无为“未交货” | ✅ 有值 | 由“外采收货日期”改名；deliverydate 视为实际交货日期 |
+| 车辆清单 F-M3-13·采购 | 外采合同附件 | ERP 直取 | ATT | ATT.list(entityNumber=vm_purchaseorder, businessId=PO.id)；rows[].name | 只展示附件名称，不展示取得时间 | ✅ 有值 | 11-30 新增：附件按所属单据区分 |
+| 车辆清单 F-M3-13·主合同 | 主合同号 | ERP 直取 | PI＋DO | PI.srcbillid → DO.id；DO.contract_number | 同基础交易主合同号；未取得为“未取得” | ✅ 有值 | — |
+| 车辆清单 F-M3-13·主合同 | 主合同买方 | ERP 直取 | PI | PI.buyer_name | 按 ERP 原值展示，不遮盖 | ✅ 有值 | — |
+| 车辆清单 F-M3-13·运输与保险 | 初始提单号 | ERP 直取 | BL | BL.vehicles.vin；BL.billno；BL.shipment_date | 含本车 VIN 的已审核 BL 中装船日期最早的一张；无或无装船日期为“未装船” | ✅ 有值 | 由“提单号”改名，只列初始提单；BL.billno 即提单号 |
+| 车辆清单 F-M3-13·运输与保险 | 装船日期 | ERP 直取 | BL | BL.shipment_date | 初始提单的装船日期；无为“未装船” | ✅ 有值 | — |
+| 车辆清单 F-M3-13·运输与保险 | 提单附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill05, businessId=BL.id)；rows[].name | 初始提单的附件，只展示名称 | ✅ 有值 | 11-30 新增：由“附件：提单、保单”拆出 |
+| 车辆清单 F-M3-13·运输与保险 | 保单号 | ERP 直取 | INS＋BL | INS.bls.bl_id → BL.id；INS.billno | 按 M13：关联提单含本车 VIN 的已审核保单，多张全部列出；保单号取 billno，无保单为“未投保” | ✅ 有值 | 已确认（2026-12-02）：billno 即保单号；V1.8 删除 policy_no 后取 billno |
+| 车辆清单 F-M3-13·运输与保险 | 车辆保险金额（美元） | 平台计算 | INS＋BL＋PI＋平台·M11 | INS.sum_insured；INS.currency_number；BL.vehicles.vin；PI.vehicles.amount | 按 M13：主发票单价（美元）× 该保单保险覆盖率；多张保单与保单号逐一对应 | ✅ 有值 | — |
+| 车辆清单 F-M3-13·运输与保险 | 保单附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill07, businessId=INS.id)；rows[].name | 与保单号逐一对应，只展示名称 | ✅ 有值 | 11-30 新增：由“附件：提单、保单”拆出 |
+| 车辆清单 F-M3-13·外销 | 外销合同号 | ERP 直取 | SO＋WO | SO.vehicle_vin、contractno；WO.vehicles.vins.vehicle_vin、contractno | 当前有效外销合同：已审核外销合同中合同日期最新的一份，见 M3 当前有效外销合同的判定；无为“暂无外销” | ✅ 有值 | — |
+| 车辆清单 F-M3-13·外销 | 外销客户 | ERP 直取 | SO＋WO | SO.customer_name；WO.customer_name | 按 M4 名称遮盖规则遮盖后展示，企业、个人都遮盖 | ✅ 有值 | 11-30 新增：遮盖展示 |
+| 车辆清单 F-M3-13·外销 | 外销出库日期 | ERP 直取 | IM | IM.vehicles.vin；IM.biztype＝H；IM.bizdate | 当前节点为“已外销出库”时取最近一次销售出库日期；否则为“未出库” | ✅ 有值 | 改为只展示最近一次（V1.6 全部列出） |
+| 车辆清单 F-M3-13·外销 | 外销收款日期 | 平台计算 | REC | REC.sourcebillid；REC.entry.receiveddate | 当前有效外销合同下最后一笔外销收款的收款日期；无为“未收款” | ✅ 有值 | — |
+| 车辆清单 F-M3-13·外销 | 外销合同附件 | ERP 直取 | ATT | ATT.list(entityNumber=vm_saleorder／vm_wholesaleorder, businessId=SO.id／WO.id)；rows[].name | 当前有效外销合同的附件，只展示名称 | ✅ 有值 | 11-30 新增：附件按所属单据区分 |
 | 回款记录 8.3（F-M3-05） | 交易流水号 | ERP 直取 | PAY | PAY.txnno | 可进入 M14 对应收付记录；按收付日期从新到旧 | ✅ 有值 | — |
 | 回款记录 8.3（F-M3-05） | 收付日期 | ERP 直取 | PAY | PAY.bizdate | 付款日期，原样展示 | ✅ 有值 | — |
-| 回款记录 8.3（F-M3-05） | 付款方 | ERP 直取 | PAY | PAY.payer_name | — | ✅ 有值 | 11-30 新增：付款方、收款方分列 |
-| 回款记录 8.3（F-M3-05） | 收款方 | ERP 直取 | PAY | PAY.payee_name | — | ✅ 有值 | 11-30 新增：单独一列 |
+| 回款记录 8.3（F-M3-05） | 付款方 | ERP 直取 | PAY | PAY.payer_name | — | ✅ 有值 | — |
+| 回款记录 8.3（F-M3-05） | 收款方 | ERP 直取 | PAY | PAY.payee_name | — | ✅ 有值 | — |
 | 回款记录 8.3（F-M3-05） | 金额及币种 | ERP 直取 | PAY | PAY.amount；PAY.currency_number | 本条登记到本主发票的原币金额 | ✅ 有值 | 已确认（11-30）：一笔收付只对应一张单据，按全额计入 |
 | 回款记录 8.3（F-M3-05） | 计入金额 | 平台计算 | PAY＋平台·M11 | PAY.amount；PAY.currency_number；PAY.bizdate | 仅异币展示：按收付日期当日最后时刻 M11 汇率换成应收原币并注明汇率；当日未结束标“暂计” | ✅ 有值 | 新增 |
 | 回款记录 8.3（F-M3-05） | 金额（美元） | 平台计算 | PAY＋平台·M11 | — | 计入金额按本页 M11 当前汇率折美元；无法折算为“-” | ✅ 有值 | 改为以计入金额折算 |
@@ -154,8 +154,8 @@
 | 共用规则 3.1 采信范围 | 采信范围（仅已审核单据） | ERP 直取 | DO＋PO＋SO＋WO＋PI＋PAY＋REC＋IM | 各接口 auditor_id；auditdate；modifytime | auditor_id 有值视为已审核，只采信这类单据；反审核、作废、删除后移除并重算 | ✅ 有值 | 已确认（11-30）：审核人 auditor_id 有值即审核通过；不考虑物理删除 |
 | 合同资料的采信与归集 F-M4-01 · 4.2 | 发票归属（主发票／外采发票） | 平台计算 | PI＋DO＋PO | PI.srcbillid | srcbillid 指向 DO 为主发票，指向 PO 为外采发票 | ✅ 有值 | 已确认业务事实 |
 | 合同资料的采信与归集 F-M4-01 · 4.2 | 收付归属（主发票收款／外采付款／外销收款） | 平台计算 | PAY＋PI＋REC＋SO＋WO | PAY.pi_id → PI.srcbillid；REC.sourcebillid | PAY 按 pi_id 所指发票归主发票收款或外采付款；REC.sourcebillid 指向 SO/WO 即外销收款 | ✅ 有值 | 已确认（11-30）：一笔收付只对应一张单据，按全额计入 |
-| 附件查看 3.5（三页签共用） | 附件名称 | ERP 直取 | ATT | ATT.rows[].name；ATT.rows[].attachmentId | 按所属单据 entityNumber＋businessId 取列表；在线查看、下载走 ATT 下载 | ✅ 有值 | 附件只按所属单据区分；单文件最大 50 MiB |
-| 附件查看 3.5（三页签共用） | 附件取得时间 | 平台生成 | — | — | 平台取得附件的时间，展示到分钟，按本人 M2 时区并标明时区 | 🔷 平台生成 | — |
+| 附件查看 3.5（三类合同共用） | 附件名称 | ERP 直取 | ATT | ATT.rows[].name；ATT.rows[].attachmentId | 按所属单据 entityNumber＋businessId 取列表；在线查看、下载走 ATT 下载 | ✅ 有值 | 附件只按所属单据区分；单文件最大 50 MiB |
+| 附件查看 3.5（三类合同共用） | 附件取得时间 | 平台生成 | — | — | 平台取得附件的时间，展示到分钟，按本人 M2 时区并标明时区 | 🔷 平台生成 | — |
 
 ### M4 合同信息·主合同（46 行）
 
@@ -164,10 +164,10 @@
 | 主合同列表 F-M4-11／概要 7.1 | 主合同号 | ERP 直取 | DO | DO.contract_number | 一张已审核 DO 即一份主合同；缺合同号不进入本模块（M15 不展示单据级的接收结果） | ✅ 有值 | V1.6 草稿经 PI.srcbillid 反查，已改为 DO 直取 |
 | 主合同详情 F-M4-12 · 7.1 概要 | 主合同订单编号 | ERP 直取 | DO | DO.billno | 辅助展示，不可点击；列表可按其查找 | ✅ 有值 | — |
 | 主合同列表 F-M4-11／概要 7.1 | 主合同日期 | ERP 直取 | DO | DO.contract_date | 合同日期；列表默认按此倒序，空值排最后；DO.bizdate 为订单日期，不使用 | ✅ 有值 | — |
-| 主合同列表 F-M4-11／概要 7.1 | 主合同卖方 | ERP 直取 | DO | DO.seller_name；DO.seller_id | 完整展示，不遮盖；筛选按 seller_id 区分 | ✅ 有值 | 11-30 新增：卖方、买方分两列 |
-| 主合同列表 F-M4-11／概要 7.1 | 主合同买方 | ERP 直取 | DO | DO.buyer_name；DO.buyer_id | 完整展示，不遮盖；筛选按 buyer_id 区分 | ✅ 有值 | 11-30 新增：卖方、买方分两列 |
-| 主合同列表 F-M4-11／概要 7.1 | 主合同金额 | ERP 直取 | DO | DO.contact_price；DO.currency_number | 原币金额连同币种代码为一个字段，如“150,000.00 USD” | ✅ 有值 | ERP 字段名原文为 contact_price；11-30 新增：原币、美元分列 |
-| 主合同列表 F-M4-11／概要 7.1 | 主合同金额（美元） | 平台计算 | DO＋平台·M11 | DO.contact_price；DO.currency_number | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | 11-30 新增：原币、美元分列 |
+| 主合同列表 F-M4-11／概要 7.1 | 主合同卖方 | ERP 直取 | DO | DO.seller_name；DO.seller_id | 完整展示，不遮盖；筛选按 seller_id 区分 | ✅ 有值 | — |
+| 主合同列表 F-M4-11／概要 7.1 | 主合同买方 | ERP 直取 | DO | DO.buyer_name；DO.buyer_id | 完整展示，不遮盖；筛选按 buyer_id 区分 | ✅ 有值 | — |
+| 主合同列表 F-M4-11／概要 7.1 | 主合同金额 | ERP 直取 | DO | DO.contact_price；DO.currency_number | 原币金额连同币种代码为一个字段，如“150,000.00 USD” | ✅ 有值 | ERP 字段名原文为 contact_price |
+| 主合同列表 F-M4-11／概要 7.1 | 主合同金额（美元） | 平台计算 | DO＋平台·M11 | DO.contact_price；DO.currency_number | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | 11-30 新增 |
 | 主合同详情 F-M4-12 · 7.1 概要 | 价格条款 | ERP 直取 | DO | DO.incoterms | 原值展示 | ✅ 有值 | — |
 | 主合同详情 F-M4-12 · 7.1 概要 | 交货地点 | ERP 直取 | DO | DO.deliveryloc | 原值展示 | ✅ 有值 | — |
 | 主合同详情 F-M4-12 · 7.1 概要 | 付款条件 | ERP 直取 | DO | DO.paycondition | 原文展示，不解析为账期 | ✅ 有值 | — |
@@ -191,7 +191,7 @@
 | 主合同详情 F-M4-12 · 7.2 执行进度·成本对照 | 外采总成本（美元） | 平台计算 | PI＋PO＋平台·M11 | PI.vehicles.amount；PI.currency_number；PO.vehicles.amount；PO.currency_number | 本合同全部车辆外采单价（美元）合计；任一车无外采合同显示“-”并注明辆数 | ✅ 有值 | — |
 | 主合同详情 F-M4-12 · 7.3 主发票清单 | 主发票号 | ERP 直取 | PI | PI.billno（PI.srcbillid＝DO.id） | 仅列 M3 形成应收账款的主发票；按主发票日期倒序；点击进入 M3 应收账款详情 | ✅ 有值 | — |
 | 主合同详情 F-M4-12 · 7.3 主发票清单 | 主发票日期 | ERP 直取 | PI | PI.bizdate | 发票日期原样展示 | ✅ 有值 | — |
-| 主合同详情 F-M4-12 · 7.3 主发票清单 | 主发票金额 | ERP 直取 | PI | PI.totalamount；PI.currency_number | 取总计金额（最终金额）连同币种，与 M3 应收账款金额相同 | ✅ 有值 | 11-30 新增：原币单列；V1.6 草稿缺此行 |
+| 主合同详情 F-M4-12 · 7.3 主发票清单 | 主发票金额 | ERP 直取 | PI | PI.totalamount；PI.currency_number | 取总计金额（最终金额）连同币种，与 M3 应收账款金额相同 | ✅ 有值 | 11-30 新增；V1.6 草稿缺此行 |
 | 主合同详情 F-M4-12 · 7.3 主发票清单 | 主发票金额（美元） | 平台计算 | PI＋平台·M11 | PI.totalamount；PI.currency_number | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | — |
 | 主合同详情 F-M4-12 · 7.3 主发票清单 | 账期 | ERP 直取 | PI | PI.paymentterms | 主发票账期（天），取 ERP 原值；未提供显示“-” | ✅ 有值 | 11-30 新增；paymentterms 为 Long（天） |
 | 主合同详情 F-M4-12 · 7.3 主发票清单 | 应收账款到期日 | 平台计算 | PI＋BL＋平台·M3 | —（取 M3 计算结果） | 取 M3 该笔应收账款到期日；M3 为“未确定”时显示“未确定” | ✅ 有值 | PI.paymentduedate 为 ERP 原值，不作为本字段 |
@@ -218,7 +218,7 @@
 | 外采合同列表 F-M4-03／概要 9.1 | 采购公司 | ERP 直取 | PO | PO.buyer_name；PO.buyer_id | 外采合同买方，完整展示；筛选按 buyer_id 区分 | ✅ 有值 | — |
 | 外采合同列表 F-M4-03／概要 9.1 | 外采供应商 | ERP 直取 | PO | PO.supplier_name；PO.supplier_id | 按 M4 personal-name-mask 遮盖：3 词以上首末词完整、中间词首字母+***，2 词、单词、中文另有规则 | ✅ 有值 | 11-30 新增遮盖；任何输出不含完整名称，比对与计算用原值 |
 | 外采合同列表 F-M4-03／概要 9.1 | 外采合同金额 | ERP 直取 | PO | PO.contact_price；PO.currency_number | 原币金额连同币种代码为一个字段 | ✅ 有值 | currency 在接口中标为“本位币”，已确认即合同交易币种 |
-| 外采合同列表 F-M4-03／概要 9.1 | 外采合同金额（美元） | 平台计算 | PO＋平台·M11 | PO.contact_price；PO.currency_number | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | 11-30 新增：原币、美元分列 |
+| 外采合同列表 F-M4-03／概要 9.1 | 外采合同金额（美元） | 平台计算 | PO＋平台·M11 | PO.contact_price；PO.currency_number | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | 11-30 新增 |
 | 外采合同列表 F-M4-03 | 预警 | 平台生成 | 平台·M8 | — | 本合同未处理关联预警条数；没有时显示“无” | 🔷 平台生成 | — |
 | 外采合同详情 F-M4-05 · 9.1 概要 | 关联预警 | 平台生成 | 平台·M8 | — | 未处理、已处理条数及进入 M8 的入口；都没有时显示“无关联预警” | 🔷 平台生成 | — |
 | 外采合同列表 F-M4-03 · 查找 | 查找：外采合同号／外采订单编号／外采发票号／VIN | ERP 直取 | PO＋PI | PO.contract_number；PO.billno；PI.billno（PI.srcbillid＝PO.id）；PO.vehicles.vin | 编号部分匹配；不按外采供应商名称（完整或遮盖）匹配 | ✅ 有值 | — |
@@ -234,11 +234,11 @@
 | 外采合同详情 F-M4-05 · 9.3 车辆清单 | 归属外采发票号 | ERP 直取 | PI | PI.vehicles.vin；PI.billno（PI.srcbillid＝PO.id） | 多张全部列出，点击定位外采发票清单；无则显示“未开票” | ✅ 有值 | — |
 | 外采合同详情 F-M4-05 · 9.3 车辆清单 | 物流节点 | 平台计算 | PO＋BL＋CC＋IM＋EXT＋平台·M5 | PO.vehicles.deliverydate；BL／CC／IM 见 M5 | 原样展示 M5 判定的当前物流节点 | ✅ 有值 | — |
 | 外采合同详情 F-M4-05 · 9.3 车辆清单 | 外采单价 | ERP 直取 | PI＋PO | PI.vehicles.amount；PI.currency_number；PO.vehicles.amount；PO.currency_number | 取最近外采发票本车单价及币种；未开票取外采合同单价及币种并标“合同价” | ✅ 有值 | V1.6“外采币种”单列行已并入（金额连同币种为一个字段） |
-| 外采合同详情 F-M4-05 · 9.3 车辆清单 | 外采单价（美元） | 平台计算 | PI＋PO＋平台·M11 | 同外采单价 | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-”；“合同价”标记随之标出 | ✅ 有值 | 11-30 新增：原币、美元分列 |
+| 外采合同详情 F-M4-05 · 9.3 车辆清单 | 外采单价（美元） | 平台计算 | PI＋PO＋平台·M11 | 同外采单价 | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-”；“合同价”标记随之标出 | ✅ 有值 | 11-30 新增 |
 | 外采合同详情 F-M4-05 · 9.3 车辆清单 | 外采交货日期 | ERP 直取 | PO | PO.vehicles.deliverydate | 按 VIN 取采购明细行 deliverydate；无值显示“未交货” | ✅ 有值 | 已确认 deliverydate 即实际交货日期；V1.6 名称“外采收货日期”已改 |
 | 外采发票与付款 F-M4-06 · 10.1 外采发票清单 | 外采发票号 | ERP 直取 | PI | PI.billno（PI.srcbillid＝PO.id） | 按外采发票日期倒序；无发票显示“暂无外采发票” | ✅ 有值 | — |
 | 外采发票与付款 F-M4-06 · 10.1 外采发票清单 | 外采发票日期 | ERP 直取 | PI | PI.bizdate | 发票日期原样展示 | ✅ 有值 | — |
-| 外采发票与付款 F-M4-06 · 10.1 外采发票清单 | 外采发票金额 | ERP 直取 | PI | PI.totalamount；PI.currency_number | 取总计金额（最终金额）连同币种 | ✅ 有值 | 11-30 新增：原币、美元分列 |
+| 外采发票与付款 F-M4-06 · 10.1 外采发票清单 | 外采发票金额 | ERP 直取 | PI | PI.totalamount；PI.currency_number | 取总计金额（最终金额）连同币种 | ✅ 有值 | 11-30 新增 |
 | 外采发票与付款 F-M4-06 · 10.1 外采发票清单 | 外采发票金额（美元） | 平台计算 | PI＋平台·M11 | PI.totalamount；PI.currency_number | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | — |
 | 外采发票与付款 F-M4-06 · 10.1 外采发票清单 | 账期 | ERP 直取 | PI | PI.paymentterms | 外采发票账期（天），取 ERP 原值；未提供显示“-” | ✅ 有值 | 11-30 新增；paymentterms 为 Long（天） |
 | 外采发票与付款 F-M4-06 · 10.1 外采发票清单 | 外采已付款金额（美元） | 平台计算 | PAY＋平台·M14＋平台·M11 | PAY.amount；PAY.currency_number；PAY.bizdate（PAY.pi_id＝PI.id） | 本发票下付款按原币计入（异币种按收付日期汇率）后按当前汇率折美元，旁注“按当前汇率” | ✅ 有值 | V1.7 PAY 只有单个 pi_id，分配金额即全额 |
@@ -262,7 +262,7 @@
 | 外销合同列表 F-M4-13／概要 12.1 | 外销客户 | ERP 直取 | SO＋WO | SO.customer_name；WO.customer_name | 按 M4 personal-name-mask 遮盖：3 词以上首末词完整、中间词首字母+***，2 词、单词、中文另有规则；不展示客户其他信息 | ✅ 有值 | 11-30 新增遮盖；任何输出不含完整名称，比对与计算用原值 |
 | 外销合同列表 F-M4-13／概要 12.1 | 销售方式 | 平台计算 | SO＋WO | —（按来源接口） | 来自 SO 为“零售”，来自 WO 为“批售” | ✅ 有值 | — |
 | 外销合同列表 F-M4-13／概要 12.1 | 外销合同金额 | 平台计算 | SO＋WO | SO.deal_price；SO.deal_currency_number；WO.vehicles.deal_price；WO.vehicles.vins；WO.deal_currency_number | 零售取 SO.deal_price；批售为各行 deal_price × 该行 VIN 数之和；连同币种为一个字段 | ✅ 有值 | 已确认（11-30）：WO deal_price 为单车价 |
-| 外销合同列表 F-M4-13／概要 12.1 | 外销合同金额（美元） | 平台计算 | SO＋WO＋平台·M11 | 同外销合同金额 | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | 11-30 新增：原币、美元分列 |
+| 外销合同列表 F-M4-13／概要 12.1 | 外销合同金额（美元） | 平台计算 | SO＋WO＋平台·M11 | 同外销合同金额 | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | 11-30 新增 |
 | 外销合同列表 F-M4-13 | 预警 | 平台生成 | 平台·M8 | — | 本合同未处理关联预警条数；没有时显示“无” | 🔷 平台生成 | — |
 | 外销合同详情 F-M4-14 · 12.1 概要 | 关联预警 | 平台生成 | 平台·M8 | — | 未处理、已处理条数及进入 M8 的入口；都没有时显示“无关联预警” | 🔷 平台生成 | — |
 | 外销合同列表 F-M4-13 · 查找 | 查找：外销合同号／VIN | ERP 直取 | SO＋WO | SO.contractno；WO.contractno；SO.vehicle_vin；WO.vehicles.vins.vehicle_vin | 合同号部分匹配；不按外销客户名称（完整或遮盖）匹配 | ✅ 有值 | — |
@@ -279,7 +279,7 @@
 | 外销合同详情 F-M4-14 · 12.3 车辆清单 | VIN | ERP 直取 | SO＋WO | SO.vehicle_vin；WO.vehicles.vins.vehicle_vin | 按合同车辆顺序；批售逐车列出；点击进入 M5 | ✅ 有值 | — |
 | 外销合同详情 F-M4-14 · 12.3 车辆清单 | 物流节点 | 平台计算 | PO＋BL＋CC＋IM＋EXT＋平台·M5 | 见 M5 | 原样展示 M5 判定的当前物流节点 | ✅ 有值 | — |
 | 外销合同详情 F-M4-14 · 12.3 车辆清单 | 外销单价 | ERP 直取 | SO＋WO | SO.deal_price；SO.deal_currency_number；WO.vehicles.deal_price；WO.deal_currency_number | 零售取 SO.deal_price；批售取本车所在行 deal_price；连同币种为一个字段 | ✅ 有值 | V1.6“外销币种”单列行已并入 |
-| 外销合同详情 F-M4-14 · 12.3 车辆清单 | 外销单价（美元） | 平台计算 | SO＋WO＋平台·M11 | 同外销单价 | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | 11-30 新增：原币、美元分列 |
+| 外销合同详情 F-M4-14 · 12.3 车辆清单 | 外销单价（美元） | 平台计算 | SO＋WO＋平台·M11 | 同外销单价 | 按 M11 查看时当前汇率折算：USD 取原值，NGN、CNY 各按对应币种对÷R；其他币种或无汇率显示“-” | ✅ 有值 | 11-30 新增 |
 | 外销合同详情 F-M4-14 · 12.3 车辆清单 | 外销出库日期 | ERP 直取 | IM＋平台·M5 | IM.bizdate；IM.vehicles.vin；IM.biztype＝H | 经 M5 对应到本合同的销售出库日期，多次全部列出；无则显示“未出库” | ✅ 有值 | — |
 | 外销收款记录 F-M4-15 | 交易流水号 | ERP 直取 | REC | REC.entry.txnno | 按收款明细行，一行一笔；点击进入 M14；无收款显示“暂无收款记录” | ✅ 有值 | 与 M14 一致按 entry 行取 |
 | 外销收款记录 F-M4-15 | 收付日期 | ERP 直取 | REC | REC.entry.receiveddate | 收款日期；按收付日期倒序 | ✅ 有值 | V1.6 名称“收款日期”已统一为收付日期 |
@@ -368,14 +368,14 @@
 
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 债权人应收账款列表 F-M7a-01 | 主发票号 | ERP 直取 | PI | PI.billno | 同 M3 主发票号 | ✅ 有值 | M3 运营列表无此列 |
+| 债权人应收账款列表 F-M7a-01 | 主发票号 | ERP 直取 | PI | PI.billno | 同 M3 主发票号 | ✅ 有值 | — |
 | 债权人应收账款列表 F-M7a-01 | 债务人 | 平台计算 | PI＋平台·M2 | PI.buyer_id；PI.buyer_name | 同 M3 债务人；未对应时展示 buyer_name | ✅ 有值 | — |
 | 债权人应收账款列表 F-M7a-01 | 应收账款金额 | ERP 直取 | PI | PI.totalamount；PI.currency_number | 原币，同 M3 | ✅ 有值 | — |
 | 债权人应收账款列表 F-M7a-01 | 应收账款到期日 | 平台计算 | PI＋BL | 同 M3 | 同 M3；未确定为“未确定” | ✅ 有值 | 不展示剩余天数 |
 | 债权人应收账款列表 F-M7a-01 | 到期状态 | 平台计算 | 平台·M3 | — | 同 M3 | ✅ 有值 | — |
-| 债权人应收账款列表 F-M7a-01 | 回款状态 | 平台计算 | PAY＋PI | — | 同 M3 | ✅ 有值 | M3 运营列表无此列 |
+| 债权人应收账款列表 F-M7a-01 | 回款状态 | 平台计算 | PAY＋PI | — | 同 M3 | ✅ 有值 | — |
 | 债权人应收账款列表 F-M7a-01 | 申请状态、申请资格 | 平台生成 | 平台·M7a | — | 申请资格引用 M3 到期／回款状态、资料校验、M8 阻断预警与申请状态判断 | 🔷 平台生成 | — |
-| 应收账款详情 F-M7a-09·概要 | 债权人／债务人 | 平台计算 | PI＋平台·M2 | PI.seller_id／seller_name；PI.buyer_id／buyer_name | 同 M3；未对应时展示 ERP 名称并标“未对应平台企业” | ✅ 有值 | 两个标签各占一项 |
+| 应收账款详情 F-M7a-09·概要 | 债权人／债务人 | 平台计算 | PI＋平台·M2 | PI.seller_id／seller_name；PI.buyer_id／buyer_name | 同 M3；未对应时展示 ERP 名称并标“未对应平台企业” | ✅ 有值 | — |
 | 应收账款详情 F-M7a-09·概要 | 应收账款金额（原币及币种） | ERP 直取 | PI | PI.totalamount；PI.currency_number | 同 M3，不折算，企业端不展示美元值 | ✅ 有值 | — |
 | 应收账款详情 F-M7a-09·概要 | 已收款金额（美元） | 平台计算 | PAY＋PI＋平台·M11 | 同 M3 | 同 M3；无法折算展示文字“无法折算” | ✅ 有值 | — |
 | 应收账款详情 F-M7a-09·概要 | 待收款金额（美元） | 平台计算 | PI＋PAY＋平台·M11 | 同 M3 | 同 M3；容差内已收清时注明 | ✅ 有值 | — |
@@ -400,7 +400,7 @@
 | 申请详情与当次依据 F-M7a-06·9.1／9.2 | 申请编号、申请状态、发起人、发起时间、发起方式、处理记录 | 平台生成 | 平台·M7a | — | 平台记录；债权人、债务人、应收账款金额取当次依据 | 🔷 平台生成 | — |
 | 申请详情与当次依据 F-M7a-06·当次依据 9.3 | 到期状态、回款状态 | 平台计算 | 平台·M3 | — | 提交成功时按 M3 当前值一次性记录，之后不随 ERP、汇率变化；取值同 M3 | ✅ 有值 | — |
 | 申请详情与当次依据 F-M7a-06·当次依据 9.3 | 应收账款编号、债权人、债务人、应收账款金额、应收账款起算日、应收账款到期日 | 平台计算 | PI＋BL＋平台·M2 | PI.seller_id、buyer_id、totalamount、currency_number；BL.shipment_date；PI.paymentterms | 提交成功时按 M3 当前值一次性记录，之后不随 ERP、汇率变化；金额另存美元值与汇率，只供核验 | ✅ 有值 | — |
-| 申请详情与当次依据 F-M7a-06·当次依据 9.3 | 主发票号、主发票日期、主发票金额、主发票金额（美元）、账期、主发票附件 | ERP 直取 | PI＋ATT＋平台·M11 | PI.billno、bizdate、totalamount、currency_number、paymentterms；ATT(abd_custbill03, PI.id) | 提交成功时按 M3 当前值一次性记录，之后不随 ERP、汇率变化；美元按提交时汇率；附件为当时版本 | ✅ 有值 | 11-30：并列原币、美元、账期 |
+| 申请详情与当次依据 F-M7a-06·当次依据 9.3 | 主发票号、主发票日期、主发票金额、主发票金额（美元）、账期、主发票附件 | ERP 直取 | PI＋ATT＋平台·M11 | PI.billno、bizdate、totalamount、currency_number、paymentterms；ATT(abd_custbill03, PI.id) | 提交成功时按 M3 当前值一次性记录，之后不随 ERP、汇率变化；美元按提交时汇率；附件为当时版本 | ✅ 有值 | — |
 | 申请详情与当次依据 F-M7a-06·当次依据 9.3 | 主合同号、主合同日期、主合同金额、主合同金额（美元）、价格条款、主合同付款条件、主合同附件 | ERP 直取 | DO＋ATT＋平台·M11 | DO.contract_number、contract_date、contact_price、currency_number、incoterms、paycondition；ATT(abd_custbill06, DO.id) | 提交成功时按 M3 当前值一次性记录，之后不随 ERP、汇率变化；账期 DO 无字段，记“-” | ✅ 有值 | 已确认（11-30）：删除主合同账期，改为价格条款（DO.incoterms） |
 | 申请详情与当次依据 F-M7a-06·当次依据 9.3 | 车辆数量、VIN、主发票单价（原币及币种） | ERP 直取 | PI | PI.vehicles.vin、amount；PI.currency_number | 提交成功时按 M3 当前值一次性记录，之后不随 ERP、汇率变化；单价按原币 | ✅ 有值 | — |
 | 申请详情与当次依据 F-M7a-06·当次依据 9.3 | 已收款金额（美元）、待收款金额（美元） | 平台计算 | PAY＋PI＋平台·M11 | 同 M3 | 提交成功时按 M3 当前值一次性记录，之后不随 ERP、汇率变化；按提交时汇率 | ✅ 有值 | — |
@@ -490,25 +490,25 @@
 
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 列表 F-M12-02／概要 F-M12-03 | 提单号 | ERP 直取 | BL | BL.billno | 以提单号识别提单；缺提单号的单据不采信 | ✅ 有值 | 已确认（11-23）：BL.billno 即提单号 |
-| 列表 F-M12-02／概要 F-M12-03 | 船公司 | ERP 直取 | BL | BL.carrier | 原值展示 | ✅ 有值 | — |
-| 列表 F-M12-02／概要 F-M12-03 | 船名航次 | ERP 直取 | BL | BL.vesselname＋BL.voyageno | 船名与航次组合展示，如“OCEAN STAR 025W” | ✅ 有值 | — |
-| 列表 F-M12-02／概要 F-M12-03 | 装运港 | ERP 直取 | BL | BL.port_loading | 原值展示 | ✅ 有值 | 11-30 新增：装运港、卸货港分两列 |
-| 列表 F-M12-02／概要 F-M12-03 | 卸货港 | ERP 直取 | BL | BL.port_discharge | 原值展示 | ✅ 有值 | 11-30 新增：装运港、卸货港分两列 |
-| 列表 F-M12-02／概要 F-M12-03 | 装船日期 | ERP 直取 | BL | BL.shipment_date | 默认按装船日期从新到旧排列 | ✅ 有值 | — |
-| 列表 F-M12-02／概要 F-M12-03 | 车辆数 | 平台计算 | BL | BL.vehicles.vin | 不重复 VIN 个数（去空白、不区分大小写） | ✅ 有值 | — |
-| 列表 F-M12-02／概要 F-M12-03 | 提单货值（美元） | 平台计算 | BL＋PI＋DO＋平台·M11 | BL.vehicles.vin；主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 逐车取 M5 价格链主发票单价折美元后合计，含合同价车；任一车缺值或无法折算、无车辆时为“-” | ✅ 有值 | 修正：未开票车辆按主合同单价（合同价）计入 |
-| 列表 F-M12-02／航程与到港 F-M12-05 | 到港日期 | 外部数据 | EXT | EXT 到港日期 | 取外部航运数据中本提单到港日期；没有时展示“未到港” | 🌐 外部数据 | 外部航运跟踪数据（按提单号／船名航次），不属于 ERP，无需 ERP 补充 |
+| 列表 F-M12-02／详情 F-M12-03 | 提单号 | ERP 直取 | BL | BL.billno | 以提单号识别提单；缺提单号的单据不采信 | ✅ 有值 | 已确认（11-23）：BL.billno 即提单号 |
+| 列表 F-M12-02／详情 F-M12-03 | 船公司 | ERP 直取 | BL | BL.carrier | 原值展示 | ✅ 有值 | — |
+| 列表 F-M12-02／详情 F-M12-03 | 船名航次 | ERP 直取 | BL | BL.vesselname＋BL.voyageno | 船名与航次组合展示，如“OCEAN STAR 025W” | ✅ 有值 | — |
+| 列表 F-M12-02／详情 F-M12-03 | 装运港 | ERP 直取 | BL | BL.port_loading | 原值展示 | ✅ 有值 | — |
+| 列表 F-M12-02／详情 F-M12-03 | 卸货港 | ERP 直取 | BL | BL.port_discharge | 原值展示 | ✅ 有值 | — |
+| 列表 F-M12-02／详情 F-M12-03 | 装船日期 | ERP 直取 | BL | BL.shipment_date | 默认按装船日期从新到旧排列 | ✅ 有值 | — |
+| 列表 F-M12-02／详情 F-M12-03 | 车辆数 | 平台计算 | BL | BL.vehicles.vin | 不重复 VIN 个数（去空白、不区分大小写） | ✅ 有值 | — |
+| 列表 F-M12-02／详情 F-M12-03 | 提单货值（美元） | 平台计算 | BL＋PI＋DO＋平台·M11 | BL.vehicles.vin；主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 逐车取 M5 价格链主发票单价折美元后合计，含合同价车；任一车缺值或无法折算、无车辆时为“-” | ✅ 有值 | 修正：未开票车辆按主合同单价（合同价）计入 |
+| 列表 F-M12-02／航程与到港 F-M12-05 | 到港日期 | 外部数据 | EXT | EXT 到港日期 | 取外部航运数据中本提单到港日期；有跟踪数据且尚未到港展示“未到港”，无跟踪数据时为“-” | 🌐 外部数据 | 外部航运跟踪数据（按提单号／船名航次），不属于 ERP，无需 ERP 补充 |
 | 列表 F-M12-02／清关进度 F-M12-06 | 清关状态 | 平台计算 | BL＋CC | BL.vehicles.vin；CC.vehicles.vin | 已清关车辆数 k、车辆总数 N：k=0 未清关；0<k<N 部分清关；k=N>0 全部清关 | ✅ 有值 | — |
 | 列表 F-M12-02 | 预警 | 平台生成 | 平台·M8 | — | M8 提供本提单（含清关单）未处理关联预警条数；没有时“无” | 🔷 平台生成 | — |
-| 概要 F-M12-03 | 发货人 | ERP 直取 | BL | BL.shipper_name（BL.shipper_id） | 原值完整展示，不遮盖 | ✅ 有值 | V1.7 改为 id＋名称；不遮盖；M8 比对可按 id |
-| 概要 F-M12-03 | 收货人 | ERP 直取 | BL | BL.consignee_name（BL.consignee_id） | 原值完整展示，不遮盖 | ✅ 有值 | V1.7 改为 id＋名称；不遮盖；M8 比对可按 id |
-| 概要 F-M12-03 | 集装箱数 | 平台计算 | BL | BL.cntrs.cntrno | 本提单登记的不重复集装箱个数 | ✅ 有值 | — |
-| 概要 F-M12-03 | 集装箱号 | ERP 直取 | BL | BL.cntrs.cntrno | 按提单登记顺序列出，不对应到车辆 | ✅ 有值 | — |
-| 概要 F-M12-03 | 未处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供未处理条数；都没有时“无关联预警” | 🔷 平台生成 | — |
-| 概要 F-M12-03 | 已处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供已处理条数 | 🔷 平台生成 | — |
+| 详情 F-M12-03 | 发货人 | ERP 直取 | BL | BL.shipper_name（BL.shipper_id） | 原值完整展示，不遮盖 | ✅ 有值 | V1.7 改为 id＋名称；不遮盖；M8 比对可按 id |
+| 详情 F-M12-03 | 收货人 | ERP 直取 | BL | BL.consignee_name（BL.consignee_id） | 原值完整展示，不遮盖 | ✅ 有值 | V1.7 改为 id＋名称；不遮盖；M8 比对可按 id |
+| 详情 F-M12-03 | 集装箱数 | 平台计算 | BL | BL.cntrs.cntrno | 本提单登记的不重复集装箱个数 | ✅ 有值 | — |
+| 详情 F-M12-03 | 集装箱号 | ERP 直取 | BL | BL.cntrs.cntrno | 按提单登记的集装箱列出，不对应到车辆 | ✅ 有值 | — |
+| 详情 F-M12-03 | 未处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供未处理条数；都没有时“无关联预警” | 🔷 平台生成 | — |
+| 详情 F-M12-03 | 已处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供已处理条数 | 🔷 平台生成 | — |
 | 航程与到港 F-M12-05 | 航程状态 | 外部数据 | EXT | EXT 到港日期 | 外部数据有到港日期为“已到港”，否则“在途”；不按装船或清关日期推算 | 🌐 外部数据 | 外部航运跟踪数据（按提单号／船名航次），不属于 ERP，无需 ERP 补充 |
-| 航程与到港 F-M12-05 | 航程跟踪（时间、地点、动态） | 外部数据 | EXT | EXT 航程动态 | 逐条展示，按时间从新到旧；没有时“暂无航程动态” | 🌐 外部数据 | 外部航运跟踪数据（按提单号／船名航次），不属于 ERP，无需 ERP 补充 |
+| 航程与到港 F-M12-05 | 航程跟踪（时间、地点、动态） | 外部数据 | EXT | EXT 航程动态 | 船舶动态和集装箱动态一起按时间从新到旧逐条展示；没有时“暂无航程动态” | 🌐 外部数据 | 外部航运跟踪数据（按提单号／船名航次），不属于 ERP，无需 ERP 补充 |
 | 清关进度 F-M12-06 | 已清关车辆数／车辆总数 | 平台计算 | BL＋CC | BL.vehicles.vin；CC.vehicles.vin | 详情展示“已清关 k／共 N 辆”，按 VIN 对应 | ✅ 有值 | — |
 | 清关单 F-M12-06 | 清关单号 | ERP 直取 | CC | CC.billno；CC.vehicles.vin | 列出 VIN 与本提单车辆对应的清关单，按清关日期从新到旧 | ✅ 有值 | — |
 | 清关单 F-M12-06 | 清关日期 | ERP 直取 | CC | CC.bizdate | — | ✅ 有值 | — |
@@ -529,25 +529,25 @@
 | 关联保单 F-M12-08 | 保单日期 | ERP 直取 | INS | INS.policy_date | — | ✅ 有值 | — |
 | 关联保单 F-M12-08 | 保险公司 | ERP 直取 | INS | INS.policy_company | 原值完整展示，不遮盖 | ✅ 有值 | — |
 | 附件 F-M12-09 | 提单附件 | ERP 直取 | ATT | entityNumber=abd_custbill05；businessId=BL.id；rows[].attachmentId、name | 本提单全部附件，不细分类别；没有时“暂无附件” | ✅ 有值 | 已确认（11-24）：附件只按所属单据区分，不再细分类别 |
-| 附件 F-M12-09 | 清关单附件 | ERP 直取 | ATT | entityNumber=abd_custbill08；businessId=CC.id；rows[].attachmentId、name | 对应清关单的全部附件，按清关单号分组；无清关单为“暂无清关单” | ✅ 有值 | 已确认（11-24）：附件只按所属单据区分，不再细分类别 |
+| 附件 F-M12-09 | 清关单附件 | ERP 直取 | ATT | entityNumber=abd_custbill08；businessId=CC.id；rows[].attachmentId、name | 对应清关单的全部附件，可区分属于哪张清关单；无清关单为“暂无清关单” | ✅ 有值 | 已确认（11-24）：附件只按所属单据区分，不再细分类别 |
 
 ### M13 保单信息（24 行）
 
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 列表 F-M13-02／概要 F-M13-03 | 保单号 | ERP 直取 | INS | INS.billno | 保单号取 billno，供展示、查找、排列与跨模块编号跳转使用；以 INS.id 识别同一张保单 | ✅ 有值 | 已确认（2026-12-02）：billno 即保单号；V1.8 删除 policy_no 后取 billno |
-| 列表 F-M13-02／概要 F-M13-03 | 保单日期 | ERP 直取 | INS | INS.policy_date | 只展示，不参与计算；默认按其从新到旧排列 | ✅ 有值 | — |
-| 列表 F-M13-02／概要 F-M13-03 | 保险公司 | ERP 直取 | INS | INS.policy_company | 原值完整展示，不遮盖；列表可按其筛选 | ✅ 有值 | 11-30 新增：保险公司、被保险人分两列 |
-| 列表 F-M13-02／概要 F-M13-03 | 被保险人 | ERP 直取 | INS | INS.insured_party | 原值完整展示，不遮盖 | ✅ 有值 | 11-30 新增：保险公司、被保险人分两列 |
+| 列表 F-M13-02／详情 F-M13-03 | 保单号 | ERP 直取 | INS | INS.billno | 保单号取 billno，供展示、查找、排列与跨模块编号跳转使用；以 INS.id 识别同一张保单 | ✅ 有值 | 已确认（2026-12-02）：billno 即保单号；V1.8 删除 policy_no 后取 billno |
+| 列表 F-M13-02／详情 F-M13-03 | 保单日期 | ERP 直取 | INS | INS.policy_date | 只展示，不参与计算；默认按其从新到旧排列 | ✅ 有值 | — |
+| 列表 F-M13-02／详情 F-M13-03 | 保险公司 | ERP 直取 | INS | INS.policy_company | 原值完整展示，不遮盖；列表可按其筛选 | ✅ 有值 | — |
+| 列表 F-M13-02／详情 F-M13-03 | 被保险人 | ERP 直取 | INS | INS.insured_party | 原值完整展示，不遮盖 | ✅ 有值 | — |
 | 列表 F-M13-02／保障核对 F-M13-04 | 保险金额（美元） | 平台计算 | INS＋平台·M11 | INS.sum_insured＋INS.currency_number | 保险金额原币按 M11 当前汇率折算（NGN 用 1 USD＝R NGN，CNY 用 1 USD＝R CNY）；USD 取原值；其他币种无法折算；无汇率为无可用汇率 | ✅ 有值 | — |
-| 列表 F-M13-02 | 关联提单数 | 平台计算 | INS | INS.bls.bl_id | 关联提单张数，未采信提单也计入 | ✅ 有值 | 11-30 新增：关联提单数、车辆数分两列 |
-| 列表 F-M13-02／保障核对 F-M13-04 | 车辆数（覆盖车辆数） | 平台计算 | INS＋BL | INS.bls.bl_id→BL.vehicles.vin | 已采信关联提单上的 VIN 去重计数，未采信提单车辆不计 | ✅ 有值 | 11-30 新增：关联提单数、车辆数分两列 |
+| 列表 F-M13-02 | 关联提单数 | 平台计算 | INS | INS.bls.bl_id | 关联提单张数，未采信提单也计入 | ✅ 有值 | — |
+| 列表 F-M13-02／保障核对 F-M13-04 | 车辆数（覆盖车辆数） | 平台计算 | INS＋BL | INS.bls.bl_id→BL.vehicles.vin | 已采信关联提单上的 VIN 去重计数，未采信提单车辆不计 | ✅ 有值 | — |
 | 列表 F-M13-02 | 预警 | 平台生成 | 平台·M8 | — | M8 提供本保单未处理关联预警条数；没有时“无” | 🔷 平台生成 | — |
-| 概要 F-M13-03 | 投保人 | ERP 直取 | INS | INS.policy_holder | 原值完整展示，不遮盖 | ✅ 有值 | — |
-| 概要 F-M13-03 | 币种 | ERP 直取 | INS | INS.currency_number | — | ✅ 有值 | — |
-| 概要 F-M13-03 | 保险金额 | ERP 直取 | INS | INS.sum_insured＋INS.currency_number | 整张保单保险金额（原币），带币种 | ✅ 有值 | — |
-| 概要 F-M13-03 | 未处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供未处理条数；都没有时“无关联预警” | 🔷 平台生成 | — |
-| 概要 F-M13-03 | 已处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供已处理条数 | 🔷 平台生成 | — |
+| 详情 F-M13-03 | 投保人 | ERP 直取 | INS | INS.policy_holder | 原值完整展示，不遮盖 | ✅ 有值 | — |
+| 详情 F-M13-03 | 币种 | ERP 直取 | INS | INS.currency_number | — | ✅ 有值 | — |
+| 详情 F-M13-03 | 保险金额 | ERP 直取 | INS | INS.sum_insured＋INS.currency_number | 整张保单保险金额（原币），带币种 | ✅ 有值 | — |
+| 详情 F-M13-03 | 未处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供未处理条数；都没有时“无关联预警” | 🔷 平台生成 | — |
+| 详情 F-M13-03 | 已处理关联预警 | 平台生成 | 平台·M8 | — | M8 提供已处理条数 | 🔷 平台生成 | — |
 | 保障核对 F-M13-04 | 保险货值（美元） | 平台计算 | INS＋BL＋PI＋DO＋平台·M11 | INS.bls.bl_id；BL.vehicles.vin；主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 覆盖车辆主发票单价（美元，M5 价格链，含合同价）合计；有车缺值、提单未采信或无车时无法计算 | ✅ 有值 | — |
 | 保障核对 F-M13-04 | 保险覆盖率 | 平台计算 | — | — | 保险金额（美元）÷ 保险货值（美元），两位小数向下截取；分母为 0 或缺值时无法计算 | ✅ 有值 | — |
 | 车辆清单 F-M13-05 | VIN | ERP 直取 | INS＋BL | INS.bls.bl_id→BL.vehicles.vin | 已采信关联提单车辆按 VIN 去重；按提单号、VIN 排列 | ✅ 有值 | — |
@@ -569,15 +569,15 @@
 | 采信与分类 F-M14-01 | 移除（反审核、作废） | 平台计算 | PAY＋REC | PAY.auditor_id；REC.auditor_id | auditor_id 由有值变为空时从本模块移除；不考虑物理删除 | ✅ 有值 | 已确认（11-30）：不考虑物理删除 |
 | 采信与分类 F-M14-01 | 不进入本模块：无法判定收付类型 | 平台计算 | PAY＋PI＋REC | PAY.pi_id→PI.srcbillid；REC.sourcebillid | PAY.pi_id 为空、所指发票未取得或 srcbillid 不指向 DO/PO；REC.sourcebillid 为空，不进入本模块（M15 不展示单据级的接收结果） | ✅ 有值 | — |
 | 采信与分类 F-M14-01 | 不进入本模块：缺少金额或币种 | 平台计算 | PAY＋REC | PAY.amount、currency_number；REC.entry.amountreceived、REC.currency_number | 任一为空时不进入本模块（M15 不展示单据级的接收结果） | ✅ 有值 | — |
-| 列表 F-M14-02／详情概要 6.1 | 收付类型 | 平台计算 | PAY＋PI＋REC | PAY.pi_id→PI.id，PI.srcbillid→DO.id／PO.id；REC | pi_id 所指发票 srcbillid 指向 DO＝主发票收款，指向 PO＝外采付款；REC＝外销收款 | ✅ 有值 | 11-30 新增：类型名称为外采付款／主发票收款／外销收款；PI.biztype 取值未列枚举，不作判定依据 |
-| 列表 F-M14-02／详情概要 6.1 | 交易流水号 | ERP 直取 | PAY＋REC | PAY.txnno；REC.entry.txnno | 按原值展示；未提供展示“-”仍可进详情 | ✅ 有值 | — |
-| 列表 F-M14-02／详情概要 6.1 | 收付日期 | ERP 直取 | PAY＋REC | PAY.bizdate；REC.entry.receiveddate | 按原样展示，不做时区换算；默认按收付日期从新到旧排序 | ✅ 有值 | REC 表头 bizdate 不作收付日期 |
-| 列表 F-M14-02／详情概要 6.1 | 付款方 | ERP 直取 | PAY＋REC | PAY.payer_name（payer_id）；REC.payername | 外销收款的付款方（外销客户）按 M4 名称遮盖展示，其余完整展示 | ✅ 有值 | 11-30 新增：付款方、收款方各为一列；REC 付款方只有名称、无 ERP 主体 ID |
-| 列表 F-M14-02／详情概要 6.1 | 收款方 | ERP 直取 | PAY＋REC | PAY.payee_name（payee_id）；REC.openorg_name（openorg_id） | 外采付款的收款方（外采供应商）按 M4 名称遮盖展示，其余完整展示 | ✅ 有值 | 11-30 新增：付款方、收款方各为一列；REC 收款方取核算组织 |
-| 列表 F-M14-02／详情概要 6.1 | 金额 | ERP 直取 | PAY＋REC | PAY.amount＋currency_number；REC.entry.amountreceived＋REC.currency_number | 这笔收付的原币金额及币种代码，原值展示，数值在前、币种代码在后，带千分位 | ✅ 有值 | — |
-| 列表 F-M14-02／详情概要 6.1 | 金额（美元） | 平台计算 | PAY＋REC＋平台·M11 | PAY.amount、currency_number、bizdate；REC.entry.amountreceived、currency_number、entry.receiveddate | USD 取原值；NGN、CNY ÷ 收付日期（UTC+1）当日终 M11 对应币种对的汇率，确定后不变；当日及以后暂计；其他币种无法折算 | ✅ 有值 | 替代原“查看时当前汇率”口径 |
-| 详情概要 6.1 | 所用汇率（NGN、CNY 收付） | 平台计算 | 平台·M11 | — | 展示确定金额（美元）所用 M11 汇率值及生效时间；暂计时展示暂计汇率 | 🔷 平台生成 | — |
-| 详情概要 6.1 | 关联预警 | 平台生成 | 平台·M8 | — | M8 提供本记录未处理、已处理条数及入口；都没有时“无关联预警” | 🔷 平台生成 | — |
+| 列表 F-M14-02／详情的内容 6.1 | 收付类型 | 平台计算 | PAY＋PI＋REC | PAY.pi_id→PI.id，PI.srcbillid→DO.id／PO.id；REC | pi_id 所指发票 srcbillid 指向 DO＝主发票收款，指向 PO＝外采付款；REC＝外销收款 | ✅ 有值 | 11-30 新增：类型名称为外采付款／主发票收款／外销收款；PI.biztype 取值未列枚举，不作判定依据 |
+| 列表 F-M14-02／详情的内容 6.1 | 交易流水号 | ERP 直取 | PAY＋REC | PAY.txnno；REC.entry.txnno | 按原值展示；未提供展示“-”仍可进详情 | ✅ 有值 | — |
+| 列表 F-M14-02／详情的内容 6.1 | 收付日期 | ERP 直取 | PAY＋REC | PAY.bizdate；REC.entry.receiveddate | 按原样展示，不做时区换算；默认按收付日期从新到旧排序 | ✅ 有值 | REC 表头 bizdate 不作收付日期 |
+| 列表 F-M14-02／详情的内容 6.1 | 付款方 | ERP 直取 | PAY＋REC | PAY.payer_name（payer_id）；REC.payername | 外销收款的付款方（外销客户）按 M4 名称遮盖展示，其余完整展示 | ✅ 有值 | REC 付款方只有名称、无 ERP 主体 ID |
+| 列表 F-M14-02／详情的内容 6.1 | 收款方 | ERP 直取 | PAY＋REC | PAY.payee_name（payee_id）；REC.openorg_name（openorg_id） | 外采付款的收款方（外采供应商）按 M4 名称遮盖展示，其余完整展示 | ✅ 有值 | REC 收款方取核算组织 |
+| 列表 F-M14-02／详情的内容 6.1 | 金额 | ERP 直取 | PAY＋REC | PAY.amount＋currency_number；REC.entry.amountreceived＋REC.currency_number | 这笔收付的原币金额及币种代码，原值展示，数值在前、币种代码在后，带千分位 | ✅ 有值 | — |
+| 列表 F-M14-02／详情的内容 6.1 | 金额（美元） | 平台计算 | PAY＋REC＋平台·M11 | PAY.amount、currency_number、bizdate；REC.entry.amountreceived、currency_number、entry.receiveddate | USD 取原值；NGN、CNY ÷ 收付日期（UTC+1）当日终 M11 对应币种对的汇率，确定后不变；当日及以后暂计；其他币种无法折算 | ✅ 有值 | 替代原“查看时当前汇率”口径 |
+| 详情的内容 6.1 | 所用汇率（NGN、CNY 收付） | 平台计算 | 平台·M11 | — | 展示确定金额（美元）所用 M11 汇率值及生效时间；暂计时展示暂计汇率 | 🔷 平台生成 | — |
+| 详情的内容 6.1 | 关联预警 | 平台生成 | 平台·M8 | — | M8 提供本记录未处理、已处理条数及入口；都没有时“无关联预警” | 🔷 平台生成 | — |
 | 基本信息·关联业务 F-M14-04 | 外采发票号（外采付款） | ERP 直取 | PAY＋PI | PAY.pi_billno（pi_id→PI.billno，PI.srcbillid＝PO.id） | 展示“外采发票＋编号”，进 M4 外采合同详情并定位该发票 | ✅ 有值 | — |
 | 基本信息·关联业务 F-M14-04 | 应收账款编号＋主发票号（主发票收款） | 平台计算 | PAY＋PI＋平台·M3 | PAY.pi_billno（pi_id→PI.billno，PI.srcbillid＝DO.id）；应收账款编号由 M3 生成 | 主发票已形成应收账款时展示两者并进 M3；未形成时只展示主发票号，不可点击 | ✅ 有值 | — |
 | 基本信息·关联业务 F-M14-04 | 外销合同号（外销收款） | ERP 直取 | REC＋SO＋WO | REC.sourcebillid→SO.id／WO.id→contractno；REC.sourcebilltype | 按源单找到外销订单，零售、批售都按外销合同展示与跳转 | ✅ 有值 | 已确认（11-30）：按关联 ID 匹配，ID 唯一 |
