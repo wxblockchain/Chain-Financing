@@ -11,6 +11,7 @@ TP.registerModule({
     // 从未交互（AP-DEMO-0027）、未审核通过（AP-DEMO-0022）的资产按 M2 F-OP-11 不返回内容（PRD dcb9f2cd）
     'pushRecord:AP-DEMO-0027':{ops:'pr-missing'},
     'pushRecord:AP-DEMO-0022':{ops:'pr-missing'},
-    'interface:BL':{ops:'c-records'}
+    'interface:BL':{ops:'c-records'},
+    'interface:ST':{ops:'c-tracking'}
   }
 });

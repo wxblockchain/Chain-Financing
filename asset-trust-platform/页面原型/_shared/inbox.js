@@ -126,19 +126,21 @@
       ref:[['规则编号',rk],['规则名称',R[0],'text']], go:{key:'rule:'+rk}};
   }
   /* M15-NT01 数据接入异常（运营告警，全体运营）→ M15 该接口的调用记录。接口名称、数据来源、承接模块随界面语言；
-     失败原因按原文，但不出现接口地址、账号与密钥只显示遮盖后的内容（M15 PRD dcb9f2cd）。接口与 M15 原型演示清单一致。 */
+     失败原因按原文，但不出现接口地址、账号与密钥只显示遮盖后的内容（M15 PRD dcb9f2cd）。接口与 M15 原型演示清单一致；
+     第 5、6 项为数据来源（默认客户 ERP；航运跟踪为外部航运跟踪，M15 PRD d6231c4b）。 */
   var IFACE = {BL:['提单','Bills of lading','提单信息（M12）','Bills of lading (M12)'],
     PL:['保单','Insurance policies','保单信息（M13）','Policy information (M13)'],
     PM:['付款','Payments','资金收付（M14）','Payments & receipts (M14)'],
     PC:['外采合同','Purchase contracts','合同信息（M4）','Contracts (M4)'],
-    DI:['主发票','Main invoices','应收账款（M3）','Receivables (M3)']};
+    DI:['主发票','Main invoices','应收账款（M3）','Receivables (M3)'],
+    ST:['航运跟踪','Shipment tracking','三方数据源（M16）','Third-party data sources (M16)','外部航运跟踪','external shipment tracking']};
   function m15(id, code, reason, failAt, lastOk, read){
-    var I = IFACE[code];
+    var I = IFACE[code], src = [I[4]||'客户 ERP', I[5]||'customer ERP'];
     return {id:id, cat:'alert', at:failAt, read:read,
       t:['数据接入异常：'+I[0], 'Data intake failure: '+I[1]],
-      b:['客户 ERP 接口“'+I[0]+'”（承接模块：'+I[2]+'）于 {t:'+failAt+'} 调用失败，原因：'+reason+'。最近成功时间：{t:'+lastOk+'}。接口恢复前，这类单据的新数据不会进入平台，请查看调用记录。',
-         'The customer ERP interface "'+I[1]+'" (used by: '+I[3]+') failed at {t:'+failAt+'}. Reason: '+reason+'. Last successful call: {t:'+lastOk+'}. New data of this type will not reach the platform until the interface recovers. Please review the call records.'],
-      ref:[['接口名称',I[0],'text'],['数据来源','客户 ERP','text']], go:{key:'interface:'+code}};
+      b:[src[0]+(/[A-Za-z]$/.test(src[0])?' ':'')+'接口“'+I[0]+'”（承接模块：'+I[2]+'）于 {t:'+failAt+'} 调用失败，原因：'+reason+'。最近成功时间：{t:'+lastOk+'}。接口恢复前，这类新数据不会进入平台，请查看调用记录。',
+         'The '+src[1]+' interface "'+I[1]+'" (used by: '+I[3]+') failed at {t:'+failAt+'}. Reason: '+reason+'. Last successful call: {t:'+lastOk+'}. New data of this type will not reach the platform until the interface recovers. Please review the call records.'],
+      ref:[['接口名称',I[0],'text'],['数据来源',src[0],'text']], go:{key:'interface:'+code}};
   }
   var REASON = '【演示意见】销售清单中第 2 辆车的 VIN 与我方收货记录不一致，请核对后重新发起';
 
@@ -197,11 +199,12 @@
       Object.assign(m7b03('o14','AP-DEMO-0021','INV-0005','AR-DEMO-0005','30,000.00','USD','2026-09-30','2026-09-12T03:00:00Z',true), {done:true})
     ]
   };
-  /* 更早的数据接入异常（o15–o24）：各接口恢复后再次进入异常，各自一条；用于呈现“加载更多”。o23 未读，属于尚未加载的部分 */
-  ['PL','PM','PC','DI'].concat(['PL','PM','PC','DI','PL','PM']).forEach(function(code, k){
+  /* 更早的数据接入异常（o15–o24）：各接口恢复后再次进入异常，各自一条；用于呈现“加载更多”。o23 未读，属于尚未加载的部分。
+     o15 为航运跟踪因跟踪额度用完进入异常（外部航运跟踪，承接 M16）。 */
+  ['ST','PM','PC','DI'].concat(['PL','PM','PC','DI','PL','PM']).forEach(function(code, k){
     var fail = new Date(Date.UTC(2026,8,8-k*3,6,0)), ok = new Date(fail.getTime()-3600000);
     var iso = function(d){ return d.toISOString().replace('.000',''); };
-    DATA.ops.push(m15('o'+(15+k), code, k%2?'HTTP 503 Service Unavailable':'connection timeout', iso(fail), iso(ok), k!==8));
+    DATA.ops.push(m15('o'+(15+k), code, code==='ST'?'tracking quota exhausted':(k%2?'HTTP 503 Service Unavailable':'connection timeout'), iso(fail), iso(ok), k!==8));
   });
 
   var LIST = {client:'list', ops:'o-list'}, PREVIEW = {client:'preview', ops:'o-preview'};
@@ -274,7 +277,7 @@
     '最近消息读取失败':'Could not load recent messages','暂时无法读取，请稍后重试。':'Unable to load right now. Please try again later.','重试':'Retry',
     '还没有消息':'No messages yet','业务有新的进展时，会在这里通知你。':'You will be notified here when there is an update on your business.',
     '申请编号':'Request number','发票号':'Invoice number','内销发票号':'Invoice number','主发票号':'Main invoice No.','预警编号':'Alert number',
-    '规则名称':'Rule name','规则编号':'Rule number','接口名称':'Interface name','数据来源':'Data source','客户 ERP':'Customer ERP',
+    '规则名称':'Rule name','规则编号':'Rule number','接口名称':'Interface name','数据来源':'Data source','客户 ERP':'Customer ERP','外部航运跟踪':'External shipment tracking',
     '时区':'Time zone','消息通知':'Notifications'
   });
   /* 原业务识别信息中随界面语言展示的值：规则名称、接口名称 */
