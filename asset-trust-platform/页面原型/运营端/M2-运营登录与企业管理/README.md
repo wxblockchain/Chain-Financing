@@ -353,3 +353,7 @@ console / existing-system adaptation。同步远端 `317f7636`，衔接模块 `2
 - `m2-copy.js` 删除已无画面使用的“最近登录”“时间显示时区”“修改企业资料”；新增文案均已有英文（`common-copy.js` 的“最近登录时间”、本模块的“时区”“编辑企业资料”）。
 
 核验（Playwright Chromium，`file://`）：100 屏 × 中文 / English × 1280 / 1440 px，无脚本错误、无整页横向溢出；改动画面在 English 下除企业名称、联系人、运营姓名等演示业务值与语言选项“简体中文”外无中文。09–13 登录邮箱为空；时区下拉 419 项，含 UTC、Asia/Shanghai、Africa/Lagos，改选后页面时区随之变化。`_shared/export.py` 导出的离线单文件已内联 `m2-timezones.js`，抽查 `settings` 时区 419 项、无脚本错误（未全量遍历，生成件不入库）。未验证 Safari / Firefox。
+
+## 12 月 8 日补正（接 `89afd0d5`）
+
+- 企业列表筛选名“是否关联 ERP 企业”改为 PRD 原名“是否已关联 ERP 企业”（36、37 等 4 处），英文仍为 ERP link。

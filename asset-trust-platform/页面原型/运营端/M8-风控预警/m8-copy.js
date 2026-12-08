@@ -296,7 +296,7 @@ TP.addCopy({
 "从风控规则进入 · 按规则筛选": "From risk rules · filtered by rule",
 "：": ": ",
 "正在阻止：": "Currently blocking: ",
-"的运营审核通过": "from passing operations review",
+"发起确权申请和运营审核通过": "from submitting confirmation requests and passing operations review",
 "差异已消除，阻断已解除。": "The difference is cleared and blocking is lifted.",
 "、": ", ",
 "占用方式": "How it is used",
@@ -436,5 +436,11 @@ TP.addCopy({
 "调整参数 · 确认": "Adjust parameter · confirm",
 "取值": "Value",
 "确认调整参数": "Confirm parameter change",
+"合同号": "Contract No.",
+"交易流水号": "Transaction No.",
+"一个 VIN · 一份外销合同": "A VIN · an export contract",
+"一张保单；或一笔应收账款": "A policy, or a receivable",
+"一个已关联 ERP 企业的平台企业（企业编号）及其关联的 ERP 企业": "A platform enterprise linked to an ERP entity (enterprise ID) and the linked ERP entity",
+"一笔应收账款（主发票）的核心资料": "Core data of a receivable (main invoice)",
 "规则详情": "Rule details"
 });
