@@ -4,7 +4,7 @@
 
 - **ERP 接口**：《Carloha Car Cloud 资产可信化平台业务接口文档》V1.8（2026-12-02，客户本次提供的 37 页 PDF）及 2026-11-30 提供的《附件列表及附件下载接口文档》（本次未提供新版）；保单号与清关集装箱来源按 2026-12-02 用户补充说明：INS 的 billno 即保单号，清关集装箱号使用 CC.cntrs[].cntrno，顶层 cntrno 将从接口表删除。
 - **PRD**：`cly-v6.0.0` 分支 `asset-trust-platform/PRD/` 现行版本，含 2026-11-30 用户确认的修改；字段名按[字段命名与术语对照表](00-字段命名与术语对照表.md)（内销 → 主合同、主发票，内采单价 → 主发票单价）。本次仅更新接口字段映射；2026-11-30 已确认的业务口径继续有效，备注中的“11-30 新增”表示该次确认的规则。
-- **规模**：共 518 行。✅ 有值 467，🔷 平台生成 43，🌐 外部数据 8，⚠️ 待确认 0，❌ 无值 0。保单号取 INS.billno；清关集装箱号取 CC.cntrs[].cntrno。
+- **规模**：共 519 行。✅ 有值 468，🔷 平台生成 43，🌐 外部数据 8，⚠️ 待确认 0，❌ 无值 0。保单号取 INS.billno；清关集装箱号取 CC.cntrs[].cntrno。
 
 ## 1. 阅读说明
 
@@ -115,7 +115,7 @@
 | 基础交易·主合同摘要 10.2（F-M3-12） | 主合同金额（美元） | 平台计算 | DO＋平台·M11 | DO.contact_price；DO.currency_number | USD 取原值；NGN、CNY ÷ 本页 M11 对应币种对的当前汇率；无汇率或其他币种为“无法折算” | ✅ 有值 | 11-30 新增：主合同并列原币金额、美元金额、账期 |
 | 基础交易·主合同摘要 10.2（F-M3-12） | 价格条款 | ERP 直取 | DO | DO.incoterms | 按 ERP 原值展示，与付款条件放在一起 | ✅ 有值 | 已确认（11-30）：删除合同账期，改为展示价格条款 |
 | 基础交易·主合同摘要 10.2（F-M3-12） | 主合同付款条件 | ERP 直取 | DO | DO.paycondition | 按 ERP 原值展示 | ✅ 有值 | — |
-| 基础交易·主合同摘要 10.2（F-M3-12） | 主合同附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill06, businessId=DO.id)；rows[].attachmentId、name | 该主合同单据下全部附件，展示名称与取得时间 | ✅ 有值 | 附件文档称 abd_custbill06 为“新车采购合同”，与业务接口不一致 |
+| 基础交易·主合同摘要 10.2（F-M3-12） | 主合同附件 | ERP 直取 | ATT | ATT.list(entityNumber=abd_custbill06, businessId=DO.id)；rows[].attachmentId、name | 该主合同单据下全部附件，展示名称与取得时间 | ✅ 有值 | 已确认（11-30）：abd_custbill06 即主合同（DO） |
 | 车辆清单 F-M3-13·默认显示 | VIN | ERP 直取 | PI | PI.vehicles.vin | 主发票车辆明细每车一行，按 ERP 顺序；可进 M5 | ✅ 有值 | — |
 | 车辆清单 F-M3-13·默认显示 | 物流节点 | 平台计算 | 平台·M5＋BL＋CC＋IM＋EXT | PO.vehicles.deliverydate；BL.shipment_date；CC.bizdate；IM.biztype／bizdate | 原样展示 M5 判定的当前物流节点；无记录为“暂无物流记录” | ✅ 有值 | 节点判定见 M5 |
 | 车辆清单 F-M3-13·价格对比（默认显示） | 外采单价（美元） | 平台计算 | PI＋PO＋平台·M11 | 外采发票 PI.vehicles.amount＋PI.currency_number；PO.vehicles.amount＋PO.currency_number | 按 M5 价格链：含本车的外采发票（srcbillid 指向 PO）单价，最近一张；无则取 PO 单价标“合同价”；再折美元 | ✅ 有值 | — |
@@ -248,7 +248,7 @@
 | 外采发票与付款 F-M4-06 · 10.2 付款记录 | 交易流水号 | ERP 直取 | PAY | PAY.txnno | 点击进入 M14 收付记录详情；无付款显示“暂无付款” | ✅ 有值 | — |
 | 外采发票与付款 F-M4-06 · 10.2 付款记录 | 收付日期 | ERP 直取 | PAY | PAY.bizdate | 付款日期；按收付日期倒序 | ✅ 有值 | V1.6 名称“付款日期”已统一为收付日期 |
 | 外采发票与付款 F-M4-06 · 10.2 付款记录 | 外采发票号 | ERP 直取 | PAY＋PI | PAY.pi_billno；PAY.pi_id | 本笔付款登记到的外采发票；点击定位外采发票清单 | ✅ 有值 | 现行 PRD 新列，V1.6 草稿缺此行 |
-| 外采发票与付款 F-M4-06 · 10.2 付款记录 | 金额 | ERP 直取 | PAY | PAY.amount；PAY.currency_number | 本笔登记到该发票的分配金额连同币种；V1.7 一笔只对一张发票，即全额 | ✅ 有值 | 已确认（11-30）：一笔收付只对应一张单据，按全额计入 |
+| 外采发票与付款 F-M4-06 · 10.2 付款记录 | 金额 | ERP 直取 | PAY | PAY.amount；PAY.currency_number | 本笔付款的全额连同币种；一笔付款只对应一张发票 | ✅ 有值 | 已确认（11-30）：一笔收付只对应一张单据，按全额计入 |
 | 外采发票与付款 F-M4-06 · 10.2 付款记录 | 金额（美元） | 平台计算 | 平台·M14 | —（取 M14 确定值） | 取 M14 按收付日期当日汇率确定的美元值，之后不随 M11 变化 | ✅ 有值 | V1.6 草稿按 M11 当前汇率，已按现行 PRD 更正 |
 | 外采合同详情 F-M4-05 · 附件 | 外采合同文件 | ERP 直取 | ATT | entityNumber＝vm_purchaseorder；businessId＝PO.id | 外采合同（PO）单据下的附件 | ✅ 有值 | — |
 
@@ -268,7 +268,7 @@
 | 外销合同列表 F-M4-13 · 查找 | 查找：外销合同号／VIN | ERP 直取 | SO＋WO | SO.contractno；WO.contractno；SO.vehicle_vin；WO.vehicles.vins.vehicle_vin | 合同号部分匹配；不按外销客户名称（完整或遮盖）匹配 | ✅ 有值 | — |
 | 外销合同列表 F-M4-13 · 筛选 | 外销客户筛选候选 | 平台计算 | SO＋WO | customer_name；customer_number；customer_id | 遮盖名称＋全角括号内 ERP 标识后 4 位（≤4 位写全部，无标识不加括号） | ✅ 有值 | 已确认（11-30）：标识用 customer_number，没有时用 customer_id；外采供应商用 supplier_id |
 | 外销合同列表 F-M4-13 · 筛选 | 筛选：外销卖方／外销币种／外销合同日期区间／销售方式／未处理预警 | ERP 直取 | SO＋WO＋平台·M8 | org_id；deal_currency_number；bizdate；来源接口 | 多条件同时生效；预警条件取 M8；列表不按外销客户排序 | ✅ 有值 | — |
-| 外销合同详情 F-M4-14 · 12.2 执行进度·收款进度 | 外销已收款金额（美元） | 平台计算 | REC＋平台·M14＋平台·M11 | REC.sourcebillid（＝SO.id／WO.id）；REC.entry.amountreceived；REC.currency_number；REC.entry.receiveddate | 按分配金额计入合同币种（异币种按收付日期汇率）后合计，再按当前汇率折美元 | ✅ 有值 | REC 一张只有一个 sourcebillid，entry[] 是同一订单的收款明细行，非跨订单分配；分配金额即该行全额 |
+| 外销合同详情 F-M4-14 · 12.2 执行进度·收款进度 | 外销已收款金额（美元） | 平台计算 | REC＋平台·M14＋平台·M11 | REC.sourcebillid（＝SO.id／WO.id）；REC.entry.amountreceived；REC.currency_number；REC.entry.receiveddate | 各笔收款按全额计入合同币种（异币种按收付日期汇率）后合计，再按当前汇率折美元 | ✅ 有值 | REC 一张只有一个 sourcebillid，entry[] 是同一订单的收款明细行；每行按全额计入该订单 |
 | 外销合同详情 F-M4-14 · 12.2 执行进度·收款进度 | 外销未收款金额（美元） | 平台计算 | — | — | 外销合同金额（美元）− 外销已收款（美元），小于 0 取 0 | ✅ 有值 | 现行 PRD 新列 |
 | 外销合同详情 F-M4-14 · 12.2 执行进度·收款进度 | 外销已收款比率 | 平台计算 | — | — | 外销已收款 ÷ 外销合同金额；同币种按原币；不封顶 | ✅ 有值 | — |
 | 外销合同详情 F-M4-14 · 12.2 执行进度·出库进度 | 已出库车辆数 | 平台计算 | IM＋平台·M5 | IM.vehicles.vin；IM.bizdate；IM.biztype（H 销售出库、I 销售退库） | 本合同车辆中最近一条外销出库经 M5 对应本合同、且当前节点为“已外销出库”的辆数 | ✅ 有值 | IM 无订单关联字段，出库对应外销合同由 M5 按日期规则判定 |
@@ -285,7 +285,7 @@
 | 外销收款记录 F-M4-15 | 收付日期 | ERP 直取 | REC | REC.entry.receiveddate | 收款日期；按收付日期倒序 | ✅ 有值 | V1.6 名称“收款日期”已统一为收付日期 |
 | 外销收款记录 F-M4-15 | 付款方 | ERP 直取 | REC | REC.payername | 按 M4 personal-name-mask 遮盖：3 词以上首末词完整、中间词首字母+***，2 词、单词、中文另有规则 | ✅ 有值 | 11-30 新增遮盖；payername 为文本、无客户 ID，可能与 customer_name 不一致 |
 | 外销收款记录 F-M4-15 | 收款方 | ERP 直取 | REC | REC.openorg_name | 收款主体，完整展示 | ✅ 有值 | V1.6 合并行“付款方 → 收款方”已拆两列；与 M14 同取 openorg_name |
-| 外销收款记录 F-M4-15 | 金额 | ERP 直取 | REC | REC.entry.amountreceived；REC.currency_number | 登记到本合同的分配金额连同币种；V1.7 一张 REC 只对一个订单，即该行全额 | ✅ 有值 | 已确认（11-30）：一笔收付只对应一张单据，按全额计入 |
+| 外销收款记录 F-M4-15 | 金额 | ERP 直取 | REC | REC.entry.amountreceived；REC.currency_number | 该行收款的全额连同币种；一张 REC 只对应一个订单 | ✅ 有值 | 已确认（11-30）：一笔收付只对应一张单据，按全额计入 |
 | 外销收款记录 F-M4-15 | 金额（美元） | 平台计算 | 平台·M14 | —（取 M14 确定值） | 取 M14 按收付日期当日汇率确定的美元值，之后不随 M11 变化 | ✅ 有值 | V1.6 草稿按 M11 当前汇率，已按现行 PRD 更正 |
 | 外销合同详情 F-M4-14 · 附件 | 外销合同文件 | ERP 直取 | ATT | entityNumber＝vm_saleorder／vm_wholesaleorder；businessId＝SO.id／WO.id | 外销合同（SO/WO）单据下的附件 | ✅ 有值 | 已确认外销合同文件为 SO/WO 附件 |
 
@@ -297,7 +297,7 @@
 | 列表 F-M5-03／概要 F-M5-05 | 当前物流节点 | 平台计算 | PO＋BL＋CC＋IM＋EXT | 见物流节点进度 F-M5-02 各记录 | 取最新一条物流记录的节点：已外采交货／在途／已到港／已清关／已入库／已外销出库；无记录为“暂无物流记录” | ✅ 有值 | 到港节点来自外部航运数据，其余来自 ERP |
 | 列表 F-M5-03／概要 F-M5-05 | 在库情况 | 平台计算 | IM | IM.vehicles.vin；IM.biztype；IM.bizdate；IM.auditdate；IM.billno | 比较最近一次入库与出库（bizdate→auditdate→billno）：在库／不在库／无出入库记录 | ✅ 有值 | 已确认（11-30）：按关联 ID 匹配，ID 唯一 |
 | 列表 F-M5-03／概要 F-M5-05 | 所属应收账款 | ERP 直取 | PI＋DO | PI.billno；PI.bizdate；PI.vehicles.vin；PI.srcbillid（→DO.id） | 含本车的主发票号；列表取发票日期最近一张并标共几张，概要列出全部；无则“未关联应收账款” | ✅ 有值 | 主发票＝PI.srcbillid 指向 DO；外采发票＝指向 PO |
-| 列表 F-M5-03 | 外销收款情况 | 平台计算 | SO＋WO＋REC＋平台·M14 | REC.sourcebillid（→SO.id／WO.id）；REC.entry.amountreceived；REC.currency_number；SO.deal_price；WO.vehicles.deal_price | 最近外销合同的收款（M14 分配额，换算为合同币种）比外销单价（批售比合同合计）：无外销合同／未收款／部分收款／已收款／已有收款 | ✅ 有值 | 已确认（11-23）：REC.sourcebillid 指向 SO／WO，外销收款按此归到外销合同 |
+| 列表 F-M5-03 | 外销收款情况 | 平台计算 | SO＋WO＋REC＋平台·M14 | REC.sourcebillid（→SO.id／WO.id）；REC.entry.amountreceived；REC.currency_number；SO.deal_price；WO.vehicles.deal_price | 最近外销合同的收款（各笔按全额计入，换算为合同币种）比外销单价（批售比合同合计）：无外销合同／未收款／部分收款／已收款／已有收款 | ✅ 有值 | 已确认（11-23）：REC.sourcebillid 指向 SO／WO，外销收款按此归到外销合同 |
 | 列表 F-M5-03 | 预警 | 平台生成 | 平台·M8 | — | M8 提供本车未处理关联预警条数；没有时展示“无” | 🔷 平台生成 | — |
 | 概要 F-M5-05 | 最近一次出入库类型 | 平台计算 | IM | IM.biztype；IM.bizdate；IM.auditdate | 最近一条出入库记录的类型名称（biztype 代码转名称）；无记录时“-” | ✅ 有值 | — |
 | 概要 F-M5-05 | 最近一次出入库日期 | 平台计算 | IM | IM.bizdate | 最近一条出入库记录的业务日期；无记录时“-” | ✅ 有值 | — |
@@ -322,7 +322,7 @@
 | 价格链 F-M5-15 | 主发票单价（美元） | 平台计算 | PI＋DO＋平台·M11 | 主发票 PI.vehicles.amount＋PI.currency_number；无主发票时 DO.vehicles.amount＋DO.currency_number | 上一项原币原币按 M11 当前汇率折算（NGN 用 1 USD＝R NGN，CNY 用 1 USD＝R CNY）；USD 取原值；其他币种无法折算；无汇率为无可用汇率 | ✅ 有值 | 11-30 新增：原币与美元分两个字段 |
 | 价格链 F-M5-15 | 外销单价（原币） | 平台计算 | SO＋WO | SO.deal_price＋SO.deal_currency_number；WO.vehicles.deal_price＋WO.deal_currency_number | 最近一份外销合同中本车单价：零售按 SO.vehicle_vin；批售取 VIN 所在 WO.vehicles 行 | ✅ 有值 | 已确认（11-30）：WO deal_price 为单车价 |
 | 价格链 F-M5-15 | 外销单价（美元） | 平台计算 | SO＋WO＋平台·M11 | SO.deal_price＋SO.deal_currency_number；WO.vehicles.deal_price＋WO.deal_currency_number | 上一项原币原币按 M11 当前汇率折算（NGN 用 1 USD＝R NGN，CNY 用 1 USD＝R CNY）；USD 取原值；其他币种无法折算；无汇率为无可用汇率 | ✅ 有值 | 11-30 新增：原币与美元分两个字段 |
-| 价格链 F-M5-15 | 外销收款金额（原币） | 平台计算 | REC＋平台·M14 | REC.entry.amountreceived；REC.currency_number；REC.sourcebillid（→SO／WO） | 最近外销合同下各笔分配金额按币种分别合计；批售标“合同合计”；无收款为“暂无收款” | ✅ 有值 | 11-30 新增：原币与美元分两个字段；已确认（11-23）：REC.sourcebillid 指向 SO／WO，外销收款按此归到外销合同 |
+| 价格链 F-M5-15 | 外销收款金额（原币） | 平台计算 | REC＋平台·M14 | REC.entry.amountreceived；REC.currency_number；REC.sourcebillid（→SO／WO） | 最近外销合同下各笔收款按全额计入，按币种分别合计；批售标“合同合计”；无收款为“暂无收款” | ✅ 有值 | 11-30 新增：原币与美元分两个字段；已确认（11-23）：REC.sourcebillid 指向 SO／WO，外销收款按此归到外销合同 |
 | 价格链 F-M5-15 | 外销收款金额（美元） | 平台计算 | REC＋平台·M14 | REC.entry.amountreceived；REC.currency_number | 各笔取 M14 按收付日期汇率确定的美元值相加；任一笔无法折算则“无法折算” | ✅ 有值 | 11-30 新增：原币与美元分两个字段 |
 | 采购段 F-M5-16 | 外采合同号 | ERP 直取 | PO | PO.contract_number；PO.vehicles.vin | 按 VIN 找到外采合同，每份一组 | ✅ 有值 | — |
 | 采购段 F-M5-16 | 外采合同日期 | ERP 直取 | PO | PO.contract_date | — | ✅ 有值 | — |
@@ -359,9 +359,9 @@
 | 外销段 F-M5-18 | 外销收款·交易流水号 | ERP 直取 | REC | REC.entry.txnno；REC.sourcebillid（→SO／WO） | 逐笔列出该合同下的收款；可进入 M14 收款详情；无则“暂无收款” | ✅ 有值 | 已确认（11-23）：REC.sourcebillid 指向 SO／WO，外销收款按此归到外销合同 |
 | 外销段 F-M5-18 | 外销收款·收付日期 | ERP 直取 | REC | REC.entry.receiveddate | 与 M14 收付日期一致 | ✅ 有值 | — |
 | 外销段 F-M5-18 | 外销收款·收款币种 | ERP 直取 | REC | REC.currency_number | — | ✅ 有值 | — |
-| 外销段 F-M5-18 | 外销收款·收款金额 | ERP 直取 | REC＋平台·M14 | REC.entry.amountreceived | 取 M14 登记到本合同的分配金额；只对应本合同时即全额；批售标“批售合同整体收款” | ✅ 有值 | — |
-| 外销段 F-M5-18 | 外销收款·收款金额（美元） | 平台计算 | 平台·M14 | REC.entry.amountreceived；REC.currency_number | 取 M14 按收付日期汇率确定的值，分配部分同汇率换算；M14 暂计时标“暂计” | ✅ 有值 | — |
-| 外销段 F-M5-18 | 外销收款金额合计 | 平台计算 | REC＋平台·M14 | REC.entry.amountreceived；REC.currency_number | 按各笔分配金额，原币按币种分别合计；无收款为“暂无收款” | ✅ 有值 | 已确认（11-23）：REC.sourcebillid 指向 SO／WO，外销收款按此归到外销合同 |
+| 外销段 F-M5-18 | 外销收款·收款金额 | ERP 直取 | REC＋平台·M14 | REC.entry.amountreceived | 该笔收款的全额（一笔外销收款只对应一份外销合同）；批售标“批售合同整体收款” | ✅ 有值 | — |
+| 外销段 F-M5-18 | 外销收款·收款金额（美元） | 平台计算 | 平台·M14 | REC.entry.amountreceived；REC.currency_number | 取 M14 按收付日期汇率确定的该笔全额的美元值；M14 暂计时标“暂计” | ✅ 有值 | — |
+| 外销段 F-M5-18 | 外销收款金额合计 | 平台计算 | REC＋平台·M14 | REC.entry.amountreceived；REC.currency_number | 各笔收款按全额计入，原币按币种分别合计；无收款为“暂无收款” | ✅ 有值 | 已确认（11-23）：REC.sourcebillid 指向 SO／WO，外销收款按此归到外销合同 |
 | 外销段 F-M5-18 | 最近收付日期 | 平台计算 | REC | REC.entry.receiveddate | 该合同最后一笔外销收款的收付日期；无收款为“暂无收款” | ✅ 有值 | 原“外销收款日期”改名 |
 
 ### M7a 应收查看与确权申请（38 行）
@@ -560,7 +560,7 @@
 | 关联提单 F-M13-06 | 车辆数 | 平台计算 | BL | BL.vehicles.vin | 该提单不重复 VIN 个数；提单未采信时“-” | ✅ 有值 | — |
 | 附件 F-M13-06 | 保单附件 | ERP 直取 | ATT | entityNumber=abd_custbill07；businessId=INS.id；rows[].attachmentId、name | 本保单全部附件统一列为保单附件，不细分类别；没有时“暂无附件” | ✅ 有值 | 已确认（11-24）：附件只按所属单据区分，不再细分类别 |
 
-### M14 资金收付（24 行）
+### M14 资金收付（23 行）
 
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -574,14 +574,13 @@
 | 列表 F-M14-02／详情概要 6.1 | 收付日期 | ERP 直取 | PAY＋REC | PAY.bizdate；REC.entry.receiveddate | 按原样展示，不做时区换算；默认按收付日期从新到旧排序 | ✅ 有值 | REC 表头 bizdate 不作收付日期 |
 | 列表 F-M14-02／详情概要 6.1 | 付款方 | ERP 直取 | PAY＋REC | PAY.payer_name（payer_id）；REC.payername | 外销收款的付款方（外销客户）按 M4 名称遮盖展示，其余完整展示 | ✅ 有值 | 11-30 新增：付款方、收款方各为一列；REC 付款方只有名称、无 ERP 主体 ID |
 | 列表 F-M14-02／详情概要 6.1 | 收款方 | ERP 直取 | PAY＋REC | PAY.payee_name（payee_id）；REC.openorg_name（openorg_id） | 外采付款的收款方（外采供应商）按 M4 名称遮盖展示，其余完整展示 | ✅ 有值 | 11-30 新增：付款方、收款方各为一列；REC 收款方取核算组织 |
-| 列表 F-M14-02／详情概要 6.1 | 金额（币种） | ERP 直取 | PAY＋REC | PAY.amount＋currency_number；REC.entry.amountreceived＋REC.currency_number | 原币原值，数值在前、币种代码在后，带千分位 | ✅ 有值 | — |
+| 列表 F-M14-02／详情概要 6.1 | 金额 | ERP 直取 | PAY＋REC | PAY.amount＋currency_number；REC.entry.amountreceived＋REC.currency_number | 这笔收付的原币金额及币种代码，原值展示，数值在前、币种代码在后，带千分位 | ✅ 有值 | — |
 | 列表 F-M14-02／详情概要 6.1 | 金额（美元） | 平台计算 | PAY＋REC＋平台·M11 | PAY.amount、currency_number、bizdate；REC.entry.amountreceived、currency_number、entry.receiveddate | USD 取原值；NGN、CNY ÷ 收付日期（UTC+1）当日终 M11 对应币种对的汇率，确定后不变；当日及以后暂计；其他币种无法折算 | ✅ 有值 | 替代原“查看时当前汇率”口径 |
 | 详情概要 6.1 | 所用汇率（NGN、CNY 收付） | 平台计算 | 平台·M11 | — | 展示确定金额（美元）所用 M11 汇率值及生效时间；暂计时展示暂计汇率 | 🔷 平台生成 | — |
 | 详情概要 6.1 | 关联预警 | 平台生成 | 平台·M8 | — | M8 提供本记录未处理、已处理条数及入口；都没有时“无关联预警” | 🔷 平台生成 | — |
 | 基本信息·关联业务 F-M14-04 | 外采发票号（外采付款） | ERP 直取 | PAY＋PI | PAY.pi_billno（pi_id→PI.billno，PI.srcbillid＝PO.id） | 展示“外采发票＋编号”，进 M4 外采合同详情并定位该发票 | ✅ 有值 | — |
 | 基本信息·关联业务 F-M14-04 | 应收账款编号＋主发票号（主发票收款） | 平台计算 | PAY＋PI＋平台·M3 | PAY.pi_billno（pi_id→PI.billno，PI.srcbillid＝DO.id）；应收账款编号由 M3 生成 | 主发票已形成应收账款时展示两者并进 M3；未形成时只展示主发票号，不可点击 | ✅ 有值 | — |
 | 基本信息·关联业务 F-M14-04 | 外销合同号（外销收款） | ERP 直取 | REC＋SO＋WO | REC.sourcebillid→SO.id／WO.id→contractno；REC.sourcebilltype | 按源单找到外销订单，零售、批售都按外销合同展示与跳转 | ✅ 有值 | 已确认（11-30）：按关联 ID 匹配，ID 唯一 |
-| 基本信息·关联业务 F-M14-04 | 分配金额 | 平台计算 | PAY＋REC | PAY.amount；REC.entry.amountreceived | 每笔收付只对应一张单据，分配金额＝本笔全额；一张发票／一份订单可有多笔收付 | ✅ 有值 | 已确认（11-30）：付款一条只对应一张发票，收款单一张只对应一份订单 |
 | 基本信息·收付双方与账户 6.2 | 付款银行 | ERP 直取 | PAY＋REC | PAY.payerbankname；REC.payerbankname | 按原值展示 | ✅ 有值 | — |
 | 基本信息·收付双方与账户 6.2 | 付款账号 | ERP 直取 | PAY＋REC | PAY.payerbankaccno；REC.payeracctbanknum | 只显示最后 4 位，其余每位“*”；4 位及以下全部“*”；不提供完整值 | ✅ 有值 | 11-30 新增遮盖展示 |
 | 基本信息·收付双方与账户 6.2 | 收款银行 | ERP 直取 | PAY＋REC | PAY.payeebankname；REC.payeebank_name | 按原值展示 | ✅ 有值 | — |
@@ -589,22 +588,28 @@
 | 凭证附件 6.3 | 外采付款／主发票收款／外销收款凭证 | ERP 直取 | ATT＋download | entityNumber＝abd_custbill04（businessId＝PAY.id）／afm_recbill（businessId＝REC.id）；rows[].attachmentId、name | 列出全部附件名称，可在线查看与下载；无附件时“暂无凭证” | ✅ 有值 | 单文件最大 50 MiB；REC 附件挂在整张收款单，按明细行拆分时各行共用同一组附件 |
 | 凭证附件 6.3 | 凭证取得时间 | 平台生成 | 平台 | — | 平台取得附件的时间，展示到分钟并标时区 | 🔷 平台生成 | — |
 
-### M15 数据监控（10 行）
+### M15 数据监控（12 行）
+
+本段只列客户 ERP 的 12 个接口，接口名称与承接模块同 M15 [接口清单](运营端/M15-数据监控/01-数据监控-PRD.md#interface-list)；航运跟踪不是 ERP 接口，见 M16 段。各接口的取得条数（F-M15-02）按本次调用实际返回的行数合计，不取服务端报告的符合条件总数（totalCount）；一次调用包含几次分页请求由研发确定，ERP 接口的地址、认证、分页、错误码与超时由研发按接口文档对接。
 
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 数据接入 接口列表 F-M15-01 | 主发票 | ERP 直取 | PI | 按 modifytime 增量分页（pageNo、pageSize、totalCount） | 承接 M3；外采发票同一接口，承接 M4 | ✅ 有值 | 取得条数取 totalCount 或返回行数 |
-| 数据接入 接口列表 F-M15-01 | 主合同 | ERP 直取 | DO | 同上 | 承接 M4、M3 | ✅ 有值 | — |
-| 数据接入 接口列表 F-M15-01 | 外采合同 | ERP 直取 | PO | 同上 | 承接 M4、M5 | ✅ 有值 | — |
-| 数据接入 接口列表 F-M15-01 | 外销合同 | ERP 直取 | SO＋WO | 同上 | 零售、批售为两个 ERP 接口，承接 M4、M5 | ✅ 有值 | 建议按两个接口分别登记与告警 |
-| 数据接入 接口列表 F-M15-01 | 提单 | ERP 直取 | BL | 同上 | 承接 M12 | ✅ 有值 | — |
-| 数据接入 接口列表 F-M15-01 | 清关单 | ERP 直取 | CC | 同上 | 承接 M12 | ✅ 有值 | — |
-| 数据接入 接口列表 F-M15-01 | 保单 | ERP 直取 | INS | 同上 | 承接 M13 | ✅ 有值 | — |
-| 数据接入 接口列表 F-M15-01 | 收付款 | ERP 直取 | PAY＋REC | 同上 | 外采付款、主发票收款走 PAY，外销收款走 REC；承接 M14 | ✅ 有值 | 建议按两个接口分别登记与告警 |
-| 数据接入 接口列表 F-M15-01 | 出入库 | ERP 直取 | IM | 同上（返回 status、errorCode、message） | 入库、销售出库等出入库记录来源，承接 M5 | ✅ 有值 | 已确认（11-30）：补登记 |
-| 数据接入 接口列表 F-M15-01 | 附件 | ERP 直取 | ATT＋download | 按 entityNumber＋businessId 取，非增量 | 各单据附件来源 | ✅ 有值 | 已确认（11-30）：补登记 |
+| 数据接入 接口列表 F-M15-01 | 主发票 | ERP 直取 | PI | 按 modifytime 增量分页（pageNo、pageSize） | 承接 M3、M4（主发票承接 M3；同一接口的外采发票承接 M4） | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 主合同 | ERP 直取 | DO | 按 modifytime 增量分页（pageNo、pageSize） | 承接 M4、M3 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 外采合同 | ERP 直取 | PO | 按 modifytime 增量分页（pageNo、pageSize） | 承接 M4、M5 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 外销合同（零售） | ERP 直取 | SO | 按 modifytime 增量分页（pageNo、pageSize） | 承接 M4、M5 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 外销合同（批售） | ERP 直取 | WO | 按 modifytime 增量分页（pageNo、pageSize） | 承接 M4、M5 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 提单 | ERP 直取 | BL | 按 modifytime 增量分页（pageNo、pageSize） | 承接 M12 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 清关单 | ERP 直取 | CC | 按 modifytime 增量分页（pageNo、pageSize） | 承接 M12 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 保单 | ERP 直取 | INS | 按 modifytime 增量分页（pageNo、pageSize） | 承接 M13 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 付款 | ERP 直取 | PAY | 按 modifytime 增量分页（pageNo、pageSize） | 外采付款、主发票收款来源；承接 M14 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 收款 | ERP 直取 | REC | 按 modifytime 增量分页（pageNo、pageSize） | 外销收款来源；承接 M14 | ✅ 有值 | — |
+| 数据接入 接口列表 F-M15-01 | 出入库 | ERP 直取 | IM | 按 modifytime 增量分页（pageNo、pageSize）；返回 status、errorCode、message | 入库、销售出库等出入库记录来源；承接 M5 | ✅ 有值 | 已确认（11-30）：补登记 |
+| 数据接入 接口列表 F-M15-01 | 附件 | ERP 直取 | ATT＋download | 按 entityNumber＋businessId 取，非增量 | 各单据附件来源；承接 M3、M4、M12、M13、M14（整车出入库没有附件，不含 M5） | ✅ 有值 | 已确认（11-30）：补登记 |
 
 ### M16 三方数据源（11 行）
+
+航运跟踪接口的数据来源为外部航运跟踪（EXT，非 ERP），承接 M16，在数据监控（M15）中作为一个接口登记与告警，调用与取得条数的计法见 M15 [接口清单](运营端/M15-数据监控/01-数据监控-PRD.md#interface-list)；不列入 M15 段。
 
 | 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -694,7 +699,7 @@
 | 其余业务接口与公共部分 | V1.7 定义 | 对比两份完整 PDF，未发现其他接口字段、类型、说明、路径、请求参数或公共返回规则变化 | 已确认业务取值规则继续适用；表格序号和分页排版随上述增删变化，不另计业务变化 |
 | ATT 附件接口 | 独立《附件列表及附件下载接口文档》 | 本次未提供附件接口新版 | 继续引用 2026-11-30 提供的文档；无法据此断言服务端附件接口已变更或未变更 |
 
-当前共 507 行，保单号相关四行均取 INS.billno，清关集装箱号取 CC.cntrs[].cntrno，状态均为“有值”。待确认与无值均为 0；保险覆盖与车辆归集的业务计算规则沿用原规则。
+当前共 519 行，保单号相关四行均取 INS.billno，清关集装箱号取 CC.cntrs[].cntrno，状态均为“有值”。待确认与无值均为 0；保险覆盖与车辆归集的业务计算规则沿用原规则。
 
 ### 6.2 已确认口径
 
