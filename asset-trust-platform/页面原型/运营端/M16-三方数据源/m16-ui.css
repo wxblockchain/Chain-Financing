@@ -39,7 +39,8 @@
 [data-module="ops-sources"] .ds-col-status{width:var(--ds-col-status)}
 [data-module="ops-sources"] .ds-col-time{width:var(--ds-col-time)}
 [data-module="ops-sources"] .ds-records :is(td,th){overflow-wrap:anywhere;vertical-align:top}
-[data-module="ops-sources"] .ds-records td:first-child{position:sticky;left:0;z-index:1;background:var(--card)}
+[data-module="ops-sources"] .ds-records :is(th,td):first-child{position:sticky;left:0;z-index:1;background:var(--card)}
+[data-module="ops-sources"] .ds-records thead th:first-child{background:var(--card-2)}
 [data-module="ops-sources"] .ds-records tr:hover td:first-child{background:var(--row-hover)}
 [data-module="ops-sources"] .ds-records .tag{white-space:nowrap}
 [data-module="ops-sources"] .ds-records td:nth-child(6){color:var(--muted)}
