@@ -1,5 +1,5 @@
 /* ==========================================================================
-   wave-app.js — 企业端业务页面的 WAVE 数据卡片（WS-756），与 wave-app.css 配套。
+   wave-app.js — 企业端与运营端业务页面的 WAVE 数据卡片与侧栏工具区（WS-756），与 wave-app.css 配套。
    在模块的 TP.boot 之前加载；只往已有画面里插入展示用的卡片，不改变画面、字段、跳转与业务规则。
    1. 列表概览：在列表画面的筛选卡片上方插入一行指标卡（数量 + 分段条 / 环形图）。
       - M7b 确权申请、M10 消息中心：数字由本模块演示数据推出（列表行、消息数据），与画面一致。
@@ -22,7 +22,7 @@
     '待处理':'Pending','需在到期前确认或驳回':'Confirm or reject before the due date','已处理':'Processed',
     '处理结果':'Outcomes','运营审核通过':'Operations review approved','债务人已驳回':'Rejected by debtor','已关闭':'Closed',
     '全部消息':'All messages','未读':'Unread','已读':'Read','分类':'Categories',
-    '业务办理进度':'Business progress','待处理事项':'Pending tasks','业务提醒':'Reminders','其他':'Other',
+    '业务办理进度':'Business progress','待处理事项':'Pending tasks','业务提醒':'Reminders','运营告警':'Operations alerts','其他':'Other',
     '回款进度':'Collection progress','已收款':'Collected','待收款':'Outstanding'
   });
 
@@ -117,14 +117,15 @@
 
   /* M10 消息中心：由 inbox.js 的企业端演示消息推出总数、未读与分类；未读优先取画面的 data-unread */
   function messages(){
-    var IB = TP.inbox; if(!IB || !IB.DATA || !IB.DATA.client) return;
-    var all = IB.DATA.client, cats = {};
-    all.forEach(function(m){ cats[m.cat] = (cats[m.cat]||0)+1; });
-    var catParts = Object.keys(IB.CATS).filter(function(k){ return cats[k]; }).map(function(k,i){ return {label:IB.CATS[k], n:cats[k], c:i+1}; });
+    var IB = TP.inbox; if(!IB || !IB.DATA) return;
     $$('[data-screen]').forEach(function(sec){
       var view = sec.querySelector('[data-inbox-view]');
       if(!view || view.dataset.state || !view.dataset.items) return;
-      var unread = sec.dataset.unread !== undefined ? Number(sec.dataset.unread) : IB.unread('client');
+      var role = view.dataset.role || 'client', all = IB.DATA[role]; if(!all) return;
+      var cats = {};
+      all.forEach(function(m){ cats[m.cat] = (cats[m.cat]||0)+1; });
+      var catParts = Object.keys(IB.CATS).filter(function(k){ return cats[k]; }).map(function(k,i){ return {label:IB.CATS[k], n:cats[k], c:Math.min(i+1,4)}; });
+      var unread = sec.dataset.unread !== undefined ? Number(sec.dataset.unread) : IB.unread(role);
       mount(sec, [
         {tone:'ink', icon:'bell', label:'全部消息', num:all.length, unit:'条',
           bar:[{label:'未读',n:unread,c:1},{label:'已读',n:all.length-unread,c:4}]},
@@ -158,6 +159,12 @@
 
   if(MODULE === 'enterprise-claims') claims();
   if(MODULE === 'debtor-confirmations') confirmations();
-  if(MODULE === 'messages' && document.documentElement.dataset.end === 'enterprise') messages();
+  if(MODULE === 'messages') messages();
   collection();
+
+  /* 顶栏工具（语言、消息、账号）移到侧栏左下角（WS-756 第二轮）；frame.js 仍按 #tools 渲染与定位 */
+  (function(){
+    var bar = document.querySelector('.main>.topbar'), side = document.querySelector('.app>.sidebar');
+    if(bar && side) side.appendChild(bar);
+  })();
 })(window.TP = window.TP || {});

@@ -51,9 +51,9 @@
 /* ---------- 侧栏：墨黑底、白字；当前菜单为白色胶囊 + 紫色点缀 ---------- */
 [data-theme="wave"] .sidebar{background:var(--wave-ink);border-right:0;color:var(--wave-on-ink)}
 /* 侧栏整列墨黑：侧栏本身只有一屏高（吸顶），长页面向下滚动或整页截图时，侧栏列下方也保持黑色，不露出浅灰底 */
-[data-theme="wave"] .app{background:linear-gradient(90deg,var(--wave-ink) var(--sidebar-w),var(--bg) var(--sidebar-w))}
-@media(max-width:900px){[data-theme="wave"] .app{background:linear-gradient(90deg,var(--wave-ink) 180px,var(--bg) 180px)}}
-@media(max-width:600px){[data-theme="wave"] .app{background:var(--bg)}}
+[data-theme="wave"] body:has(#app:not([hidden])){background:linear-gradient(90deg,var(--wave-ink) var(--sidebar-w),var(--bg) var(--sidebar-w))}
+@media(max-width:900px){[data-theme="wave"] body:has(#app:not([hidden])){background:linear-gradient(90deg,var(--wave-ink) 180px,var(--bg) 180px)}}
+@media(max-width:600px){[data-theme="wave"] body:has(#app:not([hidden])){background:var(--bg)}}
 [data-theme="wave"] .sidebar .brand{border-bottom:1px solid var(--wave-ink-line);min-height:var(--topbar-h)}
 [data-theme="wave"] .brand-mark{background:var(--wave-accent-grad);color:#FFFFFF;border-radius:var(--radius-pill);font-family:var(--wave-display);font-weight:700}
 [data-theme="wave"] .sidebar .brand-name{color:#FFFFFF;font-weight:700;letter-spacing:.01em}
@@ -266,3 +266,45 @@
 [data-theme="wave"] .msg-more{border-radius:0 0 var(--wave-radius-card) var(--wave-radius-card)}
 /* 字段卡片里的中性标签改白底，避免与浅灰卡片同色 */
 [data-theme="wave"] .facts>div .tag:not(.ok):not(.warn):not(.danger):not(.accent){background:var(--card)}
+
+/* ==========================================================================
+   第二轮（WS-756 反馈）：去掉下划线；顶栏工具（语言、消息、账号）移到侧栏左下角，内容区整体上移。
+   wave-app.js 在 TP.boot 之前把 header.topbar 移进 .sidebar 末尾；frame.js 照常往 #tools 渲染。
+   ========================================================================== */
+/* 文字链、面包屑、步骤链接一律不加下划线，悬停只换底色 / 颜色 */
+[data-theme="wave"] :is(a,button,.btn-link,.actlink,span,[role="link"]){text-decoration:none !important}
+
+/* 顶栏不再占用内容区：吸顶元素（详情标题行、分区导航、入驻步骤头）贴页面顶部 */
+:root[data-theme="wave"]{--app-header-h:0px !important}
+[data-theme="wave"] .main>.topbar{display:none}
+[data-theme="wave"] .content{padding-top:var(--sp-6)}
+
+/* 侧栏左下角的工具区：账号整行，语言与消息并排；下拉向侧栏右侧展开、底边对齐 */
+[data-theme="wave"] .sidebar{z-index:var(--z-sticky)}
+[data-theme="wave"] .sidebar>.topbar{position:static;display:block;min-height:0;padding:var(--sp-3) var(--sp-3) var(--sp-4);
+  background:transparent;border:0;border-top:1px solid var(--wave-ink-line)}
+[data-theme="wave"] .sidebar .topbar-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2);margin:0}
+[data-theme="wave"] .sidebar .topbar-tools>#acct{grid-column:1/-1;order:-1}
+[data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-btn{width:100%;justify-content:flex-start;border:1.5px solid var(--wave-ink-line-strong);background:transparent;color:#FFFFFF}
+[data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-btn>svg.i:last-child{margin-left:auto}
+[data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-btn:hover,
+[data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-btn[aria-expanded="true"]{background:#FFFFFF;border-color:#FFFFFF;color:var(--wave-ink)}
+[data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-btn>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-theme="wave"] .sidebar .bell{width:var(--ctrl-h-sm);justify-content:center}
+[data-theme="wave"] .sidebar .bell .badge{border-color:var(--wave-ink)}
+/* 下拉相对整条侧栏定位：在侧栏右侧展开，底边与工具区对齐 */
+[data-theme="wave"] .sidebar .topbar-tools>.dd{position:static}
+[data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-list{top:auto;bottom:var(--sp-4);right:auto;left:calc(100% + var(--sp-2));color:var(--wave-ink)}
+[data-theme="wave"] .sidebar .dd.inbox .inbox-panel{max-height:calc(100dvh - var(--sp-7))}
+/* 桌面端评审入口固定在侧栏最底部：工具区为它留出位置 */
+@media(min-width:1101px){
+  [data-theme="wave"] .sidebar>.topbar{padding-bottom:calc(var(--ctrl-h-sm) + var(--sp-5) + var(--sp-3))}
+  [data-theme="wave"] .nav{padding-bottom:var(--sp-3)}
+}
+/* 窄屏：侧栏在页面顶部，工具区在菜单下方横排，下拉向下展开 */
+@media(max-width:600px){
+  [data-theme="wave"] .sidebar .topbar-tools{display:flex;flex-wrap:wrap}
+  [data-theme="wave"] .sidebar .topbar-tools>.dd{position:relative}
+  [data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-list{top:calc(100% + 6px);bottom:auto;left:0}
+}
+[data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-btn.bell{width:var(--ctrl-h-sm);height:var(--ctrl-h-sm);padding:0;justify-content:center;display:grid;place-items:center}
