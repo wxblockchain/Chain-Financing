@@ -1,5 +1,28 @@
 # M3b · 发行审核与机构材料
 
+## cly-v7.1.0 · PRD 与原型冲突处理后的同步（2026-12-09）
+
+`existing-system adaptation / console`。PRD 基线 `2949289`（对照 `70be3f17` 的 M3b 变化）；沿用现有壳层、组件与 token，不新增 CSS，画面仍为 152 屏，ID 与路由不变。规则、校验与异常分支以 PRD 为准；全部为演示数据。
+
+| 变化 | 画面 |
+| --- | --- |
+| 企业业务签名补“所签内容”：资产编号、原始资产价值（完整值）、到期时点、接收地址；签名读取失败画面不展示 | 32 个运营申请详情（`o-wait-ops`、`o-success`、`o-reapplied`、NGN／CNY 等；`o-sign-error` 除外） |
+| 到期改为“到期时点”（所选时区日期、时间与时区）＋“源端计算到期日 · UTC+1 日终” | 41 个申请详情资产摘要；`o-pass-confirm*`、`o-pass-unavailable`、`o-pass-save-error` |
+| 发行申请文件补格式、大小、提交时间；未提交仍明确展示 | 40 个申请详情（`o-reapplied` 为未提交） |
+| 材料记录删除上传账号邮箱，保留机构名称、分配时类型、上传时间、说明及“铸造后追加”标识 | 25 个含材料的详情 |
+| 铸造成功与运营驳回的名单改称“锁定发行机构名单” | `o-success`、`-ngn`、`-cny`、`task-token`、`o-ops-rejected`、`o-reapplied-original`、`task-rejected` |
+| 当前资产资料改用本申请对应的资产编号 | `o-reapplied`／`-original`（RA-DEMO-0160）、NGN（0301）、CNY（0302）各 4 屏 |
+| 机构无权访问与申请不存在结果相同，不透露名单 | `task-denied`（目录名改为“无权查看或申请不存在”） |
+| “协议”改为机构材料；演示驳回意见同步去掉“协议” | `o-file-view`、`o-file`、`o-file-download`；驳回意见演示文本 |
+| 资产价值无截断，移除完整值浮层 | `o-pass-truncated` |
+| 发起铸造确认补“不能再驳回或新增机构” | `o-pass-confirm`、`-ngn`、`-cny` |
+
+按 PRD 核对、已在现有画面中满足且未改：无启用机构可前往机构管理（`assign-none`）、候选读取失败可重试（`assign-error`）、无可用合约可前往合约管理并说明须联系开发人员（`o-pass-none`）、合约读取失败可重试（`o-pass-load-error`）、操作进度中铸造失败／成功由“平台系统”记录、候选机构展示名称／编号／类型／启停、铸造成功由代币编号前往 M4b 代币详情（运营 `reviewToken`／`valueToken032`／`033`，机构 `task-token`）。
+
+核验（Chromium，file://）：中文与 English 各遍历 152 屏，1280 px 无脚本错误、无整页或弹窗横向溢出、无失效 `data-go`／`data-next`／`data-base`；脚本确认“协议”、上传账号邮箱、“最终分配名单”、“不在名单内”、旧“到期日”标签与 o-pass-truncated 浮层均无残留。真实权限、文件服务与接口未验证。
+
+待处理：`currentAsset-0160` 未在 M2 `route.js` 登记，完整原型中点击走兜底提示（需 M2 补画面与路由，或由总控决定）。PRD 待补：无。
+
 ## 关联资产返回时保留查找条件（2026-12-03）
 
 本轮为既有控制台适配（existing-system adaptation / console），沿用 PRD `7f7e9a485fa6f7cf252346bbe491ada8ad4d07c6`，原型维护起点 `71b5ee5654aaa660a1ed6884670f684a78a81a57`。源端仅一项“已确权”、必要依据无法核对时禁用首次铸造、企业签名隔离及既有进度均继承，规则、校验与异常分支以 PRD 为准。
@@ -81,7 +104,7 @@ Chromium 实测上述五条列表 → 申请 → 关联资产 → 浏览器返�
 | 铸造主流程：参数 → 复核 → 提交 → 链上结果 | USD 的 `o-pass-ready` → `o-pass-confirm`；NGN / CNY 的 `o-pass-ready-*` → `o-pass-confirm-*` → `o-pass-submitting-*` → `o-mint-signing-*` → `o-mint-waiting-*` → `o-mint-success-*` → `o-success-*` | 既有步骤继承；复核依据及唯一到期记录待同步 |
 | 复核异常：必要依据缺失或不能对应 | 现有 `o-sign-error` 仅表达业务签名读取失败；无独立完整依据异常画面 | 待同步（未验证），不能以该旧画面宣称覆盖全部依据问题 |
 | 铸造失败 → 原参数重试 | `o-failed` → `o-retry`；非美元见前轮 `o-retry-ngn` / `o-retry-cny` | 路径及锁定参数继承；与原申请依据对应的表达待同步 |
-| 机构：获分配 / 已铸造只读 / 无权 | `task-application` / `task-token` / `task-denied` | 继承权限画面；未验证真实鉴权 |
+| 机构：获分配 / 已铸造只读 / 无权或申请不存在 | `task-application` / `task-token` / `task-denied` | 继承权限画面；未验证真实鉴权 |
 
 ### 同步缺口与核验边界
 
@@ -186,7 +209,7 @@ Chromium：本模块受影响 / 新增 52 屏，源码中文 / English × 1280 /
 | 运营 · 铸造重试 | `o-retry`；`o-retry-platform-disabled` 原合约平台停用 · 仍可重试；`o-retry-failed` 重试未能发起；`o-retry-submitting` |
 | 操作反馈 | `o-changed` 申请状态已变化 |
 | 机构分配 | 首次分配：`assign-empty` 未选择；`assign-ready` 已选 C + D；`assign-ready-confirm` 确认；`assign-saving` 提交中；`assign-fail` 保存失败；`assign-none` 无启用机构；`assign-error` 读取失败。新增机构：`assign-add-{已有}` 与 `assign-add-{已有}-confirm`，已有名单覆盖 C、D、E、G、CD、CE、DE、CG、DG；`assign-add-CD-E-conflict` 类型已被占用。共 26 屏 |
-| 机构待办与材料 | `task-list` 待办列表；`task-history` 已关闭申请；`task-empty` 暂无待办；`task-history-empty` 暂无历史申请；`task-list-noresults` 待办 · 筛选无结果；`task-history-noresults` 已关闭申请 · 筛选无结果；`task-error` 待办读取失败；`task-denied` 不在名单内 · 无权查看 |
+| 机构待办与材料 | `task-list` 待办列表；`task-history` 已关闭申请；`task-empty` 暂无待办；`task-history-empty` 暂无历史申请；`task-list-noresults` 待办 · 筛选无结果；`task-history-noresults` 已关闭申请 · 筛选无结果；`task-error` 待办读取失败；`task-denied` 无权查看或申请不存在 |
 | 机构待办 · 申请详情 | `task-application` 待首次上传；`task-application-shared` 其他机构已上传；`task-application-uploaded` 首次材料已完成；`task-failed` 铸造失败 · 可继续追加；`task-token` 铸造成功 · 只读；`task-rejected` 运营驳回 · 只读；`task-disabled` 停用机构 · 继续办理；`task-material-error` 材料读取失败 |
 | 机构材料上传与预览 | `material-upload-application*` 7 屏；`material-preview`；`material-file-error`；`ops-material-file-*` / `reg-material-file-*` 各 6 屏（含铸造后追加 `*-post`） |
 

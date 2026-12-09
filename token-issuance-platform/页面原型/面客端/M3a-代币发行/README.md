@@ -1,5 +1,25 @@
 # M3a · 代币发行申请
 
+## cly-v7.1.0 · PRD 冲突处理同步（2026-12-09）
+
+`existing-system adaptation / console`。PRD 基线 `2949289`（M3a 实际变化在 `5fa65a8`），按“原型待改”与 `git diff 70be3f17 HEAD` 中归 PRD 的项修订；位置、分组、措辞沿用现有原型。源码画面 93 → 92 屏，下方[画面清单](#画面清单)为当前清单。
+
+| 项 | 画面 | 处理 |
+| --- | --- | --- |
+| 复查返回未认证 | 删除 E2 `submit-unverified` | 由 `submit-upstream`“暂时无法确认、可稍后重试”承接，保持登录，不出现认证引导 |
+| 带入资产已不满足条件 | 删除 A5 `asset-changed` | 留在可信资产说明原因，由 M2 企业端 `d-changed`（D11）承接，不进入本模块 |
+| 核对环节完整值 | `confirm-reapply` | 原始资产价值直接显示 12,345.675 USD，不用截断值加浮层；其余核对／提交失败画面原为两位小数完整值 |
+| 到期口径 | 全部含到期时点的画面 | “原始到期日 · 来源时区 UTC+1”改为“源端计算到期日 · UTC+1 日终”；所签值标签改为“唯一到期时点（UTC+1）” |
+| 非 USD 铸造结果 | 新增 D6b `detail-minted-ngn` | IA-DEMO-0301 / RA-DEMO-0301 / DEMO-TOKEN-032，与 M3b `o-success-ngn`、M4a `t-ngn` 同一演示数据：初始风险因子 0.8、汇率快照 1 USD = 1,600 NGN（来源、查询时间及时区）、初始代币单位价值 1 COU = 0.0005 USD；`route.js` 登记 `assetApplication0301` |
+| 铸造时间时区 | `detail-minted`、`detail-minted-ngn` | 铸造时间标明本人时区 |
+| 未认证引导（M1 C-AUTH-04） | `gate` | 改为“需先在资产可信平台完成入驻”，去掉认证通过与查看认证状态表述 |
+| 提交后继续发起 | 全部 `submit-success*` | 已有“为其他资产申请发行”，确认保留 |
+| 签名地址、所签业务值、文件提交时间 | 核对与详情画面 | 已有，确认与 PRD 一致 |
+
+核验（Python Playwright · Chromium · `file://` · 1280 px）：中英文各遍历 92 屏，无 pageerror、无横向溢出、无失效 `data-go`／`data-next`／`data-base`；英文界面除按约定不翻译的驳回原文外无中文残留；脚本确认“来源时区”“原始到期日”“source time zone”、`submit-unverified`、`asset-changed`、认证引导旧文案均为 0。
+
+待处理：`detail-minted-ngn` 的代币编号使用 `tokenDemo032`，需 M4a 在 `route.js` 登记到 `t-ngn` 后才能跨模块跳转，未登记时显示提示；`变更记录/` 画面定位清单仍列有已删除的 A5、E2。PRD 待补：无。下文历史记录中的 `submit-unverified`、`asset-changed`、来源时区说法以本节为准。
+
 ## WS-699 · 车辆行内字段分组（2026-12-02）
 
 `existing-system adaptation / console`。业务规则沿用 PRD `52d51ac2`；页面组织按本议题用户确认的“车辆清单＋行内展开资料”方案更新。实际维护源为 `_shared/asset-detail.js` 和 `components.css`，本模块 12 张共享详情／资产引用同步，不新增页面或路由。
@@ -255,11 +275,11 @@ Chromium：本模块受影响 / 新增 10 屏，源码中文 / English × 1280 /
 
 | 分组 | 画面 ID 与名称 |
 | --- | --- |
-| 申请列表 | `list` 默认（分页，按提交时间由新到旧）；`list-empty` 暂无申请；`list-fail` 列表读取失败；`gate` 未认证企业受限 |
-| 1 选择资产 | `asset-none` 尚未选择资产；`asset-selected` 已选择资产（含从可信资产带入）；`asset-empty` 无可发起资产；`asset-fail` 可选资产读取失败；`asset-changed` 带入资产已不满足条件；`asset-view-0128` 资产详情 RA-DEMO-0128；`asset-view-0166` 资产详情 RA-DEMO-0166；`asset-view-0171` 资产详情 RA-DEMO-0171 |
+| 申请列表 | `list` 默认（分页，按提交时间由新到旧）；`list-empty` 暂无申请；`list-fail` 列表读取失败；`gate` 未认证企业受限（完成入驻引导） |
+| 1 选择资产 | `asset-none` 尚未选择资产；`asset-selected` 已选择资产（含从可信资产带入）；`asset-empty` 无可发起资产；`asset-fail` 可选资产读取失败；`asset-view-0128` 资产详情 RA-DEMO-0128；`asset-view-0166` 资产详情 RA-DEMO-0166；`asset-view-0171` 资产详情 RA-DEMO-0171 |
 | 2 填写申请信息 | `info-none` 申请文件与自动接收地址；`info-files` 申请文件已上传；`info-uploading` 申请文件上传中；`info-upload-failed` 申请文件上传失败；`info-file-invalid` 申请文件不符合要求；`info-file-pdf` 申请文件剩余 1 份 · PDF；`info-file-png` 申请文件剩余 1 份 · PNG |
-| 3 核对并签名提交 | `confirm` 核对申请；`sign-wait` 等待钱包签名；`sign-cancelled` 取消或拒绝签名；`sign-wrong-address` 钱包地址不是登录地址；`sign-wrong-network` 钱包网络不是 Ethereum；`sign-invalid` 签名未通过核对；`submitting` 签名通过，提交中；`submit-success` 提交成功；`submit-fail` 申请保存失败；`submit-unverified` 提交时认证失效；`submit-upstream` 暂时无法确认提交条件；`submit-duplicate` 同一资产已有处理中的申请；`submit-asset-changed` 提交时资产已不满足发起条件；`submit-ended` 签名或提交过程中登录结束；`submit-account-ended` 提交前复查：账户锁定，登录结束；`confirm-empty` 核对申请（未上传文件）；`sign-wait-empty` 等待签名（无申请文件）；`submitting-empty` 提交中（无申请文件）；`submit-success-empty` 提交成功（无申请文件）；`confirm-file-pdf` 核对申请 · PDF；`confirm-file-png` 核对申请 · PNG；`sign-wait-pdf` 等待钱包签名 · PDF；`submitting-pdf` 签名通过，提交中 · PDF；`submit-success-pdf` 提交成功 · PDF；`sign-wait-png` 等待钱包签名 · PNG；`submitting-png` 签名通过，提交中 · PNG；`submit-success-png` 提交成功 · PNG |
-| 申请详情 | `detail-reg` 运营处理中（本次提交）；`detail-ops` 运营处理中；`detail-ops-rejected` 运营驳回 · 可重新发起；`detail-ops-rejected-reapplied` 运营驳回 · 已重新发起；`detail-ops-rejected-ineligible` 运营驳回 · 不能重新发起；`detail-progress` 发行处理中；`detail-minted` 铸造成功（初始代币单位价值，代币详情入口）；`detail-denied` 无权查看或申请不存在；`detail-fail` 详情读取失败；`detail-signature-fail` 签名记录读取失败；`detail-reg-empty` 运营处理中（无申请文件）；`detail-reg-pdf` 运营处理中（本次提交） · PDF；`detail-reg-png` 运营处理中（本次提交） · PNG |
+| 3 核对并签名提交 | `confirm` 核对申请；`sign-wait` 等待钱包签名；`sign-cancelled` 取消或拒绝签名；`sign-wrong-address` 钱包地址不是登录地址；`sign-wrong-network` 钱包网络不是 Ethereum；`sign-invalid` 签名未通过核对；`submitting` 签名通过，提交中；`submit-success` 提交成功；`submit-fail` 申请保存失败；`submit-upstream` 暂时无法确认提交条件（含复查返回未认证）；`submit-duplicate` 同一资产已有处理中的申请；`submit-asset-changed` 提交时资产已不满足发起条件；`submit-ended` 签名或提交过程中登录结束；`submit-account-ended` 提交前复查：账户锁定，登录结束；`confirm-empty` 核对申请（未上传文件）；`sign-wait-empty` 等待签名（无申请文件）；`submitting-empty` 提交中（无申请文件）；`submit-success-empty` 提交成功（无申请文件）；`confirm-file-pdf` 核对申请 · PDF；`confirm-file-png` 核对申请 · PNG；`sign-wait-pdf` 等待钱包签名 · PDF；`submitting-pdf` 签名通过，提交中 · PDF；`submit-success-pdf` 提交成功 · PDF；`sign-wait-png` 等待钱包签名 · PNG；`submitting-png` 签名通过，提交中 · PNG；`submit-success-png` 提交成功 · PNG |
+| 申请详情 | `detail-reg` 运营处理中（本次提交）；`detail-ops` 运营处理中；`detail-ops-rejected` 运营驳回 · 可重新发起；`detail-ops-rejected-reapplied` 运营驳回 · 已重新发起；`detail-ops-rejected-ineligible` 运营驳回 · 不能重新发起；`detail-progress` 发行处理中；`detail-minted` 铸造成功（USD，初始代币单位价值，代币详情入口）；`detail-minted-ngn` 铸造成功 · NGN 资产（初始风险因子、汇率快照、初始代币单位价值）；`detail-denied` 无权查看或申请不存在；`detail-fail` 详情读取失败；`detail-signature-fail` 签名记录读取失败；`detail-reg-empty` 运营处理中（无申请文件）；`detail-reg-pdf` 运营处理中（本次提交） · PDF；`detail-reg-png` 运营处理中（本次提交） · PNG |
 | 可信资产衔接 | `asset-reference-ready` 可发行（申请发行入口）；`asset-reference-pending` RA-DEMO-0128 · 发行申请中；`asset-reference-ops` RA-DEMO-0131 · 发行申请中；`asset-reference-progress` RA-DEMO-0143 · 发行申请中；`asset-reference-issued` RA-DEMO-0102 · 已发行；`asset-reference-ops-rejected` RA-DEMO-0160 · 驳回后可发行；`asset-reference-list` 可信资产入口 |
 | 相邻页面衔接 | `leave-confirm` 前往资产可信平台：确认 |
 | 可信资产直接发起 | `info-from-asset` 固定资产 · 申请文件与自动接收地址；`info-from-asset-files` 固定资产 · 申请文件已上传；`confirm-from-asset` 固定资产 · 核对申请；`confirm-from-asset-empty` 固定资产 · 核对申请（未上传文件）；`info-from-asset-file-pdf` 固定资产 · 申请文件剩余 1 份 · PDF；`confirm-from-asset-file-pdf` 固定资产 · 核对申请 · PDF；`info-from-asset-file-png` 固定资产 · 申请文件剩余 1 份 · PNG；`confirm-from-asset-file-png` 固定资产 · 核对申请 · PNG |

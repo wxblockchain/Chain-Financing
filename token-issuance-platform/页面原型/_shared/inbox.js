@@ -17,7 +17,8 @@
   var SCOPE = '此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。';
 
   /* 消息：id · 分类 · 发生时间 · 演示时的阅读状态 · 中英文标题与正文 · 原业务识别信息 · 去向。
-     正文中 {t:ISO} 为按所选时区展示的时间，{d:ISO} 只展示日期。
+     原业务识别信息（ref）只放来源 03 册登记的一项（未逐条登记的按去向记录的编号）；其余业务值只写在正文中，不另做标签。
+     正文与 ref 中 {t:ISO} 为按所选时区展示的时间，{d:ISO} 只展示日期。
      go.key 为前往原业务的路由键（仓库联看由所属模块 route.js 登记）；go.page 为本端固定页面的按钮文字；
      go.nav 为企业端原业务所在菜单（本企业未认证时前往原业务页面，由该页面给出认证引导）；
      无 go 表示不跳转。denied 表示原业务不存在或当前无权查看；done 表示原动作已办完，只能查看当前结果。 */
@@ -46,14 +47,14 @@
          A+' submitted issuance application '+app+'. Open the application details to assign institutions.'],
       ref:[['申请编号',app]], go:go?{key:go}:null};
   }
-  /* M4b · 销毁成功知会（NT-A06）：本模块只有这条标明交易来源 */
+  /* M4b · 销毁成功知会（NT-A06）：本模块只有这条在正文中标明交易来源 */
   function burnA06(id, app, asset, qty, at, source, go){
     var en = source==='非平台入口' ? 'Non-platform entry' : 'Platform entry';
     return {id:id, cat:'progress', at:at, read:true,
       t:['销毁成功知会','Token burn success notice'],
       b:['企业 '+A+' 的代币已销毁成功。销毁申请：'+app+'；资产：'+asset+'；销毁数量：'+qty+' '+Q+'；销毁时间：{t:'+at+'}；交易来源：'+source+'。本消息仅供知悉。',
          'Tokens for '+A+' have been burned. Burn application: '+app+'; asset: '+asset+'; quantity burned: '+qty+' '+Q+'; burned at: {t:'+at+'}; transaction source: '+en+'. This message is for information only.'],
-      ref:[['销毁申请编号',app],['资产编号',asset]], extra:source==='非平台入口'?[['交易来源',source]]:null, go:{key:go}};
+      ref:[['销毁申请编号',app]], go:{key:go}};
   }
   /* M4b · 销毁失败知会（NT-A04）：不含内部失败说明与重试指引 */
   function burnA04(id, app, asset, submitted, failed, go){
@@ -61,7 +62,7 @@
       t:['销毁失败知会','Token burn failure notice'],
       b:['企业 '+A+' 的销毁申请 '+app+' 执行失败。资产：'+asset+'；申请提交时间：{t:'+submitted+'}；失败时间：{t:'+failed+'}。本消息仅供知悉。',
          'Burn application '+app+' for '+A+' failed. Asset: '+asset+'; submitted at: {t:'+submitted+'}; failed at: {t:'+failed+'}. This message is for information only.'],
-      ref:[['销毁申请编号',app],['资产编号',asset]], go:{key:go}};
+      ref:[['销毁申请编号',app]], go:{key:go}};
   }
   /* M4b · 销毁超时待处理（NT-A08）· 销毁中超时：发生时间为进入销毁中满 10 分钟的时点；不含交易哈希与内部失败说明 */
   function burnA08(id, app, asset, at, go){
@@ -69,7 +70,7 @@
       t:['销毁超时待处理','Token burn pending over 10 minutes'],
       b:['企业 '+A+' 的销毁申请 '+app+' 已处于销毁中超过 10 分钟，仍无明确结果。资产：'+asset+'。请联系平台开发查明并处理。',
          'Burn application '+app+' for '+A+' has been in progress for over 10 minutes without a definite result. Asset: '+asset+'. Contact the platform developers to investigate and resolve it.'],
-      ref:[['销毁申请编号',app],['资产编号',asset]], go:{key:go}};
+      ref:[['销毁申请编号',app]], go:{key:go}};
   }
   /* M4b · 销毁超时待处理（NT-A08）· 提交锁超时：尚未形成销毁申请，以代币编号识别；发生时间为自加锁起满 10 分钟的时点 */
   function burnA08Lock(id, token, asset, at, go){
@@ -77,14 +78,15 @@
       t:['销毁超时待处理','Token burn pending over 10 minutes'],
       b:['企业 '+A+' 的代币 '+token+' 已提交销毁超过 10 分钟，仍未取得交易标识，当前为确认中。资产：'+asset+'。请联系平台开发查明并处理。',
          'The burn submission for token '+token+' of '+A+' has been pending for over 10 minutes without a transaction identifier and is awaiting confirmation. Asset: '+asset+'. Contact the platform developers to investigate and resolve it.'],
-      ref:[['代币编号',token],['资产编号',asset]], go:{key:go}};
+      ref:[['代币编号',token]], go:{key:go}};
   }
-  /* M4b · 风险因子调整超时待处理（NT-A09）：代币单位价值按填写的完整值展示；不含调整原因、操作人与交易哈希 */
-  function adjustA09(id, token, next, prev, submitted, at, go){
+  /* M4b · 风险因子调整超时待处理（NT-A09）：新风险因子与新代币单位价值分别取本次调整的值（与 M4b 该代币的更新记录一致），
+     代币单位价值按完整值展示；不含调整原因、操作人与交易哈希 */
+  function adjustA09(id, token, factor, next, prev, submitted, at, go){
     return {id:id, cat:'alert', at:at, read:true,
       t:['风险因子调整超时待处理','Risk factor adjustment pending over 10 minutes'],
-      b:['代币 '+token+'（发行人：'+A+'）的风险因子调整已提交超过 10 分钟，仍无明确结果。新风险因子：'+next+'；新代币单位价值：1 '+Q+' = '+next+' USD；当前仍生效：1 '+Q+' = '+prev+' USD；提交时间：{t:'+submitted+'}。请联系平台开发查明并处理。',
-         'The risk factor adjustment for token '+token+' (issuer: '+A+') was submitted over 10 minutes ago and has no definite result yet. New risk factor: '+next+'; new token unit value: 1 '+Q+' = '+next+' USD; currently effective: 1 '+Q+' = '+prev+' USD; submitted at: {t:'+submitted+'}. Contact the platform developers to investigate and resolve it.'],
+      b:['代币 '+token+'（发行人：'+A+'）的风险因子调整已提交超过 10 分钟，仍无明确结果。新风险因子：'+factor+'；新代币单位价值：1 '+Q+' = '+next+' USD；当前仍生效：1 '+Q+' = '+prev+' USD；提交时间：{t:'+submitted+'}。请联系平台开发查明并处理。',
+         'The risk factor adjustment for token '+token+' (issuer: '+A+') was submitted over 10 minutes ago and has no definite result yet. New risk factor: '+factor+'; new token unit value: 1 '+Q+' = '+next+' USD; currently effective: 1 '+Q+' = '+prev+' USD; submitted at: {t:'+submitted+'}. Contact the platform developers to investigate and resolve it.'],
       ref:[['代币编号',token]], go:{key:go}};
   }
   /* M4b · 代币已销毁、待解除托管（NT-R02），收件人为本代币的资产托管机构；不标交易来源 */
@@ -93,7 +95,7 @@
       t:['代币已销毁，待解除托管','Token burned; release of asset custody required'],
       b:['企业 '+A+' 的代币已销毁。销毁申请：'+app+'；资产：'+asset+'；销毁数量：'+qty+' '+Q+'；链上确认时间：{t:'+confirmed+'}。请在平台办理解除资产托管。',
          'Tokens for '+A+' have been burned. Burn application: '+app+'; asset: '+asset+'; quantity burned: '+qty+' '+Q+'; confirmed on-chain at: {t:'+confirmed+'}. Release asset custody on the platform.'],
-      ref:[['销毁申请编号',app],['资产编号',asset]], go:{key:go}};
+      ref:[['销毁申请编号',app]], go:{key:go}};
   }
   /* M4b · 代币已销毁（NT-R04），收件人为名单内的法律服务机构、审计机构；原业务识别信息为代币编号 */
   function burnR04(id, app, asset, token, qty, confirmed, go){
@@ -109,14 +111,14 @@
       t:['销毁成功','Token burn completed'],
       b:['销毁申请 '+app+' 已销毁成功。资产：'+asset+'；链上确认时间：{t:'+confirmed+'}；销毁数量：'+qty+' '+Q+'。请等待资产托管机构解除资产托管。',
          'Burn application '+app+' has completed. Asset: '+asset+'; confirmed on-chain at: {t:'+confirmed+'}; quantity burned: '+qty+' '+Q+'. Await release of asset custody by the asset custodian.'],
-      ref:[['销毁申请编号',app],['资产编号',asset]], go:{key:go, nav:'burn'}};
+      ref:[['销毁申请编号',app]], go:{key:go, nav:'burn'}};
   }
   function burnC10(id, app, asset, submitted, failed, go){
     return {id:id, cat:'progress', at:failed, read:true,
       t:['销毁失败','Token burn failed'],
       b:['销毁申请 '+app+' 执行失败。资产：'+asset+'；申请提交时间：{t:'+submitted+'}；失败时间：{t:'+failed+'}。本笔申请已结束；当前仍满足销毁条件时，请重新发起一笔销毁交易。',
          'Burn application '+app+' failed. Asset: '+asset+'; submitted at: {t:'+submitted+'}; failed at: {t:'+failed+'}. This application has ended. If all current conditions are met, initiate a new burn transaction.'],
-      ref:[['销毁申请编号',app],['资产编号',asset]], go:{key:go, nav:'burn'}};
+      ref:[['销毁申请编号',app]], go:{key:go, nav:'burn'}};
   }
   /* M3b · 发行申请进入铸造（NT-C03），面客端 */
   function mintC03(id, app, at, go){
@@ -137,7 +139,7 @@
                en+'Issuer: '+A+'; asset: '+asset+'; uploaded at: {t:'+at+'}. This message is for information only.']
             : [zh+'资产：'+asset+'；上传时间：{t:'+at+'}。请在代币详情的补充记录中查看。',
                en+'Asset: '+asset+'; uploaded at: {t:'+at+'}. View them in the supplementary records of the token details.'],
-      ref:[['代币编号',token],['资产编号',asset]], go:ops?{key:go}:{key:go, nav:'tokens'}};
+      ref:[['代币编号',token]], go:ops?{key:go}:{key:go, nav:'tokens'}};
   }
   /* M5 · 密码变更通知（NT-LG-03）：设置 / 重置 / 修改三种情形各一套标题与正文；不跳转。
      站内正文不含“该账号的全部登录已结束……”一句（仅邮件含）；客服邮箱提供前省略求助句，其余照常。 */
@@ -166,10 +168,10 @@
        t:['代币单位价值定时更新异常','Scheduled token unit value update issues'],
        b:['{t:2026-11-07T00:00:00Z} 的代币单位价值定时更新存在异常。汇率查询失败的币种：CNY；上链失败的代币 1 枚：DEMO-TOKEN-032；仍无明确结果的代币 0 枚：无。这些代币保留原有效值，将在下次执行时重算；如需立即更新，可在代币详情调整风险因子，或联系平台开发查明。',
           'The scheduled token unit value update at {t:2026-11-07T00:00:00Z} had issues. Currencies with exchange rate lookup failures: CNY; tokens failed on-chain (1): DEMO-TOKEN-032; tokens without a definite result (0): None. These tokens keep their current values and will be recalculated in the next run. To update now, adjust the risk factor in the token details, or contact the platform developers to investigate.'],
-       go:{key:'ledger',page:'前往代币台账'}},
+       ref:[['执行日期','{d:2026-11-07T00:00:00Z}']], go:{key:'ledger',page:'前往代币台账'}},
       Object.assign(burnA06('o02','BA-DEMO-0040','RA-DEMO-0208','12,345.675','2026-11-06T05:31:00Z','非平台入口','burnApplication0040'), {read:false}),
-      /* DEMO-TOKEN-001 的代币单位价值调整于 11-04 11:00（UTC+8）提交，满 10 分钟仍在处理中 */
-      Object.assign(adjustA09('o03','DEMO-TOKEN-001','0.95','1','2026-11-04T03:00:00Z','2026-11-04T03:10:00Z','ledgerTokenAdjusting'), {read:false}),
+      /* DEMO-TOKEN-001（USD 计价）的风险因子 1 → 0.95 于 11-04 11:00（UTC+8）提交，代币单位价值 1 → 0.95 USD，满 10 分钟仍在处理中（M4b l-001-updating） */
+      Object.assign(adjustA09('o03','DEMO-TOKEN-001','0.95','0.95','1','2026-11-04T03:00:00Z','2026-11-04T03:10:00Z','ledgerTokenAdjusting'), {read:false}),
       Object.assign(burnA06('o04','BA-DEMO-0031','RA-DEMO-0201','50,000.00','2026-10-30T07:15:00Z','平台入口','burnApplication0031'), {read:false}),
       burnA06('o05','BA-DEMO-0019','RA-DEMO-0204','65,000.00','2026-10-30T07:15:00Z','平台入口','burnApplication0019'),
       burnA06('o06','BA-DEMO-0018','RA-DEMO-0205','18,000.00','2026-10-30T07:15:00Z','平台入口','burnApplication0018'),
@@ -221,7 +223,7 @@
         t:['资产已解除托管','Asset custody released'],
         b:['资产 RA-DEMO-0205 已解除托管。销毁申请：BA-DEMO-0018；资产托管机构：'+C+'；解除时间：{t:2026-10-30T08:20:00Z}。',
            'Asset custody has been released for asset RA-DEMO-0205. Burn application: BA-DEMO-0018; asset custodian: '+C+'; released at: {t:2026-10-30T08:20:00Z}.'],
-        ref:[['销毁申请编号','BA-DEMO-0018'],['资产编号','RA-DEMO-0205']], go:{key:'burnApplication0018', nav:'burn'}},
+        ref:[['销毁申请编号','BA-DEMO-0018']], go:{key:'burnApplication0018', nav:'burn'}},
       burnC06('c02','BA-DEMO-0031','RA-DEMO-0201','50,000.00','2026-10-30T07:15:00Z','burnApplication0031',false),
       burnC06('c03','BA-DEMO-0019','RA-DEMO-0204','65,000.00','2026-10-30T07:15:00Z','burnApplication0019',true),
       burnC06('c04','BA-DEMO-0018','RA-DEMO-0205','18,000.00','2026-10-30T07:15:00Z','burnApplication0018',true),
@@ -229,7 +231,7 @@
         t:['代币铸造成功','Token minting succeeded'],
         b:['发行申请 IA-DEMO-0019 已铸造成功，代币编号为 DEMO-TOKEN-001，数量为 36,000.00 '+Q+'。',
            'Issuance application IA-DEMO-0019 was minted successfully. Token ID: DEMO-TOKEN-001; quantity: 36,000.00 '+Q+'.'],
-        ref:[['代币编号','DEMO-TOKEN-001'],['申请编号','IA-DEMO-0019']], go:{key:'tokenDemo001', nav:'tokens'}},
+        ref:[['代币编号','DEMO-TOKEN-001']], go:{key:'tokenDemo001', nav:'tokens'}},
       mintC03('c06','IA-DEMO-0019','2026-10-30T06:20:20Z','assetApplication0102'),
       {id:'c07', cat:'progress', at:'2026-10-30T06:20:20Z', read:false,
         t:['发行申请已驳回','Issuance application rejected'],
@@ -257,11 +259,11 @@
   }
   function title(m){ return pair(esc(m.t[0]), esc(m.t[1])); }
   function body(m){ return pair(times(m.b[0]), times(m.b[1])); }
-  /* 列表、预览里的原业务识别信息只展示，不做链接；分类在前。 */
+  /* 列表、预览里的原业务识别信息只展示，不做链接；分类在前。正文之外不再另做业务值标签。 */
   function meta(m){
     return '<span class="msg-cat">'+CATS[m.cat||'other']+'</span>'+(m.ref||[]).map(function(r){
-      return '<span class="msg-ref"><span>'+r[0]+'</span> <span class="mono">'+esc(r[1])+'</span></span>';
-    }).join('')+(m.extra||[]).map(function(x){ return '<span class="tag warn">'+esc(x[1])+'</span>'; }).join('');
+      return '<span class="msg-ref"><span>'+r[0]+'</span> <span class="mono">'+times(r[1])+'</span></span>';
+    }).join('');
   }
   /* 指向本模块画面时用 data-go；在其他模块里经仓库联看路由前往 M7，附件中给范围提示。 */
   function link(screen, key){
@@ -319,7 +321,7 @@
     '已读':'Read','未读':'Unread','最近消息':'Recent messages','查看全部消息':'View all messages',
     '最近消息读取失败':'Could not load recent messages','暂时无法读取，请稍后重试。':'Unable to load right now. Please try again later.','重试':'Retry',
     '还没有消息':'No messages yet','业务有新的进展时，会在这里通知你。':'You will be notified here when there is an update on your business.',
-    '申请编号':'Application ID','资产编号':'Asset ID','销毁申请编号':'Burn application ID','代币编号':'Token ID','交易来源':'Transaction source','非平台入口':'Non-platform entry','平台入口':'Platform entry',
+    '申请编号':'Application ID','资产编号':'Asset ID','执行日期':'Run date','销毁申请编号':'Burn application ID','代币编号':'Token ID','交易来源':'Transaction source','非平台入口':'Non-platform entry','平台入口':'Platform entry',
     '登录地址':'Login address','时区':'Time zone','前往用户信息':'Go to user information'
   });
 })(window.TP = window.TP || {});

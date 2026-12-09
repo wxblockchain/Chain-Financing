@@ -1822,114 +1822,6 @@
 </div>
 </div>
 </section>
-<section class="account-profile" data-crumb="账户/账户设置" data-group="账户设置与身份" data-layout="app" data-name="账号信息 · 缺少可选值" data-nav="" data-next="password-ops" data-no="M38" data-screen="" data-who="ops" hidden="" id="settings-missing">
-<div class="content-in">
-<div class="page-head">
-<div>
-<div class="page-title-row"><h1 class="page-title">账户设置</h1><dl class="profile-status"><div>
-<dt>账号状态</dt>
-<dd>
-<span class="tag ok">正常</span>
-</dd>
-</div></dl></div>
-</div>
-<div class="page-actions">
-</div>
-</div>
-<div class="card profile-sheet">
-<div class="profile-section">
-<h2>账号信息</h2>
-<div class="facts-region">
-
-<dl class="facts inset cols-3">
-
-
-
-
-
-
-
-<div>
-<dt>账号名称</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>登录邮箱</dt>
-<dd>ops-demo@example.com</dd>
-</div><div>
-<dt>角色</dt>
-<dd>
-<span class="tag accent">运营管理员</span>
-</dd>
-</div><div>
-<dt>创建时间</dt>
-<dd>
-<time data-instant="2026-10-20T03:30:00Z" datetime="2026-10-20T03:30:00Z">
-</time>
-</dd>
-</div><div>
-<dt>最近登录时间</dt>
-<dd>—</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
-</dd>
-</div></dl>
-
-</div>
-</div>
-<div class="profile-section">
-<h2>账户安全</h2>
-<div class="preferences">
-<div class="preference-row">
-<div>
-<p>登录密码</p>
-</div>
-<button class="btn sm" data-go="password-ops" type="button">修改密码</button>
-</div>
-<div class="preference-row">
-<div>
-<p>登录邮箱</p>
-<p class="hint">ops-demo@example.com</p>
-</div>
-<button class="btn sm" data-go="self-email-ops" type="button">修改登录邮箱</button>
-</div></div>
-</div>
-<div class="profile-section">
-<h2>偏好设置</h2>
-<div class="preferences">
-<div class="preference-row">
-<div>
-<label>界面语言</label>
-<p class="hint">选择界面使用的语言。</p>
-</div>
-<select aria-label="界面语言" class="inp" data-language="">
-<option value="en">English</option>
-<option value="zh">简体中文</option>
-</select>
-</div>
-<div class="preference-row">
-<div>
-<label>时区</label>
-<p class="hint">时间按所选时区显示。</p>
-</div>
-<select aria-label="时区" class="inp" data-timezone="">
-<option>UTC</option>
-<option>Asia/Shanghai</option>
-<option>Asia/Hong_Kong</option>
-<option>Asia/Singapore</option>
-<option>Europe/London</option>
-<option>America/New_York</option>
-</select>
-</div>
-<p class="hint preference-feedback" role="status">
-</p>
-</div>
-</div>
-</div>
-</div>
-</section>
 <section data-crumb="账户/账户设置" data-group="账户设置与身份" data-layout="app" data-name="账号信息 · 读取失败" data-nav="" data-next="password-ops" data-no="M39" data-screen="" data-who="ops" hidden="" id="settings-fail">
 <div class="content-in">
 <div class="page-head">
@@ -3746,7 +3638,7 @@
 <span data-zone="">
 </span>
 </th>
-<th scope="col">最近登录<br/>
+<th scope="col">最近登录时间<br/>
 <span data-zone="">
 </span>
 </th>
@@ -4028,7 +3920,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-120">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-120">
 <option selected="" value="">请选择</option>
@@ -4076,7 +3968,7 @@
 <span class="count">0 / 254</span>
 </div>
 <input aria-describedby="m5-field-121-help" aria-required="true" autocomplete="off" class="inp" id="m5-field-121" maxlength="254" type="email" value=""/>
-<p class="hint" id="m5-field-121-help">添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。</p>
+<p class="hint" id="m5-field-121-help">添加后运营不能修改；须未被其他管理端账号当前使用。</p>
 </div>
 <div class="note" role="status">
 <i data-ico="info">
@@ -4136,7 +4028,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-126">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-126">
 <option value="">请选择</option>
@@ -4189,7 +4081,7 @@
 <span class="count">23 / 254</span>
 </div>
 <input aria-describedby="m5-field-127-help" aria-required="true" autocomplete="off" class="inp" id="m5-field-127" maxlength="254" type="email" value="invite-demo@reg.example"/>
-<p class="hint" id="m5-field-127-help">添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。</p>
+<p class="hint" id="m5-field-127-help">添加后运营不能修改；须未被其他管理端账号当前使用。</p>
 </div>
 <div class="note" role="status">
 <i data-ico="info">
@@ -4244,7 +4136,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="file-error-m5-field-126">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="file-error-m5-field-126">
 <option value="">请选择</option>
@@ -4309,7 +4201,7 @@
 <span class="count">23 / 254</span>
 </div>
 <input aria-describedby="file-error-m5-field-127-help" aria-required="true" autocomplete="off" class="inp" id="file-error-m5-field-127" maxlength="254" type="email" value="invite-demo@reg.example"/>
-<p class="hint" id="file-error-m5-field-127-help">添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。</p>
+<p class="hint" id="file-error-m5-field-127-help">添加后运营不能修改；须未被其他管理端账号当前使用。</p>
 </div>
 <div class="note" role="status">
 <i data-ico="info">
@@ -4365,7 +4257,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-132">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-132">
 <option value="">请选择</option>
@@ -4418,7 +4310,7 @@
 <span class="count">23 / 254</span>
 </div>
 <input aria-describedby="m5-field-133-help" aria-required="true" autocomplete="off" class="inp" id="m5-field-133" maxlength="254" type="email" value="invite-demo@reg.example"/>
-<p class="hint" id="m5-field-133-help">添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。</p>
+<p class="hint" id="m5-field-133-help">添加后运营不能修改；须未被其他管理端账号当前使用。</p>
 </div>
 <div class="note" role="status">
 <i data-ico="info">
@@ -4478,7 +4370,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-138">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-138">
 <option value="">请选择</option>
@@ -4516,11 +4408,15 @@
 </div>
 </li>
 <li class="file-row">
+<i data-ico="doc"></i>
 <div class="file-info">
 <div>DEMO-Licence-2.pdf</div>
 <p class="hint">正在上传 · 60%</p>
 <progress aria-label="上传进度" class="file-progress" max="100" value="60">
 </progress>
+</div>
+<div class="file-actions">
+<button aria-label="取消上传" class="btn icon" data-go="invite-ready" title="取消上传" type="button"><i data-ico="x"></i></button>
 </div>
 </li>
 </ul>
@@ -4539,7 +4435,7 @@
 <span class="count">23 / 254</span>
 </div>
 <input aria-describedby="m5-field-139-help" aria-required="true" autocomplete="off" class="inp" id="m5-field-139" maxlength="254" type="email" value="invite-demo@reg.example"/>
-<p class="hint" id="m5-field-139-help">添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。</p>
+<p class="hint" id="m5-field-139-help">添加后运营不能修改；须未被其他管理端账号当前使用。</p>
 </div>
 <div class="note" role="status">
 <i data-ico="info">
@@ -4552,7 +4448,7 @@
 <div class="note" role="status">
 <i data-ico="info">
 </i>
-<div>请先完成附件上传。</div>
+<div>请等待上传完成或取消上传后再提交。</div>
 </div>
 <div class="form-actions anchored-actions">
 <button class="btn ghost" data-go="rg-list" type="button">取消</button>
@@ -4599,7 +4495,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-144">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-144">
 <option value="">请选择</option>
@@ -4652,7 +4548,7 @@
 <span class="count">23 / 254</span>
 </div>
 <input aria-describedby="m5-field-145-help" aria-required="true" autocomplete="off" class="inp" id="m5-field-145" maxlength="254" type="email" value="invite-demo@reg.example"/>
-<p class="hint" id="m5-field-145-help">添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。</p>
+<p class="hint" id="m5-field-145-help">添加后运营不能修改；须未被其他管理端账号当前使用。</p>
 </div>
 <div class="note" role="status">
 <i data-ico="info">
@@ -4717,7 +4613,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-150">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-150">
 <option value="">请选择</option>
@@ -4770,7 +4666,7 @@
 <span class="count">23 / 254</span>
 </div>
 <input aria-describedby="m5-field-151-help" aria-required="true" autocomplete="off" class="inp" id="m5-field-151" maxlength="254" type="email" value="invite-demo@reg.example"/>
-<p class="hint" id="m5-field-151-help">添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。</p>
+<p class="hint" id="m5-field-151-help">添加后运营不能修改；须未被其他管理端账号当前使用。</p>
 </div>
 <div class="note" role="status">
 <i data-ico="info">
@@ -4897,7 +4793,7 @@
 <div class="content-in">
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 C</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-003</span></p>
+<h1 class="page-title">示例机构 C</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-003</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -4926,7 +4822,7 @@
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
 </div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
@@ -4987,9 +4883,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>
 <time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
@@ -5000,15 +4893,6 @@
 <dd>
 <time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -5023,7 +4907,7 @@
 <div class="content-in">
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 C</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-003</span></p>
+<h1 class="page-title">示例机构 C</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-003</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -5057,7 +4941,7 @@
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
 </div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
@@ -5118,9 +5002,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>
 <time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
@@ -5129,17 +5010,8 @@
 </div><div>
 <dt>最近更新时间</dt>
 <dd>
-<time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
+<time data-instant="2026-11-04T02:00:00Z" datetime="2026-11-04T02:00:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -5154,7 +5026,7 @@
 <div class="content-in">
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 G</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-007</span></p>
+<h1 class="page-title">示例机构 G</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-007</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -5183,7 +5055,7 @@
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
 </div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
@@ -5244,9 +5116,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>—</dd>
 </div><div>
@@ -5254,136 +5123,6 @@
 <dd>
 <time data-instant="2026-10-30T02:30:00Z" datetime="2026-10-30T02:30:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
-</dd>
-</div></dl>
-</div>
-</div>
-</div>
-
-
-</div>
-</div>
-</section>
-<section class="institution-detail" data-crumb="系统管理/机构管理/机构详情" data-crumb-targets="/rg-list" data-group="机构详情" data-layout="app" data-name="机构详情 · 资料未补齐" data-nav="regs" data-next="edit-ready" data-no="M83" data-screen="" data-who="ops" hidden="" id="rg-missing">
-<div class="content-in">
-<div class="page-head">
-<div>
-<h1 class="page-title">示例机构 C</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-003</span></p>
-</div>
-<div class="page-actions">
-<button class="btn primary" data-go="edit-missing" type="button">编辑</button>
-<button class="btn" data-go="disable-confirm" type="button">停用机构</button>
-</div>
-</div>
-<div class="form-sheet">
-<div class="card">
-<div class="card-head">
-<h2>核心资料</h2>
-</div>
-<div class="card-b form">
-<div class="facts-region">
-<dl class="facts inset cols-3">
-
-
-
-
-<div><dt>机构编号</dt><dd><span class="mono">ORG-DEMO-003</span></dd></div><div>
-<dt>机构名称</dt>
-<dd>示例机构 C</dd>
-</div><div><dt>机构类型</dt><dd>资产托管机构</dd></div><div>
-<dt>联系人姓名</dt>
-<dd>未提供</dd>
-</div><div><dt>联系电话</dt><dd>未提供</dd></div><div>
-<dt>联系邮箱</dt>
-<dd>未提供</dd>
-</div><div>
-<dt>所在国家或地区</dt>
-<dd>未提供</dd>
-</div><div class="address-fact"><dt>注册地址</dt><dd>未提供</dd></div></dl>
-</div>
-</div>
-</div><div class="card">
-<div class="card-head">
-<h2>机构级基础资质</h2>
-</div>
-<div class="card-b form"><div class="facts-region"><dl class="facts inset single"><div><dt>机构级基础资质说明</dt><dd>未提供</dd></div></dl></div>
-<div class="state" role="status">
-<span class="state-ico">
-<i data-ico="doc">
-</i>
-</span>
-<h3>未提供资质附件</h3>
-<p>可稍后通过「编辑」上传。</p>
-</div>
-</div>
-</div>
-<div class="card">
-<div class="card-head">
-<h2>账号与维护信息</h2>
-</div>
-<div class="card-b form">
-<div class="facts-region">
-<dl class="facts inset cols-3">
-
-
-
-
-
-
-
-
-
-<div>
-<dt>登录邮箱</dt>
-<dd>reviewer-demo@reg.example</dd>
-</div><div>
-<dt>机构状态</dt>
-<dd>
-<span class="tag ok">启用</span>
-</dd>
-</div><div>
-<dt>账号状态</dt>
-<dd>
-<span class="tag ok">正常</span>
-</dd>
-</div><div>
-<dt>添加时间</dt>
-<dd>
-<time data-instant="2026-10-20T03:00:00Z" datetime="2026-10-20T03:00:00Z">
-</time>
-</dd>
-</div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>最近登录时间</dt>
-<dd>
-<time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
-</time>
-</dd>
-</div><div>
-<dt>最近更新时间</dt>
-<dd>
-<time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
-</time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -5459,7 +5198,7 @@
 <span data-zone="">
 </span>
 </th>
-<th scope="col">最近登录<br/>
+<th scope="col">最近登录时间<br/>
 <span data-zone="">
 </span>
 </th>
@@ -5575,11 +5314,11 @@
 </div>
 </div>
 </section>
-<section class="institution-detail" data-crumb="系统管理/机构管理/机构详情" data-crumb-targets="/rg-list" data-group="机构详情" data-layout="app" data-name="机构详情 · 机构 D 审计机构" data-nav="regs" data-next="rg-list" data-no="M87" data-screen="" data-who="ops" hidden="" id="rg-list-audit">
+<section class="institution-detail" data-crumb="系统管理/机构管理/机构详情" data-crumb-targets="/rg-list" data-group="机构详情" data-layout="app" data-name="机构详情 · 机构 D 审计机构（未提供资质）" data-nav="regs" data-next="rg-list" data-no="M87" data-screen="" data-who="ops" hidden="" id="rg-list-audit">
 <div class="content-in">
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 D</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-004</span></p>
+<h1 class="page-title">示例机构 D</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-004</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -5608,7 +5347,7 @@
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
 </div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
@@ -5617,20 +5356,15 @@
 <div class="card-head">
 <h2>机构级基础资质</h2>
 </div>
-<div class="card-b form"><div class="facts-region"><dl class="facts inset single"><div><dt>机构级基础资质说明</dt><dd>演示机构基础资质说明。</dd></div></dl></div>
-<ul class="file-list">
-<li class="file-row">
+<div class="card-b form"><div class="facts-region"><dl class="facts inset single"><div><dt>机构级基础资质说明</dt><dd>未提供</dd></div></dl></div>
+<div class="state" role="status">
+<span class="state-ico">
 <i data-ico="doc">
 </i>
-<div class="file-info">
-<button class="btn-link file-name" data-toast="演示文件，不提供真实文件。" type="button">DEMO-Licence.pdf</button>
-<div class="hint">PDF · 2.4 MB</div>
+</span>
+<h3>未提供资质附件</h3>
+<p>可稍后通过「编辑」上传。</p>
 </div>
-<div class="file-actions">
-<button aria-label="下载" class="btn icon" data-toast="演示文件，不提供真实文件。" title="下载" type="button"><i data-ico="download"></i></button>
-</div>
-</li>
-</ul>
 </div>
 </div>
 <div class="card">
@@ -5669,9 +5403,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>
 <time data-instant="2026-10-30T03:00:00Z" datetime="2026-10-30T03:00:00Z">
@@ -5682,15 +5413,6 @@
 <dd>
 <time data-instant="2026-10-29T04:00:00Z" datetime="2026-10-29T04:00:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -5705,7 +5427,7 @@
 <div class="content-in">
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 E</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-005</span></p>
+<h1 class="page-title">示例机构 E</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-005</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -5734,7 +5456,7 @@
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
 </div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
@@ -5770,10 +5492,7 @@
 
 
 
-<div>
-<dt>锁定剩余时间</dt>
-<dd>14 分钟 30 秒</dd>
-</div>
+
 
 
 
@@ -5799,9 +5518,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>
 <time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
@@ -5812,15 +5528,6 @@
 <dd>
 <time data-instant="2026-10-28T06:00:00Z" datetime="2026-10-28T06:00:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -5835,7 +5542,7 @@
 <div class="content-in">
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 F</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-006</span></p>
+<h1 class="page-title">示例机构 F</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-006</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -5869,7 +5576,7 @@
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
 </div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
@@ -5930,9 +5637,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>
 <time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
@@ -5943,15 +5647,6 @@
 <dd>
 <time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -5966,7 +5661,7 @@
 <div class="content-in">
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 C</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-003</span></p>
+<h1 class="page-title">示例机构 C</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-003</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -5995,7 +5690,7 @@
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
 </div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
@@ -6056,9 +5751,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>
 <time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
@@ -6067,17 +5759,8 @@
 </div><div>
 <dt>最近更新时间</dt>
 <dd>
-<time data-instant="2026-11-03T06:00:00Z" datetime="2026-11-03T06:00:00Z">
+<time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>示例机构 C</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -6092,7 +5775,7 @@
 <div class="content-in">
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 G</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-007</span></p>
+<h1 class="page-title">示例机构 G</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-007</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -6121,7 +5804,7 @@
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
 </div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
@@ -6182,9 +5865,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>
 <time data-instant="2026-10-30T05:00:00Z" datetime="2026-10-30T05:00:00Z">
@@ -6195,15 +5875,6 @@
 <dd>
 <time data-instant="2026-10-30T02:30:00Z" datetime="2026-10-30T02:30:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -6318,7 +5989,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-156">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-156">
 <option value="">请选择</option>
@@ -6415,7 +6086,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-160">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-160">
 <option value="">请选择</option>
@@ -6458,98 +6129,6 @@
 <div class="form-actions anchored-actions">
 <button class="btn ghost" data-go="rg-detail" type="button">取消</button>
 <button class="btn primary" data-go="edit-saved" type="button">保存资料</button>
-</div>
-</div>
-</div>
-</section>
-<section class="institution-form" data-crumb="系统管理/机构管理/机构详情/编辑机构" data-crumb-targets="/rg-list/rg-detail" data-group="编辑机构资料与附件" data-layout="app" data-name="编辑 · 核心资料待补齐" data-nav="regs" data-next="edit-saved" data-no="M94" data-screen="" data-who="ops" hidden="" id="edit-missing">
-<div class="content-in">
-<div class="page-head">
-<div>
-<h1 class="page-title">编辑机构</h1>
-</div>
-<div class="page-actions">
-<button class="btn ghost sm" data-go="rg-detail" type="button">返回详情</button>
-</div>
-</div>
-<div class="note warn" role="status">
-<i data-ico="info">
-</i>
-<div>请补齐标记的机构联系资料后保存。</div>
-</div>
-<div class="form-sheet"><div class="card institution-reference"><div class="facts-region"><dl class="facts"><div><dt>机构编号</dt><dd><span class="mono">ORG-DEMO-003</span></dd></div><div><dt>登录邮箱</dt><dd>reviewer-demo@reg.example</dd></div></dl></div></div>
-<div class="card">
-<div class="card-head">
-<h2>核心资料</h2>
-</div>
-<div class="card-b form">
-<div class="form-grid">
-
-
-
-
-<div class="field">
-<div class="field-caption">
-<label for="m5-field-161">
-<span aria-hidden="true" class="req">*</span>机构名称</label>
-<span class="count">6 / 100</span>
-</div>
-<input aria-required="true" autocomplete="off" class="inp" id="m5-field-161" maxlength="100" minlength="2" type="text" value="示例机构 C"/>
-<p class="hint">2–100 字。</p></div><div class="field"><div class="field-caption"><label for="edit-missing-institution-type"><span aria-hidden="true" class="req">*</span>机构类型</label></div><select aria-required="true" class="inp" id="edit-missing-institution-type"><option value="">请选择机构类型</option><option selected="">资产托管机构</option><option>审计机构</option><option>法律服务机构</option></select></div><div class="field">
-<div class="field-caption">
-<label for="m5-field-162">
-<span aria-hidden="true" class="req">*</span>联系人姓名</label>
-<span class="count">0 / 50</span>
-</div>
-<input aria-required="true" autocomplete="off" class="inp" id="m5-field-162" maxlength="50" minlength="2" type="text" value=""/>
-<p class="hint">2–50 字。</p></div><div class="field"><div class="field-caption"><label for="edit-missing-phone" id="edit-missing-phone-label"><span aria-hidden="true" class="req">*</span>联系电话</label><span class="count">0 / 30</span></div><div aria-labelledby="edit-missing-phone-label" class="phone-control" role="group"><select aria-label="区号" aria-required="true" class="inp phone-code" id="edit-missing-phone-code"><option selected="" value="">请选择区号</option><option value="CN">+86 中国</option><option value="HK">+852 中国香港</option><option value="SG">+65 新加坡</option><option value="AE">+971 阿联酋</option><option value="GB">+44 英国</option><option value="US">+1 美国</option><option value="CA">+1 加拿大</option></select><input aria-describedby="edit-missing-phone-help" aria-required="true" class="inp" id="edit-missing-phone" maxlength="30" minlength="6" type="tel" value=""/></div><p class="hint" id="edit-missing-phone-help">6–30 字，不含区号；可含数字、空格、短横线和括号，至少 1 个数字。</p></div><div class="field">
-<div class="field-caption">
-<label for="m5-field-163">
-<span aria-hidden="true" class="req">*</span>联系邮箱</label>
-<span class="count">0 / 254</span>
-</div>
-<input aria-required="true" autocomplete="off" class="inp" id="m5-field-163" maxlength="254" type="email" value=""/>
-</div><div class="field">
-<div class="field-caption">
-<label for="m5-field-164">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
-</div>
-<select aria-required="true" class="inp" id="m5-field-164">
-<option selected="" value="">请选择</option>
-<option value="CN">中国</option>
-<option value="HK">中国香港</option>
-<option value="SG">新加坡</option>
-<option value="AE">阿联酋</option>
-<option value="GB">英国</option>
-<option value="US">美国</option>
-<option value="CA">加拿大</option>
-</select>
-</div></div><div class="field"><div class="field-caption"><label for="edit-missing-address"><span aria-hidden="true" class="req">*</span>注册地址</label><span class="count">0 / 300</span></div><textarea aria-describedby="edit-missing-address-help" aria-required="true" class="inp review-textarea" id="edit-missing-address" maxlength="300" minlength="2" rows="3"></textarea><p class="hint" id="edit-missing-address-help">2–300 字。</p></div>
-</div>
-</div>
-<div class="card">
-<div class="card-head">
-<h2>机构级基础资质</h2>
-</div>
-<div class="card-b form"><div class="field"><div class="field-caption"><label for="edit-missing-qualification">机构级基础资质说明</label><span class="count">0 / 1000</span></div><textarea aria-describedby="edit-missing-qualification-help" class="inp review-textarea" id="edit-missing-qualification" maxlength="1000" rows="3"></textarea><p class="hint" id="edit-missing-qualification-help">仅填写机构自身基础资质。</p></div>
-<div class="upload-box">
-<div>机构级基础资质附件<p class="hint">可选，上传机构自身的基础资质文件；支持 PDF、JPG、JPEG、PNG，单份不超过 10 MB，最多 10 份。</p>
-</div>
-<button class="btn sm" data-go="files-uploading" type="button">选择文件</button>
-</div>
-<div class="state" role="status">
-<span class="state-ico">
-<i data-ico="doc">
-</i>
-</span>
-<h3>未提供资质附件</h3>
-<p>可稍后通过「编辑」上传。</p>
-</div>
-</div>
-</div>
-<div class="form-actions anchored-actions">
-<button class="btn ghost" data-go="rg-detail" type="button">取消</button>
-<button class="btn primary" data-go="edit-saved" disabled="" type="button">保存资料</button>
 </div>
 </div>
 </div>
@@ -6600,7 +6179,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-168">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-168">
 <option value="">请选择</option>
@@ -6692,7 +6271,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-172">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-172">
 <option value="">请选择</option>
@@ -6789,7 +6368,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-176">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-176">
 <option value="">请选择</option>
@@ -6849,7 +6428,7 @@
 <div class="note warn" role="alert">
 <i data-ico="info">
 </i>
-<div>请先完成上传，或移除上传失败的文件后再保存。</div>
+<div>请等待上传完成或取消上传后再保存。</div>
 </div>
 <div class="form-sheet"><div class="card institution-reference"><div class="facts-region"><dl class="facts"><div><dt>机构编号</dt><dd><span class="mono">ORG-DEMO-003</span></dd></div><div><dt>登录邮箱</dt><dd>reviewer-demo@reg.example</dd></div></dl></div></div>
 <div class="card">
@@ -6886,7 +6465,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-180">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-180">
 <option value="">请选择</option>
@@ -6924,11 +6503,15 @@
 </div>
 </li>
 <li class="file-row">
+<i data-ico="doc"></i>
 <div class="file-info">
 <div>DEMO-Licence-2.pdf</div>
 <p class="hint">正在上传 · 60%</p>
 <progress aria-label="上传进度" class="file-progress" max="100" value="60">
 </progress>
+</div>
+<div class="file-actions">
+<button aria-label="取消上传" class="btn icon" data-go="edit-ready" title="取消上传" type="button"><i data-ico="x"></i></button>
 </div>
 </li>
 </ul>
@@ -6986,7 +6569,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-184">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-184">
 <option value="">请选择</option>
@@ -7091,7 +6674,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="m5-field-192">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="m5-field-192">
 <option value="">请选择</option>
@@ -7142,7 +6725,7 @@
 </div>
 <div class="page-head">
 <div>
-<h1 class="page-title">示例机构 C</h1>
+<h1 class="page-title">示例机构 C</h1><p class="page-desc institution-identity"><span>机构编号</span> <span class="mono">ORG-DEMO-003</span><span class="faint"> · </span><span>时区</span> <span data-zone=""></span></p>
 </div>
 <div class="page-actions">
 <button class="btn primary" data-go="edit-ready" type="button">编辑</button>
@@ -7161,26 +6744,26 @@
 
 
 
-<div>
+<div><dt>机构编号</dt><dd><span class="mono">ORG-DEMO-003</span></dd></div><div>
 <dt>机构名称</dt>
 <dd>示例机构 C</dd>
 </div><div><dt>机构类型</dt><dd>审计机构</dd></div><div>
 <dt>联系人姓名</dt>
 <dd>示例联系人 B</dd>
-</div><div>
+</div><div><dt>联系电话</dt><dd>+65 6000 0000</dd></div><div>
 <dt>联系邮箱</dt>
 <dd>contact@reg.example</dd>
 </div><div>
-<dt>所在国家或地区</dt>
+<dt>所在国家/地区</dt>
 <dd>新加坡</dd>
-</div></dl>
+</div><div class="address-fact"><dt>注册地址</dt><dd>DEMO Office 08, Example Road, Singapore</dd></div></dl>
 </div>
 </div>
 </div><div class="card">
 <div class="card-head">
 <h2>机构级基础资质</h2>
 </div>
-<div class="card-b form">
+<div class="card-b form"><div class="facts-region"><dl class="facts inset single"><div><dt>机构级基础资质说明</dt><dd>演示机构基础资质说明。</dd></div></dl></div>
 <ul class="file-list">
 <li class="file-row">
 <i data-ico="doc">
@@ -7232,9 +6815,6 @@
 </time>
 </dd>
 </div><div>
-<dt>添加人</dt>
-<dd>运营示例账号</dd>
-</div><div>
 <dt>最近登录时间</dt>
 <dd>
 <time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
@@ -7243,17 +6823,8 @@
 </div><div>
 <dt>最近更新时间</dt>
 <dd>
-<time data-instant="2026-10-30T02:00:00Z" datetime="2026-10-30T02:00:00Z">
+<time data-instant="2026-11-04T02:00:00Z" datetime="2026-11-04T02:00:00Z">
 </time>
-</dd>
-</div><div>
-<dt>最近更新人</dt>
-<dd>运营示例账号</dd>
-</div><div>
-<dt>时间显示时区</dt>
-<dd>
-<span data-zone="">
-</span>
 </dd>
 </div></dl>
 </div>
@@ -8737,7 +8308,7 @@
 </div><div class="field">
 <div class="field-caption">
 <label for="unavailable-m5-field-126">
-<span aria-hidden="true" class="req">*</span>所在国家或地区</label>
+<span aria-hidden="true" class="req">*</span>所在国家/地区</label>
 </div>
 <select aria-required="true" class="inp" id="unavailable-m5-field-126">
 <option value="">请选择</option>
@@ -8790,7 +8361,7 @@
 <span class="count">23 / 254</span>
 </div>
 <input aria-describedby="unavailable-m5-field-127-error" aria-invalid="true" aria-required="true" autocomplete="off" class="inp" id="unavailable-m5-field-127" maxlength="254" type="email" value="unavailable@example.com"/>
-<p class="hint" id="unavailable-m5-field-127-help">添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。</p>
+<p class="hint" id="unavailable-m5-field-127-help">添加后运营不能修改；须未被其他管理端账号当前使用。</p>
 <p class="err-msg" id="unavailable-m5-field-127-error">该邮箱不可用，请使用其他邮箱。</p></div>
 <div class="note" role="status">
 <i data-ico="info">
@@ -8818,7 +8389,7 @@ TP.pageTitle="管理端账号与机构管理 · 代币发行平台";
 TP.routes={regs:"rg-list",settings:{ops:"o-settings",reg:"r-settings",regoff:"r-off",regnew:"r-settings-new",opsnew:"o-settings-new"},logout:"login-out"};
 TP.addCopy({
   "已退出登录": "Signed out",
-  "机构详情 · 机构 D 审计机构": "Institution details · D, audit institution",
+  "机构详情 · 机构 D 审计机构（未提供资质）": "Institution details · D, audit institution (no qualifications)",
   "机构详情 · 机构 F 已停用": "Institution details · F, disabled",
   "解除监管": "Release supervision",
   "机构详情": "Institution details",
@@ -8875,8 +8446,7 @@ TP.addCopy({
   "可稍后通过「编辑」上传。": "You can upload files later with Edit.",
   "添加机构后，可在这里维护其资料与账号。": "Add an institution to manage its details and account here.",
   "添加结果": "Result",
-  "添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。": "This cannot be changed after the institution is added. Check it carefully.",
-  "机构详情 · 机构本人改邮箱后": "Institution details · changed by the institution",
+    "机构详情 · 机构本人改邮箱后": "Institution details · changed by the institution",
   "6 位数字": "6 digits",
   "重新获取（58 秒）": "Resend in 58 s",
   "重新获取": "Resend code",
@@ -9003,7 +8573,6 @@ TP.addCopy({
   "本机构已停用。": "Your institution is disabled and cannot receive new issuance applications. Existing business can continue.",
   "停用": "Disabled",
   "停用机构账户设置": "Disabled institution account settings",
-  "账号信息 · 缺少可选值": "Account information · optional value missing",
   "重试": "Retry",
   "账号信息读取失败": "Could not load account information",
   "暂时无法读取，请稍后重试。": "Temporarily unavailable. Please try again.",
@@ -9060,7 +8629,6 @@ TP.addCopy({
   "锁定": "Locked",
   "机构名称": "Institution name",
   "添加时间": "Invited",
-  "最近登录": "Last signed in",
   "操作": "Actions",
   "筛选机构": "Filter institutions",
   "机构状态 · 全部": "Institution status · All",
@@ -9087,7 +8655,7 @@ TP.addCopy({
   "请填写必填资料。": "Complete the required fields.",
   "联系人": "Contact person",
   "联系邮箱": "Contact email",
-  "所在国家或地区": "Country or region",
+  "所在国家/地区": "Country/region",
   "请选择": "Select a country or region",
   "核心资料": "Institution details",
   "机构级基础资质附件": "Upload institution licences",
@@ -9098,7 +8666,7 @@ TP.addCopy({
   "登录账号": "Login account",
   "请先更正标记的字段。": "Correct the highlighted field.",
   "已有同名机构，请修改名称。": "An institution with this name already exists. Use a different name.",
-  "请先完成附件上传。": "Wait for the upload to finish.",
+  "请等待上传完成或取消上传后再提交。": "Wait for the upload to finish or cancel it before submitting.",
   "正在上传 · 60%": "Uploading · 60%",
   "上传进度": "Upload progress",
   "正在提交": "Submitting",
@@ -9109,9 +8677,7 @@ TP.addCopy({
   "查看机构": "View institution",
   "机构详情": "Institution details",
   "停用机构": "Disable institution",
-  "添加人": "Invited by",
   "最近更新时间": "Last updated",
-  "最近更新人": "Last updated by",
   "账号与维护信息": "Account and maintenance",
   "下载": "Download",
   "机构详情 · 启用正常": "Institution details · enabled, active",
@@ -9120,11 +8686,8 @@ TP.addCopy({
   "机构详情 · 停用": "Institution details · disabled",
   "示例机构 G": "示例机构 G",
   "机构详情 · 待首登改密": "Institution details · initial change required",
-  "14 分钟 30 秒": "14 minutes 30 seconds",
-  "锁定剩余时间": "Lockout remaining",
   "机构详情 · 账号锁定": "Institution details · account locked",
   "未提供": "Not provided",
-  "机构详情 · 资料未补齐": "Institution details · missing information",
   "发送失败": "Delivery failed",
   "机构已添加。": "Institution added.",
   "机构列表 · 新邀请已添加": "Institution list · new invitation added",
@@ -9141,12 +8704,11 @@ TP.addCopy({
   "编辑 · 资料已反显": "Edit · saved details",
   "资料尚未保存。": "Your changes have not been saved.",
   "编辑 · 已修改待保存": "Edit · unsaved changes",
-  "编辑 · 核心资料待补齐": "Edit · complete required details",
   "编辑 · 字段错误": "Edit · field error",
   "编辑 · 保存中": "Edit · saving",
   "保存失败，原资料与附件保持不变。请重试。": "Save failed. Previously saved details and files are unchanged. Please try again.",
   "编辑 · 保存失败": "Edit · save failed",
-  "请先完成上传，或移除上传失败的文件后再保存。": "Finish the upload or remove failed files before saving.",
+  "请等待上传完成或取消上传后再保存。": "Wait for the upload to finish or cancel it before saving.",
   "附件 · 上传中": "Files · uploading",
   "附件 · 超出限制": "Files · limit exceeded",
   "附件 · 移除待保存": "Files · removed, unsaved",
@@ -9217,13 +8779,12 @@ TP.addCopy({
   "机构级基础资质": "Institution qualifications",
   "机构级基础资质附件": "Institution qualification files",
   "选择文件": "Choose files",
-  "添加后运营不能修改；该邮箱不能曾归属于其他管理端账号。": "Operators cannot change this email after creation. It must not have belonged to another admin account.",
+  "添加后运营不能修改；须未被其他管理端账号当前使用。": "Operators cannot change this after the institution is added. It must not be in use by another admin account.",
   "本机构已停用。": "This institution is disabled.",
   "启用后恢复进入新业务的机构选择范围，账号状态不变。": "The institution will be available for new business selections. Account status is unchanged.",
   "请补齐标记的机构联系资料后保存。": "Complete the required institution contact details before saving.",
   "机构 ORG-DEMO-007 与账号已建立，开通邮件已发往 invite-demo@reg.example。": "Institution ORG-DEMO-007 and its account were created. The account email was sent to invite-demo@reg.example.",
   "添加时间": "Added at",
-  "添加人": "Added by",
   "机构编号": "Institution ID",
   "联系人姓名": "Contact name",
   "联系电话": "Contact phone",
@@ -9291,6 +8852,9 @@ TP.addCopy({
   "开通邮件已发往 invite-demo@reg.example。": "The account email was sent to invite-demo@reg.example.",
   "机构 ORG-DEMO-007 与账号已建立，开通邮件未能发出。": "Institution ORG-DEMO-007 and its account were created, but the activation email was not sent.",
   "请线下告知机构用登录邮箱通过“忘记密码”完成首次密码设置。": "Tell the institution offline to set its first password with “Forgot password” using the login email."
+});
+TP.addCopy({
+  "取消上传": "Cancel upload"
 });
 TP.boot("login-ops");
 </script></body></html>

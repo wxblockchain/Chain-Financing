@@ -1,18 +1,37 @@
 # M5 · 管理端登录与权限、机构管理
 
-2026-11-10 · PRD 基线 `c818619`（前序 `506be2b`）/ existing-system adaptation / console · 简体中文与 English。
+2026-12-09 · PRD 基线 `2949289`（前序 `c818619`）/ existing-system adaptation / console · 简体中文与 English。
 
 ## 基线与范围
 
-依据本 issue 已确认的机构管理与管理端登录 / 权限各册，并跟进 2026-11-10 最新裁定：安全记录由平台内部长期保留，不设期限、不自动删除，产品内无查询或导出入口。对应仓库 PRD 基线现为 `c818619`（前序 `506be2b`），见[机构管理功能册](../../../PRD/管理端/M5-机构管理/01-机构管理-PRD.md)与[管理端登录与权限功能册](../../../PRD/管理端/M5-管理端登录与权限/01-管理端登录与权限-PRD.md)。
+依据本 issue 已确认的机构管理与管理端登录 / 权限各册，并跟进 2026-11-10 最新裁定：安全记录由平台内部长期保留，不设期限、不自动删除，产品内无查询或导出入口。对应仓库 PRD 基线现为 `2949289`（前序 `c818619`），见[机构管理功能册](../../../PRD/管理端/M5-机构管理/01-机构管理-PRD.md)与[管理端登录与权限功能册](../../../PRD/管理端/M5-管理端登录与权限/01-管理端登录与权限-PRD.md)。
 
-- 本轮更新：机构编号的列表、查找、详情与编辑只读展示；固定三类机构；联系人姓名 2–50 字、联系电话、注册地址和机构级基础资质说明/附件；找回成功即完成首次密码设置；2 小时无操作后下一次操作转至重新登录且该次操作未执行；历史登录邮箱不可转分配；停用提示只说明机构状态和新业务选择范围。
+- 本轮更新：机构编号的列表、查找、详情与编辑只读展示；固定三类机构；联系人姓名 2–50 字、联系电话、注册地址和机构级基础资质说明/附件；找回成功即完成首次密码设置；2 小时无操作后下一次操作转至重新登录且该次操作未执行；登录邮箱须未被其他管理端账号当前使用（其他账号已不再使用的邮箱可分配）；停用提示只说明机构状态和新业务选择范围。
 - 继承：未受上述变化影响的登录、首次改密、验证码、人机校验、本人改密/改邮箱、语言/时区、临时锁定与邮件失败画面。只展示规则结果和预设画面，不实现校验、计时、发码或账号状态机。
 - 归属调整：原有 32 屏机构待办/材料画面原样移至 [M3b](../M3b-发行审核/README.md)，相应路由随迁；M5 不再承载具体申请、材料、铸造或代币权限规则。迁移是保留既有画面和联看能力，不代表重新验收 M3b 业务规则。
 
 机构、邮箱、编号、地址、联系人、文件与时间均为演示数据。机构编号示例固定为 C → ORG-DEMO-003，D/E/F/G → 004/005/006/007。D 为审计机构、正常账号，登录邮箱 audit-demo@reg.example（与 M4b / M7 的 `regd` 一致）；待首登改密示例为新添加的 G：法律服务机构，登录邮箱 invite-demo@reg.example，联系邮箱 contact@reg.example，添加时间 2026-10-30 10:30（UTC+8）。
 
-## 本轮同步（PRD `d75ac45` → `48e5924`，2026-11-10）
+## 本轮调整（cly-v7.1.0，PRD `70be3f1` → `2949289`，2026-12-09）
+
+按 PRD 负责人“原型待改”清单与两册 PRD 变化，只改受影响画面；画面由 152 屏减为 149 屏，路由与主流程不变。
+
+- 添加机构 8 个表单（`invite-empty`、`invite-ready`、`invite-file-error`、`invite-error`、`invite-uploading`、`invite-busy`、`invite-fail`、`invite-email-unavailable`）登录邮箱说明改为“添加后运营不能修改；须未被其他管理端账号当前使用。”，不再说明历史邮箱限制。
+- 字段名：表单与详情“所在国家/地区”；机构列表 `rg-list`、`rg-added` 列头“最近登录时间”。全部画面统一用“机构类型”（核对无需改）。
+- 机构详情 9 屏去掉“添加人”“最近更新人”，`rg-list-locked` 去掉“锁定剩余时间”；剩下的登录邮箱、机构状态、账号状态、添加时间、最近登录时间、最近更新时间排成两行，时区改在页头说明行标注（与其他模块详情一致）。
+- 删除 `rg-missing`、`edit-missing`、`settings-missing`（核心资料均为必填，不存在“未补齐”状态）；无指向它们的跳转，`route.js` 未登记，无需改。
+- 上传中：`files-uploading` 提示改为“请等待上传完成或取消上传后再保存。”，`invite-uploading` 同口径；两屏上传中的文件行补“取消上传”图标按钮（回到未加该文件的表单）。失败 / 不合规文件不挡保存的 `files-failed`、`invite-file-error` 保存按钮可用，核对未改。
+- 按 PRD 核对补正：机构 D（`rg-list-audit`）改为未填资质说明与附件的示例，显示“未提供”与“未提供资质附件”；`rg-self-email` 最近更新时间不因本人改邮箱变化（回到 2026-10-30 10:00）；`rg-off` 与 `edit-saved` 最近更新时间更新为本次操作时间；`edit-saved` 改为完整详情（补机构编号、联系电话、注册地址、资质说明），反映已保存的类型与联系人。
+- 核对未改：联系邮箱与登录邮箱均 `maxlength=254`；从未登录的 G 最近登录时间显示“—”；添加结果 `invite-sent` / `invite-mail-fail` 已告知机构与账号已建立、机构编号、登录邮箱、开通邮件是否发出，并可查看机构；密码规则提示的位置与时机保持原型；菜单矩阵“可信资产”“企业”分项已由共享 `menu.admin.js` 实现。
+
+核验：Chromium 1280 px，中文 / English 各遍历全部 149 屏，无脚本错误、无整页横向溢出、无重复 id、无失效 data-go / data-next / data-base；脚本确认“曾归属”“所在国家或地区”、列头“最近登录”、“添加人”“最近更新人”“锁定剩余时间”、三屏 id、“或移除上传失败的文件后再保存”均无残留。改动画面截图自查。
+
+PRD 待补 / 待确认：
+
+- 登录连续输错时，不存在的邮箱如何显示剩余机会（PRD 负责人建议另行确认），原型 `login-attempts` 未改。
+- 资质附件“取消上传”后是否需要提示、上传失败后的重试入口形态，PRD 未细化，原型只画取消入口。
+
+## 前轮同步（PRD `d75ac45` → `48e5924`，2026-11-10）
 
 - 机构停用影响说明按 PRD 补“铸造成功后至代币销毁前的材料追加”继续有效：`disable-confirm`、`disable-busy` 改文案；`disable-fail` 原只有失败提示，补同一影响说明（失败后重试前仍可见），中英文同步。
 - 管理端登录与权限 PRD 本轮无变化；其余画面与 c284aef 的布局 / 联系电话修订继承未改。
@@ -134,20 +153,20 @@ python3 _shared/export.py --source 管理端/M5-管理端登录与权限/管理�
 
 ## 画面清单
 
-共 152 屏，含继承画面；每屏均登记于默认关闭的目录。默认、空、代表性异常、角色和流程步骤按下表保留，不穷举所有组合。
+共 149 屏，含继承画面；每屏均登记于默认关闭的目录。默认、空、代表性异常、角色和流程步骤按下表保留，不穷举所有组合。
 
 | 分组 | 画面 ID 与名称 |
 | --- | --- |
 | 登录与首次改密 | `login-ops` 邮箱密码登录；`login-reg` 机构账号登录示例；`login-empty` 登录 · 空表单；`login-error` 登录 · 凭据错误；`login-attempts` 登录 · 剩余机会；`login-locked` 登录 · 账号锁定；`login-service` 登录 · 服务异常；`login-busy` 登录 · 提交中；`login-initial` 初始账号登录示例；`login-target-ops` 登录 · 返回原机构详情；`login-target-reg` 登录 · 原目标无权访问；`login-changed` 密码已修改；`login-recovered` 密码已重置；`login-expired` 登录已到期；`login-idle` 因长时间无操作；`login-out` 已退出登录；`login-lock-ended` 登录已结束 · 账号锁定；`login-reset-ended` 登录已结束 · 凭据已重置；`first-empty` 首次登录 · 设置密码；`first-ready` 首次登录 · 设置新密码；`first-error` 首次登录 · 输入有误；`first-busy` 首次登录 · 保存中；`first-fail` 首次登录 · 保存失败；`login-recovered-ops` 运营示例 · 密码已重置；`login-recovered-initial` 找回成功 · 已完成首次密码设置 |
 | 找回密码 | `recover-email` 找回密码；`recover-filled` 找回 · 已填写邮箱；`recover-captcha` 找回 · 人机校验；`recover-captcha-fail` 找回 · 人机校验未通过；`recover-captcha-refresh` 找回 · 连续 3 次未通过；`recover-captcha-cooldown` 找回 · 人机校验冷却中；`recover-captcha-load-fail` 找回 · 题目加载失败；`recover-send-fail` 找回 · 发送失败；`recover-limit-email` 找回 · 邮箱发送已达上限；`recover-limit-ip` 找回 · 请求过于频繁；`recover-code` 找回 · 验证邮箱；`recover-code-invalid` 找回 · 验证码无效；`recover-code-expired` 找回 · 验证码已失效；`recover-locked` 找回 · 验证后账号锁定；`recover-stale` 找回 · 验证资格已失效；`recover-password` 找回 · 设置新密码；`recover-ready` 找回 · 密码已填写；`recover-password-error` 找回 · 密码输入有误；`recover-busy` 找回 · 提交中；`recover-fail` 找回 · 保存失败；`recover-ops-email` 运营示例 · 找回密码；`recover-ops-filled` 运营示例 · 找回 · 已填写邮箱；`recover-ops-captcha` 运营示例 · 找回 · 人机校验；`recover-ops-send-fail` 运营示例 · 找回 · 发送失败；`recover-ops-code` 运营示例 · 找回 · 验证邮箱；`recover-ops-code-invalid` 运营示例 · 找回 · 验证码无效；`recover-ops-locked` 运营示例 · 找回 · 验证后账号锁定；`recover-ops-stale` 运营示例 · 找回 · 验证资格已失效；`recover-ops-password` 运营示例 · 找回 · 设置新密码；`recover-ops-ready` 运营示例 · 找回 · 密码已填写；`recover-ops-password-error` 运营示例 · 找回 · 密码输入有误；`recover-ops-busy` 运营示例 · 找回 · 提交中；`recover-ops-fail` 运营示例 · 找回 · 保存失败；`recover-initial-ready` 待首登账号 · 找回设密 |
-| 账户设置与身份 | `o-settings` 运营账户设置；`r-settings` 机构账户设置；`r-off` 停用机构账户设置；`settings-missing` 账号信息 · 缺少可选值；`settings-fail` 账号信息 · 读取失败；`pref-busy` 偏好 · 保存中；`pref-fail` 偏好 · 保存失败；`o-menu` 运营账号入口；`r-menu` 机构账号入口；`off-menu` 停用机构账号入口；`r-settings-new` 机构账户 · 邮箱修改后；`o-settings-new` 运营账户 · 邮箱修改后 |
+| 账户设置与身份 | `o-settings` 运营账户设置；`r-settings` 机构账户设置；`r-off` 停用机构账户设置；`settings-fail` 账号信息 · 读取失败；`pref-busy` 偏好 · 保存中；`pref-fail` 偏好 · 保存失败；`o-menu` 运营账号入口；`r-menu` 机构账号入口；`off-menu` 停用机构账号入口；`r-settings-new` 机构账户 · 邮箱修改后；`o-settings-new` 运营账户 · 邮箱修改后 |
 | 本人修改密码 | `password-ops` 运营修改密码 · 验证当前密码；`password-reg` 机构修改密码 · 验证当前密码；`password-ready` 修改密码 · 设置新密码；`password-reg-ready` 机构修改密码 · 设置新密码；`password-error` 修改密码 · 当前密码有误；`password-busy` 修改密码 · 提交中；`password-fail` 修改密码 · 保存失败；`password-reauth-expired` 修改密码 · 当前密码验证已过期 |
 | 本人修改登录邮箱 | `self-email` 修改邮箱 · 验证当前密码；`self-email-filled` 修改邮箱 · 填写新邮箱；`self-email-captcha` 修改邮箱 · 人机校验；`self-email-captcha-fail` 修改邮箱 · 人机校验未通过；`self-email-captcha-cooldown` 修改邮箱 · 人机校验冷却中；`self-email-code` 修改邮箱 · 新邮箱收码；`self-email-occupied` 修改邮箱 · 邮箱不可用；`self-email-code-error` 修改邮箱 · 验证码无效；`self-email-send-fail` 修改邮箱 · 发送失败；`self-email-limit` 修改邮箱 · 发送已达上限；`self-email-reauth-expired` 修改邮箱 · 当前密码验证已过期；`self-email-stale` 修改邮箱 · 信息已变更；`self-email-save-fail` 修改邮箱 · 保存失败；`self-email-confirm` 修改邮箱 · 确认；`self-email-busy` 修改邮箱 · 提交中；`self-email-ops` 运营示例 · 修改邮箱 · 验证当前密码；`self-email-ops-filled` 运营示例 · 修改邮箱 · 填写新邮箱；`self-email-ops-captcha` 运营示例 · 修改邮箱 · 人机校验；`self-email-ops-code` 运营示例 · 修改邮箱 · 新邮箱收码；`self-email-ops-occupied` 运营示例 · 修改邮箱 · 邮箱不可用；`self-email-ops-code-error` 运营示例 · 修改邮箱 · 验证码无效；`self-email-ops-send-fail` 运营示例 · 修改邮箱 · 发送失败；`self-email-ops-stale` 运营示例 · 修改邮箱 · 信息已变更；`self-email-ops-save-fail` 运营示例 · 修改邮箱 · 保存失败；`self-email-ops-confirm` 运营示例 · 修改邮箱 · 确认；`self-email-ops-busy` 运营示例 · 修改邮箱 · 提交中 |
 | 会话与访问反馈 | `access-menu` 无权访问菜单；`access-data` 无权查看或内容不存在；`access-action` 无权操作 |
 | 机构列表 | `rg-list` 机构列表；`rg-empty` 机构 · 尚未添加；`rg-no-results` 机构 · 筛选无结果；`rg-list-fail` 机构 · 读取失败；`rg-added` 机构列表 · 新邀请已添加 |
 | 添加机构 | `invite-empty` 添加 · 空表单；`invite-ready` 添加 · 资料已填写；`invite-error` 添加 · 名称重复；`invite-uploading` 添加 · 附件上传中；`invite-file-error` 添加 · 附件格式不支持；`invite-busy` 添加 · 提交中；`invite-fail` 添加 · 保存失败；`invite-sent` 添加 · 已建立并发出邮件；`invite-mail-fail` 添加 · 已建立但邮件失败；`invite-email-unavailable` 添加 · 登录邮箱不可用 |
-| 机构详情 | `rg-detail` 机构详情 · 启用正常；`rg-off` 机构详情 · 停用；`rg-initial` 机构详情 · 待首登改密；`rg-missing` 机构详情 · 资料未补齐；`rg-list-audit` 机构详情 · 机构 D 审计机构；`rg-list-locked` 机构详情 · 账号锁定；`rg-list-off` 机构详情 · 机构 F 已停用；`rg-self-email` 机构详情 · 机构本人改邮箱后；`rg-email-fixed` 机构详情 · 登录邮箱已更正；`rg-not-found` 无权查看或机构不存在；`rg-detail-fail` 机构详情读取失败 |
-| 编辑机构资料与附件 | `edit-ready` 编辑 · 资料已反显；`edit-changed` 编辑 · 已修改待保存；`edit-missing` 编辑 · 核心资料待补齐；`edit-error` 编辑 · 字段错误；`edit-busy` 编辑 · 保存中；`edit-fail` 编辑 · 保存失败；`files-uploading` 附件 · 上传中；`files-failed` 附件 · 文件超过大小上限；`files-removed` 附件 · 移除待保存；`edit-saved` 编辑 · 已保存；`files-read-fail` 资质附件 · 读取失败 |
+| 机构详情 | `rg-detail` 机构详情 · 启用正常；`rg-off` 机构详情 · 停用；`rg-initial` 机构详情 · 待首登改密；`rg-list-audit` 机构详情 · 机构 D 审计机构（未提供资质）；`rg-list-locked` 机构详情 · 账号锁定；`rg-list-off` 机构详情 · 机构 F 已停用；`rg-self-email` 机构详情 · 机构本人改邮箱后；`rg-email-fixed` 机构详情 · 登录邮箱已更正；`rg-not-found` 无权查看或机构不存在；`rg-detail-fail` 机构详情读取失败 |
+| 编辑机构资料与附件 | `edit-ready` 编辑 · 资料已反显；`edit-changed` 编辑 · 已修改待保存；`edit-error` 编辑 · 字段错误；`edit-busy` 编辑 · 保存中；`edit-fail` 编辑 · 保存失败；`files-uploading` 附件 · 上传中；`files-failed` 附件 · 文件超过大小上限；`files-removed` 附件 · 移除待保存；`edit-saved` 编辑 · 已保存；`files-read-fail` 资质附件 · 读取失败 |
 | 停用与启用 | `disable-confirm` 停用机构 · 确认；`disable-busy` 停用机构 · 提交中；`disable-fail` 停用机构 · 失败；`enable-confirm` 启用机构 · 确认；`enable-busy` 启用机构 · 提交中；`enable-fail` 启用机构 · 失败；`status-stale` 机构状态已变化 |
 
 ## 本期不做与依赖

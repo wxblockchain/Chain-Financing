@@ -15,6 +15,9 @@ TP.registerModule({
     reviewApplicationUnassigned:{ops:'o-wait-reg', opsnew:'o-wait-reg'},
     reviewApplicationMinted:{ops:'o-success', opsnew:'o-success'},
     reviewApplication0012:{ops:'o-reapplied-original', opsnew:'o-reapplied-original'},
-    reviewApplication0048:{ops:'o-reapplied', opsnew:'o-reapplied'}
+    reviewApplication0048:{ops:'o-reapplied', opsnew:'o-reapplied'},
+    // M2 资产详情前往已铸造成功的 IA-DEMO-0301（NGN）/ IA-DEMO-0302（CNY）
+    reviewApplication0301:{ops:'o-success-ngn', opsnew:'o-success-ngn'},
+    reviewApplication0302:{ops:'o-success-cny', opsnew:'o-success-cny'}
   }
 });

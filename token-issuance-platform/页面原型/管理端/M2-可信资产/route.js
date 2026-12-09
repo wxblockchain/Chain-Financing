@@ -15,6 +15,8 @@ TP.registerModule({
     "currentAsset-0208":{"ops": "o-current-0208", "opsnew": "o-current-0208", "reg": "r-current-0208", "regd": "r-current-0208", "regoff": "r-current-0208", "regnew": "r-current-0208"},
     "currentAsset-0211":{"ops": "o-current-0211", "opsnew": "o-current-0211", "reg": "r-current-0211", "regd": "r-current-0211", "regoff": "r-current-0211", "regnew": "r-current-0211"},
     "currentAsset-0301":{"ops": "o-current-0301", "opsnew": "o-current-0301", "reg": "r-current-0301", "regd": "r-current-0301", "regoff": "r-current-0301", "regnew": "r-current-0301"},
+    // M3b IA-DEMO-0048 / IA-DEMO-0012 申请详情前往 RA-DEMO-0160（驳回后重新申请）
+    "currentAsset-0160":{"ops": "o-reapplied", "opsnew": "o-reapplied"},
     "currentAsset-0302":{"ops": "o-current-0302", "opsnew": "o-current-0302", "reg": "r-current-0302", "regd": "r-current-0302", "regoff": "r-current-0302", "regnew": "r-current-0302"},
 
     assets:{ops:'o-list', opsnew:'o-list', reg:'r-list', regoff:'r-list', regnew:'r-list'},

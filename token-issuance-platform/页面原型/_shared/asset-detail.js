@@ -12,6 +12,9 @@
   "链上质押": "On-chain pledge",
   "已收清": "Fully received",
   "上游回款状态": "Upstream repayment status",
+  "源端回款状态": "Source repayment status",
+  "交易流水号": "Transaction reference",
+  "下游客户名称": "Customer name",
   "通过": "Passed",
   "平台结清核验": "Platform settlement check",
   "未经过平台入口校验": "Not checked via platform entry",
@@ -193,7 +196,7 @@
     "RA-DEMO-0206":{"amt": "32,000.00", "ccy": "USD", "due": "2026-09-30", "no": "0206", "upstream": "已收清", "cr": "A", "db": "B", "repaid": "32,000.00", "balance": "0.00","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
     "RA-DEMO-0301":{"amt": "1,000,000.00", "ccy": "NGN", "due": "2027-01-31", "no": "0301", "upstream": "部分收款", "cr": "A", "db": "B", "repaid": "400,000.00", "balance": "600,000.00","contractDate":"2026-09-20","invoiceDate":"2026-10-10","receivableDate":"2026-10-12","confirmedAt":"2026-10-14T06:25:00+00:00","reviewAt":"2026-10-15T06:25:00+00:00"},
     "RA-DEMO-0302":{"amt": "720,000.00", "ccy": "CNY", "due": "2027-01-31", "no": "0302", "upstream": "部分收款", "cr": "A", "db": "B", "repaid": "288,000.00", "balance": "432,000.00","contractDate":"2026-09-20","invoiceDate":"2026-10-10","receivableDate":"2026-10-12","confirmedAt":"2026-10-14T06:25:00+00:00","reviewAt":"2026-10-15T06:25:00+00:00"},
-    "RA-DEMO-0208":{"amt": "12,345.67", "full": "12,345.675", "ccy": "USD", "due": "2026-09-30", "no": "0208", "upstream": "未经过平台入口校验", "cr": "A", "db": "B", "repaid": "4,938.27", "balance": "7,407.40","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
+    "RA-DEMO-0208":{"amt": "12,345.67", "full": "12,345.675", "ccy": "USD", "due": "2026-09-30", "no": "0208", "upstream": "部分收款", "cr": "A", "db": "B", "repaid": "4,938.27", "balance": "7,407.40","contractDate":"2026-04-22","invoiceDate":"2026-05-12","receivableDate":"2026-05-14","confirmedAt":"2026-05-16T04:20:00+00:00","reviewAt":"2026-05-17T04:20:00+00:00"},
     "RA-DEMO-0211":{"amt": "28,000.00", "ccy": "USD", "due": "2027-03-31", "no": "0211", "upstream": "部分收款", "cr": "A", "db": "B", "repaid": "11,200.00", "balance": "16,800.00","contractDate":"2026-06-05","invoiceDate":"2026-06-25","receivableDate":"2026-06-27","confirmedAt":"2026-06-29T03:00:00+00:00","reviewAt":"2026-06-30T03:00:00+00:00"},
     'RA-DEMO-0128':{cr:'A', db:'B', amt:'50,000.00', due:'2027-03-31', no:'0412', rich:true, repaid:'50,000.00', balance:'0.00'},
     'RA-DEMO-0131':{cr:'A', db:'M', amt:'82,400.00', due:'2027-05-15', no:'0436', repaid:'82,400.00', balance:'0.00',"contractDate":"2026-09-20","invoiceDate":"2026-10-10","receivableDate":"2026-10-12","confirmedAt":"2026-10-14T06:23:00+00:00","reviewAt":"2026-10-15T06:23:00+00:00"},
@@ -208,7 +211,7 @@
     'RA-DEMO-0166':{cr:'A', db:'E', amt:'45,200.00', due:'2027-05-31', no:'0518'},
     'RA-DEMO-0171':{cr:'A', db:'M', amt:'63,750.50', due:'2027-07-15', no:'0526'},
     'RA-DEMO-0210':{cr:'A',db:'B',amt:'100,000.00',due:'2026-10-15',no:'0610',repaid:'99,000.00',balance:'1,000.00',upstream:'已收清',tolerance:true},
-    'RA-DEMO-0911':{cr:'A',db:'B',amt:'48,000.00',due:'2027-05-31',no:'0611',provisional:true},
+    'RA-DEMO-0911':{cr:'A',db:'B',amt:'48,000.00',due:'2027-05-31',no:'0611',provisional:true,upstream:'部分收款'},
     'RA-DEMO-0174':{cr:'A', db:'E', amt:'30,000.00', due:'2027-06-30', no:'0530'}
   };
   // 0128 / 0131 为静态演示：已回款等于原始资产价值、余额为零，上游仍未结清。
@@ -244,11 +247,13 @@
   // Values below are static screen fixtures, never calculated settlement results.
   function m2Repayment(a, ccy, rv, view){
     var failed=view==='receipt-failed'||view==='failed';
-    var state=a.provisional?'暂时无法确认':a.upstream||((a.rich||a.repaid)?'部分收款':'未收款');
-    var finalAmount=a.provisional?missing():money(a.repaid||'0.00',ccy);
-    var provisionalAmount=a.provisional?missing():money(rv&&rv.provisional||'0.00',ccy);
+    var state=a.upstream||((a.rich||a.repaid)?'部分收款':'未收款');
+    // Cannot be calculated: state the reason, never 0 or the provisional amount.
+    var uncalculable='<span class="missing soft">暂时无法计算</span>';
+    var finalAmount=a.provisional?uncalculable:money(a.repaid||'0.00',ccy);
+    var provisionalAmount=a.provisional?uncalculable:money(rv&&rv.provisional||'0.00',ccy);
     var reference=a.referenceRate;
-    var rows=[['上游回款状态',state],['最终原币计入回款',finalAmount],['暂计原币计入额',provisionalAmount],
+    var rows=[['源端回款状态',state],['最终原币计入回款',finalAmount],['暂计原币计入额',provisionalAmount],
       ['源端已收款比率',a.provisional?'<span class="missing soft">暂时无法计算</span>':view==='tolerance'?'99.00%':view==='provisional'?'100.00% <span class="faint">含暂计</span>':missing()],
       ['源端已收金额（USD 参考）',reference?money(a.usdReceived,'USD'):missing()],
       ['源端待收金额（USD 参考）',reference?money(a.usdOutstanding,'USD'):missing()],
@@ -264,8 +269,8 @@
       records=subHead('回款记录')+empty('回款记录尚未取得');
     }else if(a.rich||a.repaid){
       var cross=rv&&rv.paymentCcy&&rv.paymentCcy!==ccy;
-      var cols=cross?['回款日期','#支付原币金额','#本笔原币计入额','计入情况','所用汇率','汇率生效时间','回款流水号','支付凭证编号','支付凭证']:
-        ['回款日期','#支付／本笔计入金额','计入情况','回款流水号','支付凭证编号','支付凭证'];
+      var cols=cross?['回款日期','#支付原币金额','#本笔原币计入额','计入情况','所用汇率','汇率生效时间','交易流水号','支付凭证编号','支付凭证']:
+        ['回款日期','#支付／本笔计入金额','计入情况','交易流水号','支付凭证编号','支付凭证'];
       var receiptRows=[];
       function receipt(amount,kind,suffix){
         var files=[mono('TXN-DEMO-'+a.no+suffix),mono('PV-DEMO-'+a.no+suffix),fileRef('PV-DEMO-'+a.no+suffix+'.pdf')];
@@ -312,18 +317,19 @@
     ]));
     var failed=view==='receipt-failed';
     var upstreamState=a.upstream||((a.rich||a.repaid)?'部分收款':'未收款');
+    // 回款进度字段名与 M2 一致：USD 参考值与“最终 / 暂计原币计入额”同组展示（本分支供 M3a 资产引用使用）。
+    if(rv&&rv.referencePaid)a=Object.assign({},a,{usdReceived:rv.referencePaid,usdOutstanding:rv.referenceBalance,referenceRate:'1 USD = 8 CNY'});
     var repayFacts=facts([
-      ['上游回款状态',upstreamState],
+      ['源端回款状态',upstreamState],
       ['最终原币计入回款',a.provisional?missing():money(a.repaid||'0.00',ccy)],
-      ['暂计原币计入额',rv?money(rv.provisional||'0.00',ccy):missing()],
-      ['累计已回款',a.provisional?missing():money(a.repaid||(a.rich?'20,000.00':'0.00'),ccy)],
-      ['未回款余额',a.provisional?missing():(a.balance||a.rich?money(a.balance||'30,000.00',ccy):moneyFull(a.amt,a.full,ccy))],
+      ['暂计原币计入额',rv?money(rv.provisional||'0.00',ccy):(a.provisional?missing():money('0.00',ccy))],
+      ['源端已收金额（USD 参考）',a.referenceRate?money(a.usdReceived,'USD'):'<span class="missing soft">未提供</span>'],
+      ['源端待收金额（USD 参考）',a.referenceRate?money(a.usdOutstanding,'USD'):'<span class="missing soft">未提供</span>'],
       ['结清日期',missing()],['最近成功获取时间',eventTime('2026-10-30T06:30:00Z')]
     ],3);
-    if(rv&&rv.referencePaid)a=Object.assign({},a,{usdReceived:rv.referencePaid,usdOutstanding:rv.referenceBalance,referenceRate:'1 USD = 8 CNY'});
     if(rv&&rv.note)repayFacts+='<div class="note warn">'+rv.note+'</div>';
-    if(a.referenceRate)repayFacts+=facts([['USD 已收参考值',money(a.usdReceived,'USD')],['USD 待收参考值',money(a.usdOutstanding,'USD')],['参考汇率',mono(a.referenceRate)],['参考汇率时间',eventTime('2026-10-30T06:20:00Z')]],2);
-    var records=(a.rich||a.repaid)?subHead('回款记录','1 条')+table(['回款日期','#支付金额','#原币计入额','所用汇率','汇率生效日期','回款流水号','支付凭证编号','支付凭证'],[
+    if(a.referenceRate)repayFacts+=facts([['参考汇率',mono(a.referenceRate)],['参考汇率时间',eventTime('2026-10-30T06:20:00Z')]],2);
+    var records=(a.rich||a.repaid)?subHead('回款记录','1 条')+table(['回款日期','#支付金额','#原币计入额','所用汇率','汇率生效日期','交易流水号','支付凭证编号','支付凭证'],[
       [day('2026-10-20'),money(rv&&rv.payment?rv.payment:(a.repaid||'20,000.00'),rv&&rv.paymentCcy?rv.paymentCcy:ccy),money(a.repaid||'20,000.00',ccy),'<span class="mono">'+(rv&&rv.rate?rv.rate:'1 '+ccy+' = 1 '+ccy)+'</span>',day('2026-10-20'),mono('TXN-DEMO-'+a.no),mono('PV-DEMO-'+a.no),fileRef('PV-DEMO-'+a.no+'.pdf')]
     ]):subHead('回款记录')+empty(a.provisional?'原币计入额暂时无法计算':'暂无回款记录');
     var note=a.tolerance?'<div class="note">上游按 1% 容差显示已收清，仍有待收差额。销毁须另行通过平台结清核验。</div>':'';
@@ -335,16 +341,16 @@
   }
 
   function supplement(a){
-    var supplier=card('外采交易摘要','外采交易','',a.sparse?empty('暂无外采交易资料'):
-      facts([['外采合同编号',mono('PC-DEMO-'+a.no)],['供应商名称',upstream('Demo Auto Manufacturing Co.')],
-        ['供应商英文名称',missing()],['外采合同金额',money('46,500.00','USD')],
-        ['外采合同文件',fileRef('PC-DEMO-'+a.no+'.pdf')]])+
-      sec(subHead('外采发票')+table(['外采发票编号','#金额','发票文件'],[
+    var supplier=card('与上游供应商','上游供应商','',a.sparse?empty('暂无采购合同 / 订单信息'):
+      facts([['采购合同 / 订单编号',mono('PC-DEMO-'+a.no)],['供应商名称',upstream('Demo Auto Manufacturing Co.')],
+        ['供应商英文名称',missing()],['采购金额',money('46,500.00','USD')],
+        ['采购合同 / 订单文件',fileRef('PC-DEMO-'+a.no+'.pdf')]])+
+      sec(subHead('采购发票')+table(['采购发票编号','#金额','发票文件'],[
         [mono('PI-DEMO-'+a.no),money('46,500.00','USD'),fileRef('PI-DEMO-'+a.no+'.pdf')]
       ])));
-    var buyers=card('外销交易摘要','外销交易','',a.rich?table(['客户名称','下游客户英文名称','外销合同编号','#合同金额','合同文件'],
+    var buyers=card('债务人与其下游客户','债务人下游客户','',a.rich?table(['下游客户名称','下游客户英文名称','销售合同 / 订单编号','#订单金额','销售合同 / 订单文件'],
       DEBTOR_BUYERS.map(function(x){return [upstream(x.name),x.en?upstream(x.en):missing(),mono(x.so),money(x.amt,'USD'),fileRef(x.so+'.pdf')];})):
-      empty('暂无外销合同资料'));
+      empty('暂无债务人下游客户交易信息'));
     return group('补充信息','贸易核查摘要',supplier+buyers);
   }
 

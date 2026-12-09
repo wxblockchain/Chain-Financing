@@ -92,7 +92,7 @@
       return '<div class="nav-group">'+g.group+'</div>' + g.items.map(function(it){
         var lk = it.biz && locked(who);
         return '<button type="button" class="nav-item" data-nav-key="'+it.key+'"'+(active===it.key?' aria-current="page"':'')+'>'+
-          TP.icon(it.icon)+'<span>'+it.label+'</span>'+(lk?'<span class="lock" title="需先完成认证">'+TP.icon('lock')+'<span class="sr-only">需先完成认证</span></span>':'')+'</button>';
+          TP.icon(it.icon)+'<span>'+it.label+'</span>'+(lk?'<span class="lock" title="需先完成入驻">'+TP.icon('lock')+'<span class="sr-only">需先完成入驻</span></span>':'')+'</button>';
       }).join('');
     }).join('');
   }

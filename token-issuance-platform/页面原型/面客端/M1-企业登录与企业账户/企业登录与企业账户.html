@@ -63,7 +63,7 @@
     <div class="card"><div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次登录未完成，请重新登录。</h3><button type="button" class="btn primary" data-go="login">重新登录</button></div></div>
   </div>
 </section>
-<section data-screen id="platform-no-stable-id" data-no="S9" data-group="平台反馈" data-name="登录未完成：缺少稳定账户标识" data-layout="app" data-who="none" data-crumb="账户信息">
+<section data-screen id="platform-no-stable-id" data-no="S9" data-group="平台反馈" data-name="登录未完成：缺少稳定用户标识" data-layout="app" data-who="none" data-crumb="账户信息">
   <div class="content-in"><div class="page-head"><h1 class="page-title">账户信息</h1></div>
     <div class="card"><div class="state err" role="alert"><span class="state-ico"><i data-ico="alert"></i></span><h3>本次无法完成登录。</h3><p class="state-ref">错误码 <span class="mono">E-DEMO-1043</span></p><div class="state-actions"><button type="button" class="btn" data-go="login">返回</button><button type="button" class="btn primary" data-go="login">重新登录</button></div></div></div>
   </div>
@@ -133,11 +133,12 @@
 <div class="card">
 <div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A International Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
 <div class="facts-region bt"><dl class="facts">
-<div><dt>企业 id</dt><dd class="mono">ENT-DEMO-0001</dd></div>
+<div><dt>企业编号</dt><dd class="mono">ENT-DEMO-0001</dd></div>
 <div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
 <div><dt>企业名称</dt><dd>示例企业 A 有限公司</dd></div>
 <div><dt>企业英文名称</dt><dd><span data-upstream="">Example Enterprise A International Ltd.</span></dd></div>
 <div><dt>注册国家 / 地区</dt><dd>中国香港</dd></div>
+<div><dt>州／省</dt><dd><span data-upstream="">香港岛</span></dd></div>
 <div><dt>企业登记号码</dt><dd class="mono">DEMO-1234567</dd></div>
 <div><dt>注册地址</dt><dd>香港中环示例大道 1 号示例大厦 10 楼</dd></div>
 <div><dt>企业邮箱</dt><dd><span data-upstream="">demo-user@example.com</span></dd></div><div><dt>最近成功获取时间</dt><dd><time data-instant="2026-10-29T01:30:12Z" datetime="2026-10-29T01:30:12Z"></time><span class="cell-sub" data-zone=""></span></dd></div></dl></div>
@@ -148,15 +149,16 @@
 <section data-crumb="用户中心/企业信息" data-group="企业信息" data-layout="app" data-name="未认证" data-nav="org" data-no="P2" data-screen="" data-who="uncertified" id="org-uncert">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title">企业信息</h1><p class="page-desc">这些信息由资产可信平台维护，本平台只读。</p></div></div>
-<div class="note warn banner" role="status"><i data-ico="alert"></i><span class="grow">尚未完成入驻，需要认证的业务暂不可用。请前往资产可信平台完善资料。</span><button class="btn sm" data-go="leave" type="button">前往完成认证</button></div>
+<div class="note warn banner" role="status"><i data-ico="alert"></i><span class="grow">尚未完成入驻，需要认证的业务暂不可用。请先在资产可信平台完成入驻。</span><button class="btn sm" data-go="leave" type="button">前往完成入驻</button></div>
 <div class="card">
 <div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A International Ltd.</div></div><span class="tag warn"><span class="dot"></span>未认证</span></div>
 <div class="facts-region bt"><dl class="facts">
-<div><dt>企业 id</dt><dd class="mono">ENT-DEMO-0001</dd></div>
+<div><dt>企业编号</dt><dd class="mono">ENT-DEMO-0001</dd></div>
 <div><dt>当前有效认证结论</dt><dd><span class="tag warn">未认证</span></dd></div>
 <div><dt>企业名称</dt><dd>示例企业 A 有限公司</dd></div>
 <div><dt>企业英文名称</dt><dd><span data-upstream="">Example Enterprise A International Ltd.</span></dd></div>
 <div><dt>注册国家 / 地区</dt><dd>中国香港</dd></div>
+<div><dt>州／省</dt><dd><span data-upstream="">香港岛</span></dd></div>
 <div><dt>企业登记号码</dt><dd class="mono">DEMO-1234567</dd></div>
 <div><dt>注册地址</dt><dd>香港中环示例大道 1 号示例大厦 10 楼</dd></div>
 <div><dt>企业邮箱</dt><dd><span data-upstream="">demo-user@example.com</span></dd></div><div><dt>最近成功获取时间</dt><dd><time data-instant="2026-10-29T01:30:12Z" datetime="2026-10-29T01:30:12Z"></time><span class="cell-sub" data-zone=""></span></dd></div></dl></div>
@@ -177,11 +179,12 @@
 <div class="card">
 <div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A International Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
 <div class="facts-region bt"><dl class="facts">
-<div><dt>企业 id</dt><dd class="mono">ENT-DEMO-0001</dd></div>
+<div><dt>企业编号</dt><dd class="mono">ENT-DEMO-0001</dd></div>
 <div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
 <div><dt>企业名称</dt><dd>示例企业 A 有限公司</dd></div>
 <div><dt>企业英文名称</dt><dd><span data-upstream="">Example Enterprise A International Ltd.</span></dd></div>
 <div><dt>注册国家 / 地区</dt><dd>中国香港</dd></div>
+<div><dt>州／省</dt><dd><span data-upstream="">香港岛</span></dd></div>
 <div><dt>企业登记号码</dt><dd class="mono">DEMO-1234567</dd></div>
 <div><dt>注册地址</dt><dd>香港中环示例大道 1 号示例大厦 10 楼</dd></div>
 <div><dt>企业邮箱</dt><dd><span data-upstream="">demo-user@example.com</span></dd></div><div><dt>最近成功获取时间</dt><dd><time data-instant="2026-10-29T01:30:12Z" datetime="2026-10-29T01:30:12Z"></time><span class="cell-sub" data-zone=""></span></dd></div></dl></div>
@@ -212,7 +215,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-feedback" class="inp" data-language="" id="me-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-feedback" class="inp" data-timezone="" id="me-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-feedback" class="inp" data-timezone="" id="me-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-feedback" role="status"></p>
 </div>
 </section></div>
@@ -222,7 +225,7 @@
 <section data-crumb="用户中心/用户信息" data-group="用户信息" data-layout="app" data-name="未认证" data-nav="me" data-no="U6" data-screen="" data-who="uncertified" id="me-uncert">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title">用户信息</h1><p class="page-desc">这些信息由资产可信平台维护，本平台只读。</p></div></div>
-<div class="note warn banner" role="status"><i data-ico="alert"></i><span class="grow">尚未完成入驻，需要认证的业务暂不可用。请前往资产可信平台完善资料。</span><button class="btn sm" data-go="leave" type="button">前往完成认证</button></div>
+<div class="note warn banner" role="status"><i data-ico="alert"></i><span class="grow">尚未完成入驻，需要认证的业务暂不可用。请先在资产可信平台完成入驻。</span><button class="btn sm" data-go="leave" type="button">前往完成入驻</button></div>
 <div class="card profile-sheet"><section class="profile-section">
 <div class="card-head"><h2>本次登录</h2></div>
 <div class="facts-region"><dl class="facts">
@@ -240,7 +243,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-uncert-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-uncert-feedback" class="inp" data-language="" id="me-uncert-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-uncert-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-uncert-feedback" class="inp" data-timezone="" id="me-uncert-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-uncert-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-uncert-feedback" class="inp" data-timezone="" id="me-uncert-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-uncert-feedback" role="status"></p>
 </div>
 </section></div>
@@ -267,7 +270,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-noent-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-noent-feedback" class="inp" data-language="" id="me-noent-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-noent-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-noent-feedback" class="inp" data-timezone="" id="me-noent-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-noent-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-noent-feedback" class="inp" data-timezone="" id="me-noent-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-noent-feedback" role="status"></p>
 </div>
 </section></div>
@@ -289,7 +292,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-empty-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-empty-feedback" class="inp" data-language="" id="me-empty-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-empty-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-empty-feedback" class="inp" data-timezone="" id="me-empty-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-empty-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-empty-feedback" class="inp" data-timezone="" id="me-empty-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-empty-feedback" role="status"></p>
 </div>
 </section></div>
@@ -315,7 +318,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-fail-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-fail-feedback" class="inp" data-language="" id="me-fail-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-fail-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-fail-feedback" class="inp" data-timezone="" id="me-fail-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-fail-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-fail-feedback" class="inp" data-timezone="" id="me-fail-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-fail-feedback" role="status"></p>
 </div>
 </section></div>
@@ -348,8 +351,8 @@
 <section data-crumb="用户中心/企业账户" data-group="企业账户" data-layout="app" data-name="未认证：受限引导" data-nav="accounts" data-no="A4" data-screen="" data-who="uncertified" id="acc-gate">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title" data-slot="gate-title">企业账户</h1><p class="page-desc" data-slot="gate-desc">查看本企业当前登录地址。</p></div></div>
-<div class="card"><div class="state gate" role="status"><span class="state-ico"><i data-ico="lock"></i></span><h3>需先在资产可信平台完成认证</h3><p>企业认证通过后才能办理业务。当前认证状态请在资产可信平台查看。</p>
-<button class="btn primary" data-go="leave" type="button">前往资产可信平台完成认证</button></div></div>
+<div class="card"><div class="state gate" role="status"><span class="state-ico"><i data-ico="lock"></i></span><h3>需先在资产可信平台完成入驻</h3><p>尚未完成入驻，完成后可查看企业账户。</p>
+<button class="btn primary" data-go="leave" type="button">前往资产可信平台完成入驻</button></div></div>
 </div>
 </section>
 
@@ -373,7 +376,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences"><div class="note red" role="alert"><i data-ico="alert"></i><span>偏好保存失败，已恢复原值，请重新选择。</span></div>
 <div class="preference-row"><div><label for="me-prefs-fail-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-prefs-fail-feedback" class="inp" data-language="" id="me-prefs-fail-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-prefs-fail-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-prefs-fail-feedback" class="inp" data-timezone="" id="me-prefs-fail-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-prefs-fail-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-prefs-fail-feedback" class="inp" data-timezone="" id="me-prefs-fail-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-prefs-fail-feedback" role="status"></p>
 </div>
 </section></div>
@@ -400,7 +403,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences"><div class="note" role="status"><span aria-hidden="true" class="spinner"></span><span>正在保存偏好，请稍候。</span></div>
 <div class="preference-row"><div><label for="me-prefs-saving-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-busy="true" aria-describedby="me-prefs-saving-feedback" class="inp" data-language="" disabled="" id="me-prefs-saving-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-prefs-saving-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-prefs-saving-feedback" class="inp" data-timezone="" id="me-prefs-saving-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-prefs-saving-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-prefs-saving-feedback" class="inp" data-timezone="" id="me-prefs-saving-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-prefs-saving-feedback" role="status"></p>
 </div>
 </section></div>
@@ -445,22 +448,23 @@
 <section data-crumb="用户中心/企业账户" data-group="企业账户" data-layout="app" data-name="无企业归属：受限引导" data-nav="accounts" data-no="A6" data-screen="" data-who="noent" id="acc-noent">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title" data-slot="gate-title">企业账户</h1><p class="page-desc" data-slot="gate-desc">查看本企业当前登录地址。</p></div></div>
-<div class="card"><div class="state gate" role="status"><span class="state-ico"><i data-ico="lock"></i></span><h3>需先在资产可信平台完成认证</h3><p>当前没有企业归属，需先在资产可信平台完善企业信息并完成认证。</p>
-<button class="btn primary" data-go="leave" type="button">前往资产可信平台完成认证</button></div></div>
+<div class="card"><div class="state gate" role="status"><span class="state-ico"><i data-ico="lock"></i></span><h3>需先在资产可信平台完成入驻</h3><p>当前没有企业归属，完成入驻后可查看企业账户。</p>
+<button class="btn primary" data-go="leave" type="button">前往资产可信平台完成入驻</button></div></div>
 </div>
 </section>
 
-<section data-crumb="用户中心/企业信息" data-group="企业信息" data-layout="app" data-name="身份复查异常：保留最近资料" data-nav="org" data-no="P10" data-screen="" data-who="certified" id="org-sync-fail">
+<section data-crumb="用户中心/企业信息" data-group="企业信息" data-layout="app" data-name="身份复查异常：普通查看保留最近资料" data-nav="org" data-no="P10" data-screen="" data-who="certified" id="org-sync-fail">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title">企业信息</h1><p class="page-desc">这些信息由资产可信平台维护，本平台只读。</p></div></div>
-<div class="note warn banner" role="alert"><i data-ico="alert"></i><span class="grow">本次无法确认身份，当前操作未完成。以下为最近成功获取的资料，请稍后重试。</span><button class="btn sm" data-go="org" type="button">重试</button></div><div class="card">
+<div class="note warn banner" role="alert"><i data-ico="alert"></i><span class="grow">本次未能取得企业资料。以下为最近成功获取的资料。</span><button class="btn sm" data-go="org" type="button">重试</button></div><div class="card">
 <div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A International Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
 <div class="facts-region bt"><dl class="facts">
-<div><dt>企业 id</dt><dd class="mono">ENT-DEMO-0001</dd></div>
+<div><dt>企业编号</dt><dd class="mono">ENT-DEMO-0001</dd></div>
 <div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
 <div><dt>企业名称</dt><dd>示例企业 A 有限公司</dd></div>
 <div><dt>企业英文名称</dt><dd><span data-upstream="">Example Enterprise A International Ltd.</span></dd></div>
 <div><dt>注册国家 / 地区</dt><dd>中国香港</dd></div>
+<div><dt>州／省</dt><dd><span data-upstream="">香港岛</span></dd></div>
 <div><dt>企业登记号码</dt><dd class="mono">DEMO-1234567</dd></div>
 <div><dt>注册地址</dt><dd>香港中环示例大道 1 号示例大厦 10 楼</dd></div>
 <div><dt>企业邮箱</dt><dd><span data-upstream="">demo-user@example.com</span></dd></div><div><dt>最近成功获取时间</dt><dd><time data-instant="2026-10-29T01:30:12Z" datetime="2026-10-29T01:30:12Z"></time><span class="cell-sub" data-zone=""></span></dd></div></dl></div>
@@ -488,7 +492,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-other-me-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-other-me-feedback" class="inp" data-language="" id="me-other-me-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-other-me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-other-me-feedback" class="inp" data-timezone="" id="me-other-me-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-other-me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-other-me-feedback" class="inp" data-timezone="" id="me-other-me-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-other-me-feedback" role="status"></p>
 </div>
 </section></div>
@@ -501,11 +505,12 @@
 <div class="card">
 <div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A International Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
 <div class="facts-region bt"><dl class="facts">
-<div><dt>企业 id</dt><dd class="mono">ENT-DEMO-0001</dd></div>
+<div><dt>企业编号</dt><dd class="mono">ENT-DEMO-0001</dd></div>
 <div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
 <div><dt>企业名称</dt><dd>示例企业 A 有限公司</dd></div>
 <div><dt>企业英文名称</dt><dd><span data-upstream="">Example Enterprise A International Ltd.</span></dd></div>
 <div><dt>注册国家 / 地区</dt><dd>中国香港</dd></div>
+<div><dt>州／省</dt><dd><span data-upstream="">香港岛</span></dd></div>
 <div><dt>企业登记号码</dt><dd class="mono">DEMO-1234567</dd></div>
 <div><dt>注册地址</dt><dd>香港中环示例大道 1 号示例大厦 10 楼</dd></div>
 <div><dt>最近成功获取时间</dt><dd><time data-instant="2026-10-29T01:30:12Z" datetime="2026-10-29T01:30:12Z"></time><span class="cell-sub" data-zone=""></span></dd></div></dl></div>
@@ -533,7 +538,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-other-missing-me-other-me-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-other-missing-me-other-me-feedback" class="inp" data-language="" id="me-other-missing-me-other-me-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-other-missing-me-other-me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-other-missing-me-other-me-feedback" class="inp" data-timezone="" id="me-other-missing-me-other-me-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-other-missing-me-other-me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-other-missing-me-other-me-feedback" class="inp" data-timezone="" id="me-other-missing-me-other-me-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-other-missing-me-other-me-feedback" role="status"></p>
 </div>
 </section></div>
@@ -552,7 +557,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-first-fail-me-fail-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-first-fail-me-fail-feedback" class="inp" data-language="" id="me-first-fail-me-fail-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-first-fail-me-fail-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-first-fail-me-fail-feedback" class="inp" data-timezone="" id="me-first-fail-me-fail-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-first-fail-me-fail-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-first-fail-me-fail-feedback" class="inp" data-timezone="" id="me-first-fail-me-fail-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-first-fail-me-fail-feedback" role="status"></p>
 </div>
 </section></div>
@@ -585,7 +590,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-refreshing-me-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-refreshing-me-feedback" class="inp" data-language="" id="me-refreshing-me-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-refreshing-me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-refreshing-me-feedback" class="inp" data-timezone="" id="me-refreshing-me-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-refreshing-me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-refreshing-me-feedback" class="inp" data-timezone="" id="me-refreshing-me-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-refreshing-me-feedback" role="status"></p>
 </div>
 </section></div>
@@ -598,11 +603,12 @@
 <div class="card">
 <div class="ident"><span aria-hidden="true" class="ident-mark">A</span><div><div class="ident-name">示例企业 A 有限公司</div><div class="ident-sub" data-upstream="">Example Enterprise A International Ltd.</div></div><span class="tag ok"><span class="dot"></span>已认证</span></div>
 <div class="facts-region bt"><dl class="facts">
-<div><dt>企业 id</dt><dd class="mono">ENT-DEMO-0001</dd></div>
+<div><dt>企业编号</dt><dd class="mono">ENT-DEMO-0001</dd></div>
 <div><dt>当前有效认证结论</dt><dd><span class="tag ok">已认证</span></dd></div>
 <div><dt>企业名称</dt><dd>示例企业 A 有限公司</dd></div>
 <div><dt>企业英文名称</dt><dd><span data-upstream="">Example Enterprise A International Ltd.</span></dd></div>
 <div><dt>注册国家 / 地区</dt><dd>中国香港</dd></div>
+<div><dt>州／省</dt><dd><span data-upstream="">香港岛</span></dd></div>
 <div><dt>企业登记号码</dt><dd class="mono">DEMO-1234567</dd></div>
 <div><dt>注册地址</dt><dd>香港中环示例大道 1 号示例大厦 10 楼</dd></div>
 <div><dt>企业邮箱</dt><dd><span data-upstream="">demo-user@example.com</span></dd></div><div><dt>最近成功获取时间</dt><dd><time data-instant="2026-10-29T01:30:12Z" datetime="2026-10-29T01:30:12Z"></time><span class="cell-sub" data-zone=""></span></dd></div></dl></div>
@@ -629,7 +635,7 @@
 <div class="card-head"><h2>偏好设置</h2></div>
 <div class="preferences">
 <div class="preference-row"><div><label for="me-partial-me-language">界面语言</label><p class="hint">选择界面显示语言。</p></div><select aria-describedby="me-partial-me-feedback" class="inp" data-language="" id="me-partial-me-language"><option value="en">English</option><option value="zh">简体中文</option></select></div>
-<div class="preference-row"><div><label for="me-partial-me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-partial-me-feedback" class="inp" data-timezone="" id="me-partial-me-timezone"><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
+<div class="preference-row"><div><label for="me-partial-me-timezone">时区</label><p class="hint">时间按该时区展示，业务时间本身不变。</p></div><select aria-describedby="me-partial-me-feedback" class="inp" data-timezone="" id="me-partial-me-timezone"><option disabled="">演示节选 · 实际可选全部 IANA 时区</option><option>UTC</option><option>Asia/Shanghai</option><option>Asia/Hong_Kong</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option></select></div>
 <p aria-live="polite" class="hint preference-feedback" id="me-partial-me-feedback" role="status"></p>
 </div>
 </section></div>

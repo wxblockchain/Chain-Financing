@@ -85,18 +85,18 @@
     return m.done ? 'done' : 'act';
   }
 
-  /* 相关业务：原业务识别信息；可前往时点编号进入（与平台“编号即入口”一致），固定页面用文字按钮。 */
+  /* 相关业务：原业务识别信息（只展示来源提供的识别项，其他业务值留在正文）；可前往时点编号进入（与平台“编号即入口”一致），固定页面用文字按钮。 */
   function related(m, gated){
     var st = stateOf(m, gated), out = '';
+    var page = st==='page' ? '<div class="msg-go"><button type="button" class="btn" data-module-key="'+m.go.key+'" data-toast="'+SCOPE+'">'+m.go.page+'</button></div>' : '';
     if(m.ref){
       out += '<div class="card-sec msg-related"><h2 class="sub-h">相关业务</h2><div class="facts-region"><dl class="facts">'+m.ref.map(function(r,i){
         var linked = i===0 && (st==='act' || st==='done' || st==='gated');
         var to = !linked ? '' : st==='gated' ? ' data-nav-key="'+m.go.nav+'"' : ' data-module-key="'+m.go.key+'" data-toast="'+SCOPE+'"';
-        return '<div><dt>'+r[0]+'</dt><dd>'+(linked?'<button type="button" class="btn-link mono"'+to+'>'+esc(r[1])+'</button>':'<span class="mono">'+esc(r[1])+'</span>')+'</dd></div>';
-      }).join('')+(m.extra||[]).map(function(x){ return '<div><dt>'+x[0]+'</dt><dd><span class="tag warn">'+esc(x[1])+'</span></dd></div>'; }).join('')+'</dl></div>'+
-      (st==='denied'?'<div class="msg-go"><p class="note">'+TP.icon('info')+'<span>相关内容暂不可访问。</span></p></div>':'')+'</div>';
-    }
-    if(st==='page') out += '<div class="msg-go"><button type="button" class="btn" data-module-key="'+m.go.key+'" data-toast="'+SCOPE+'">'+m.go.page+'</button></div>';
+        return '<div><dt>'+r[0]+'</dt><dd>'+(linked?'<button type="button" class="btn-link mono"'+to+'>'+IB.times(r[1])+'</button>':'<span class="mono">'+IB.times(r[1])+'</span>')+'</dd></div>';
+      }).join('')+'</dl></div>'+
+      (st==='denied'?'<div class="msg-go"><p class="note">'+TP.icon('info')+'<span>相关内容暂不可访问。</span></p></div>':'')+(st==='page'?page:'')+'</div>';
+    }else if(st==='page') out += page;
     return out;
   }
 
@@ -114,7 +114,7 @@
   function sections(o){
     var base = IB.unread(o.role), copy = {}, html = '';
     IB.DATA[o.role].forEach(function(m, i){
-      var st = stateOf(m, o.gated), no = o.no + String(i+1).padStart(2,'0'), ref = m.ref ? ' · '+m.ref[0][1] : '';
+      var st = stateOf(m, o.gated), no = o.no + String(i+1).padStart(2,'0'), ref = m.ref ? ' · '+m.ref[0][1].replace(/\{[td]:(\d{4}-\d\d-\d\d)[^}]*\}/g,'$1') : '';
       var name = m.t[0]+ref+' · '+STATE[st];
       copy[name] = m.t[1]+ref+' · '+STATE_EN[st];
       var id = o.prefix + m.id;

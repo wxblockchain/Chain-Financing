@@ -13,6 +13,22 @@ TP.registerModule({
     valueToken033:{ops:'l-cny', opsnew:'l-cny', reg:'rl-cny', regoff:'rl-cny', regnew:'rl-cny', regd:'rld-cny'},
     // M2 机构资产详情前往本机构代币详情
     regToken001:{reg:'rl-001', regoff:'rl-001', regnew:'rl-001'},
+    // M2 运营资产详情前往运营台账代币详情；机构资产详情前往本机构台账代币详情（与台账列表同一画面）
+    ledgerToken021:{ops:'l-021', opsnew:'l-021'},
+    ledgerToken022:{ops:'l-022', opsnew:'l-022'},
+    ledgerToken023:{ops:'l-023', opsnew:'l-023'},
+    ledgerToken024:{ops:'l-024', opsnew:'l-024'},
+    ledgerToken025:{ops:'l-025', opsnew:'l-025'},
+    ledgerToken026:{ops:'l-026', opsnew:'l-026'},
+    ledgerToken028:{ops:'l-028', opsnew:'l-028'},
+    ledgerToken031:{ops:'l-031', opsnew:'l-031'},
+    regToken021:{reg:'rl-021', regoff:'rl-021', regnew:'rl-021'},
+    regToken022:{reg:'rl-022', regoff:'rl-022', regnew:'rl-022'},
+    regToken023:{reg:'rl-023', regoff:'rl-023', regnew:'rl-023'},
+    regToken024:{reg:'rl-024', regoff:'rl-024', regnew:'rl-024'},
+    regToken025:{reg:'rl-025', regoff:'rl-025', regnew:'rl-025', regd:'rld-025'},
+    regToken026:{reg:'rl-026', regoff:'rl-026', regnew:'rl-026'},
+    regToken028:{reg:'rl-028', regoff:'rl-028', regnew:'rl-028'},
     // M7 运营告警：NT-A08 提交锁超时（DEMO-TOKEN-021 确认中）、NT-A09 风险因子调整超时（DEMO-TOKEN-001）前往代币详情
     ledgerTokenLocked:{ops:'l-021-lock', opsnew:'l-021-lock'},
     ledgerTokenAdjusting:{ops:'l-001-updating', opsnew:'l-001-updating'},

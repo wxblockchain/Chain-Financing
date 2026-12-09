@@ -24,31 +24,31 @@
 <!-- ============================== 消息列表 ============================== -->
 <section data-crumb="消息通知" data-group="消息列表" data-layout="app" data-name="全部消息 · 已加载全部" data-nav="" data-next="m-c05" data-no="L01" data-screen="" data-who="certified" id="list">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone=""></span></p></div></div>
-<div class="card" data-cat="" data-cat-go="progress:list-cat-progress reminder:list-cat-reminder compliance:list-cat-compliance" data-inbox-view="" data-items="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c12 c13" data-markall="markall-all" data-more="end" data-role="client" data-seg="all" data-seg-go="unread:list-unread read:list-read"></div></div>
+<div class="card" data-cat="" data-cat-go="progress:list-cat-progress reminder:list-cat-reminder" data-inbox-view="" data-items="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c12 c13" data-markall="markall-all" data-more="end" data-role="client" data-seg="all" data-seg-go="unread:list-unread read:list-read"></div></div>
 </section>
 <section data-screen id="list-unread" data-no="L02" data-group="消息列表" data-name="筛选：未读" data-layout="app" data-who="certified" data-nav="" data-crumb="消息通知">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone></span></p></div></div>
-<div class="card" data-inbox-view data-role="client" data-items="c01 c02 c05 c07 c12" data-seg="unread" data-cat="" data-seg-go="all:list read:list-read" data-cat-go="compliance:list-filtered" data-more="end" data-markall="markall-all"></div></div>
+<div class="card" data-inbox-view data-role="client" data-items="c01 c02 c05 c07 c12" data-seg="unread" data-cat="" data-seg-go="all:list read:list-read" data-cat-go="progress:list-unread-progress" data-more="end" data-markall="markall-all"></div></div>
 </section>
 <section data-crumb="消息通知" data-group="消息列表" data-layout="app" data-name="筛选：已读" data-nav="" data-no="L03" data-screen="" data-who="certified" id="list-read">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone=""></span></p></div></div>
-<div class="card" data-cat="" data-cat-go="" data-inbox-view="" data-items="c03 c04 c06 c08 c09 c10 c13" data-markall="none" data-more="end" data-role="client" data-seg="read" data-seg-go="all:list unread:list-unread"></div></div>
+<div class="card" data-cat="" data-cat-go="reminder:list-filtered" data-inbox-view="" data-items="c03 c04 c06 c08 c09 c10 c13" data-markall="none" data-more="end" data-role="client" data-seg="read" data-seg-go="all:list unread:list-unread"></div></div>
 </section>
 <section data-crumb="消息通知" data-group="消息列表" data-layout="app" data-name="筛选：业务办理进度" data-nav="" data-no="L04" data-screen="" data-who="certified" id="list-cat-progress">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone=""></span></p></div></div>
-<div class="card" data-cat="progress" data-cat-go=":list reminder:list-cat-reminder compliance:list-cat-compliance" data-inbox-view="" data-items="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c13" data-markall="markall-all" data-more="end" data-role="client" data-seg="all" data-seg-go=""></div></div>
+<div class="card" data-cat="progress" data-cat-go=":list reminder:list-cat-reminder" data-inbox-view="" data-items="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c13" data-markall="undrawn" data-more="end" data-role="client" data-seg="all" data-seg-go="unread:list-unread-progress"></div></div>
 </section>
-<section data-crumb="消息通知" data-group="消息列表" data-layout="app" data-name="筛选：认证与合规" data-nav="" data-no="L05" data-screen="" data-who="certified" id="list-cat-compliance">
-<div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone=""></span></p></div></div>
-<div class="card" data-cat="compliance" data-cat-go=":list progress:list-cat-progress reminder:list-cat-reminder" data-inbox-view="" data-items="" data-markall="none" data-more="end" data-role="client" data-seg="all" data-seg-go="unread:list-filtered"></div></div>
+<section data-screen id="list-unread-progress" data-no="L05" data-group="消息列表" data-name="筛选：未读 · 业务办理进度" data-layout="app" data-who="certified" data-nav="" data-crumb="消息通知">
+<div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone></span></p></div></div>
+<div class="card" data-inbox-view data-role="client" data-items="c01 c02 c05 c07" data-seg="unread" data-cat="progress" data-seg-go="all:list-cat-progress" data-cat-go=":list-unread" data-more="end" data-markall="undrawn"></div></div>
 </section>
 <section data-screen id="list-cat-reminder" data-no="L10" data-group="消息列表" data-name="筛选：业务提醒" data-layout="app" data-who="certified" data-nav="" data-crumb="消息通知" data-next="m-c12">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone></span></p></div></div>
-<div class="card" data-inbox-view data-role="client" data-items="c12" data-seg="all" data-cat="reminder" data-seg-go="" data-cat-go=":list progress:list-cat-progress compliance:list-cat-compliance" data-more="end" data-markall="markall-reminder"></div></div>
+<div class="card" data-inbox-view data-role="client" data-items="c12" data-seg="all" data-cat="reminder" data-seg-go="read:list-filtered" data-cat-go=":list progress:list-cat-progress" data-more="end" data-markall="markall-reminder"></div></div>
 </section>
-<section data-screen id="list-filtered" data-no="L06" data-group="消息列表" data-name="筛选无结果（未读 · 认证与合规）" data-layout="app" data-who="certified" data-nav="" data-crumb="消息通知">
+<section data-screen id="list-filtered" data-no="L06" data-group="消息列表" data-name="筛选无结果（已读 · 业务提醒）" data-layout="app" data-who="certified" data-nav="" data-crumb="消息通知">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone></span></p></div></div>
-<div class="card" data-inbox-view data-role="client" data-state="filtered" data-clear-go="list" data-seg="unread" data-cat="compliance" data-seg-go="all:list-cat-compliance" data-cat-go=":list-unread" data-markall="none"></div></div>
+<div class="card" data-inbox-view data-role="client" data-state="filtered" data-clear-go="list" data-seg="read" data-cat="reminder" data-seg-go="all:list-cat-reminder" data-cat-go=":list-read" data-markall="none"></div></div>
 </section>
 <section data-screen id="list-error" data-no="L07" data-group="消息列表" data-name="读取失败" data-layout="app" data-who="certified" data-nav="" data-crumb="消息通知">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone></span></p></div></div>
@@ -60,7 +60,7 @@
 </section>
 <section data-crumb="消息通知" data-group="消息列表" data-layout="app" data-name="从详情返回 · 刚读的消息原地变为已读" data-nav="" data-next="markall" data-no="L09" data-screen="" data-unread="4" data-who="certified" id="list-returned">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone=""></span></p></div></div>
-<div class="card" data-cat="" data-cat-go="progress:list-cat-progress reminder:list-cat-reminder compliance:list-cat-compliance" data-inbox-view="" data-items="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c12 c13" data-markall="markall" data-more="end" data-read="c05" data-role="client" data-seg="all" data-seg-go="unread:list-unread read:list-read"></div></div>
+<div class="card" data-cat="" data-cat-go="progress:list-cat-progress reminder:list-cat-reminder" data-inbox-view="" data-items="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c12 c13" data-markall="markall" data-more="end" data-read="c05" data-role="client" data-seg="all" data-seg-go="unread:list-unread read:list-read"></div></div>
 </section>
 
 <!-- ============================== 全部已读 ============================== -->
@@ -93,7 +93,7 @@
 </section>
 <section data-crumb="消息通知" data-group="全部已读" data-layout="app" data-name="成功 · 当前筛选已无未读" data-nav="" data-no="A05" data-screen="" data-show-toast="已将 4 条消息标为已读" data-unread="0" data-who="certified" id="list-done">
 <div class="content-in"><div class="page-head"><div><h1 class="page-title">消息通知</h1><p class="page-desc">时区 <span data-zone=""></span></p></div></div>
-<div class="card" data-cat="" data-cat-go="progress:list-cat-progress reminder:list-cat-reminder compliance:list-cat-compliance" data-inbox-view="" data-items="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c12 c13" data-markall="none" data-more="end" data-read="all" data-role="client" data-seg="all" data-seg-go="read:list-read"></div></div>
+<div class="card" data-cat="" data-cat-go="progress:list-cat-progress reminder:list-cat-reminder" data-inbox-view="" data-items="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c12 c13" data-markall="none" data-more="end" data-read="all" data-role="client" data-seg="all" data-seg-go="read:list-read"></div></div>
 </section>
 
 <section data-screen id="markall-reminder" data-no="A06" data-group="全部已读" data-name="确认（分类：业务提醒 · 1 条未读）" data-layout="app" data-who="certified" data-nav="" data-crumb="消息通知" data-overlay data-base="list-cat-reminder">
@@ -133,8 +133,8 @@
 <section data-screen id="gate" data-no="U02" data-group="未认证企业" data-name="原业务页面：认证引导" data-layout="app" data-who="uncertified" data-nav="assets" data-crumb="业务/可信资产">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title" data-slot="gate-title">可信资产</h1><p class="page-desc" data-slot="gate-desc">查看本企业已确权的应收账款，从可发行的资产申请代币发行。</p></div></div>
-<div class="card"><div class="state gate msg-gate" role="status"><span class="state-ico"><i data-ico="lock"></i></span><h3>需先在资产可信平台完成认证</h3><p>企业认证通过后才能办理业务。当前认证状态请在资产可信平台查看。</p>
-<button type="button" class="btn primary" data-module-key="certify" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。">前往资产可信平台完成认证</button></div></div>
+<div class="card"><div class="state gate msg-gate" role="status"><span class="state-ico"><i data-ico="lock"></i></span><h3>需先在资产可信平台完成入驻</h3><p>尚未完成入驻，完成后可查看可信资产。</p>
+<button type="button" class="btn primary" data-module-key="certify" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。">前往资产可信平台完成入驻</button></div></div>
 </div>
 </section>
 
@@ -170,17 +170,17 @@ TP.addCopy({
   "已将 4 条消息标为已读": "4 messages marked as read",
   "消息读取失败": "Could not load the message", "暂时无法读取，这条消息仍为未读。请稍后重试。": "Unable to load right now. This message is still unread. Please try again later.",
   "未找到这条消息": "Message not found", "消息不存在或无法查看。": "This message does not exist or cannot be viewed.",
-  "需先在资产可信平台完成认证": "Complete verification on the Asset Trust Platform first",
-  "企业认证通过后才能办理业务。当前认证状态请在资产可信平台查看。": "Business actions are available after your company is verified. Check your current verification status on the Asset Trust Platform.",
-  "前往资产可信平台完成认证": "Complete verification on the Asset Trust Platform",
+  "需先在资产可信平台完成入驻": "Complete onboarding on the Asset Trust Platform first",
+  "尚未完成入驻，完成后可查看可信资产。": "Onboarding is incomplete. Complete it to view trusted assets.",
+  "前往资产可信平台完成入驻": "Go to onboarding",
   "查看本企业已确权的应收账款，从可发行的资产申请代币发行。": "View your confirmed receivables and apply for token issuance from available assets.",
   "查看已铸造的代币，满足条件时发起销毁。": "View minted tokens and request a burn when the conditions are met.",
   "查看本企业当前登录地址。": "View your company's current login address.",
   "消息列表": "Message list", "全部已读": "Mark all as read", "最近消息预览": "Recent messages", "消息详情异常": "Message detail exceptions",
   "逐条消息详情": "Message details", "未认证企业": "Unverified company", "未认证企业 · 逐条消息详情": "Unverified company · message details",
   "全部消息 · 已加载全部": "All messages · all loaded", "筛选：未读": "Filter: unread", "筛选：已读": "Filter: read",
-  "筛选：业务办理进度": "Filter: business progress", "筛选：业务提醒": "Filter: business reminders", "筛选：认证与合规": "Filter: verification & compliance",
-  "筛选无结果（未读 · 认证与合规）": "No results (unread · verification & compliance)", "读取失败": "Load failed", "还没有消息（空）": "No messages yet (empty)",
+  "筛选：业务办理进度": "Filter: business progress", "筛选：业务提醒": "Filter: business reminders", "筛选：未读 · 业务办理进度": "Filter: unread · business progress",
+  "筛选无结果（已读 · 业务提醒）": "No results (read · business reminders)", "读取失败": "Load failed", "还没有消息（空）": "No messages yet (empty)",
   "从详情返回 · 刚读的消息原地变为已读": "Back from details · the message just read is now read in place",
   "确认（全部 · 4 条未读）": "Confirm (all · 4 unread)", "确认（全部 · 5 条未读）": "Confirm (all · 5 unread)", "确认（分类：业务提醒 · 1 条未读）": "Confirm (business reminders · 1 unread)",
   "处理中": "Processing", "失败 · 全部保持原状": "Failed · nothing changed", "成功 · 当前筛选已无未读": "Success · no unread in the current filter",

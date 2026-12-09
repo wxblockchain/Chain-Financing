@@ -88,7 +88,7 @@
 <div class="page-head"><div><h1 class="page-title">可信资产</h1><p class="page-desc">本企业已确权的应收账款。满足条件的资产可以申请代币发行。</p></div></div>
 <div class="card">
 <div class="card-head"><h2>资产</h2><span class="sub">0 笔</span></div>
-<div class="state" role="status"><span class="state-ico"><i data-ico="asset"></i></span><h3>暂无可信资产</h3><p>本平台仅展示已确权资产，不能在本平台录入资产。</p></div>
+<div class="state" role="status"><span class="state-ico"><i data-ico="asset"></i></span><h3>暂无可信资产</h3><p>本平台仅展示从资产可信平台取得并已满足准入条件的资产，不能在本平台录入资产。</p></div>
 </div>
 </div>
 </section>
@@ -120,8 +120,8 @@
 <section data-screen id="gate" data-no="C4" data-group="资产列表" data-name="未认证：受限引导" data-layout="app" data-who="uncertified" data-nav="assets" data-crumb="业务/可信资产">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title" data-slot="gate-title">可信资产</h1><p class="page-desc" data-slot="gate-desc">查看本企业已确权的应收账款，从可发行的资产申请代币发行。</p></div></div>
-<div class="card"><div class="state gate" role="status"><span class="state-ico"><i data-ico="lock"></i></span><h3>需先在资产可信平台完成认证</h3><p>企业认证通过后才能办理业务。当前认证状态请在资产可信平台查看。</p>
-<button type="button" class="btn primary" data-go="leave">前往资产可信平台完成认证</button></div></div>
+<div class="card"><div class="state gate" role="status"><span class="state-ico"><i data-ico="lock"></i></span><h3>需先在资产可信平台完成入驻</h3><p>尚未完成入驻，完成后可查看可信资产。</p>
+<button type="button" class="btn primary" data-go="leave">前往资产可信平台完成入驻</button></div></div>
 </div>
 </section>
 
@@ -157,7 +157,7 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>18,600.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream>Demo Buyer B LLC</b></span><span>到期日 <b><time data-minute data-instant="2026-10-16T00:00:00+01:00" datetime="2026-10-16T00:00:00+01:00">2026-10-16 00:00</time> <span data-zone></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag danger">已逾期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
-<div class="cond no"><i data-ico="alert"></i><div><b>不能申请发行</b><ul><li>资产已逾期</li><li>应收账款日期未提供</li><li>主发票原件未取得</li></ul></div></div>
+<div class="cond no"><i data-ico="alert"></i><div><b>不能申请发行</b><ul><li>资产已逾期</li><li>资产信息不完整：应收账款日期未提供、主发票原件未取得</li></ul></div></div>
 </div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0115"></div>
 </div>
@@ -189,7 +189,7 @@
 <div class="cond ok"><i data-ico="check"></i><div><b>满足发起条件</b><div>最近一笔发行申请已被驳回，可以在关联记录中查看驳回结果，也可以用这笔资产重新申请代币发行。</div></div></div>
 </div>
 <div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
-<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><span class="mono">IA-DEMO-0015</span></td><td><span class="tag danger">运营驳回</span></td></tr></tbody></table></div></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0015" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0015</button></td><td><span class="tag danger">运营驳回</span></td></tr></tbody></table></div></div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0097"></div>
 </div>
 </section>
@@ -276,7 +276,7 @@
 <section data-screen id="file-fail" data-no="D7" data-group="资产详情" data-name="材料未能打开" data-overlay data-base="d-ready">
 <div class="modal-mask"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="file-fail-h" aria-describedby="file-fail-d">
 <div class="modal-h" id="file-fail-h">材料未能打开<button type="button" class="btn icon" data-close aria-label="关闭"><i data-ico="x"></i></button></div>
-<div class="modal-b"><div class="field"><span class="field-label">运输单据</span><div class="field-static">BL-DEMO-0412.pdf</div></div><div class="note red"><i data-ico="alert"></i><p id="file-fail-d">本次未能打开该材料，请重试。资产的其他信息不受影响。</p></div></div>
+<div class="modal-b"><div class="field"><span class="field-label">提单文件</span><div class="field-static">BL-DEMO-0412.pdf</div></div><div class="note red"><i data-ico="alert"></i><p id="file-fail-d">本次未能打开该材料，请重试。资产的其他信息不受影响。</p></div></div>
 <div class="modal-f"><button type="button" class="btn" data-close>关闭</button><button type="button" class="btn primary" data-close data-toast="演示文件，不提供真实文件。">重试</button></div>
 </div></div>
 </section>
@@ -303,7 +303,7 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>100,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2026-10-16T00:00:00+01:00" data-minute="" datetime="2026-10-16T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
-<div class="cond"><i data-ico="info"></i><div>上游已收清，当前不能发起发行。</div></div>
+<div class="cond no"><i data-ico="alert"></i><div><b>不能申请发行</b><ul><li>资产已结清</li></ul></div></div>
 </div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0210"></div>
 </div>
@@ -312,7 +312,7 @@
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="回款暂计 · 原币计入额无法计算" data-nav="assets" data-no="D13" data-screen="" data-who="certified" id="d-repayment-provisional">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title mono">RA-DEMO-0911</h1><p class="page-desc">应收账款 · 汽车贸易 · 时区 <span data-zone=""></span></p></div>
-<div class="page-actions"><button class="btn primary" type="button">申请发行</button></div></div>
+<div class="page-actions"><button class="btn primary" data-toast="演示尚未提供这笔资产的申请填写画面。" type="button">申请发行</button></div></div>
 <div class="card">
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>48,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-06-01T00:00:00+01:00" data-minute="" datetime="2027-06-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
@@ -331,10 +331,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>50,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2026-10-01T00:00:00+01:00" data-minute="" datetime="2026-10-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div><b>不能申请发行</b><ul><li>已发行</li><li>资产已结清</li></ul></div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0201"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0201</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-021</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0201" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0201</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo021" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-021</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0201"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0202" data-nav="assets" data-no="V7-C-0202" data-screen="" data-who="certified" id="d-current-0202">
@@ -345,10 +347,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>72,500.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2026-10-01T00:00:00+01:00" data-minute="" datetime="2026-10-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div><b>不能申请发行</b><ul><li>已发行</li><li>资产已结清</li></ul></div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0202"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0202</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-022</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0202" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0202</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo022" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-022</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0202"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0203" data-nav="assets" data-no="V7-C-0203" data-screen="" data-who="certified" id="d-current-0203">
@@ -359,10 +363,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>24,300.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2026-10-01T00:00:00+01:00" data-minute="" datetime="2026-10-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div><b>不能申请发行</b><ul><li>已发行</li><li>资产已结清</li></ul></div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0203"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0203</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-023</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0203" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0203</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo023" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-023</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0203"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0204" data-nav="assets" data-no="V7-C-0204" data-screen="" data-who="certified" id="d-current-0204">
@@ -373,10 +379,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>65,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2026-10-01T00:00:00+01:00" data-minute="" datetime="2026-10-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div><b>不能申请发行</b><ul><li>已发行</li><li>资产已结清</li></ul></div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0204"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0204</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-024</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0204" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0204</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo024" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-024</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0204"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0205" data-nav="assets" data-no="V7-C-0205" data-screen="" data-who="certified" id="d-current-0205">
@@ -387,10 +395,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>18,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2026-10-01T00:00:00+01:00" data-minute="" datetime="2026-10-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div><b>不能申请发行</b><ul><li>已发行</li><li>资产已结清</li></ul></div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0205"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0205</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-025</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0205" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0205</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo025" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-025</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0205"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0206" data-nav="assets" data-no="V7-C-0206" data-screen="" data-who="certified" id="d-current-0206">
@@ -401,10 +411,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>32,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2026-10-01T00:00:00+01:00" data-minute="" datetime="2026-10-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div><b>不能申请发行</b><ul><li>已发行</li><li>资产已结清</li></ul></div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0206"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0206</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-026</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0206" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0206</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo026" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-026</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0206"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0208" data-nav="assets" data-no="V7-C-0208" data-screen="" data-who="certified" id="d-current-0208">
@@ -415,9 +427,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>12,345.67<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2026-10-01T00:00:00+01:00" data-minute="" datetime="2026-10-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag danger">已逾期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
+<div class="cond"><i data-ico="info"></i><div><b>不能申请发行</b><ul><li>已发行</li><li>资产已逾期</li></ul></div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0208"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0208</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-028</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0208" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0208</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo028" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-028</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0208"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0211" data-nav="assets" data-no="V7-C-0211" data-screen="" data-who="certified" id="d-current-0211">
@@ -428,10 +443,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>28,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-04-01T00:00:00+01:00" data-minute="" datetime="2027-04-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div>已发行代币，点击代币编号进入这枚代币，查看它的后续状态。</div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0211"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0211</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-031</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0211" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0211</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo031" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-031</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0211"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0301" data-nav="assets" data-no="V7-C-0301" data-screen="" data-who="certified" id="d-current-0301">
@@ -442,10 +459,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="NGN"></i>1,000,000.00<span class="ccy">NGN</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-02-01T00:00:00+01:00" data-minute="" datetime="2027-02-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div>已发行代币，点击代币编号进入这枚代币，查看它的后续状态。</div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0301"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0301</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-032</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0301" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0301</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo032" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-032</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0301"></div></div>
 </section>
 
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="资产详情" data-layout="app" data-name="当前资产资料 · RA-DEMO-0302" data-nav="assets" data-no="V7-C-0302" data-screen="" data-who="certified" id="d-current-0302">
@@ -456,10 +475,12 @@
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="CNY"></i>720,000.00<span class="ccy">CNY</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-02-01T00:00:00+01:00" data-minute="" datetime="2027-02-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
 <dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag ok">已发行</span></dd></div></dl></div>
-
+<div class="cond"><i data-ico="info"></i><div>已发行代币，点击代币编号进入这枚代币，查看它的后续状态。</div></div>
 </div>
-<div class="asset-detail" data-asset-detail="RA-DEMO-0302"></div>
-<div class="card"><div class="card-head"><h2>关联记录</h2></div><div class="facts-region"><dl class="facts cols-2"><div><dt>发行申请编号</dt><dd class="mono">IA-DEMO-0302</dd></div><div><dt>代币编号</dt><dd class="mono">DEMO-TOKEN-033</dd></div></dl></div></div></div>
+<div class="card asset-related"><div class="card-head"><h2>关联记录</h2></div>
+<div aria-label="申请明细" class="tablewrap detail-table" role="region" tabindex="0"><table class="tbl auto application-records"><thead><tr><th>申请编号</th><th>申请状态</th></tr></thead><tbody><tr><td><button class="btn-link mono" data-module-key="assetApplication0302" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">IA-DEMO-0302</button></td><td><span class="tag ok">铸造成功</span></td></tr></tbody></table></div>
+<div class="facts-region"><dl class="facts"><div><dt>代币编号</dt><dd><button class="btn-link mono" data-module-key="tokenDemo033" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">DEMO-TOKEN-033</button></dd></div></dl></div></div>
+<div class="asset-detail" data-asset-detail="RA-DEMO-0302"></div></div>
 </section>
 
 
@@ -482,8 +503,8 @@
 <div class="card">
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>50,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-04-01T00:00:00+01:00" data-minute="" datetime="2027-04-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
-<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd>已结清</dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
-
+<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
+<div class="cond no"><i data-ico="alert"></i><div><b>不能申请发行</b><ul><li>资产已结清</li></ul></div></div>
 </div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0128" data-repayment-view="tolerance"></div>
 </div>
@@ -495,8 +516,8 @@
 <div class="card">
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>50,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-04-01T00:00:00+01:00" data-minute="" datetime="2027-04-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
-<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd>已结清</dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
-
+<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
+<div class="cond no"><i data-ico="alert"></i><div><b>不能申请发行</b><ul><li>资产已结清</li></ul></div></div>
 </div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0128" data-repayment-view="provisional"></div>
 </div>
@@ -508,8 +529,8 @@
 <div class="card">
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>50,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-04-01T00:00:00+01:00" data-minute="" datetime="2027-04-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
-<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd>已结清</dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
-
+<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag ok">已结清</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
+<div class="cond no"><i data-ico="alert"></i><div><b>不能申请发行</b><ul><li>资产已结清</li><li>当前必要资料无法确认</li></ul></div></div>
 </div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0128" data-repayment-view="failed"></div>
 </div>
@@ -517,12 +538,12 @@
 <section data-crumb="业务/可信资产/资产详情" data-crumb-targets="/list" data-group="企业 · 回款与到期" data-layout="app" data-name="更正为部分收款" data-nav="assets" data-no="W700-d-repay-corrected" data-screen="" data-who="certified" hidden="" id="d-repay-corrected">
 <div class="content-in">
 <div class="page-head"><div><h1 class="page-title mono">RA-DEMO-0128</h1><p class="page-desc">应收账款 · 汽车贸易 · 时区 <span data-zone=""></span></p></div>
-<div class="page-actions"></div></div>
+<div class="page-actions"><button class="btn primary" data-module-key="issueFromAsset" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">申请发行</button></div></div>
 <div class="card">
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="USD"></i>50,000.00<span class="ccy">USD</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Buyer B LLC</b></span><span>到期日 <b><time data-instant="2027-04-01T00:00:00+01:00" data-minute="" datetime="2027-04-01T00:00:00+01:00">2027-04-01 00:00</time> <span data-zone=""></span></b></span></div></div>
-<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd>未到期</dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
-
+<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
+<div class="cond ok"><i data-ico="check"></i><div><b>满足发起条件</b><div>可以用这笔资产申请代币发行。</div></div></div>
 </div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0128" data-repayment-view="corrected"></div>
 </div>
@@ -533,7 +554,7 @@
 <div class="card">
 <div class="asset-sum"><div><div class="eyebrow">原始资产价值</div><div class="amount-lg"><i data-asset="CNY"></i>40,000.00<span class="ccy">CNY</span></div>
 <div class="meta"><span>债务人 <b data-upstream="">Demo Motors Trading FZE</b></span><span>到期日 <b><time data-instant="2027-07-01T00:00:00+01:00" data-minute="" datetime="2027-07-01T00:00:00+01:00">2027-07-01 00:00</time> <span data-zone=""></span></b></span></div></div>
-<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd>未到期</dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
+<dl class="status-grid"><div><dt>确权状态</dt><dd><span class="tag ok">已确权</span></dd></div><div><dt>回款状态</dt><dd><span class="tag">未到期</span></dd></div><div><dt>发行状态</dt><dd><span class="tag accent">可发行</span></dd></div></dl></div>
 <div class="card-actions"><button class="btn primary" data-module-key="apply0140" data-toast="此入口在单模块附件中不展开，请在完整原型的 index.html 中打开。" type="button">申请发行</button></div>
 </div>
 <div class="asset-detail" data-asset-detail="RA-DEMO-0140" data-repayment-view="crossCurrency"></div>
@@ -608,7 +629,11 @@
   "当前资产资料无法确认，暂不能申请发行。已取得的信息仍可查看。": "Current asset data is unconfirmed. Issuance is unavailable; previously retrieved data remains viewable.",
   "资产资料读取失败 · 保留最近资料": "Asset retrieval failed · retain last data"
 });
-  TP.addCopy({"发行申请编号":"Issuance application ID"});
+  TP.addCopy({"需先在资产可信平台完成入驻": "Complete onboarding on the Asset Trust Platform first","尚未完成入驻，完成后可查看可信资产。":"Onboarding is incomplete. Complete it to view trusted assets.","前往资产可信平台完成入驻": "Go to onboarding"});
+  TP.addCopy({"发行申请编号":"Issuance application ID",
+    "本平台仅展示从资产可信平台取得并已满足准入条件的资产，不能在本平台录入资产。":"Only assets obtained from the Asset Trust Platform that meet the admission conditions are shown. Assets cannot be entered here.",
+    "资产信息不完整：应收账款日期未提供、主发票原件未取得":"Asset information is incomplete: receivable date not provided; main invoice original not obtained",
+    "资产已结清":"The asset is settled","当前必要资料无法确认":"Required current data cannot be confirmed","申请状态":"Application status"});
   TP.fillAssetDetail({scope:'M2'});
   TP.fillAssetFilters();
   /* 无匹配、读取失败画面：只回填已填写的条件，不执行查询；读取失败时总数未知，不显示分页。 */
