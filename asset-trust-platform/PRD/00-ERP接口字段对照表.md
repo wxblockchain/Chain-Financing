@@ -4,7 +4,7 @@
 
 - **ERP 接口**：《Carloha Car Cloud 资产可信化平台业务接口文档》V1.8（2026-12-02，客户本次提供的 37 页 PDF）及 2026-11-30 提供的《附件列表及附件下载接口文档》（本次未提供新版）；保单号与清关集装箱来源按 2026-12-02 用户补充说明：INS 的 billno 即保单号，清关集装箱号使用 CC.cntrs[].cntrno，顶层 cntrno 将从接口表删除。
 - **PRD**：`cly-v6.0.0` 分支 `asset-trust-platform/PRD/` 现行版本，含 2026-11-30 用户确认的修改；字段名按[字段命名与术语对照表](00-字段命名与术语对照表.md)（内销 → 主合同、主发票，内采单价 → 主发票单价）。本次仅更新接口字段映射；2026-11-30 已确认的业务口径继续有效，备注中的“11-30 新增”表示该次确认的规则。
-- **规模**：共 519 行。✅ 有值 468，🔷 平台生成 43，🌐 外部数据 8，⚠️ 待确认 0，❌ 无值 0。保单号取 INS.billno；清关集装箱号取 CC.cntrs[].cntrno。
+- **规模**：共 534 行。✅ 有值 483，🔷 平台生成 43，🌐 外部数据 8，⚠️ 待确认 0，❌ 无值 0。保单号取 INS.billno；清关集装箱号取 CC.cntrs[].cntrno。
 
 ## 1. 阅读说明
 
@@ -672,6 +672,29 @@
 | 账款逾期 F-M17-08 | 逾期明细：逾期金额（美元） | 平台计算 | PI＋PAY＋平台·M11 | 同历史逾期金额合计 | 按逾期汇总口径，单笔 | ✅ 有值 | — |
 | 账款逾期 F-M17-08 | 逾期明细：逾期状态 | 平台计算 | PI＋BL＋PAY | 到期日；回款状态（M3） | 逾期中／逾期已收清 | ✅ 有值 | — |
 | 数据更新时间 3.5 | 数据更新时间 | 平台生成 | 平台 | — | 平台最近一次汇总计算的时间 | 🔷 平台生成 | — |
+<a id="external-operating-stats"></a>
+### 对外供数·企业经营统计（15 行）
+
+供资产可信平台向代币发行平台提供企业历史经营统计时取值，统计项与口径见[《资产可信平台与代币发行平台数据清单》第 8 章](../../00-cly-v7.0.0变更记录/资产可信平台与代币发行平台数据清单.md#8-企业历史经营统计)。“本企业”指 M2 关联的 ERP 企业 ID；下表各 ERP 企业 ID 与主发票 `seller_id`、`buyer_id` 为同一套 ERP 企业主数据。金额只取原币金额及币种，不折算。外销没有发票层，本企业为外销卖方时销售发票为“不适用”。
+
+| 区块 | PRD 字段 | 取值方式 | 接口 | ERP 字段 | 取值说明 | 状态 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 销售与回款 | 销售·主合同 | 平台计算 | DO | DO.seller_id；DO.contract_date；DO.contact_price；DO.currency_number | seller_id＝本企业时计入；按合同日期归月 | ✅ 有值 | — |
+| 销售与回款 | 销售·外销订单 | 平台计算 | SO＋WO | org_id；SO.bizdate、WO.bizdate；零售 deal_price，批售 Σ（deal_price × 该行 VIN 数）；deal_currency_number | org_id＝本企业时计入；按外销订单日期归月 | ✅ 有值 | — |
+| 销售与回款 | 销售发票·主发票 | 平台计算 | PI | PI.seller_id；PI.bizdate；PI.totalamount；PI.currency_number（PI.srcbillid＝DO.id） | seller_id＝本企业时计入；按主发票日期归月 | ✅ 有值 | — |
+| 销售与回款 | 销售回款·主发票收款 | 平台计算 | PAY | PAY.payee_id；PAY.bizdate；PAY.amount；PAY.currency_number（PAY.pi_id 指向主发票） | payee_id＝本企业时计入；按收付日期归月 | ✅ 有值 | — |
+| 销售与回款 | 销售回款·外销收款 | 平台计算 | REC | REC.openorg_id；REC.entry.receiveddate；REC.entry.amountreceived；REC.currency_number | openorg_id＝本企业时计入；每行 entry 为一笔；按收款日期归月 | ✅ 有值 | — |
+| 销售与回款 | 客户·主合同 | 平台计算 | DO | DO.buyer_id；DO.buyer_name | 本企业为主合同卖方时，按 buyer_id 去重；无标识时按名称原值 | ✅ 有值 | — |
+| 销售与回款 | 客户·外销订单 | 平台计算 | SO＋WO | customer_number；无则 customer_id；customer_name | 本企业为外销卖方时，按标识去重；无标识时按名称原值；个人客户按一位计 | ✅ 有值 | — |
+| 采购与支付 | 采购·主合同 | 平台计算 | DO | DO.buyer_id；DO.contract_date；DO.contact_price；DO.currency_number | buyer_id＝本企业时计入；按合同日期归月 | ✅ 有值 | — |
+| 采购与支付 | 采购·外采订单 | 平台计算 | PO | PO.buyer_id；PO.contract_date；PO.contact_price；PO.currency_number | buyer_id＝本企业时计入；按外采合同日期归月 | ✅ 有值 | — |
+| 采购与支付 | 采购发票·主发票 | 平台计算 | PI | PI.buyer_id；PI.bizdate；PI.totalamount；PI.currency_number（PI.srcbillid＝DO.id） | buyer_id＝本企业时计入；按主发票日期归月 | ✅ 有值 | — |
+| 采购与支付 | 采购发票·外采发票 | 平台计算 | PI＋PO | PI.bizdate；PI.totalamount；PI.currency_number（PI.srcbillid＝PO.id）；PO.buyer_id | 所属外采合同的 buyer_id＝本企业时计入；按发票日期归月 | ✅ 有值 | — |
+| 采购与支付 | 采购付款·主发票付款 | 平台计算 | PAY | PAY.payer_id；PAY.bizdate；PAY.amount；PAY.currency_number（PAY.pi_id 指向主发票） | payer_id＝本企业时计入；与卖方的主发票收款为同一批记录，各按本企业一方统计 | ✅ 有值 | — |
+| 采购与支付 | 采购付款·外采付款 | 平台计算 | PAY | PAY.payer_id；PAY.bizdate；PAY.amount；PAY.currency_number（PAY.pi_id 指向外采发票） | payer_id＝本企业时计入；按收付日期归月 | ✅ 有值 | — |
+| 采购与支付 | 供应商·主合同 | 平台计算 | DO | DO.seller_id；DO.seller_name | 本企业为主合同买方时，按 seller_id 去重；无标识时按名称原值 | ✅ 有值 | — |
+| 采购与支付 | 供应商·外采订单 | 平台计算 | PO | PO.supplier_id；PO.supplier_name | 本企业为外采买方时，按 supplier_id 去重；无标识时按名称原值 | ✅ 有值 | — |
+
 ## 5. 待确认事项
 
 当前没有需要用户确认的接口字段映射事项，已确认口径见 6.2。
@@ -709,6 +732,7 @@
 | 2026-11-23 | 提单号 | BL `billno` 即提单号 |
 | 2026-11-23 | 账期类型 | PI `paymentterms` 为整数天（V1.5.2 起） |
 | 2026-11-24 | 企业 ID | PI／DO `seller_id`、`buyer_id` 是稳定的 ERP 企业主数据 ID |
+| 2026-12-09 | 企业 ID 同一套主数据 | PO `buyer_id`、SO／WO `org_id`、PAY `payer_id`／`payee_id`、REC `openorg_id` 与 PI／DO `seller_id`、`buyer_id` 为同一套 ERP 企业主数据 |
 | 2026-11-24 | 金额 | PI `totalamount` 为最终金额 |
 | 2026-11-24 | 外采交货日期 | PO `vehicles.deliverydate` 视为实际交货日期 |
 | 2026-11-24 | 附件分类 | 只按所属单据区分，不再细分 |
