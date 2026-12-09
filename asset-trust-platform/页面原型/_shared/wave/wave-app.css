@@ -33,6 +33,10 @@
   --hash-text:var(--wave-link);
   --hash-bg:var(--wave-sky-wash);
   --hash-border:var(--wave-sky-line);
+  /* 语义色：统一取 tokens.css 的 --wave-c-*（见“语义色标准”），组件与各模块沿用 --ok / --warn / --danger 即自动对齐 */
+  --ok:var(--wave-c-ok); --ok-bg:var(--wave-c-ok-bg); --ok-border:var(--wave-c-ok-line);
+  --warn:var(--wave-c-warn); --warn-bg:var(--wave-c-warn-bg); --warn-border:var(--wave-c-warn-line);
+  --danger:var(--wave-c-danger); --danger-bg:var(--wave-c-danger-bg); --danger-border:var(--wave-c-danger-line);
   --gray-bg:var(--wave-tile);
   --gray-fg:var(--wave-copy);
   --shadow-lg:var(--wave-card-shadow);
@@ -46,7 +50,7 @@
 
 /* ---------- 基础 ---------- */
 [data-theme="wave"] body{background:var(--bg)}
-[data-theme="wave"] :focus-visible{outline-color:var(--wave-blue)}
+[data-theme="wave"] :focus-visible{outline-color:var(--wave-c-link)}
 
 /* ---------- 侧栏：墨黑底、白字；当前菜单为白色胶囊 + 紫色点缀 ---------- */
 [data-theme="wave"] .sidebar{background:var(--wave-ink);border-right:0;color:var(--wave-on-ink)}
@@ -88,7 +92,7 @@
 [data-theme="wave"] .page-desc{color:var(--wave-copy)}
 [data-theme="wave"] .crumb a,[data-theme="wave"] .page-back{color:var(--wave-link)}
 [data-theme="wave"] .crumb a:hover{color:var(--wave-link)}
-[data-theme="wave"] .page-back:hover{background:var(--wave-sky-soft)}
+[data-theme="wave"] .page-back:hover{background:var(--wave-c-link-bg)}
 
 /* ---------- 卡片：白色大圆角、无描边、柔和投影 ---------- */
 [data-theme="wave"] .card{border:0;border-radius:var(--wave-radius-card);box-shadow:var(--wave-tile-shadow)}
@@ -114,7 +118,7 @@
   transition:background var(--dur-base),color var(--dur-base),border-color var(--dur-base)}
 [data-theme="wave"] .btn:hover{background:var(--wave-ink);color:#FFFFFF}
 [data-theme="wave"] .btn.primary{background:var(--wave-ink);border-color:var(--wave-ink);color:#FFFFFF}
-[data-theme="wave"] .btn.primary:hover{background:var(--wave-blue);border-color:var(--wave-blue)}
+[data-theme="wave"] .btn.primary:hover{background:#000000;border-color:#000000}
 [data-theme="wave"] .btn.danger{background:var(--danger);border-color:var(--danger);color:#FFFFFF}
 [data-theme="wave"] .btn.danger:hover{background:var(--wave-ink);border-color:var(--wave-ink)}
 [data-theme="wave"] .btn.ghost{border-color:transparent;color:var(--wave-copy)}
@@ -126,7 +130,7 @@
 [data-theme="wave"] .page-current{background:var(--wave-ink);border-color:var(--wave-ink);color:#FFFFFF}
 /* 文字链：辅色蓝，悬停浅蓝底 */
 [data-theme="wave"] :is(.btn-link,.actlink){color:var(--wave-link)}
-[data-theme="wave"] :is(.btn-link,.actlink):hover{background:var(--wave-sky-soft)}
+[data-theme="wave"] :is(.btn-link,.actlink):hover{background:var(--wave-c-link-bg)}
 [data-theme="wave"] .actlink.danger,[data-theme="wave"] .actlink[data-tone="danger"]{color:var(--danger)}
 
 /* ---------- 表单 ---------- */
@@ -145,7 +149,7 @@
 
 /* ---------- 状态标签：胶囊；中性为浅灰，进行中为浅蓝 ---------- */
 [data-theme="wave"] .tag{border-radius:var(--radius-pill);padding:2px 10px;font-weight:700}
-[data-theme="wave"] .tag.accent{background:var(--wave-sky-soft);color:var(--wave-link)}
+[data-theme="wave"] .tag.accent{background:var(--wave-c-info-bg);color:var(--wave-c-info)}
 
 /* ---------- 数据表 ---------- */
 [data-theme="wave"] .tbl thead th{background:var(--card);color:var(--wave-muted-ink);font-size:var(--fs-12);font-weight:700;letter-spacing:.04em;border-bottom:1px solid var(--row-line)}
@@ -157,7 +161,7 @@
 /* ---------- 提示条：去掉左侧色条，改为圆角浅色块 ---------- */
 [data-theme="wave"] .note{border:0;border-radius:var(--wave-radius-ctrl);background:var(--wave-tile);color:var(--wave-copy)}
 [data-theme="wave"] .note.accent{background:var(--wave-sky-soft);color:var(--wave-ink)}
-[data-theme="wave"] .note.accent svg.i{color:var(--wave-link)}
+[data-theme="wave"] .note.accent svg.i{color:var(--wave-c-info)}
 [data-theme="wave"] .note.warn{background:var(--warn-bg);color:var(--warn)}
 [data-theme="wave"] .note.red{background:var(--danger-bg);color:var(--danger)}
 [data-theme="wave"] .wait{border:0;border-radius:var(--wave-radius-ctrl);background:var(--wave-sky-soft);color:var(--wave-ink)}
@@ -169,7 +173,7 @@
 [data-theme="wave"] .steps li[aria-current="step"]{color:var(--wave-ink)}
 [data-theme="wave"] .steps li[aria-current="step"]::before{background:var(--wave-ink);border-color:var(--wave-ink);color:#FFFFFF;box-shadow:0 0 0 4px var(--wave-violet-soft)}
 [data-theme="wave"] .steps li.done{color:var(--wave-copy)}
-[data-theme="wave"] .steps li.done::before{background:var(--wave-sky);border-color:var(--wave-sky);color:var(--wave-ink)}
+[data-theme="wave"] .steps li.done::before{background:var(--wave-c-ok-bg);border-color:var(--wave-c-ok-line);color:var(--wave-c-ok)}
 
 /* ---------- 弹窗：大圆角、模糊遮罩，底栏与正文同色 ---------- */
 [data-theme="wave"] .modal-mask{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -254,7 +258,7 @@
 .wv-progress-top{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap;font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wave-muted-ink)}
 .wv-progress-top b{margin-left:auto;font:700 var(--fs-24)/1 var(--wave-display);letter-spacing:-.01em;color:var(--wave-ink);text-transform:none}
 .wv-progress .wv-bar{height:12px;background:var(--card)}
-.wv-progress .wv-bar>span:first-child{background:linear-gradient(90deg,var(--wave-sky),var(--wave-blue))}
+.wv-progress .wv-bar>span:first-child{background:linear-gradient(90deg,var(--wave-sky),var(--wave-chart-sky))}
 
 @media(max-width:600px){
   .wv-overview{grid-template-columns:minmax(0,1fr)}
@@ -364,12 +368,40 @@
   --hx-closed:var(--wave-chart-sky); --hx-live:var(--wave-chart-teal);
   --hx-now:var(--wave-sky-soft); --hx-last:var(--wave-sky);
 }
-/* M15 数据监控：成功为紫色，正常为青绿；失败、异常仍为红色 */
-[data-theme="wave"][data-module="data-monitoring"]{
-  --ok:#6537CC; --ok-bg:var(--wave-violet-wash); --ok-border:var(--wave-violet-soft);
-}
 /* 共享图表系列色：第一系列紫色、第二系列浅蓝（原第一系列为主色墨黑） */
 [data-theme="wave"] .sw-s1{background:var(--wave-violet)}
 [data-theme="wave"] .c-s1{fill:var(--wave-violet)}
 [data-theme="wave"] .c-over{fill:var(--wave-violet)}
 [data-theme="wave"] .bl-progress-track>span.done{background:var(--wave-violet)}
+
+/* ==========================================================================
+   语义色统一（WS-756 第七轮）：同一用途只用一个颜色，企业端与运营端一致
+   标题与数值墨黑 · 可点击文字紫色 · 进行中 / 选中蓝 · 成功青绿 · 需关注琥珀 · 错误红 · 其余中性灰
+   ========================================================================== */
+/* 可点击文字：编号、查看、数字链接、面包屑、返回、“查看数据”等展开链接，全部为紫色 */
+[data-theme="wave"] :is(.btn-link,.actlink,.crumb a,.page-back,.inbox-all,.hx-data summary,.m15-chart-data summary,.issuance-disclosure>summary){color:var(--wave-c-link)}
+[data-theme="wave"] :is(.name-clip,.detail-nav a):hover{color:var(--wave-c-link)}
+/* 危险操作文字（驳回、删除）保持红色 */
+[data-theme="wave"] :is(.actlink.danger,.actlink[data-tone="danger"],.m7b-ui .confirmation-list .row-acts .actlink:last-child:not(:first-child)){color:var(--wave-c-danger)}
+/* 当前节点、概览大号数值：统一墨黑，状态由旁边的标签表达，不再整段染色 */
+[data-theme="wave"] .fulfil-now-node.is-ok{color:var(--wave-ink)}
+[data-theme="wave"] .fulfil-now-node.is-ok::before{content:"";display:inline-block;width:10px;height:10px;margin-right:10px;vertical-align:middle;border-radius:50%;background:var(--wave-c-ok)}
+[data-theme="wave"] :is(.ds-status-tiles .is-ok .stat-value,.m15-ui .m15-count-ok dd){color:var(--wave-ink)}
+[data-theme="wave"] :is(.ds-status-tiles .is-danger .stat-value,.m15-ui .stat-tile.is-danger .stat-value,.m15-ui .m15-count-danger dd){color:var(--wave-c-danger)}
+/* 配额提醒属于“需关注”，用琥珀而不是红色 */
+[data-theme="wave"] [data-module="ops-sources"] .ds-quota-note.is-warn{color:var(--wave-c-warn)}
+/* 卡片标题前的竖条：统一紫色（排行榜原为红色） */
+[data-theme="wave"] .m15-ui :is(.m15-dashboard,[data-chart-kind="ranking"]) .card-head h3::before{background:var(--wave-violet)}
+/* 已选筛选、选中项、当前页签下划线：选中统一为蓝 */
+[data-theme="wave"] .filter-select:has(option:checked:not([value=""])) select,
+[data-theme="wave"] .filter-more.btn.has-values{color:var(--wave-c-info);border-color:var(--wave-c-info-line);background:var(--wave-c-info-bg)}
+[data-theme="wave"] .m15-ui .monitor-nav a[aria-current="location"]{box-shadow:inset 0 -2px var(--wave-violet)}
+[data-theme="wave"] .hx-chip{background:var(--wave-c-info-bg);color:var(--wave-c-info)}
+/* 状态标签内的圆点跟随标签文字色；中性标签圆点为灰 */
+[data-theme="wave"] .tag:not(.ok):not(.warn):not(.danger):not(.accent){color:var(--wave-copy)}
+/* 图表与状态分开：图表里的“成功 / 正常”系列用主色紫，失败系列用错误红；
+   状态标签、提示文字才用语义色（成功青绿）。分段条的“正常”文字与数值统一墨黑，颜色只看色块。 */
+[data-theme="wave"] :is(.c-ok){fill:var(--wave-violet)}
+[data-theme="wave"] :is(.sw-ok,.m15-ui .m15-segment-0){background:var(--wave-violet)}
+[data-theme="wave"] .m15-ui .stat-tile.is-ok .stat-label{color:var(--wave-ink)}
+[data-theme="wave"] .stat-tile.is-ok{border-left-color:var(--wave-violet)}
