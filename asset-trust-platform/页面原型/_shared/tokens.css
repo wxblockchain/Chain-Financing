@@ -315,5 +315,6 @@
   --wave-ink-line:rgba(255,255,255,.08);
   --wave-ink-line-strong:rgba(255,255,255,.26);
   --wave-ink-hover:rgba(255,255,255,.08);
+  --wave-ink-active:#2C2C2C;     /* 墨黑侧栏的当前菜单底色 */
   --wave-tile-shadow:0 1px 2px rgba(22,22,22,.04),0 10px 28px rgba(22,22,22,.05);
 }

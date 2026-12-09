@@ -50,6 +50,10 @@
 
 /* ---------- 侧栏：墨黑底、白字；当前菜单为白色胶囊 + 紫色点缀 ---------- */
 [data-theme="wave"] .sidebar{background:var(--wave-ink);border-right:0;color:var(--wave-on-ink)}
+/* 侧栏整列墨黑：侧栏本身只有一屏高（吸顶），长页面向下滚动或整页截图时，侧栏列下方也保持黑色，不露出浅灰底 */
+[data-theme="wave"] .app{background:linear-gradient(90deg,var(--wave-ink) var(--sidebar-w),var(--bg) var(--sidebar-w))}
+@media(max-width:900px){[data-theme="wave"] .app{background:linear-gradient(90deg,var(--wave-ink) 180px,var(--bg) 180px)}}
+@media(max-width:600px){[data-theme="wave"] .app{background:var(--bg)}}
 [data-theme="wave"] .sidebar .brand{border-bottom:1px solid var(--wave-ink-line);min-height:var(--topbar-h)}
 [data-theme="wave"] .brand-mark{background:var(--wave-accent-grad);color:#FFFFFF;border-radius:var(--radius-pill);font-family:var(--wave-display);font-weight:700}
 [data-theme="wave"] .sidebar .brand-name{color:#FFFFFF;font-weight:700;letter-spacing:.01em}
@@ -57,7 +61,8 @@
 [data-theme="wave"] .nav-group{color:var(--wave-on-ink-faint);font-size:var(--fs-11);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 [data-theme="wave"] .nav-item{color:var(--wave-on-ink);border-radius:var(--radius-pill);font-weight:400;padding-inline:16px}
 [data-theme="wave"] .nav-item:hover{background:var(--wave-ink-hover);color:#FFFFFF}
-[data-theme="wave"] .nav-item[aria-current="page"]{background:#FFFFFF;color:var(--wave-ink);box-shadow:none;font-weight:700}
+/* 当前菜单仍在墨黑底上：略亮的深色胶囊 + 白字 + 紫色图标，整条侧栏保持全黑（WS-756 反馈） */
+[data-theme="wave"] .nav-item[aria-current="page"]{background:var(--wave-ink-active);color:#FFFFFF;box-shadow:inset 3px 0 var(--wave-violet);font-weight:700}
 [data-theme="wave"] .nav-item[aria-current="page"] svg.i{color:var(--wave-violet)}
 [data-theme="wave"] .nav-item[aria-disabled="true"]{color:var(--wave-on-ink-faint)}
 [data-theme="wave"] .nav-item .lock{color:var(--wave-on-ink-faint)}
