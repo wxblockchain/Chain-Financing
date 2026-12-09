@@ -316,5 +316,10 @@
   --wave-ink-line-strong:rgba(255,255,255,.26);
   --wave-ink-hover:rgba(255,255,255,.08);
   --wave-ink-active:#2C2C2C;     /* 墨黑侧栏的当前菜单底色 */
+  --wave-violet-wash:#F1ECFD;     /* 紫色浅底（成功标签等） */
+  /* 图表色：紫色、浅蓝为主，其次深蓝、青绿。浅蓝图表色加深一档，用作大号数字时白底 3.4:1 */
+  --wave-chart-sky:#2F8FD8;
+  --wave-chart-navy:#2F4FB5;
+  --wave-chart-teal:#1A9E96;
   --wave-tile-shadow:0 1px 2px rgba(22,22,22,.04),0 10px 28px rgba(22,22,22,.05);
 }

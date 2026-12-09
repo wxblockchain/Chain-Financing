@@ -38,7 +38,7 @@
       return '<span class="wv-c'+(p.c||i+1)+'" style="flex:'+p.n+' 1 0"></span>';
     }).join('')+'</div>';
   }
-  var RING = ['var(--wave-ink)','var(--wave-sky)','var(--wave-violet)','var(--wave-line)'];
+  var RING = ['var(--wave-violet)','var(--wave-sky)','var(--wave-chart-navy)','var(--wave-line)'];
   function ring(parts){
     var total = parts.reduce(function(s,p){ return s+p.n; },0) || 1, at = 0;
     var stops = parts.map(function(p,i){

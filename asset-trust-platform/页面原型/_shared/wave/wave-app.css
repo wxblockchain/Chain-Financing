@@ -242,12 +242,11 @@
 .wv-kpi.is-sky .wv-ring::after{background:var(--wave-sky-soft)}
 .wv-ring>b{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:700 var(--fs-20)/1 var(--wave-display)}
 .wv-ring-row .wv-legend{flex-direction:column;gap:var(--sp-1)}
-/* 分段色：墨黑、浅蓝、紫、浅灰（亮度差异足以区分，图例同时给出文字与数量） */
-.wv-c1{background:var(--wave-ink)}
+/* 分段色：紫、浅蓝、深蓝、浅灰（图例同时给出文字与数量，不只靠颜色） */
+.wv-c1{background:var(--wave-violet)}
 .wv-c2{background:var(--wave-sky)}
-.wv-c3{background:var(--wave-violet)}
+.wv-c3{background:var(--wave-chart-navy)}
 .wv-c4{background:var(--wave-line)}
-.wv-kpi.is-ink .wv-c1{background:#FFFFFF}
 .wv-kpi.is-ink .wv-c4{background:var(--wave-ink-line-strong)}
 
 /* 详情摘要的回款进度（wave-app.js 按已收款 / 待收款金额生成） */
@@ -308,3 +307,69 @@
   [data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-list{top:calc(100% + 6px);bottom:auto;left:0}
 }
 [data-theme="wave"] .sidebar .topbar-tools>.dd>.dd-btn.bell{width:var(--ctrl-h-sm);height:var(--ctrl-h-sm);padding:0;justify-content:center;display:grid;place-items:center}
+
+/* ==========================================================================
+   第三轮（WS-756 反馈）：下拉菜单、滚动条、图表配色
+   ========================================================================== */
+/* —— 下拉菜单：浏览器支持可定制 select（Chromium 135+）时，展开的选项列表改为圆角浮层卡片：
+   选项为圆角行，悬停浅灰，已选浅蓝底加粗并带紫色对勾。不支持的浏览器保持原生列表，功能不变。 —— */
+@supports (appearance:base-select){
+  [data-theme="wave"] select.inp,[data-theme="wave"] select.inp::picker(select){appearance:base-select}
+  [data-theme="wave"] select.inp{display:flex;align-items:center;gap:var(--sp-2);cursor:pointer}
+  [data-theme="wave"] select.inp::picker-icon{color:var(--wave-ink);transition:rotate var(--dur-base) var(--ease-out)}
+  [data-theme="wave"] select.inp:open::picker-icon{rotate:180deg}
+  [data-theme="wave"] .filter-select select.inp::picker-icon{display:none}
+  [data-theme="wave"] select.inp:open{border-color:var(--wave-ink)}
+  [data-theme="wave"] select.inp::picker(select){margin-block:var(--sp-2);padding:var(--sp-2);min-width:anchor-size(width);max-height:min(360px,60vh);
+    border:0;border-radius:var(--wave-radius-ctrl);background:var(--card);box-shadow:var(--wave-card-shadow);
+    opacity:1;transition:opacity var(--dur-base) var(--ease-out),translate var(--dur-base) var(--ease-out),overlay var(--dur-base) allow-discrete,display var(--dur-base) allow-discrete}
+  @starting-style{[data-theme="wave"] select.inp:open::picker(select){opacity:0;translate:0 -6px}}
+  [data-theme="wave"] select.inp option{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--ctrl-h-sm);padding:6px var(--sp-3);
+    border-radius:var(--radius-xs);font-size:var(--fs-13);color:var(--wave-ink);white-space:nowrap;cursor:pointer}
+  [data-theme="wave"] select.inp option+option{margin-top:2px}
+  [data-theme="wave"] select.inp option:hover,[data-theme="wave"] select.inp option:focus-visible{background:var(--wave-tile);outline:0}
+  [data-theme="wave"] select.inp option:checked{background:var(--wave-sky-soft);font-weight:700}
+  [data-theme="wave"] select.inp option::checkmark{order:1;margin-left:auto;content:"●";font-size:8px;color:var(--wave-violet)}
+  [data-theme="wave"] select.inp option:disabled{color:var(--wave-muted-ink);cursor:not-allowed}
+}
+
+/* —— 滚动条：细线轨道 + 紫色胶囊滑块（可拖动），侧栏为深色轨道；Firefox 用标准属性 —— */
+[data-theme="wave"] ::-webkit-scrollbar{width:10px;height:10px}
+[data-theme="wave"] ::-webkit-scrollbar-button{display:none;width:0;height:0}
+[data-theme="wave"] ::-webkit-scrollbar-corner{background:transparent}
+[data-theme="wave"] ::-webkit-scrollbar-track{background:linear-gradient(90deg,transparent 4px,var(--wave-line-soft) 4px,var(--wave-line-soft) 6px,transparent 6px)}
+[data-theme="wave"] ::-webkit-scrollbar-track:horizontal{background:linear-gradient(180deg,transparent 4px,var(--wave-line-soft) 4px,var(--wave-line-soft) 6px,transparent 6px)}
+[data-theme="wave"] ::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:var(--radius-pill);background:var(--wave-accent-grad) padding-box;min-height:40px}
+[data-theme="wave"] ::-webkit-scrollbar-thumb:hover{background:var(--wave-violet) padding-box}
+[data-theme="wave"] .sidebar ::-webkit-scrollbar{width:10px}
+[data-theme="wave"] .sidebar ::-webkit-scrollbar-track{background:linear-gradient(90deg,transparent 4px,var(--wave-ink-line-strong) 4px,var(--wave-ink-line-strong) 6px,transparent 6px)}
+@supports (-moz-appearance:none){
+  [data-theme="wave"] *{scrollbar-width:thin;scrollbar-color:var(--wave-violet) transparent}
+}
+
+/* —— 图表配色：紫色、浅蓝为主，其次深蓝、青绿；失败 / 逾期等风险仍用红色 —— */
+[data-theme="wave"]{
+  --chart-2:var(--wave-chart-sky);
+}
+/* M17 运营端首页 */
+[data-theme="wave"][data-module="ops-home"]{
+  --hx-s1:var(--wave-violet);           /* 外采 */
+  --hx-s2:var(--wave-chart-sky);        /* 外销 */
+  --hx-profit:var(--wave-violet); --hx-balance:var(--wave-violet);
+  --hx-raised:var(--wave-chart-sky);    /* 应收账款本月发生额 */
+  --hx-cycle:var(--wave-chart-navy);    /* 业务周期 */
+  --hx-cycle-1:#9FB0EA; --hx-cycle-2:#8599E2; --hx-cycle-3:#6C82D8; --hx-cycle-4:#566DCB;
+  --hx-cycle-5:#445ABE; --hx-cycle-6:#3449AE; --hx-cycle-7:#283C9C;
+  --hx-profit-1:#C3AEF4; --hx-profit-2:#AC90EE; --hx-profit-3:#9572E8; --hx-profit-4:#7B4AE2; --hx-profit-5:#6537CC; --hx-profit-6:#4F28AA;
+  --hx-closed:var(--wave-chart-sky); --hx-live:var(--wave-chart-teal);
+  --hx-now:var(--wave-sky-soft); --hx-last:var(--wave-sky);
+}
+/* M15 数据监控：成功为紫色，正常为青绿；失败、异常仍为红色 */
+[data-theme="wave"][data-module="data-monitoring"]{
+  --ok:#6537CC; --ok-bg:var(--wave-violet-wash); --ok-border:var(--wave-violet-soft);
+}
+/* 共享图表系列色：第一系列紫色、第二系列浅蓝（原第一系列为主色墨黑） */
+[data-theme="wave"] .sw-s1{background:var(--wave-violet)}
+[data-theme="wave"] .c-s1{fill:var(--wave-violet)}
+[data-theme="wave"] .c-over{fill:var(--wave-violet)}
+[data-theme="wave"] .bl-progress-track>span.done{background:var(--wave-violet)}
