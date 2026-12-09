@@ -23,7 +23,8 @@
     '处理结果':'Outcomes','运营审核通过':'Operations review approved','债务人已驳回':'Rejected by debtor','已关闭':'Closed',
     '全部消息':'All messages','未读':'Unread','已读':'Read','分类':'Categories',
     '业务办理进度':'Business progress','待处理事项':'Pending tasks','业务提醒':'Reminders','运营告警':'Operations alerts','其他':'Other',
-    '回款进度':'Collection progress','已收款':'Collected','待收款':'Outstanding'
+    '回款进度':'Collection progress','已收款':'Collected','待收款':'Outstanding',
+    '当前阶段':'Current stage','物流阶段':'Logistics stages'
   });
 
   /* ---------- 组件 ---------- */
@@ -157,6 +158,33 @@
     });
   }
 
+  /* ---------- 物流节点进度（M5 车辆履约详情）：在逐条记录上方加“阶段进度条” ----------
+     六个阶段取自列表“当前物流节点”的筛选项；当前阶段 = 最新一条记录所属阶段（如销售退库后回到“已入库”）。
+     记录本身不变，只把每条记录画成带序号的小卡片（见 wave-app.css）。 */
+  var STAGES = [['外采交货','已外采交货'],['装船','在途'],['到港','已到港'],['清关','已清关'],['入库','已入库'],['外销出库','已外销出库']];
+  function logistics(){
+    $$('.fulfil-progress').forEach(function(card){
+      var track = card.querySelector('.fulfil-track'); if(!track || card.querySelector('.wv-stages')) return;
+      var items = $$(':scope > li', track); if(!items.length) return;
+      var latest = track.querySelector(':scope > li.is-latest') || items[items.length-1];
+      var name = function(li){ var h = li.querySelector('h4'); return h ? h.textContent.trim() : ''; };
+      var idx = function(n){ for(var i=0;i<STAGES.length;i++){ if(STAGES[i][0]===n) return i; } return -1; };
+      var cur = idx(name(latest)); if(cur < 0) return;
+      var seen = {}; items.forEach(function(li){ var i = idx(name(li)); if(i>=0) seen[i] = (seen[i]||0)+1; });
+      var pct = Math.round(cur / (STAGES.length-1) * 100);
+      var el = document.createElement('div'); el.className = 'wv-stages';
+      el.innerHTML = '<div class="wv-stages-top"><span>当前阶段</span><b>'+esc(STAGES[cur][1])+'</b><span class="wv-stages-n">'+(cur+1)+' / '+STAGES.length+'</span></div>'+
+        '<ol class="wv-stages-row" style="--wv-pct:'+pct+'" aria-label="物流阶段">'+STAGES.map(function(st,i){
+          var cls = i<cur ? 'is-done' : i===cur ? 'is-current' : '';
+          return '<li class="'+cls+'"'+(i===cur?' aria-current="step"':'')+'><i aria-hidden="true">'+(i<cur?'✓':i+1)+'</i><span>'+esc(st[1])+'</span>'+
+            (seen[i]>1?'<small>×'+seen[i]+'</small>':'')+'</li>';
+        }).join('')+'</ol>';
+      var head = card.querySelector('.card-head');
+      if(head) head.insertAdjacentElement('afterend', el); else card.insertBefore(el, track);
+    });
+  }
+
+  if(MODULE === 'ops-fulfilment') logistics();
   if(MODULE === 'enterprise-claims') claims();
   if(MODULE === 'debtor-confirmations') confirmations();
   if(MODULE === 'messages') messages();
