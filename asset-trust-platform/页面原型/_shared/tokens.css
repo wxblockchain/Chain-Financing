@@ -287,7 +287,7 @@
   --wave-bubble-shadow:0 10px 24px rgba(22,22,22,.08),0 2px 4px rgba(22,22,22,.04);
   --wave-bubble-shadow-on:0 14px 30px rgba(47,107,255,.18),0 0 0 2px #FFFFFF;
   --wave-ground:rgba(22,22,22,.18);
-  --wave-blob:radial-gradient(60% 55% at 35% 30%,#F3DDFB 0,#B590F5 28%,#8A5CEA 55%,#6A3FD6 100%);
+  --wave-scrim:rgba(22,22,22,.28); /* 主登录画面的登录弹窗遮罩 */
   --wave-accent-grad:linear-gradient(120deg,var(--wave-violet),var(--wave-violet-2));
   --wave-sans:"Lato","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --wave-display:"Syne","Lato","PingFang SC","Microsoft YaHei",sans-serif;

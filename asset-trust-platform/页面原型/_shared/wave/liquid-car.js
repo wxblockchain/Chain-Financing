@@ -6,7 +6,9 @@
    (smooth-min "necks", interpolated fields, a gentle squash/stretch and a low-frequency wobble),
    so the surface never breaks and the highlights slide continuously over the curvature.
    No third-party code. Pauses with the homepage motion toggle, reduced-motion, hidden tabs and off-screen.
-   API mirrors the clay edition: CF.HomeLiquid.mount(host, paused) / setPaused / seek(stage) / unmount. */
+   API mirrors the clay edition: CF.HomeLiquid.mount(host, paused) / setPaused / seek(stage) / unmount.
+   WS-755 加载优化：着色器用 KHR_parallel_shader_compile 后台编译（不阻塞页面），编译完成前不插入画布、
+   宿主保持静态图；像素预算 1.1M→0.45M、设备像素比上限 1.5→1.25、光线步进上限 150→96。 */
 (function (CF) {
   'use strict';
   if (!CF) return;
@@ -141,7 +143,7 @@ void main(){
   float b=dot(ro,rd), c=dot(ro,ro)-1.8*1.8, h=b*b-c;
   if(h<0.){gl_FragColor=vec4(0.);return;}
   float t=max(-b-sqrt(h),0.), tmax=-b+sqrt(h), dmin=1e3, tAt=t; bool hit=false;
-  for(int i=0;i<150;i++){
+  for(int i=0;i<96;i++){
     vec3 p=ro+rd*t; float d=map(p);
     if(d<dmin){dmin=d;tAt=t;}
     if(d<.0009*t){hit=true;break;}
@@ -181,36 +183,48 @@ void main(){
 
   function compile(gl, type, src) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn('[HomeLiquid]', gl.getShaderInfoLog(s)); return null; }
     return s;
   }
 
-  function create(host) {
+  // 第一步只建上下文并提交编译；支持并行编译时轮询完成状态，否则下一帧再取结果（仍不阻塞首屏）。
+  function create(host, onReady) {
     const canvas = document.createElement('canvas'); canvas.className = 'lq-canvas'; canvas.setAttribute('aria-hidden', 'true');
     const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
     if (!gl) return null;
+    const par = gl.getExtension('KHR_parallel_shader_compile');
     const vs = compile(gl, gl.VERTEX_SHADER, VERT), fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return null;
     const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    const S = { host, canvas, gl, prog, t: 0, stage: -1, paused: false, visible: true, raf: 0, last: 0, quality: 1, slow: 0, ready: false, dead: false };
+    const poll = () => {
+      if (S.dead) return;
+      if (par && !gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) { requestAnimationFrame(poll); return; }
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('[HomeLiquid]', gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog)); S.dead = true; onReady(false); return; }
+      finish(S); onReady(true);
+    };
+    requestAnimationFrame(poll);
+    return S;
+  }
+
+  function finish(S) {
+    const { gl, prog, host, canvas } = S;
     gl.useProgram(prog);
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {}; ['uRes', 'uZoom', 'uTime', 'uSeg', 'uE', 'uYaw', 'uPitch', 'uWob', 'uFine', 'uSq', 'uSpinA', 'uSpinB'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
     const shadow = document.createElement('i'); shadow.className = 'lq-shadow'; shadow.setAttribute('aria-hidden', 'true');
+    Object.assign(S, { buf, U, shadow, ready: true });
     host.append(shadow, canvas); host.classList.add('hv-3d', 'hv-liquid');
-    const S = { host, canvas, shadow, gl, prog, buf, U, t: 0, stage: -1, paused: false, visible: true, raf: 0, last: 0, quality: 1, slow: 0 };
     S.ro = new ResizeObserver(() => resize(S)); S.ro.observe(host); resize(S);
     S.io = new IntersectionObserver((e) => { S.visible = e[0].isIntersecting; loop(S); }, { threshold: 0.01 }); S.io.observe(host);
     S.onVis = () => loop(S); document.addEventListener('visibilitychange', S.onVis);
-    return S;
+    draw(S, 0); loop(S);
   }
 
   function resize(S) {
     const w = S.host.clientWidth, h = S.host.clientHeight; if (!w || !h) return;
     // Ray-marching is per-pixel: cap the backing store so large/HiDPI screens stay smooth.
-    const k = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1.1e6 / (w * h))) * S.quality;
+    const k = Math.min(window.devicePixelRatio || 1, 1.25, Math.sqrt(4.5e5 / (w * h))) * S.quality;
     S.canvas.width = Math.round(w * k); S.canvas.height = Math.round(h * k);
     S.gl.viewport(0, 0, S.canvas.width, S.canvas.height);
     if (S.paused || !S.raf) draw(S, 0);
@@ -253,6 +267,7 @@ void main(){
   }
 
   function loop(S) {
+    if (!S.ready) return;
     const run = !S.paused && S.visible && !document.hidden && S.host.isConnected;
     if (run && !S.raf) {
       S.last = performance.now();
@@ -266,7 +281,8 @@ void main(){
 
   function unmount() {
     if (!inst) return;
-    const S = inst; inst = null;
+    const S = inst; inst = null; S.dead = true;
+    if (!S.ready) return;
     cancelAnimationFrame(S.raf); S.io.disconnect(); S.ro.disconnect(); document.removeEventListener('visibilitychange', S.onVis);
     S.gl.deleteBuffer(S.buf); S.gl.deleteProgram(S.prog);
     const lose = S.gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
@@ -274,18 +290,18 @@ void main(){
   }
 
   CF.HomeLiquid = {
-    mount(host, paused) {
+    // 返回 false 表示没有 WebGL；onReady(ok) 在着色器编译完成、画布已插入后回调。
+    mount(host, paused, onReady) {
       if (!host) return false;
       if (inst && inst.host !== host) unmount();
-      if (!inst) inst = create(host);
-      if (!inst) return false;
-      inst.paused = !!paused; draw(inst, 0); loop(inst); return true;
+      if (!inst) { const S = create(host, (ok) => { if (!ok && inst === S) inst = null; if (onReady) onReady(ok); }); if (!S) return false; inst = S; }
+      inst.paused = !!paused; if (inst.ready) { draw(inst, 0); loop(inst); } return true;
     },
-    setPaused(paused) { if (!inst) return; inst.paused = !!paused; draw(inst, 0); loop(inst); },
+    setPaused(paused) { if (!inst) return; inst.paused = !!paused; if (!inst.ready) return; draw(inst, 0); loop(inst); },
     // Demo/QA hook: jump to a timeline segment (0–5) and an optional progress within it.
-    seek(seg, e = 0.5) { if (!inst) return; inst.quality = 1; inst.slow = -1e9; resize(inst); inst.t = START[seg] + SEG[seg] * e; draw(inst, 0); },
+    seek(seg, e = 0.5) { if (!inst || !inst.ready) return; inst.quality = 1; inst.slow = -1e9; resize(inst); inst.t = START[seg] + SEG[seg] * e; draw(inst, 0); },
     // Frame-accurate export hook: render the loop at an absolute time (seconds).
-    at(t) { if (!inst) return; inst.quality = 1; inst.slow = -1e9; inst.t = t; draw(inst, 0); },
+    at(t) { if (!inst || !inst.ready) return; inst.quality = 1; inst.slow = -1e9; inst.t = t; draw(inst, 0); },
     unmount
   };
 })(window.CF);
