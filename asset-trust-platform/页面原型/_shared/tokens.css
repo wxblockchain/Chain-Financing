@@ -259,15 +259,11 @@
   --message-time-w:128px;
 }
 
-/* M16: read-only tracking list, matching table and voyage events. */
+/* M16: tracking workspace (record list beside the route map), selected-record columns. */
 :root[data-module="ops-sources"]{
-  --ds-col-no:140px; --ds-col-carrier:152px; --ds-col-date:104px; --ds-col-method:112px;
-  --ds-col-status:112px; --ds-col-time:144px; --ds-records-min:1056px;
-  --ds-summary-state:240px; --ds-map-item:160px; --ds-map-erp:280px; --ds-mapping-min:620px;
-  --ds-num-ctr:240px; --ds-ev-time:220px; --ds-ev-place:184px; --ds-ev-name:216px; --ds-events-min:840px;
+  --ds-list-w:340px; --ds-work-h:520px; --ds-side-w:420px; --ds-ev-time-w:132px;
 }
 :root[data-module="ops-sources"]:lang(en){
-  --ds-col-no:144px; --ds-col-carrier:160px; --ds-col-date:112px; --ds-col-method:136px;
-  --ds-col-status:120px; --ds-records-min:1152px; --ds-summary-state:264px;
-  --ds-map-item:176px; --ds-mapping-min:720px;
+  --ds-list-w:360px; --ds-side-w:440px; --ds-ev-time-w:140px;
 }
+@media(min-width:1600px){:root[data-module="ops-sources"]{--ds-work-h:600px}}
