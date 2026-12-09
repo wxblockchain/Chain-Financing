@@ -284,8 +284,6 @@
   --wave-copy:#474747;
   --wave-line:rgba(22,22,22,.16);
   --wave-card-shadow:0 24px 60px rgba(22,22,22,.10),0 2px 6px rgba(22,22,22,.04);
-  --wave-bubble-shadow:0 10px 24px rgba(22,22,22,.08),0 2px 4px rgba(22,22,22,.04);
-  --wave-bubble-shadow-on:0 14px 30px rgba(47,107,255,.18),0 0 0 2px #FFFFFF;
   --wave-ground:rgba(22,22,22,.18);
   --wave-scrim:rgba(22,22,22,.28); /* 主登录画面的登录弹窗遮罩 */
   --wave-accent-grad:linear-gradient(120deg,var(--wave-violet),var(--wave-violet-2));

@@ -1,7 +1,7 @@
 /* WAVE 登录视觉（WS-755）：资产可信平台未登录画面（登录、找回密码等 focus 画面，data-who="none"）。
    只在 #focus 带 .is-wave 时生效（由 wave.js 按画面切换），其余 focus 画面（入驻准备、首登改密、数据大屏）与业务页不受影响。
-   版式：页头通栏 → 左侧主视觉（标语 + 液态主体 + 数据气泡），右侧表单卡片；≤1100 px 上下排列，≤600 px 主视觉压缩。
-   主登录画面（.is-home）按设计稿首页：标语 + 居中的车，无气泡；右上角“登录”按钮打开登录弹窗（.is-sheet）。
+   版式：页头通栏 → 左侧主视觉（标语 + 居中的液态主体），右侧表单卡片；≤1100 px 上下排列，≤600 px 主视觉压缩。
+   主登录画面（.is-home）按设计稿首页：标语 + 居中的车；右上角“登录”按钮打开登录弹窗（.is-sheet）。
    主体先显示预渲染静态图 car-poster.webp，WebGL 就绪后画布淡入（.is-live）；静态参考画面只用静态图。
    取值全部引用 tokens.css 中的 --wave-*；字体随本目录本地打包（SIL OFL，见 *-OFL.txt），不联网加载。 */
 @font-face{font-family:"Syne";font-weight:400 800;font-display:swap;src:url("Syne-latin.woff2") format("woff2")}
@@ -31,9 +31,9 @@
   position:sticky;top:0;align-self:start;height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:440px;padding:2vh var(--sp-4) 4vh 5vw}
 .wave-slogan{font:600 clamp(22px,2.6vw,46px)/1.1 var(--wave-display);text-transform:uppercase;letter-spacing:.005em;text-align:center;color:var(--wave-ink)}
 .wave-slogan em{font-style:normal;background:var(--wave-accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* 液态主体有独立宿主（.wave-object）：位于气泡列左侧，高度封顶，避免在高屏上放大到被气泡遮挡；≤600 px 气泡隐藏时铺满 */
-.wave-stage{--bubble-room:250px;position:relative;min-height:0}
-.wave-object{position:absolute;left:0;right:var(--bubble-room);top:50%;height:min(100%,420px);transform:translateY(-50%);
+/* 液态主体有独立宿主（.wave-object）：在主视觉中水平居中，高度封顶，避免高屏上过大 */
+.wave-stage{position:relative;min-height:0}
+.wave-object{position:absolute;left:0;right:0;top:50%;height:min(100%,420px);transform:translateY(-50%);
   background:url("car-poster.webp") center/contain no-repeat;transition:background-size 0s}
 .wave-object .lq-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s var(--ease-out)}
 .wave-object::after{content:"";position:absolute;left:50%;bottom:9%;width:min(40%,280px);height:20px;border-radius:50%;
@@ -45,29 +45,6 @@
 .wave-hero.is-live .wave-object::after{display:none}
 .wave-object .lq-shadow{position:absolute;left:50%;bottom:9%;width:min(40%,280px);height:20px;border-radius:50%;
   background:radial-gradient(closest-side,var(--wave-ground),transparent);transform:translateX(-50%);pointer-events:none}
-
-/* 三个数据气泡：随液态主体的阶段（车辆 / 上链 / 资金）依次高亮 */
-@keyframes wave-bob{0%,100%{translate:var(--x,0) 0}50%{translate:var(--x,0) -7px}}
-@keyframes wave-wiggle{0%,100%{rotate:0deg}30%{rotate:-10deg}60%{rotate:8deg}}
-.wave-bubbles{position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;gap:14px;justify-items:start;z-index:2}
-.wave-bubble{--x:0px;position:relative;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:var(--radius-pill);background:var(--card);
-  box-shadow:var(--wave-bubble-shadow);animation:wave-bob 4.2s ease-in-out infinite;transition:scale .45s cubic-bezier(.34,1.56,.64,1),box-shadow .4s}
-.wave-bubble:nth-child(2){--x:-26px;animation-delay:-1.3s}
-.wave-bubble:nth-child(3){animation-delay:-2.6s}
-.wave-bubble::before{content:"";position:absolute;left:-5px;top:50%;width:12px;height:12px;background:var(--card);border-radius:3px;transform:translateY(-50%) rotate(45deg)}
-.wave-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
-.wave-ic svg{width:26px;height:26px}
-.wave-ic .f{fill:var(--card)}
-.wave-ic .s{stroke:var(--wave-ink);stroke-width:1.6}
-.wave-ic .l{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wave-ic-car{background:var(--wave-ink)}
-.wave-ic-block{background:var(--wave-blue)}.wave-ic-block .l{stroke:var(--wave-blue)}
-.wave-ic-coin{background:var(--wave-accent-grad)}.wave-ic-coin .l{stroke:var(--wave-violet);stroke-width:2}
-.wave-tx b{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wave-muted);line-height:1.2}
-.wave-tx i{display:block;font-style:normal;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;margin-top:1px;color:var(--wave-ink)}
-.wave-tx small{font-size:11px;font-weight:400;color:var(--wave-muted)}
-.wave-bubble.on{scale:1.07;box-shadow:var(--wave-bubble-shadow-on)}
-.wave-bubble.on .wave-ic{animation:wave-wiggle .7s ease-in-out}
 
 /* ---------- 表单卡片（对应设计稿的登录弹层） ---------- */
 .focus.is-wave .focus-main>.auth-screen,.focus.is-wave .focus-main>.login-screen{max-width:var(--wave-card-w)}
@@ -100,27 +77,19 @@
   .focus.is-wave .wave-hero{grid-column:1;grid-row:2;position:relative;height:min(46vh,420px);min-height:300px;padding:0 5vw}
   .focus.is-wave .focus-main{grid-column:1;grid-row:3;place-items:start center;padding:var(--sp-4) var(--sp-4) var(--sp-9)}
   .wave-slogan{font-size:clamp(22px,4.6vw,40px)}
-  .wave-bubbles{right:2vw}
 }
 @media(max-width:600px){
   .focus.is-wave .focus-head{padding:var(--sp-4)}
   .focus.is-wave .wave-hero{height:240px;min-height:0;padding:0 var(--sp-4)}
-  .wave-bubbles{display:none}
-  .wave-stage{--bubble-room:0px}
   .focus.is-wave .focus-card{padding:var(--sp-6)}
 }
-/* 静态参考画面（非主登录画面）与减少动态效果：气泡不浮动 */
-.wave-hero.is-static .wave-bubble,.wave-hero.is-static .wave-bubble .wave-ic{animation:none;transition:none}
-@media(prefers-reduced-motion:reduce){.wave-bubble,.wave-bubble .wave-ic{animation:none}}
 
 /* ---------- 主登录画面（.is-home）：设计稿首页 + 登录弹窗 ---------- */
 .wave-login-btn,.wave-sheet-close{display:none}
 .focus.is-wave.is-home{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
 .focus.is-wave.is-home .wave-hero{grid-column:1;grid-row:2;position:relative;padding:clamp(8px,4vh,56px) 5vw 4vh;gap:2vh}
 .focus.is-wave.is-home .wave-slogan{font-size:clamp(22px,3.15vw,52px);white-space:nowrap}
-.focus.is-wave.is-home .wave-stage{--bubble-room:0px}
 .focus.is-wave.is-home .wave-object{height:min(100%,560px)}
-.focus.is-wave.is-home .wave-bubbles{display:none}
 .focus.is-wave.is-home .focus-main{display:none}
 .focus.is-wave.is-home .wave-login-btn{display:inline-flex;align-items:center;height:var(--ctrl-h-sm);padding:0 24px;margin-left:var(--sp-3);
   font:700 12.5px/1 var(--wave-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--wave-ink);background:transparent;
