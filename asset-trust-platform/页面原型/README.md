@@ -71,6 +71,7 @@
 | `inbox.js`、`inbox-pages.js` | 顶栏消息入口与最近消息预览（各模块加载 `inbox.js`）；M10 列表与逐条详情的生成（只在 M10 使用） |
 | `navigation.js`、`modules.js` | 仅仓库联看：读取模块清单与各模块 `route.js`，跨模块跳转及端与身份切换；导出附件时排除 |
 | `export.py` | 生成单模块离线附件 |
+| `wave/`（`wave.css`、`wave.js`、`liquid-car.js`、本地字体） | WAVE 登录视觉（WS-755）：未登录的 focus 画面（`data-who="none"`：登录、找回密码等）切换为浅灰底 + 左侧液态主视觉 + 右侧表单卡片；由 `frame.js` 切屏时调用 `TP.waveLogin`，目前由 M1、M2 加载，其余画面不受影响 |
 | [`design-system/组件规范.md`](_shared/design-system/组件规范.md) | 取值基线、与代币发行平台的差异、本平台新增组件 |
 | [`design-system/列表与详情规范.md`](_shared/design-system/列表与详情规范.md) | 列表与详情的通用规范与自检清单，新增或修订模块按此组织列表与详情；§4 为资产数据模块（M3、M4、M5、M12、M13、M14）的统一写法 |
 

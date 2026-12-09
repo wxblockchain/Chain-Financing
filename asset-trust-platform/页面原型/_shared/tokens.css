@@ -271,3 +271,27 @@
   --ds-col-status:120px; --ds-records-min:1152px; --ds-summary-state:264px;
   --ds-map-item:176px; --ds-mapping-min:720px;
 }
+
+/* —— WAVE 登录视觉（WS-755）：只用于未登录 focus 画面（.focus.is-wave），由 wave/wave.css 引用 ——
+   取值来自 WAVE 首页设计稿 v3：浅灰底 + 墨黑为主，蓝为次，紫为点缀；标语 Syne、其余 Lato（SIL OFL，随 wave/ 本地打包）。 */
+:root{
+  --wave-bg:#E8E8E8;
+  --wave-ink:#161616;
+  --wave-blue:#2F6BFF;
+  --wave-violet:#7B4AE2;
+  --wave-violet-2:#A77BF0;
+  --wave-muted:#8A8A8A;
+  --wave-copy:#474747;
+  --wave-line:rgba(22,22,22,.16);
+  --wave-card-shadow:0 24px 60px rgba(22,22,22,.10),0 2px 6px rgba(22,22,22,.04);
+  --wave-bubble-shadow:0 10px 24px rgba(22,22,22,.08),0 2px 4px rgba(22,22,22,.04);
+  --wave-bubble-shadow-on:0 14px 30px rgba(47,107,255,.18),0 0 0 2px #FFFFFF;
+  --wave-ground:rgba(22,22,22,.18);
+  --wave-blob:radial-gradient(60% 55% at 35% 30%,#F3DDFB 0,#B590F5 28%,#8A5CEA 55%,#6A3FD6 100%);
+  --wave-accent-grad:linear-gradient(120deg,var(--wave-violet),var(--wave-violet-2));
+  --wave-sans:"Lato","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --wave-display:"Syne","Lato","PingFang SC","Microsoft YaHei",sans-serif;
+  --wave-radius-card:20px;
+  --wave-radius-ctrl:12px;
+  --wave-card-w:440px;
+}

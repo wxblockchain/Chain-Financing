@@ -280,6 +280,7 @@
     $$('[data-screen]').forEach(function(s){ s.hidden = !(s===sec || (s===base && !inline)); });
     var focus = shown.dataset.layout === 'focus';
     $('#app').hidden = focus; $('#focus').hidden = !focus;
+    if(TP.waveLogin) TP.waveLogin(focus && shown.dataset.who === 'none'); /* WS-755 未登录画面的 WAVE 视觉，见 wave/wave.js */
     var host = focus ? $('#focusMain') : $('#content');
     if(shown.parentNode !== host) host.appendChild(shown);
     if(base){ var destination=inline?host:document.body; if(sec.parentNode!==destination)destination.appendChild(sec); }
