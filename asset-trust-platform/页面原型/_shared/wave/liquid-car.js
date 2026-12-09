@@ -15,6 +15,8 @@
 
   // Timeline (seconds). Segments: 0 car · 1 car→block · 2 block · 3 block→coins · 4 coins · 5 coins→car
   const SEG = [2.4, 2.2, 1.3, 2.9, 3.0, 4.4];
+  // WS-755：整体播放速度（形变、转动、浮动同步加快），1.25 即整轮约 13 秒（原 16.2 秒）。
+  const SPEED = 1.25;
   const CYCLE = SEG.reduce((a, b) => a + b, 0);
   const START = SEG.reduce((acc, d, i) => (acc.push(i ? acc[i - 1] + SEG[i - 1] : 0), acc), []);
   // Narrative stage shown in the caption: 0 asset (car) · 1 on-chain (block) · 2 stablecoin financing (coins)
@@ -240,7 +242,7 @@ void main(){
   }
 
   function draw(S, dt) {
-    S.t += dt;
+    S.t += dt * SPEED;
     const { gl, U } = S, t = S.t, st = state(t);
     const coins = st.seg === 4 ? 1 : st.seg === 3 ? st.e : st.seg === 5 ? 1 - st.e : 0;
     // Coins turn slowly so each relief faces the viewer for a while; the whole group sways less then.
