@@ -69,7 +69,7 @@
 | 关联 ERP 企业 F-EN-10·候选项 | 候选范围 | ERP 直取 | PI | PI.seller_id／seller_name、buyer_id／buyer_name（srcbillid 指向 DO 的主发票） | 只取已采信主发票的卖方、买方；其他单据的交易主体不进入候选 | ✅ 有值 | 已确认（11-30）：只取主发票 |
 | 关联 ERP 企业 F-EN-10·候选项 | 名称一致比对 | 平台计算 | PI＋平台·M2 | ERP 名称（PI.seller_name、buyer_name） | ERP 名称与企业名称或英文名称任一相同即一致；不分大小写、空白归一；不一致提示后改为 ERP 名称 | ✅ 有值 | — |
 | 关联 ERP 企业 F-EN-10·候选项 | 涉及应收账款笔数（主合同卖方／主合同买方） | 平台计算 | PI | PI.seller_id；PI.buyer_id（PI.srcbillid＝DO.id 的主发票） | 按 M3 口径分别统计该 ERP 企业作为主合同卖方、主合同买方的应收账款笔数 | ✅ 有值 | — |
-| 企业列表 F-EN-01／企业详情 F-EN-03 | 关联 ERP 企业（ERP 名称、ERP 企业标识） | ERP 直取 | PI | seller_id／buyer_id；seller_name／buyer_name | 企业列表展示 ERP 名称，企业详情展示 ERP 名称与 ERP 企业标识；未关联展示“未关联”；可按 ERP 名称或标识查找 | ✅ 有值 | 同一 ID 在不同单据上的名称不同时取哪一个 PRD 未定（PRD 假定 ERP 名称不变） |
+| 企业列表 F-EN-01／企业详情 F-EN-03 | 关联 ERP 企业（ERP 名称、ERP 企业标识） | ERP 直取 | PI | seller_id／buyer_id；seller_name／buyer_name | 企业列表展示 ERP 名称，企业详情展示 ERP 名称与 ERP 企业标识；未关联展示“未关联”；可按 ERP 名称或标识查找 | ✅ 有值 | 已确认（2026-12-09）：同一 ERP 企业标识在各单据上的名称相同且不变 |
 | 企业列表 F-EN-01／企业详情 F-EN-03 | 关联时间、关联人 | 平台生成 | 平台 | — | 运营保存关联时由平台记录，并记入企业操作记录 | 🔷 平台生成 | — |
 
 ### M3 应收账款（70 行）
@@ -442,8 +442,8 @@
 | RK-12 严重逾期 | 已到期天数；回款状态 | 平台计算 | PI＋BL＋PAY | 按 M3 口径：到期日；PAY.amount、bizdate（主发票收款） | 按 M3 口径；已到期天数达严重逾期天数且未收清 | ✅ 有值 | 严重逾期天数为平台风控参数 |
 | RK-13 终端已回款或已售完、主合同未收齐 | 终端回款进度及达到日；终端销售进度及最后出库日；回款状态 | 平台计算 | REC＋SO＋WO＋IM＋PAY＋平台·M11 | 按 M3 口径：REC.entry.amountreceived、receiveddate（sourcebillid→SO/WO）；IM.vehicles.vin、bizdate（biztype＝H）；PAY.amount | 按 M3 口径；任一项成立、未收清且超过截留等待天数 | ✅ 有值 | 截留等待天数为平台风控参数 |
 | RK-14 主发票收款主体不一致 | 回款付款方、收款方；主合同买方、卖方 | 平台计算 | PAY＋PI | PAY.payer_id/name、payee_id/name；PI.buyer_id/name、seller_id/name（PAY.pi_id→PI） | 付款方≠主合同买方或收款方≠主合同卖方即触发，按 ID 比较 | ✅ 有值 | — |
-| RK-15 外采单价高于主发票单价 | 外采单价；主发票单价 | 平台计算 | PI＋PO＋DO＋平台·M11 | 按 M5 价格链：外采 PI.vehicles.amount（无发票取 PO.vehicles.amount）；主 PI.vehicles.amount（未开票取 DO.vehicles.amount） | 按 M5 价格链口径；主发票单价不高于外采单价即触发，按主发票单价币种比较 | ✅ 有值 | 跨币种依赖 M11 当前汇率 |
-| RK-16 外销单价低于主发票单价 | 外销单价；主发票单价 | 平台计算 | SO＋WO＋PI＋DO＋平台·M11 | SO.deal_price（vehicle_vin）；WO.vehicles.deal_price（vins.vehicle_vin）；主发票单价按 M5 价格链 | 按 M5 价格链口径；外销单价不高于主发票单价即触发，每份外销合同分别比较 | ✅ 有值 | 跨币种依赖 M11 当前汇率 |
+| RK-15 外采单价高于主发票单价 | 外采单价；主发票单价 | 平台计算 | PI＋PO＋DO＋平台·M11 | 按 M5 价格链：外采 PI.vehicles.amount（无发票取 PO.vehicles.amount）；主 PI.vehicles.amount（未开票取 DO.vehicles.amount） | 按 M5 价格链口径；外采单价高于主发票单价即触发，相等不触发，按主发票单价币种比较 | ✅ 有值 | 跨币种依赖 M11 当前汇率 |
+| RK-16 外销单价低于主发票单价 | 外销单价；主发票单价 | 平台计算 | SO＋WO＋PI＋DO＋平台·M11 | SO.deal_price（vehicle_vin）；WO.vehicles.deal_price（vins.vehicle_vin）；主发票单价按 M5 价格链 | 按 M5 价格链口径；外销单价低于主发票单价即触发，相等不触发，每份外销合同分别比较 | ✅ 有值 | 跨币种依赖 M11 当前汇率 |
 | RK-18 形式发票金额合计大于合同金额 | 主合同已开票金额、主合同金额；外采已开票金额、外采合同金额 | 平台计算 | PI＋DO＋PO＋平台·M11 | PI.totalamount 按 srcbillid 归集；DO.contact_price；PO.contact_price；currency_number | 按 M4 执行进度口径；已开票金额高于合同金额即提示 | ✅ 有值 | 跨币种依赖 M11 当前汇率 |
 | RK-20 外采付款主体不一致 | 外采付款付款方、收款方；采购公司、外采供应商 | 平台计算 | PAY＋PI＋PO | PAY.payer_id/name、payee_id/name；PAY.pi_id→PI.srcbillid→PO.buyer_id/name、supplier_id/name | 付款方≠采购公司或收款方≠外采供应商即触发，按 ID 比较 | ✅ 有值 | — |
 | RK-21 外采付款金额高于外采形式发票金额 | 外采已付款金额；外采发票金额 | 平台计算 | PAY＋PI＋平台·M11 | PAY.amount（按 pi_id 归集）；PI.totalamount、currency_number | 按 M4 口径；本发票下已付款高于发票金额即提示 | ✅ 有值 | — |
