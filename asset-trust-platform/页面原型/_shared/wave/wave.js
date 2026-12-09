@@ -3,7 +3,9 @@
    （登录、找回密码、未登录时的改密），此时给 #focus 加 is-wave，并在页头与表单之间放入左侧主视觉：
    标语 + liquid-car.js 绘制的液态主体（车辆 → 链上区块 → 资金）+ 三个与之同步的数据气泡。
    只做展示，不改变画面、字段、文案与跳转；主视觉对读屏隐藏。
-   不支持 WebGL 时退回 CSS 静态形体；prefers-reduced-motion 时停在首帧；离开未登录画面时动画随宿主隐藏自动暂停。 */
+   动态效果只在主登录画面（id="login"）播放；其余未登录画面（错误、锁定、找回密码等）为静态参考：
+   主体停在车辆形态、气泡不浮动（.is-static）。
+   不支持 WebGL 时退回 CSS 静态形体；prefers-reduced-motion 时一律静态；离开未登录画面时动画随宿主隐藏自动暂停。 */
 (function(TP){
   'use strict';
   var CF = window.CF = window.CF || {};
@@ -42,19 +44,31 @@
     stage.addEventListener('wave-act', function(e){
       hero.querySelectorAll('.wave-bubble').forEach(function(b){ b.classList.toggle('on', +b.dataset.act === e.detail.act); });
     });
-    if(reduce && reduce.addEventListener) reduce.addEventListener('change', function(){ if(CF.HomeLiquid) CF.HomeLiquid.setPaused(reduce.matches); });
+    if(reduce && reduce.addEventListener) reduce.addEventListener('change', function(){ apply(); });
   }
 
-  TP.waveLogin = function(on){
+  var animated = false;
+  function apply(){
+    var still = !animated || !!(reduce && reduce.matches);
+    hero.classList.toggle('is-static', still);
+    if(!CF.HomeLiquid) return;
+    CF.HomeLiquid.setPaused(still);
+    if(still) CF.HomeLiquid.seek(0, 0.5); /* 静态参考统一停在车辆形态 */
+  }
+
+  /* on：是否未登录 focus 画面；screenId：当前画面 id，只有主登录画面 login 播放动画 */
+  TP.waveLogin = function(on, screenId){
     var focus = document.getElementById('focus');
     if(!focus) return;
     focus.classList.toggle('is-wave', !!on);
     if(!on) return;
     if(!hero) build(focus);
+    animated = screenId === 'login';
     if(!mounted){
       mounted = true;
-      var ok = CF.HomeLiquid && CF.HomeLiquid.mount(stage.querySelector('.wave-object'), !!(reduce && reduce.matches));
-      if(!ok) hero.querySelector('.wave-bubble').classList.add('on');
+      var ok = CF.HomeLiquid && CF.HomeLiquid.mount(stage.querySelector('.wave-object'), true);
+      if(!ok){ hero.querySelector('.wave-bubble').classList.add('on'); CF.HomeLiquid = null; }
     }
+    apply();
   };
 })(window.TP = window.TP || {});

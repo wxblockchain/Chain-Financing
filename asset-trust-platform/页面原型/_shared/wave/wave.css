@@ -102,4 +102,6 @@
   .wave-stage{--bubble-room:0px}
   .focus.is-wave .focus-card{padding:var(--sp-6)}
 }
+/* 静态参考画面（非主登录画面）与减少动态效果：气泡不浮动 */
+.wave-hero.is-static .wave-bubble,.wave-hero.is-static .wave-bubble .wave-ic{animation:none;transition:none}
 @media(prefers-reduced-motion:reduce){.wave-bubble,.wave-bubble .wave-ic{animation:none}}
