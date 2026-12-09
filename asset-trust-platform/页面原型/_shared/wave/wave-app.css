@@ -1,0 +1,263 @@
+/* ==========================================================================
+   wave-app.css — 企业端业务页面的 WAVE 视觉（WS-756）
+   延续 WS-755 登录页的 WAVE 视觉，用于企业端 M1（入驻准备、账户信息）、M3、M7a、M7b、M10 的全部业务画面与弹窗。
+   只在 <html data-theme="wave"> 时生效；运营端、未接入的模块不受影响。未登录画面（.focus.is-wave）仍由 wave.css 负责。
+   配色：浅灰底 + 白色卡片 + 墨黑为主；浅蓝（--wave-sky）为辅，用于选中、提示、图表；紫色（--wave-violet）只做点缀
+   （品牌标、当前菜单、待办角标、概览中的重点数字）。语义色（成功 / 警示 / 错误）保留原值，只改形状。
+   字体只用三种：标题与概览数字 Syne（--wave-display），正文 Lato（--wave-sans，中文回落到系统黑体），编号与哈希等宽（--mono）。
+   取值全部引用 tokens.css 的具名 token；本文件不改变画面、字段、文案与跳转。
+   ========================================================================== */
+@font-face{font-family:"Syne";font-weight:400 800;font-display:swap;src:url("Syne-latin.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-weight:400;font-display:swap;src:url("Lato-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-weight:700;font-display:swap;src:url("Lato-700-latin.woff2") format("woff2")}
+
+/* ---------- token 重映射：组件层沿用原有 token 名，只换取值 ---------- */
+[data-theme="wave"]{
+  --sans:var(--wave-sans);
+  --bg:var(--wave-app-bg);
+  --card:#FFFFFF;
+  --card-2:var(--wave-tile);
+  --card-hover:var(--wave-tile-hover);
+  --border:var(--wave-line-soft);
+  --border-strong:var(--wave-line);
+  --row-line:var(--wave-line-faint);
+  --row-hover:var(--wave-sky-wash);
+  --text:var(--wave-ink);
+  --muted:var(--wave-copy);
+  --faint:var(--wave-muted-ink);
+  --control-border:var(--wave-line);
+  --accent:var(--wave-ink);
+  --accent-strong:#000000;
+  --accent-soft:var(--wave-sky-soft);
+  --accent-border:var(--wave-sky-line);
+  --hash-text:var(--wave-link);
+  --hash-bg:var(--wave-sky-wash);
+  --hash-border:var(--wave-sky-line);
+  --gray-bg:var(--wave-tile);
+  --gray-fg:var(--wave-copy);
+  --shadow-lg:var(--wave-card-shadow);
+  --overlay:var(--wave-scrim);
+  --radius-lg:var(--wave-radius-card);
+  --radius-sm:var(--wave-radius-ctrl);
+  --radius-xs:10px;
+  --ui-page-title:var(--fs-28);
+  --topbar-h:72px;
+}
+
+/* ---------- 基础 ---------- */
+[data-theme="wave"] body{background:var(--bg)}
+[data-theme="wave"] :focus-visible{outline-color:var(--wave-blue)}
+
+/* ---------- 侧栏：墨黑底、白字；当前菜单为白色胶囊 + 紫色点缀 ---------- */
+[data-theme="wave"] .sidebar{background:var(--wave-ink);border-right:0;color:var(--wave-on-ink)}
+[data-theme="wave"] .sidebar .brand{border-bottom:1px solid var(--wave-ink-line);min-height:var(--topbar-h)}
+[data-theme="wave"] .brand-mark{background:var(--wave-accent-grad);color:#FFFFFF;border-radius:var(--radius-pill);font-family:var(--wave-display);font-weight:700}
+[data-theme="wave"] .sidebar .brand-name{color:#FFFFFF;font-weight:700;letter-spacing:.01em}
+[data-theme="wave"] .sidebar .brand-sub{color:var(--wave-on-ink-faint);letter-spacing:.08em;text-transform:uppercase}
+[data-theme="wave"] .nav-group{color:var(--wave-on-ink-faint);font-size:var(--fs-11);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+[data-theme="wave"] .nav-item{color:var(--wave-on-ink);border-radius:var(--radius-pill);font-weight:400;padding-inline:16px}
+[data-theme="wave"] .nav-item:hover{background:var(--wave-ink-hover);color:#FFFFFF}
+[data-theme="wave"] .nav-item[aria-current="page"]{background:#FFFFFF;color:var(--wave-ink);box-shadow:none;font-weight:700}
+[data-theme="wave"] .nav-item[aria-current="page"] svg.i{color:var(--wave-violet)}
+[data-theme="wave"] .nav-item[aria-disabled="true"]{color:var(--wave-on-ink-faint)}
+[data-theme="wave"] .nav-item .lock{color:var(--wave-on-ink-faint)}
+[data-theme="wave"] .nav-pending-count{background:var(--wave-accent-grad);color:#FFFFFF}
+/* 评审入口：桌面端位于墨黑侧栏底部时改为浅色描边；未登录画面与窄屏仍是浅底按钮 */
+@media(min-width:1101px){
+  [data-theme="wave"] body:has(#app:not([hidden])) .demo-btn{background:transparent;border-color:var(--wave-ink-line-strong);color:var(--wave-on-ink-faint)}
+  [data-theme="wave"] body:has(#app:not([hidden])) .demo-btn:hover{color:#FFFFFF}
+}
+
+/* ---------- 顶栏：与页面同底，工具为描边胶囊 ---------- */
+[data-theme="wave"] .topbar{background:var(--bg);border-bottom:0}
+[data-theme="wave"] .topbar .dd-btn,[data-theme="wave"] .bell{border:1.5px solid var(--wave-ink);background:transparent;color:var(--wave-ink);
+  font-weight:700;transition:background var(--dur-base),color var(--dur-base)}
+[data-theme="wave"] .topbar .dd-btn:hover,[data-theme="wave"] .topbar .dd-btn[aria-expanded="true"]{background:var(--wave-ink);color:#FFFFFF}
+[data-theme="wave"] .bell .badge{background:var(--wave-violet);border-color:var(--bg)}
+
+/* ---------- 页头：Syne 大标题；面包屑与返回为蓝色文字链 ---------- */
+[data-theme="wave"] .content{padding-top:var(--sp-5)}
+[data-theme="wave"] .page-head{margin-bottom:var(--sp-5)}
+[data-theme="wave"] .page-title{font-family:var(--wave-display);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+[data-theme="wave"] .page-title.mono{font-family:var(--mono);letter-spacing:-.02em}
+[data-theme="wave"] .page-desc{color:var(--wave-copy)}
+[data-theme="wave"] .crumb a,[data-theme="wave"] .page-back{color:var(--wave-link)}
+[data-theme="wave"] .crumb a:hover{color:var(--wave-link)}
+[data-theme="wave"] .page-back:hover{background:var(--wave-sky-soft)}
+
+/* ---------- 卡片：白色大圆角、无描边、柔和投影 ---------- */
+[data-theme="wave"] .card{border:0;border-radius:var(--wave-radius-card);box-shadow:var(--wave-tile-shadow)}
+[data-theme="wave"] .card+.card{margin-top:var(--sp-5)}
+[data-theme="wave"] .card-head{border-bottom:1px solid var(--row-line)}
+[data-theme="wave"] .card-head :is(h2,h3){font-weight:700;letter-spacing:0}
+[data-theme="wave"] .card-f{background:var(--card);border-top:1px solid var(--row-line);border-radius:0 0 var(--wave-radius-card) var(--wave-radius-card)}
+[data-theme="wave"] .tablewrap{border-radius:0 0 var(--wave-radius-card) var(--wave-radius-card)}
+[data-theme="wave"] .detail-group-h h2{font-family:var(--wave-display);font-weight:700;letter-spacing:0}
+
+/* 只读信息：每个字段为浅灰小卡片，字段名小号、值加粗，便于成组扫读。
+   各模块为字段写了不同的内边距与分隔线；字段卡片需要统一的内边距，这里用 !important 统一覆盖（只限本主题）。 */
+[data-theme="wave"] .facts{gap:var(--sp-3)}
+[data-theme="wave"] .facts>div{border:0 !important;padding:var(--sp-3) var(--sp-4) !important;background:var(--wave-tile);border-radius:var(--wave-radius-ctrl)}
+[data-theme="wave"] .facts dt{color:var(--wave-muted-ink);font-size:var(--fs-12);letter-spacing:.02em}
+[data-theme="wave"] .facts dd{font-weight:700}
+[data-theme="wave"] .facts dd :is(.tag,.hint,.cell-sub,.file-time){font-weight:400}
+/* 已有浅灰底的分组（企业身份、弹窗核对区、操作详情等）里，字段块改为白底，避免同色叠加 */
+[data-theme="wave"] :is(.m1-identity,.onboard-aside,.addr-check,.document-preview,.m7b-ui .modal .facts-region,.step-section>.facts-region) .facts>div{background:var(--card)}
+
+/* ---------- 按钮：主操作墨黑胶囊（悬停转蓝），次操作描边胶囊 ---------- */
+[data-theme="wave"] .btn{border-radius:var(--radius-pill);border:1.5px solid var(--wave-ink);background:transparent;color:var(--wave-ink);font-weight:700;letter-spacing:.02em;
+  transition:background var(--dur-base),color var(--dur-base),border-color var(--dur-base)}
+[data-theme="wave"] .btn:hover{background:var(--wave-ink);color:#FFFFFF}
+[data-theme="wave"] .btn.primary{background:var(--wave-ink);border-color:var(--wave-ink);color:#FFFFFF}
+[data-theme="wave"] .btn.primary:hover{background:var(--wave-blue);border-color:var(--wave-blue)}
+[data-theme="wave"] .btn.danger{background:var(--danger);border-color:var(--danger);color:#FFFFFF}
+[data-theme="wave"] .btn.danger:hover{background:var(--wave-ink);border-color:var(--wave-ink)}
+[data-theme="wave"] .btn.ghost{border-color:transparent;color:var(--wave-copy)}
+[data-theme="wave"] .btn.ghost:hover{background:var(--wave-tile);color:var(--wave-ink)}
+[data-theme="wave"] .btn.icon{border-color:transparent;color:var(--wave-muted-ink)}
+[data-theme="wave"] .btn.icon:hover{background:var(--wave-tile);color:var(--wave-ink)}
+[data-theme="wave"] .btn[disabled],[data-theme="wave"] .btn[aria-disabled="true"]{background:transparent;border-color:var(--wave-line);color:var(--wave-muted-ink);opacity:1}
+[data-theme="wave"] .btn.primary[disabled],[data-theme="wave"] .btn.primary[aria-disabled="true"]{background:var(--wave-line);border-color:transparent;color:#FFFFFF}
+[data-theme="wave"] .page-current{background:var(--wave-ink);border-color:var(--wave-ink);color:#FFFFFF}
+/* 文字链：辅色蓝，悬停浅蓝底 */
+[data-theme="wave"] :is(.btn-link,.actlink){color:var(--wave-link)}
+[data-theme="wave"] :is(.btn-link,.actlink):hover{background:var(--wave-sky-soft)}
+[data-theme="wave"] .actlink.danger,[data-theme="wave"] .actlink[data-tone="danger"]{color:var(--danger)}
+
+/* ---------- 表单 ---------- */
+[data-theme="wave"] .inp{border:1.5px solid var(--wave-line);border-radius:var(--wave-radius-ctrl);transition:border-color var(--dur-base)}
+[data-theme="wave"] .inp:hover{border-color:var(--wave-muted)}
+[data-theme="wave"] .inp:focus{border-color:var(--wave-ink)}
+[data-theme="wave"] .inp[aria-invalid="true"]{border-color:var(--danger)}
+[data-theme="wave"] .field>label,[data-theme="wave"] .field>.field-label{color:var(--wave-ink);font-weight:700}
+[data-theme="wave"] .field-static{border-radius:var(--wave-radius-ctrl);border-color:var(--wave-line)}
+[data-theme="wave"] input[type="checkbox"],[data-theme="wave"] input[type="radio"]{accent-color:var(--wave-ink)}
+/* 筛选：圆角胶囊；已选条件为浅蓝 */
+[data-theme="wave"] .filter-toolbar .inp,[data-theme="wave"] .filter-select .inp{border-radius:var(--radius-pill)}
+[data-theme="wave"] .seg{border:1.5px solid var(--wave-line);border-radius:var(--radius-pill);background:var(--card)}
+[data-theme="wave"] .seg button{border-radius:var(--radius-pill)}
+[data-theme="wave"] .seg button[aria-checked="true"]{background:var(--wave-ink);color:#FFFFFF;box-shadow:none}
+
+/* ---------- 状态标签：胶囊；中性为浅灰，进行中为浅蓝 ---------- */
+[data-theme="wave"] .tag{border-radius:var(--radius-pill);padding:2px 10px;font-weight:700}
+[data-theme="wave"] .tag.accent{background:var(--wave-sky-soft);color:var(--wave-link)}
+
+/* ---------- 数据表 ---------- */
+[data-theme="wave"] .tbl thead th{background:var(--card);color:var(--wave-muted-ink);font-size:var(--fs-12);font-weight:700;letter-spacing:.04em;border-bottom:1px solid var(--row-line)}
+/* 表头统一白底：各模块为固定首列 / 操作列另写了浅灰底，这里统一覆盖 */
+[data-theme="wave"] .tbl thead th{background:var(--card) !important}
+[data-theme="wave"] .tbl tbody tr:hover td,[data-theme="wave"] .tbl tr:hover .col-act{background:var(--wave-sky-wash)}
+[data-theme="wave"] .tbl .btn-link.mono{font-weight:700}
+
+/* ---------- 提示条：去掉左侧色条，改为圆角浅色块 ---------- */
+[data-theme="wave"] .note{border:0;border-radius:var(--wave-radius-ctrl);background:var(--wave-tile);color:var(--wave-copy)}
+[data-theme="wave"] .note.accent{background:var(--wave-sky-soft);color:var(--wave-ink)}
+[data-theme="wave"] .note.accent svg.i{color:var(--wave-link)}
+[data-theme="wave"] .note.warn{background:var(--warn-bg);color:var(--warn)}
+[data-theme="wave"] .note.red{background:var(--danger-bg);color:var(--danger)}
+[data-theme="wave"] .wait{border:0;border-radius:var(--wave-radius-ctrl);background:var(--wave-sky-soft);color:var(--wave-ink)}
+[data-theme="wave"] .inline-empty{border-top:1px solid var(--row-line);background:var(--card)}
+[data-theme="wave"] .state-ico{background:var(--wave-tile);color:var(--wave-ink)}
+
+/* ---------- 步骤条：圆点连线；当前步骤墨黑，已完成浅蓝 ---------- */
+[data-theme="wave"] .steps li::before{border:1.5px solid var(--wave-line);font-family:var(--wave-display)}
+[data-theme="wave"] .steps li[aria-current="step"]{color:var(--wave-ink)}
+[data-theme="wave"] .steps li[aria-current="step"]::before{background:var(--wave-ink);border-color:var(--wave-ink);color:#FFFFFF;box-shadow:0 0 0 4px var(--wave-violet-soft)}
+[data-theme="wave"] .steps li.done{color:var(--wave-copy)}
+[data-theme="wave"] .steps li.done::before{background:var(--wave-sky);border-color:var(--wave-sky);color:var(--wave-ink)}
+
+/* ---------- 弹窗：大圆角、模糊遮罩，底栏与正文同色 ---------- */
+[data-theme="wave"] .modal-mask{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+[data-theme="wave"] .modal{border:0;border-radius:var(--wave-radius-card)}
+[data-theme="wave"] .modal-h{border-bottom:1px solid var(--row-line);font-weight:700}
+[data-theme="wave"] .modal-f{background:var(--card);border-top:1px solid var(--row-line);border-radius:0 0 var(--wave-radius-card) var(--wave-radius-card)}
+
+/* ---------- 下拉、提示 ---------- */
+[data-theme="wave"] .dd-list{border:0;border-radius:var(--wave-radius-ctrl)}
+[data-theme="wave"] .dd-list .dd-item{border-radius:var(--radius-xs)}
+[data-theme="wave"] .dd-list .dd-item[aria-checked="true"]{background:var(--wave-sky-soft);color:var(--wave-ink)}
+[data-theme="wave"] .toast{background:var(--wave-ink);border-radius:var(--radius-pill);padding:10px 20px}
+
+/* ---------- 详情摘要（M3 / M7a / M7b）：金额用 Syne 大号数字 ---------- */
+[data-theme="wave"] .amount-lg{font-family:var(--wave-display);font-weight:700;letter-spacing:-.01em;font-size:clamp(28px,2.6vw,40px)}
+[data-theme="wave"] .amount-lg .ccy{font-family:var(--wave-sans);font-weight:700}
+[data-theme="wave"] .asset-sum .eyebrow{color:var(--wave-muted-ink);font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+[data-theme="wave"] .status-grid>div{background:var(--wave-tile);border-radius:var(--wave-radius-ctrl)}
+[data-theme="wave"] .status-grid{gap:var(--sp-2)}
+[data-theme="wave"] .status-grid>div+div{border-left:0;border-top:0}
+
+/* ---------- 消息中心 ---------- */
+[data-theme="wave"] .msg-item.is-unread{background:var(--wave-sky-wash);box-shadow:inset 3px 0 var(--wave-violet)}
+[data-theme="wave"] .msg-item.is-unread .msg-dot{background:var(--wave-violet)}
+[data-theme="wave"] .msg-item:hover,[data-theme="wave"] .msg-item.is-unread:hover{background:var(--wave-sky-soft)}
+
+/* ---------- 账户信息：分页签为胶囊 ---------- */
+[data-theme="wave"] .page-tab[aria-current="page"],[data-theme="wave"] .page-tab[aria-selected="true"]{color:var(--wave-ink)}
+
+/* ---------- 入驻准备与首登改密（已登录的 focus 画面）：同一浅灰底与卡片 ---------- */
+[data-theme="wave"] .focus:not(.is-wave){background:var(--bg)}
+[data-theme="wave"] .focus:not(.is-wave) .focus-head{background:var(--bg);border-bottom:0}
+[data-theme="wave"] .focus:not(.is-wave) .focus-head .dd-btn{border:1.5px solid var(--wave-ink);background:transparent;color:var(--wave-ink);font-weight:700}
+[data-theme="wave"] .focus:not(.is-wave) .focus-head .dd-btn:hover{background:var(--wave-ink);color:#FFFFFF}
+[data-theme="wave"] .focus:not(.is-wave) .brand-name{font-weight:700}
+[data-theme="wave"] .focus-card{border:0;border-radius:var(--wave-radius-card);box-shadow:var(--wave-card-shadow)}
+[data-theme="wave"] .focus:not(.is-wave) .focus-card h1{font-family:var(--wave-display);font-weight:700;letter-spacing:0}
+[data-theme="wave"] .focus-symbol{background:var(--wave-sky-soft);color:var(--wave-violet);border-radius:var(--radius-pill)}
+
+/* ==========================================================================
+   数据概览卡片（wave-app.js 生成）：列表页上方一行指标卡，数字用 Syne，分布用横向分段条或环形图。
+   ========================================================================== */
+.wv-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-4);margin-bottom:var(--sp-5)}
+.wv-kpi{position:relative;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-5) var(--sp-6);
+  background:var(--card);border-radius:var(--wave-radius-card);box-shadow:var(--wave-tile-shadow)}
+.wv-kpi.is-ink{background:var(--wave-ink);color:#FFFFFF}
+.wv-kpi.is-sky{background:var(--wave-sky-soft)}
+.wv-kpi-label{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wave-muted-ink)}
+.wv-kpi.is-ink .wv-kpi-label{color:var(--wave-on-ink-faint)}
+.wv-kpi-label svg.i{width:14px;height:14px}
+.wv-kpi-num{font:700 clamp(32px,2.8vw,44px)/1 var(--wave-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wv-kpi-num small{margin-left:6px;font:700 var(--fs-13)/1 var(--wave-sans);letter-spacing:0;color:var(--wave-muted-ink)}
+.wv-kpi.is-ink .wv-kpi-num small{color:var(--wave-on-ink-faint)}
+.wv-kpi-num em{font-style:normal;background:var(--wave-accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wv-kpi-sub{font-size:var(--fs-13);color:var(--wave-copy)}
+.wv-kpi.is-ink .wv-kpi-sub{color:var(--wave-on-ink)}
+/* 分段条：每段宽度按数量占比；图例逐项给出名称与数量，不只靠颜色 */
+.wv-bar{display:flex;height:10px;border-radius:var(--radius-pill);overflow:hidden;background:var(--wave-tile);gap:2px}
+.wv-kpi.is-ink .wv-bar{background:var(--wave-ink-hover)}
+.wv-bar>span{min-width:6px;height:100%}
+.wv-legend{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);margin:0;padding:0;list-style:none;font-size:var(--fs-12);color:var(--wave-copy)}
+.wv-kpi.is-ink .wv-legend{color:var(--wave-on-ink)}
+.wv-legend li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wv-legend i{width:8px;height:8px;border-radius:var(--radius-pill);flex:none}
+.wv-legend b{font-weight:700;color:inherit;font-variant-numeric:tabular-nums}
+/* 环形图：conic-gradient 按占比着色，中心为合计 */
+.wv-ring-row{display:flex;align-items:center;gap:var(--sp-5)}
+.wv-ring{--wv-ring-size:88px;position:relative;width:var(--wv-ring-size);height:var(--wv-ring-size);flex:none;border-radius:50%}
+.wv-ring::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--card)}
+.wv-kpi.is-sky .wv-ring::after{background:var(--wave-sky-soft)}
+.wv-ring>b{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:700 var(--fs-20)/1 var(--wave-display)}
+.wv-ring-row .wv-legend{flex-direction:column;gap:var(--sp-1)}
+/* 分段色：墨黑、浅蓝、紫、浅灰（亮度差异足以区分，图例同时给出文字与数量） */
+.wv-c1{background:var(--wave-ink)}
+.wv-c2{background:var(--wave-sky)}
+.wv-c3{background:var(--wave-violet)}
+.wv-c4{background:var(--wave-line)}
+.wv-kpi.is-ink .wv-c1{background:#FFFFFF}
+.wv-kpi.is-ink .wv-c4{background:var(--wave-ink-line-strong)}
+
+/* 详情摘要的回款进度（wave-app.js 按已收款 / 待收款金额生成） */
+.wv-progress{grid-column:1/-1;display:grid;gap:var(--sp-2);padding:var(--sp-4) var(--sp-5);background:var(--wave-tile);border-radius:var(--wave-radius-ctrl)}
+.wv-progress-top{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap;font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wave-muted-ink)}
+.wv-progress-top b{margin-left:auto;font:700 var(--fs-24)/1 var(--wave-display);letter-spacing:-.01em;color:var(--wave-ink);text-transform:none}
+.wv-progress .wv-bar{height:12px;background:var(--card)}
+.wv-progress .wv-bar>span:first-child{background:linear-gradient(90deg,var(--wave-sky),var(--wave-blue))}
+
+@media(max-width:600px){
+  .wv-overview{grid-template-columns:minmax(0,1fr)}
+  .wv-kpi{padding:var(--sp-4)}
+}
+
+/* 消息列表底部“没有更多”与卡片同一圆角 */
+[data-theme="wave"] .msg-more{border-radius:0 0 var(--wave-radius-card) var(--wave-radius-card)}
+/* 字段卡片里的中性标签改白底，避免与浅灰卡片同色 */
+[data-theme="wave"] .facts>div .tag:not(.ok):not(.warn):not(.danger):not(.accent){background:var(--card)}
