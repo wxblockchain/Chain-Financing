@@ -1,0 +1,174 @@
+/* 信息披露端 · 整合原型共用样式（WS-758 起，阶段 2、3 在此续写）
+ * 只引用 ../_shared/disclosure.css 已有变量，不新增色值；构建时内联进 index.html。
+ * 分节：通用图标与数据状态 → 页面占位 → 首页 → 连接钱包弹窗 → 当前钱包面板 → 文件查看 → 画面目录。 */
+
+/* ---------- 通用图标 ---------- */
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 数据状态（三页通用） ----------
+ * .flag.stale 未更新；.flag.part 不完整；.na 行内“暂时无法取得”；.prot 行内“信息受保护”；
+ * .locked（disclosure.css）行内“权限不足”；.state-box 区块级“暂时无法取得”／空；.stale（disclosure.css）数据未更新横幅 */
+.flag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--radius-pill);font:700 11px/1 var(--wave-sans);letter-spacing:.04em;white-space:nowrap;vertical-align:middle}
+.flag.stale{background:var(--wave-c-warn-bg);color:var(--wave-c-warn)}
+.flag.part{border:1px solid var(--wave-line);color:var(--wave-copy)}
+.na,.prot{display:inline-flex;align-items:center;gap:6px;font:700 14px/1.4 var(--wave-sans);color:var(--wave-c-warn)}
+.prot{color:var(--wave-c-neutral)}
+.state-box{display:flex;align-items:center;gap:16px;background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);padding:28px 32px}
+.state-box>.ic{width:28px;height:28px;color:var(--wave-c-warn)}
+.state-box.empty>.ic{color:var(--wave-muted)}
+.state-box b{display:block;font-size:16px}
+.state-box p{margin:4px 0 0;font-size:14px;color:var(--wave-copy)}
+.state-box .acts{margin-left:auto;display:flex;gap:10px}
+.state-box .pill{height:36px;font-size:13px}
+.sec-time{display:flex;align-items:center;gap:8px;margin:-18px 0 20px;font-size:13px;color:var(--wave-muted-ink)}
+.sec-time b{color:var(--wave-ink)}
+.mask{font-family:var(--mono);letter-spacing:.02em}
+
+/* ---------- 后续阶段的页面占位 ---------- */
+.ph{border:1.5px dashed var(--wave-line);border-radius:var(--radius-card);padding:56px 40px;display:grid;justify-items:start;gap:10px;background:var(--wave-card)}
+.ph b{font:700 22px/1.3 var(--wave-sans)}
+.ph p{margin:0;color:var(--wave-copy);font-size:14px}
+.ph .demo-tag{margin-bottom:6px}
+.ph-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* ---------- 首页 ---------- */
+.hero .wrap{min-height:600px}
+.hero-visual{height:560px}
+/* 平台概览：两行，发行类与融资类分别标注取值时点 */
+.ov{position:relative;z-index:2;margin-top:-20px}
+.ov-card{background:var(--wave-ink);color:var(--wave-on-ink);border-radius:var(--radius-card);overflow:hidden;position:relative}
+.ov-card::after{content:"";position:absolute;right:-200px;top:-210px;width:380px;height:380px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,var(--wave-ink-line-strong) 0 .6deg,transparent .6deg 3deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 78%,#000 79%,#000 100%);mask:radial-gradient(closest-side,transparent 78%,#000 79%,#000 100%);opacity:.6}
+.ov-row{position:relative;z-index:1}
+.ov-row+.ov-row{border-top:1px solid var(--wave-ink-line)}
+.ov-h{display:flex;align-items:center;gap:14px;padding:20px 32px 0;font-size:12px;color:var(--wave-on-ink-faint)}
+.ov-h b{font:700 12px/1 var(--wave-display);letter-spacing:.16em;color:var(--wave-brand-on-ink)}
+.ov-h em{font-style:normal;color:var(--wave-on-ink)}
+.ov-h .flag.stale{margin-left:2px}
+.ov-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ov-cells.c5{grid-template-columns:repeat(3,minmax(0,.8fr)) repeat(2,minmax(0,1.3fr))}
+.ov-cells .stat{padding:14px 32px 26px;min-width:0}
+.ov-cells .stat b{font-size:36px;white-space:nowrap}
+.ov-cells .stat b.amt{font-size:26px;line-height:1.25;margin-top:12px}
+.ov-cells .stat b.amt small{display:block;margin:2px 0 0;font-size:12px}
+.ov-cells .stat .multi{display:grid;gap:6px;margin-top:12px}
+.ov-cells .stat .multi b{margin-top:0;font-size:20px;line-height:1.2}
+.ov-cells .stat .multi b small{display:inline;margin-left:6px}
+.stat .sub{display:block;margin-top:8px;font-size:12px;color:var(--wave-on-ink-faint)}
+.stat .flag{margin-left:8px}
+.stat .flag.part{border-color:var(--wave-ink-line-strong);color:var(--wave-on-ink)}
+.stat.lock-cell{grid-column:span 2;display:flex;align-items:center;gap:16px;border-right:0}
+.stat.lock-cell>div{display:grid;gap:6px}
+.stat.lock-cell .locked{display:inline-flex;align-items:center;gap:6px;color:var(--wave-on-ink)!important;font-size:15px}
+.stat.lock-cell span{letter-spacing:0}
+.stat.lock-cell .pill{margin-left:auto;height:36px;font-size:13px;border-color:var(--wave-on-ink);color:var(--wave-card)}
+.stat .na{color:var(--wave-on-ink);margin-top:14px;font-size:15px}
+.stat .na .ic{color:var(--wave-c-warn-bg)}
+.stat .pending{display:block;margin-top:14px;font:700 15px/1.4 var(--wave-sans);color:var(--wave-on-ink)}
+.ov-fail{display:flex;align-items:center;gap:14px;padding:6px 32px 26px;color:var(--wave-on-ink);font-size:14px}
+.ov-fail .ic{width:20px;height:20px;color:var(--wave-c-warn-bg)}
+.ov-fail .pill{margin-left:auto;height:34px;font-size:13px;border-color:var(--wave-on-ink);color:var(--wave-card)}
+/* 发行企业卡：近 6 月缺口与截至月份 */
+.ec-fin-c i.gap{background:transparent;border:1px dashed var(--on-blue-soft);height:34px;border-radius:4px}
+.ec-fin-h .ec-gap{font-size:12px;color:var(--on-blue-soft)}
+.ec-asof{font-size:11px;color:var(--on-blue-soft);margin-top:-10px;text-align:right;letter-spacing:.02em}
+/* 首页代币卡：只放代币列表定义的字段 */
+.home-tokens .tcard{gap:18px}
+.t-metrics .flag{margin-left:6px}
+
+/* ---------- 连接钱包弹窗 ---------- */
+.bg{pointer-events:none;user-select:none}
+.scrim{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px}
+.scrim::before{content:"";position:absolute;inset:0;background:var(--wave-ink);opacity:.5}
+.dlg{position:relative;width:520px;max-width:100%;background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-card-shadow);padding:28px 28px 24px;display:grid;gap:16px}
+.dlg:focus,.wpop:focus,.viewer:focus{outline:none}
+.dx{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--wave-muted-ink)}
+.dx:hover{background:var(--wave-tile);color:var(--wave-ink)}
+.dsteps{list-style:none;margin:0;padding:0 40px 14px 0;display:flex;gap:18px;font-size:12px;color:var(--wave-muted);border-bottom:1px solid var(--wave-line-faint)}
+.dsteps li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dsteps i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--wave-line);font-size:11px;font-weight:700}
+.dsteps li.done{color:var(--wave-copy)}
+.dsteps li.done i{background:var(--wave-tile);border-color:var(--wave-tile)}
+.dsteps li.on{color:var(--wave-ink);font-weight:700}
+.dsteps li.on i{background:var(--wave-ink);border-color:var(--wave-ink);color:var(--wave-card)}
+.dh{display:flex;align-items:center;gap:12px}
+.dh h2{margin:0;font:700 22px/1.25 var(--wave-sans)}
+.rmark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;font:700 17px var(--wave-display);background:var(--wave-c-neutral-bg);color:var(--wave-c-neutral)}
+.rmark.ok{background:var(--wave-c-ok-bg);color:var(--wave-c-ok)}
+.rmark.warn{background:var(--wave-c-warn-bg);color:var(--wave-c-warn)}
+.dp{margin:0;font-size:15px;line-height:1.6;color:var(--wave-copy)}
+.dnote{margin:0;font-size:13px;color:var(--wave-muted-ink)}
+.dtime{margin:0;font-size:12px;color:var(--wave-muted-ink)}
+.dtime b{color:var(--wave-ink)}
+.dtime.warn{color:var(--wave-c-warn)}
+.f b .flag{margin-left:2px}
+.f b .net-i{width:16px;height:16px;flex:none}
+.da{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding-top:4px}
+.wait{display:flex;gap:14px;align-items:center;background:var(--wave-tile);border-radius:var(--radius-ctrl);padding:16px}
+.wait b{font-size:15px}
+.wait p{margin:4px 0 0;font-size:13px;color:var(--wave-copy)}
+.spin{width:24px;height:24px;border-radius:50%;border:3px solid var(--wave-line);border-top-color:var(--wave-brand);flex:none}
+@media (prefers-reduced-motion:no-preference){.spin{animation:wspin 1s linear infinite}@keyframes wspin{to{transform:rotate(360deg)}}}
+
+/* ---------- 当前钱包面板 ---------- */
+.wanchor{position:relative;height:0;z-index:30}
+.wpop{position:absolute;right:var(--page-x);top:-10px;width:400px;background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-card-shadow);padding:20px;display:grid;gap:14px}
+.wp-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--wave-line-faint)}
+.wp-h>div{display:grid;gap:2px;min-width:0}
+.wp-h b{font-size:15px}
+.wp-h>div span{font-size:12px;color:var(--wave-muted-ink)}
+.wp-h .tag{margin-left:auto}
+.wp-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--wave-tile);flex:none}
+.wp-av .net-i{width:24px;height:24px}
+.wp-a{display:flex;gap:8px;justify-content:flex-end}
+.wp-a .pill{height:34px;padding:0 14px;font-size:13px}
+
+/* 资格变化后回到公开内容：页内提示条 */
+.revert{display:flex;align-items:center;gap:12px;background:var(--wave-card);border-radius:var(--radius-ctrl);box-shadow:var(--wave-tile-shadow);padding:14px 18px;font-size:14px;color:var(--wave-copy)}
+.revert .ic{color:var(--wave-c-warn);width:18px;height:18px}
+.revert b{color:var(--wave-ink)}
+.revert .pill{margin-left:auto;height:34px;font-size:13px}
+.revert-wrap{position:relative;z-index:3;margin:8px auto 8px}
+
+/* ---------- 文件查看（只读） ---------- */
+.viewer{position:fixed;inset:0;z-index:45;background:var(--wave-bg);display:grid;grid-template-rows:auto 1fr}
+.v-bar{display:flex;align-items:center;gap:16px;padding:14px var(--page-x);background:var(--wave-card);border-bottom:1px solid var(--wave-line-faint)}
+.v-bar .ic{width:22px;height:22px;color:var(--wave-brand)}
+.v-title{display:grid;gap:2px;min-width:0}
+.v-title b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-title span{font-size:12px;color:var(--wave-muted-ink)}
+.v-bar .tag{margin-left:8px}
+.v-close{margin-left:auto}
+.v-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:24px var(--page-x);overflow:auto;min-height:0}
+.v-doc{display:grid;gap:20px;justify-items:center;align-content:start}
+.v-page{width:min(100%,680px);aspect-ratio:1/1.32;background:var(--wave-card);box-shadow:var(--wave-tile-shadow);border-radius:6px;padding:56px 64px;display:grid;align-content:start;gap:14px}
+.v-page h3{margin:0 0 10px;font-size:20px;text-align:center}
+.v-page i{display:block;height:9px;border-radius:5px;background:var(--wave-tile)}
+.v-page i.s{width:62%}
+.v-page i.m{width:84%}
+.v-page .pno{margin-top:auto;justify-self:center;font-size:12px;color:var(--wave-muted)}
+.v-side{display:grid;gap:12px;align-content:start}
+.v-side .fgrid{grid-template-columns:1fr}
+.v-side .f b.mono{font-size:12px}
+.v-note{font-size:12px;color:var(--wave-muted-ink);line-height:1.6;margin:0}
+.v-state{align-self:start;width:min(100%,680px);justify-self:center}
+.v-state .state-box{box-shadow:var(--wave-tile-shadow)}
+
+/* ---------- 画面目录（只用于原型） ---------- */
+#catalogue div{max-height:72vh;overflow:auto;min-width:280px}
+#catalogue h4{margin:10px 10px 2px;font-size:12px;color:var(--wave-muted-ink);font-weight:700}
+#catalogue h4:first-child{margin-top:2px}
+#catalogue a[aria-current]{background:var(--wave-tile);font-weight:700}
+
+/* ---------- 补充 ---------- */
+.has-note .hero{margin-top:0;padding-top:0}
+.has-note .revert-wrap{margin-top:8px}
+.has-note .stale{margin-bottom:0}
+.stat.lock-cell b.locked{font:700 15px/1.4 var(--wave-sans);margin-top:0}
+.stat.lock-cell .ic{width:15px;height:15px}
+.v-state.full{grid-column:1/-1}
+.state-box .acts{flex:none}
+.state-box .pill{white-space:nowrap}
+.ov-h .flag.part{border-color:var(--wave-ink-line-strong);color:var(--wave-on-ink)}
+.state-box.lock>.ic{color:var(--wave-c-neutral)}

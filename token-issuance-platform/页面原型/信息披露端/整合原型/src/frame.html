@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代币信息披露 · 整合原型（演示数据）</title>
+<link rel="stylesheet" href="../_shared/disclosure.css">
+<!--@style src/site.css-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-face" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="var(--coin-hi)"/>
+      <stop offset=".45" stop-color="var(--coin-mid)"/>
+      <stop offset="1" stop-color="var(--coin-lo)"/>
+    </radialGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--coin-hi)"/>
+      <stop offset=".5" stop-color="var(--coin-rim)"/>
+      <stop offset="1" stop-color="var(--coin-lo)"/>
+    </linearGradient>
+    <linearGradient id="g-glint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--coin-glint)"/>
+      <stop offset=".4" stop-color="var(--coin-glint)" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 主视觉背景用到的图案，放在全局定义里，供首页各画面共用 -->
+    <pattern id="blocks" width="44" height="44" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="42" height="42" rx="6" fill="none" stroke="var(--wave-brand)" stroke-opacity=".06"/>
+    </pattern>
+    <radialGradient id="fade" cx="50%" cy="50%" r="50%">
+      <stop offset=".25" stop-color="var(--wave-card)" stop-opacity="1"/>
+      <stop offset="1" stop-color="var(--wave-card)" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="m-fade"><rect width="1180" height="1180" fill="url(#fade)"/></mask>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="var(--wave-sky)" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="var(--wave-sky)" stop-opacity=".08"/>
+      <stop offset="1" stop-color="var(--wave-sky)" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 通用代币图案：等轴区块（立方体），不含任何机构标志 -->
+    <g id="glyph" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M100 64L131 82V118L100 136L69 118V82Z" stroke-width="5"/>
+      <path d="M69 82L100 100L131 82M100 100V136" stroke-width="5"/>
+      <circle cx="100" cy="100" r="5" stroke="none" fill="currentColor"/>
+    </g>
+    <symbol id="net" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="12" style="fill:var(--wave-ink)"/>
+      <path d="M12 6.5L6.8 15.5H17.2Z" style="fill:none;stroke:var(--wave-sky);stroke-width:1.4;stroke-linejoin:round"/>
+      <circle cx="12" cy="6.5" r="2.3" style="fill:var(--wave-card)"/>
+      <circle cx="6.8" cy="15.5" r="2.3" style="fill:var(--wave-card)"/>
+      <circle cx="17.2" cy="15.5" r="2.3" style="fill:var(--wave-sky)"/>
+    </symbol>
+    <symbol id="coin" viewBox="0 0 200 200">
+      <ellipse cx="104" cy="108" rx="92" ry="92" fill="var(--coin-lo)"/>
+      <circle cx="100" cy="100" r="92" fill="url(#g-rim)"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="var(--coin-glint)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1.2 3.4"/>
+      <circle cx="100" cy="100" r="80" fill="url(#g-face)"/>
+      <circle cx="100" cy="100" r="68" fill="none" stroke="var(--coin-glint)" stroke-opacity=".28" stroke-width="1.2"/>
+      <circle cx="100" cy="100" r="64" fill="none" stroke="var(--coin-lo)" stroke-opacity=".35" stroke-width="1"/>
+      <use href="#glyph" stroke="var(--coin-glint)" style="color:var(--coin-glint)"/>
+      <path d="M38 72a68 68 0 0 1 60-50" fill="none" stroke="url(#g-glint)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <!-- 状态图标：权限不足（锁）、读取失败（感叹）、信息受保护（盾）、文件 -->
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>代币信息披露</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#/home" data-nav="home">首页</a>
+      <a href="#/issuers" data-nav="issuers">发行企业</a>
+      <a href="#/tokens" data-nav="tokens">代币</a>
+    </nav>
+    <div class="head-tools">
+      <span class="demo-tag">演示数据</span>
+      <button class="pill" type="button">中文 ▾</button>
+      <button class="pill solid" type="button" data-wallet-btn>连接钱包</button>
+    </div>
+  </div>
+</header>
+<main>
+<!--@screens-->
+</main>
+<footer>
+  <svg class="ring" viewBox="0 0 620 620" aria-hidden="true" fill="none" stroke="var(--wave-brand-on-ink)">
+    <circle cx="310" cy="310" r="300" stroke-opacity=".25" stroke-width="16" stroke-dasharray="1.4 8"/>
+    <circle cx="310" cy="310" r="260" stroke-opacity=".18" stroke-width="1.2"/>
+    <circle cx="310" cy="310" r="200" stroke-opacity=".12" stroke-width="1.2"/>
+  </svg>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>代币信息披露</div>
+        <p class="f-slogan">发行企业可查，<br>代币信息可溯</p>
+      </div>
+      <div class="f-cols">
+        <div><h4>披露内容</h4><a href="#/issuers">发行企业</a><a href="#/tokens">代币</a></div>
+      </div>
+    </div>
+    <div class="f-bottom"><span>数据定时同步；同步未成功时显示最近一次成功取得的时间。</span><span>页面数据均为演示数据</span></div>
+  </div>
+</footer>
+<!--@catalogue-->
+<script src="../_shared/disclosure.js"></script>
+<!--@script src/site.js-->
+</body>
+</html>
