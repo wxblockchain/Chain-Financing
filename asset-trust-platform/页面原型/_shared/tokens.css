@@ -259,11 +259,11 @@
   --message-time-w:128px;
 }
 
-/* M16: tracking workspace (record list beside the route map), selected-record columns. */
+/* M16: list column (also the voyage-events column), workspace height, port popover width. */
 :root[data-module="ops-sources"]{
-  --ds-list-w:340px; --ds-work-h:520px; --ds-side-w:420px; --ds-ev-time-w:132px;
+  --ds-list-w:340px; --ds-work-h:520px; --ds-pop-w:300px;
 }
 :root[data-module="ops-sources"]:lang(en){
-  --ds-list-w:360px; --ds-side-w:440px; --ds-ev-time-w:140px;
+  --ds-list-w:360px; --ds-pop-w:320px;
 }
 @media(min-width:1600px){:root[data-module="ops-sources"]{--ds-work-h:600px}}

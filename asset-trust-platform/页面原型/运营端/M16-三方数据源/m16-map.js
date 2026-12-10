@@ -1,4 +1,4 @@
-/* M16 · 航程路线地图：底图静态数据与选中记录的列表定位（只做呈现，不含业务逻辑）。
+/* M16 · 航程路线地图：底图静态数据、港口节点悬浮窗、选中记录的列表定位（只做呈现，不含业务逻辑）。
    陆地与陆上国界取自 Natural Earth 1:50m（公有领域，https://www.naturalearthdata.com/），
    裁切至经度 -22°～142°、纬度 -44°～42°，墨卡托投影到 viewBox 0 0 1000 582.1 并简化。仅供原型示意；
    正式页面的地图服务、底图与航线几何由研发确定。 */
@@ -14,6 +14,31 @@
     var top=cur.offsetTop-list.offsetTop, bottom=top+cur.offsetHeight;
     if(top<list.scrollTop || bottom>list.scrollTop+list.clientHeight) list.scrollTop=Math.max(0,top-8);
   }
+  // 港口节点悬浮窗：点击或 Enter 打开，Esc、关闭按钮或点击别处关闭；位置跟随节点并限制在地图内。
+  function markerFor(pop){ return document.querySelector('.ds-mk[aria-controls="'+pop.id+'"]'); }
+  function focusMarker(pop){ var mk=markerFor(pop); if(mk) mk.focus(); }
+  function closePops(){
+    document.querySelectorAll('.ds-pop:not([hidden])').forEach(function(p){
+      p.hidden=true; var mk=markerFor(p); if(mk) mk.setAttribute('aria-expanded','false');
+    });
+  }
+  function toggle(mk, focusPop){
+    var pop=document.getElementById(mk.getAttribute('aria-controls'));
+    if(!pop)return;
+    var wasOpen=!pop.hidden;
+    closePops();
+    if(wasOpen)return;
+    var panel=mk.closest('.ds-map-panel');
+    pop.hidden=false; mk.setAttribute('aria-expanded','true');
+    var dot=mk.querySelector('circle:not(.hit)').getBoundingClientRect(), box=panel.getBoundingClientRect();
+    var cx=dot.left+dot.width/2-box.left, cy=dot.top+dot.height/2-box.top, gap=16, pad=12;
+    var w=pop.offsetWidth, h=pop.offsetHeight;
+    var left=cx+gap; if(left+w>box.width-pad) left=cx-gap-w;
+    left=Math.max(pad, Math.min(left, box.width-w-pad));
+    var top=Math.max(pad, Math.min(cy-h/2, box.height-h-pad));
+    pop.style.left=left+'px'; pop.style.top=top+'px';
+    if(focusPop) pop.focus();
+  }
   TP.initTrackMap=function(){
     document.querySelectorAll('svg[data-basemap] .ds-basemap').forEach(function(g){
       if(g.childNodes.length)return;
@@ -22,7 +47,20 @@
       g.appendChild(land);g.appendChild(borders);
     });
     var observer=new MutationObserver(function(records){
+      closePops();
       records.forEach(function(r){ if(!r.target.hidden) requestAnimationFrame(function(){revealCurrent(r.target);}); });
+    });
+    document.addEventListener('click',function(e){
+      var mk=e.target.closest && e.target.closest('.ds-mk[aria-controls]');
+      if(mk){ toggle(mk); return; }
+      var close=e.target.closest && e.target.closest('.ds-pop-close');
+      if(close){ var pop=close.closest('.ds-pop'); closePops(); focusMarker(pop); return; }
+      if(!(e.target.closest && e.target.closest('.ds-pop'))) closePops();
+    });
+    document.addEventListener('keydown',function(e){
+      var mk=e.target.closest && e.target.closest('.ds-mk[aria-controls]');
+      if(mk && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); toggle(mk, true); return; }
+      if(e.key==='Escape'){ var open=document.querySelector('.ds-pop:not([hidden])'); if(open){ closePops(); focusMarker(open); } }
     });
     document.querySelectorAll('section.ds-view[data-screen]').forEach(function(s){ observer.observe(s,{attributes:true,attributeFilter:['hidden']}); });
   };
