@@ -172,3 +172,70 @@
 .state-box .pill{white-space:nowrap}
 .ov-h .flag.part{border-color:var(--wave-ink-line-strong);color:var(--wave-on-ink)}
 .state-box.lock>.ic{color:var(--wave-c-neutral)}
+
+/* ---------- 企业信息（阶段 2 · WS-759）：企业页、统计图表、完整月度统计表 ---------- */
+.ih-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 28px;margin-top:22px;max-width:1100px}
+.ih-f div{display:grid;gap:4px;min-width:0}
+.ih-f span{font-size:12px;color:var(--wave-on-ink-faint)}
+.ih-f b{font-size:14px;line-height:1.5;color:var(--wave-card);font-weight:700}
+.ih-f .src{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--wave-ink-line-strong);border-radius:var(--radius-pill);font:700 11px/18px var(--wave-sans);color:var(--wave-on-ink)}
+.ih-f .src-none{color:var(--wave-on-ink-faint);font-weight:400}
+.ihero .hk b.locked .ic{width:16px;height:16px}
+.hk em .flag{margin-right:4px}
+.sec-meta{margin:6px 0 0;font-size:13px;color:var(--wave-muted-ink)}
+.sec-meta .flag{margin:0 2px}
+.sec .link{white-space:nowrap}
+.pbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;font-size:13px;color:var(--wave-muted-ink)}
+.pbar .fchip{height:32px;padding:0 14px;font-size:13px}
+.pbar .fchip[aria-pressed="true"]{background:var(--wave-ink);border-color:var(--wave-ink);color:var(--wave-card)}
+.pbar-sep{width:1px;height:20px;background:var(--wave-line);margin:0 6px}
+.g2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ctiles.c2{grid-template-columns:repeat(2,1fr)}
+.ctiles.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ctiles .kv{min-width:0}
+.ctiles .kv b{overflow:hidden;text-overflow:ellipsis}
+.kv.multi b+b{margin-top:2px}
+.kv.multi b small{display:inline;margin-left:4px}
+.kv b.kv-s{font-size:14px}
+.kv b.src-none,.kv .src-none{font-weight:400;color:var(--wave-muted-ink);font-size:14px}
+.ops-grp h3{margin:0 0 10px;font-size:14px}
+.ops-grp h3 small{margin-left:8px;font-size:12px;font-weight:400;color:var(--wave-muted-ink)}
+.unit-blk{display:grid;gap:12px;border-top:1px solid var(--wave-line-faint);padding-top:16px}
+.ub-h{display:flex;align-items:baseline;gap:12px}
+.ub-h b{font-size:14px}
+.ub-h span{font-size:12px;color:var(--wave-muted-ink)}
+.chart .gapbox{fill:none;stroke:var(--wave-line);stroke-width:1.5;stroke-dasharray:4 4}
+.chart .pendbox{fill:var(--wave-tile)}
+.chart .gapt{font:11px var(--wave-sans);fill:var(--wave-muted-ink)}
+.state-box.empty{box-shadow:none;background:var(--wave-tile)}
+.sec>.state-box{margin-top:4px}
+/* 完整月度统计表 */
+.d-meta{display:flex;flex-wrap:wrap;gap:6px 18px}
+.d-meta span+span::before{content:"·";margin-right:18px;color:var(--wave-muted)}
+.tbl-panel{padding:8px 8px 18px}
+.tbl-panel .note{padding:0 16px}
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius-ctrl)}
+.tbl-wrap:focus-visible{outline-offset:-3px}
+.mtable{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.mtable th,.mtable td{padding:10px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--wave-line-faint)}
+.mtable thead th{font-size:12px;font-weight:700;color:var(--wave-muted-ink);background:var(--wave-card);vertical-align:bottom}
+.mtable thead th.grp{text-align:center;color:var(--wave-ink);border-bottom:1px solid var(--wave-line)}
+.mtable tbody th,.mtable tfoot th{text-align:left;font-weight:700;color:var(--wave-ink)}
+.mtable td.l{text-align:left}
+.mtable .stick{position:sticky;left:0;background:var(--wave-card);z-index:1}
+.mtable tr.mstart>*{border-top:1px solid var(--wave-line)}
+.mtable tr.pend td,.mtable tr.gap td{text-align:left;color:var(--wave-muted-ink)}
+.mtable tr.gap td{font-style:normal;background:repeating-linear-gradient(135deg,var(--wave-tile) 0 8px,var(--wave-card) 8px 16px)}
+.mtable tfoot th,.mtable tfoot td{background:var(--wave-tile);font-weight:700;border-bottom:0}
+.mtable tfoot .stick{background:var(--wave-tile)}
+.mtable .t-gen{color:var(--wave-muted-ink);text-align:left}
+.mtable .fix{display:block;font-size:11px;color:var(--wave-c-info)}
+.mtable .eom{margin-right:6px;font-size:11px;font-weight:400;color:var(--wave-muted-ink)}
+.mtable .na-t{color:var(--wave-muted-ink)}
+.lock-bar .ic{width:18px;height:18px}
+.page>.lock-bar{margin:0 0 16px}
+.cap{margin:0 0 -8px;font-size:12px;color:var(--wave-muted-ink)}
+.kv.span2{grid-column:span 2}
+.kv.multi>div{display:flex;flex-wrap:wrap;gap:4px 22px}
+.sec .mcs{align-content:start}
+.lock-panel .pill{white-space:nowrap;flex:none}

@@ -9,6 +9,7 @@
   src/site.css, site.js   整合原型共用样式与交互，构建时内联
   src/pages/*.html        按文件名顺序拼接；每个画面以 <div class="screen" …> 开始、以 </div><!--/screen--> 结束
   src/parts/*.html        可复用片段，用 <!--@include parts/xxx.html--> 引用（可嵌套）
+  src/gen/*.py            页面生成器（阶段 2 起）：构建前按文件名顺序先运行，生成对应的 src/pages/*.html（如企业页的图表与明细表）
 画面属性：
   data-screen  画面 ID（地址 index.html#/ID），全站唯一
   data-nav     所属主导航 home | issuers | tokens
@@ -41,6 +42,8 @@ def attr(tag, name):
 
 
 def build():
+    for g in sorted((SRC / 'gen').glob('*.py')):
+        subprocess.run([sys.executable, str(g)], check=True)
     pages = sorted((SRC / 'pages').glob('*.html'))
     body = '\n'.join(includes(p.read_text(encoding='utf-8')) for p in pages)
     screens = SCREEN_RE.findall(body)
