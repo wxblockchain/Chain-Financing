@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代币信息披露 · 代币信息（演示数据）</title>
+<link rel="stylesheet" href="../_shared/disclosure.css">
+<style>
+/* DISC-01 模块样式：只用 disclosure.css 已有变量 */
+.rels.rels-4{grid-template-columns:repeat(4,1fr)}
+.rel-r a.link{color:var(--wave-brand);font-weight:700}
+.burn-bar{margin-top:14px;display:grid;gap:8px}
+.state-box{background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);padding:56px 24px;text-align:center}
+.state-box h2{margin:14px 0 8px;font-size:20px}
+.state-box p{margin:0 0 22px;color:var(--wave-copy)}
+.state-mark{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--wave-tile);color:var(--wave-c-neutral);font-weight:700;font-size:20px}
+.stale a.pill{margin-left:auto;height:34px;font-size:13px;display:inline-flex;align-items:center}
+.lock-bar a.pill{margin-left:auto;display:inline-flex;align-items:center}
+.state-box a.pill{display:inline-flex;align-items:center}
+@media (max-width:1360px){.rels.rels-4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-face" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="var(--coin-hi)"/>
+      <stop offset=".45" stop-color="var(--coin-mid)"/>
+      <stop offset="1" stop-color="var(--coin-lo)"/>
+    </radialGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--coin-hi)"/>
+      <stop offset=".5" stop-color="var(--coin-rim)"/>
+      <stop offset="1" stop-color="var(--coin-lo)"/>
+    </linearGradient>
+    <linearGradient id="g-glint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--coin-glint)"/>
+      <stop offset=".4" stop-color="var(--coin-glint)" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 通用代币图案：等轴区块（立方体），不含任何机构标志 -->
+    <g id="glyph" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M100 64L131 82V118L100 136L69 118V82Z" stroke-width="5"/>
+      <path d="M69 82L100 100L131 82M100 100V136" stroke-width="5"/>
+      <circle cx="100" cy="100" r="5" stroke="none" fill="currentColor"/>
+    </g>
+    <symbol id="net" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="12" style="fill:var(--wave-ink)"/>
+      <path d="M12 6.5L6.8 15.5H17.2Z" style="fill:none;stroke:var(--wave-sky);stroke-width:1.4;stroke-linejoin:round"/>
+      <circle cx="12" cy="6.5" r="2.3" style="fill:var(--wave-card)"/>
+      <circle cx="6.8" cy="15.5" r="2.3" style="fill:var(--wave-card)"/>
+      <circle cx="17.2" cy="15.5" r="2.3" style="fill:var(--wave-sky)"/>
+    </symbol>
+    <!-- 一枚完整代币：厚度（侧边）+ 齿边 + 币面 + 内圈 + 门形标 + 高光 -->
+    <symbol id="coin" viewBox="0 0 200 200">
+      <ellipse cx="104" cy="108" rx="92" ry="92" fill="var(--coin-lo)"/>
+      <circle cx="100" cy="100" r="92" fill="url(#g-rim)"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="var(--coin-glint)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1.2 3.4"/>
+      <circle cx="100" cy="100" r="80" fill="url(#g-face)"/>
+      <circle cx="100" cy="100" r="68" fill="none" stroke="var(--coin-glint)" stroke-opacity=".28" stroke-width="1.2"/>
+      <circle cx="100" cy="100" r="64" fill="none" stroke="var(--coin-lo)" stroke-opacity=".35" stroke-width="1"/>
+      <use href="#glyph" stroke="var(--coin-glint)" style="color:var(--coin-glint)"/>
+      <path d="M38 72a68 68 0 0 1 60-50" fill="none" stroke="url(#g-glint)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../_shared/参考页面.html#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>代币信息披露</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../_shared/参考页面.html#/home" data-nav="home">首页</a>
+      <a href="../DISC-06-企业披露与统计/index.html#/issuers" data-nav="issuers">发行企业</a>
+      <a href="#/tokens" data-nav="tokens">代币</a>
+    </nav>
+    <div class="head-tools">
+      <span class="demo-tag">演示数据</span>
+      <button class="pill" type="button">中文 ▾</button>
+      <button class="pill solid" type="button" data-wallet-btn>连接钱包</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="screen" data-screen="tokens" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><span aria-current="page">代币</span></nav>
+<div class="page-head"><div><h1>代币</h1><p>共 12 枚 · 包含已失效与已全部销毁的代币。</p></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens" aria-current="true">全部</a><a class="fchip" href="#/tokens-jia">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a><a class="fchip" href="#/tokens-ding">企业丁（演示）</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 A</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-invalid">示例应收代币 B</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 10:12</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-burned-public">示例应收代币 C</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>0.000000<small>DEMO-C</small></b></div>
+    <div><span>代币价值</span><b class="muted-v">不形成</b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-C · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>B · 201</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-21 16:40</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">已全部销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 D</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>代币价值</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-08 09:30</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 E</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>150,000.000000<small>DEMO-E</small></b></div>
+    <div><span>代币价值</span><b>150,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-27 15:05</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 F</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>420,000.000000<small>DEMO-F</small></b></div>
+    <div><span>代币价值</span><b>420,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>C · 301</b></div>
+    <div><span>成功铸造时间</span><b>2026-11-03 11:18</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article></div>
+<nav class="pager" aria-label="分页"><span aria-current="page">1</span><a href="#/tokens">2</a><a href="#/tokens">下一页 →</a></nav>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="tokens-wallet" data-nav="tokens" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><span aria-current="page">代币</span></nav>
+<div class="page-head"><div><h1>代币</h1><p>共 12 枚 · 包含已失效与已全部销毁的代币。</p></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens-wallet" aria-current="true">全部</a><a class="fchip" href="#/tokens-jia">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a><a class="fchip" href="#/tokens-ding">企业丁（演示）</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-wallet">示例应收代币 A</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-invalid-wallet">示例应收代币 B</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 10:12</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-burned">示例应收代币 C</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>0.000000<small>DEMO-C</small></b></div>
+    <div><span>代币价值</span><b class="muted-v">不形成</b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-C · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>B · 201</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-21 16:40</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">已全部销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-wallet">示例应收代币 D</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>代币价值</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-08 09:30</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-wallet">示例应收代币 E</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>150,000.000000<small>DEMO-E</small></b></div>
+    <div><span>代币价值</span><b>150,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-27 15:05</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-wallet">示例应收代币 F</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>420,000.000000<small>DEMO-F</small></b></div>
+    <div><span>代币价值</span><b>420,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>C · 301</b></div>
+    <div><span>成功铸造时间</span><b>2026-11-03 11:18</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article></div>
+<nav class="pager" aria-label="分页"><span aria-current="page">1</span><a href="#/tokens-wallet">2</a><a href="#/tokens-wallet">下一页 →</a></nav>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="tokens-noaccess" data-nav="tokens" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><span aria-current="page">代币</span></nav>
+<div class="page-head"><div><h1>代币</h1><p>共 12 枚 · 包含已失效与已全部销毁的代币。</p></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens-noaccess" aria-current="true">全部</a><a class="fchip" href="#/tokens-jia">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a><a class="fchip" href="#/tokens-ding">企业丁（演示）</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-noaccess">示例应收代币 A</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-invalid">示例应收代币 B</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 10:12</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-burned-public">示例应收代币 C</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>0.000000<small>DEMO-C</small></b></div>
+    <div><span>代币价值</span><b class="muted-v">不形成</b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-C · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>B · 201</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-21 16:40</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">已全部销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-noaccess">示例应收代币 D</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>代币价值</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-08 09:30</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-noaccess">示例应收代币 E</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>150,000.000000<small>DEMO-E</small></b></div>
+    <div><span>代币价值</span><b>150,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-27 15:05</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-noaccess">示例应收代币 F</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>420,000.000000<small>DEMO-F</small></b></div>
+    <div><span>代币价值</span><b>420,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>C · 301</b></div>
+    <div><span>成功铸造时间</span><b>2026-11-03 11:18</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article></div>
+<nav class="pager" aria-label="分页"><span aria-current="page">1</span><a href="#/tokens-noaccess">2</a><a href="#/tokens-noaccess">下一页 →</a></nav>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="tokens-jia" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="../DISC-06-企业披露与统计/index.html#/issuers">发行企业</a><i>/</i><a href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a><i>/</i><span aria-current="page">代币</span></nav>
+<a class="back" href="../DISC-06-企业披露与统计/index.html#/issuer">← 返回企业甲（演示）</a>
+<div class="page-head"><div><h1>代币</h1><p>共 5 枚 · 包含已失效与已全部销毁的代币。</p></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens">全部</a><a class="fchip" href="#/tokens-jia" aria-current="true">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a><a class="fchip" href="#/tokens-ding">企业丁（演示）</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 A</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-invalid">示例应收代币 B</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 10:12</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 D</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>代币价值</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-08 09:30</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 E</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>150,000.000000<small>DEMO-E</small></b></div>
+    <div><span>代币价值</span><b>150,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-27 15:05</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-burned-public">示例应收代币 G</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>0.000000<small>DEMO-G</small></b></div>
+    <div><span>代币价值</span><b class="muted-v">不形成</b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-G · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 105</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-30 13:50</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">已全部销毁</span></div>
+</article></div>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="tokens-ding" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="../DISC-06-企业披露与统计/index.html#/issuers">发行企业</a><i>/</i><a href="../DISC-06-企业披露与统计/index.html#/issuer">企业丁（演示）</a><i>/</i><span aria-current="page">代币</span></nav>
+<a class="back" href="../DISC-06-企业披露与统计/index.html#/issuer">← 返回企业丁（演示）</a>
+<div class="page-head"><div><h1>代币</h1><p>共 0 枚</p></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens">全部</a><a class="fchip" href="#/tokens-jia">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a><a class="fchip" href="#/tokens-ding" aria-current="true">企业丁（演示）</a></div>
+<section class="state-box"><span class="state-mark" aria-hidden="true">≡</span><h2>企业丁（演示）暂无已披露的代币</h2><p>来源已确认：该企业目前没有成功发行的代币。</p><a class="pill solid" href="#/tokens">查看全部代币</a></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="tokens-error" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><span aria-current="page">代币</span></nav>
+<div class="page-head"><div><h1>代币</h1></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens" aria-current="true">全部</a><a class="fchip" href="#/tokens-jia">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a><a class="fchip" href="#/tokens-ding">企业丁（演示）</a></div>
+<section class="state-box"><span class="state-mark" aria-hidden="true">!</span><h2>代币列表读取失败</h2><p>本次未取得代币列表，暂无可用的已取得数据。</p><a class="pill solid" href="#/tokens">重新读取</a></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="tokens-stale" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><span aria-current="page">代币</span></nav>
+<div class="stale"><b>数据未更新</b><span>本次同步未成功，以下为最近一次成功取得的数据：2026-12-09 09:00（UTC+08:00）。</span><a class="pill" href="#/tokens">重新读取</a></div>
+<div class="page-head"><div><h1>代币</h1><p>共 12 枚 · 包含已失效与已全部销毁的代币。</p></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens" aria-current="true">全部</a><a class="fchip" href="#/tokens-jia">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a><a class="fchip" href="#/tokens-ding">企业丁（演示）</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 A</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量（未更新）</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值（未更新）</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-invalid">示例应收代币 B</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量（未更新）</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div><span>代币价值（未更新）</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 10:12</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token-burned-public">示例应收代币 C</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量（未更新）</span><b>0.000000<small>DEMO-C</small></b></div>
+    <div><span>代币价值（未更新）</span><b class="muted-v">不形成</b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-C · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>B · 201</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-21 16:40</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">已全部销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 D</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量（未更新）</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>代币价值（未更新）</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-08 09:30</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 E</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量（未更新）</span><b>150,000.000000<small>DEMO-E</small></b></div>
+    <div><span>代币价值（未更新）</span><b>150,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-27 15:05</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 F</a><a class="t-iss" href="../DISC-06-企业披露与统计/index.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量（未更新）</span><b>420,000.000000<small>DEMO-F</small></b></div>
+    <div><span>代币价值（未更新）</span><b>420,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>C · 301</b></div>
+    <div><span>成功铸造时间</span><b>2026-11-03 11:18</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article></div>
+<nav class="pager" aria-label="分页"><span aria-current="page">1</span><a href="#/tokens-stale">2</a><a href="#/tokens-stale">下一页 →</a></nav>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-09 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens">代币</a><i>/</i><span aria-current="page">示例应收代币 A</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">有效</span></div>
+      <p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>1,000,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token" data-to="sec-issue">发行</a><a href="#/token" data-to="sec-value">单位价值与代币价值</a><a href="#/token" data-to="sec-hold">持有与有效性</a><a href="#/token" data-to="sec-burn">销毁</a><a href="#/token" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-A</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>A</b></div><div class="f"><span>链上代币 ID</span><b>101</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>生效时间</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>初始单位价值</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>初始生效时间</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>对应数量</span><b>800,000.000001 DEMO-A</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值</span><b>800,000.00 USD</b></div><div class="f"><span>生效交易</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><p class="note">业务时点 2026-11-01 10:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>1,000,000.000001 DEMO-A</b></div><div class="f"><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>到期记录</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>发行申请</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>铸造到账地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><p class="note">业务时点 2026-09-15 14:20（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag ok">有效</span></b></div><div class="f"><span>有效性依据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有数量</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><p class="note">查询时点 2026-12-10 08:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>200,000.000000 DEMO-A</b></div><div class="f"><span>未销毁数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 80.0%，成功销毁 20.0%"><i class="s1" style="width:80.0%"></i><i class="s2" style="width:20.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 800,000.000001</span><span><i class="sw s2"></i>成功销毁 200,000.000000</span></div></div><div class="rec"><div class="rec-h"><span>成功销毁时间</span><span>数量</span></div><div class="rec-r"><span>2026-11-20 10:05（UTC+08:00）</span><b>200,000.000000 DEMO-A</b></div></div><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b></div><div class="rel-r"><span>可信资产与发行申请</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>原文</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>质押记录</b></div><div class="rel-r"><span>质押记录与质押主体</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>实际融资企业与项目状态</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="lock-bar"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>标有“权限不足”的内容需连接钱包后查看。</span><a class="pill solid" href="#/token-wallet">连接钱包</a></div>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-wallet" data-nav="tokens" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens-wallet">代币</a><i>/</i><span aria-current="page">示例应收代币 A</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">有效</span></div>
+      <p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>1,000,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token-wallet" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token-wallet" data-to="sec-issue">发行</a><a href="#/token-wallet" data-to="sec-value">单位价值与代币价值</a><a href="#/token-wallet" data-to="sec-hold">持有与有效性</a><a href="#/token-wallet" data-to="sec-burn">销毁</a><a href="#/token-wallet" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-A</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>A</b></div><div class="f"><span>链上代币 ID</span><b>101</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b>1.000000 USD / DEMO-A</b></div><div class="f"><span>生效时间</span><b>2026-11-01 10:00（UTC+08:00）</b></div><div class="f"><span>初始单位价值</span><b>0.980000 USD / DEMO-A</b></div><div class="f"><span>初始生效时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div><div class="f"><span>对应数量</span><b>800,000.000001 DEMO-A</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值</span><b>800,000.00 USD</b></div><div class="f"><span>生效交易</span><b class="mono">0x71d0c3b2…180f7e</b></div></div><div class="rec"><div class="rec-h"><span>成功变动记录</span><span>调整前 → 调整后（USD / DEMO-A）</span><span>生效时间</span></div><div class="rec-r"><span>初始</span><b>— → 0.980000</b><span>2026-09-15 14:20（UTC+08:00）</span></div><div class="rec-r"><span>第 1 次调整</span><b>0.980000 → 1.000000</b><span>2026-11-01 10:00（UTC+08:00）</span></div></div><p class="note">业务时点 2026-11-01 10:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>1,000,000.000001 DEMO-A</b></div><div class="f"><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b>7,200,000.01 CNY</b></div><div class="f"><span>到期记录</span><b>2027-04-30（UTC+08:00 日期）</b></div><div class="f"><span>发行申请</span><b>示例申请 A</b></div><div class="f"><span>铸造到账地址</span><b>0xA1B2…C3D4（私有账户已隐藏）</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="mono">0x9c1e4f7a2b3d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7</b></div><p class="note">业务时点 2026-09-15 14:20（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag ok">有效</span></b></div><div class="f"><span>有效性依据</span><b>来源有效性记录</b></div><div class="f"><span>当前持有地址</span><b>2 个地址</b></div><div class="f"><span>当前持有数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="rec"><div class="rec-h"><span>持有地址 · 持有企业</span><span>持有数量</span></div><div class="rec-r"><span class="mono">0xB2C3…D4E5 · 企业乙（演示）</span><b>600,000.000001 DEMO-A</b></div><div class="rec-r"><span class="mono">0xC3D4…E5F6 · 企业未确认</span><b>200,000.000000 DEMO-A</b></div></div><p class="note">查询时点 2026-12-10 08:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>200,000.000000 DEMO-A</b></div><div class="f"><span>未销毁数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 80.0%，成功销毁 20.0%"><i class="s1" style="width:80.0%"></i><i class="s2" style="width:20.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 800,000.000001</span><span><i class="sw s2"></i>成功销毁 200,000.000000</span></div></div><div class="rec"><div class="rec-h"><span>成功销毁时间</span><span>数量</span></div><div class="rec-r"><span>2026-11-20 10:05（UTC+08:00）</span><b>200,000.000000 DEMO-A</b></div><div class="rec-r"><span><span class="tag warn">确认中</span> 尚未计入</span><b>50,000.000000 DEMO-A</b></div></div><div class="f wide"><span>成功销毁凭据</span><b class="mono">0x4b2a91c07d3e5f6a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a</b></div><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b><span>1 项</span></div><div class="rel-r"><span>可信资产</span><a class="link" href="../DISC-03-底层应收与交易/index.html#/receivable">示例应收资产 A</a></div><div class="rel-r"><span>发行申请</span><b>示例申请 A</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>文件目录与原文</span><a class="link" href="../DISC-02-发行文件只读/index.html">查看文件</a></div></div><div class="rel"><div class="rel-h"><b>质押记录</b><span>1 条</span></div><div class="rel-r"><span>PLG-D04-01 · 企业丙（演示）</span><a class="link" href="../DISC-04-融资与履约/index.html#/pledge">PLG-D04-01</a></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>实际融资企业</span><b>企业乙（演示）</b></div><div class="rel-r"><span>项目当前状态</span><span class="tag info">融资中</span></div><div class="rel-r"><span>结束结果</span><b>尚未形成</b></div><div class="rel-r"><span>项目</span><a class="link" href="../DISC-04-融资与履约/index.html#/project">项目乙一 · P-D04-01</a></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-noaccess" data-nav="tokens" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens-wallet">代币</a><i>/</i><span aria-current="page">示例应收代币 A</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">有效</span></div>
+      <p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>1,000,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token-noaccess" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token-noaccess" data-to="sec-issue">发行</a><a href="#/token-noaccess" data-to="sec-value">单位价值与代币价值</a><a href="#/token-noaccess" data-to="sec-hold">持有与有效性</a><a href="#/token-noaccess" data-to="sec-burn">销毁</a><a href="#/token-noaccess" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-A</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>A</b></div><div class="f"><span>链上代币 ID</span><b>101</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>生效时间</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>初始单位价值</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>初始生效时间</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>对应数量</span><b>800,000.000001 DEMO-A</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值</span><b>800,000.00 USD</b></div><div class="f"><span>生效交易</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><p class="note">业务时点 2026-11-01 10:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>1,000,000.000001 DEMO-A</b></div><div class="f"><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>到期记录</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>发行申请</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>铸造到账地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><p class="note">业务时点 2026-09-15 14:20（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag ok">有效</span></b></div><div class="f"><span>有效性依据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有数量</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><p class="note">查询时点 2026-12-10 08:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>200,000.000000 DEMO-A</b></div><div class="f"><span>未销毁数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 80.0%，成功销毁 20.0%"><i class="s1" style="width:80.0%"></i><i class="s2" style="width:20.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 800,000.000001</span><span><i class="sw s2"></i>成功销毁 200,000.000000</span></div></div><div class="rec"><div class="rec-h"><span>成功销毁时间</span><span>数量</span></div><div class="rec-r"><span>2026-11-20 10:05（UTC+08:00）</span><b>200,000.000000 DEMO-A</b></div></div><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b></div><div class="rel-r"><span>可信资产与发行申请</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>原文</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>质押记录</b></div><div class="rel-r"><span>质押记录与质押主体</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>实际融资企业与项目状态</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="lock-bar"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>当前钱包权限不足，仅显示公开内容。</span></div>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-stale" data-nav="tokens" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens-wallet">代币</a><i>/</i><span aria-current="page">示例应收代币 A</span></nav>
+<div class="stale"><b>数据未更新</b><span>本次同步未成功，以下为最近一次成功取得的数据：2026-12-09 09:00（UTC+08:00）。</span><a class="pill" href="#/token-wallet">重新读取</a></div>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">有效</span></div>
+      <p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>1,000,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token-stale" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token-stale" data-to="sec-issue">发行</a><a href="#/token-stale" data-to="sec-value">单位价值与代币价值</a><a href="#/token-stale" data-to="sec-hold">持有与有效性</a><a href="#/token-stale" data-to="sec-burn">销毁</a><a href="#/token-stale" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-A</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>A</b></div><div class="f"><span>链上代币 ID</span><b>101</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值（未更新）</span><b>1.000000 USD / DEMO-A</b></div><div class="f"><span>生效时间</span><b>2026-11-01 10:00（UTC+08:00）</b></div><div class="f"><span>初始单位价值</span><b>0.980000 USD / DEMO-A</b></div><div class="f"><span>初始生效时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div><div class="f"><span>对应数量</span><b>800,000.000001 DEMO-A</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值（未更新）</span><b>800,000.00 USD</b></div><div class="f"><span>生效交易</span><b class="mono">0x71d0c3b2…180f7e</b></div></div><div class="rec"><div class="rec-h"><span>成功变动记录</span><span>调整前 → 调整后（USD / DEMO-A）</span><span>生效时间</span></div><div class="rec-r"><span>初始</span><b>— → 0.980000</b><span>2026-09-15 14:20（UTC+08:00）</span></div><div class="rec-r"><span>第 1 次调整</span><b>0.980000 → 1.000000</b><span>2026-11-01 10:00（UTC+08:00）</span></div></div><p class="note">最近成功取得 2026-12-09 09:00（UTC+08:00） · 未更新</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>1,000,000.000001 DEMO-A</b></div><div class="f"><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b>7,200,000.01 CNY</b></div><div class="f"><span>到期记录</span><b>2027-04-30（UTC+08:00 日期）</b></div><div class="f"><span>发行申请</span><b>示例申请 A</b></div><div class="f"><span>铸造到账地址</span><b>0xA1B2…C3D4（私有账户已隐藏）</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="mono">0x9c1e4f7a2b3d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7</b></div><p class="note">业务时点 2026-09-15 14:20（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag ok">有效</span></b></div><div class="f"><span>有效性依据</span><b>来源有效性记录</b></div><div class="f"><span>当前持有地址</span><b>2 个地址</b></div><div class="f"><span>当前持有数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="rec"><div class="rec-h"><span>持有地址 · 持有企业</span><span>持有数量（未更新）</span></div><div class="rec-r"><span class="mono">0xB2C3…D4E5 · 企业乙（演示）</span><b>600,000.000001 DEMO-A</b></div><div class="rec-r"><span class="mono">0xC3D4…E5F6 · 企业未确认</span><b>200,000.000000 DEMO-A</b></div></div><p class="note">最近成功取得 2026-12-09 09:00（UTC+08:00） · 未更新</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>200,000.000000 DEMO-A</b></div><div class="f"><span>未销毁数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 80.0%，成功销毁 20.0%"><i class="s1" style="width:80.0%"></i><i class="s2" style="width:20.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 800,000.000001</span><span><i class="sw s2"></i>成功销毁 200,000.000000</span></div></div><div class="rec"><div class="rec-h"><span>成功销毁时间</span><span>数量</span></div><div class="rec-r"><span>2026-11-20 10:05（UTC+08:00）</span><b>200,000.000000 DEMO-A</b></div><div class="rec-r"><span><span class="tag warn">确认中</span> 尚未计入</span><b>50,000.000000 DEMO-A</b></div></div><div class="f wide"><span>成功销毁凭据</span><b class="mono">0x4b2a91c07d3e5f6a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a</b></div><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b><span>1 项</span></div><div class="rel-r"><span>可信资产</span><a class="link" href="../DISC-03-底层应收与交易/index.html#/receivable">示例应收资产 A</a></div><div class="rel-r"><span>发行申请</span><b>示例申请 A</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>文件目录与原文</span><a class="link" href="../DISC-02-发行文件只读/index.html">查看文件</a></div></div><div class="rel"><div class="rel-h"><b>质押记录</b><span>1 条</span></div><div class="rel-r"><span>PLG-D04-01 · 企业丙（演示）</span><a class="link" href="../DISC-04-融资与履约/index.html#/pledge">PLG-D04-01</a></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>实际融资企业</span><b>企业乙（演示）</b></div><div class="rel-r"><span>项目当前状态</span><span class="tag info">融资中</span></div><div class="rel-r"><span>结束结果</span><b>尚未形成</b></div><div class="rel-r"><span>项目</span><a class="link" href="../DISC-04-融资与履约/index.html#/project">项目乙一 · P-D04-01</a></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-09 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-value-pending" data-nav="tokens" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens-wallet">代币</a><i>/</i><span aria-current="page">示例应收代币 A</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">有效</span></div>
+      <p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>1,000,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>代币价值</span><b>暂不输出<small>精度待确认</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token-value-pending" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token-value-pending" data-to="sec-issue">发行</a><a href="#/token-value-pending" data-to="sec-value">单位价值与代币价值</a><a href="#/token-value-pending" data-to="sec-hold">持有与有效性</a><a href="#/token-value-pending" data-to="sec-burn">销毁</a><a href="#/token-value-pending" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-A</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>A</b></div><div class="f"><span>链上代币 ID</span><b>101</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b>1.000000 USD / DEMO-A</b></div><div class="f"><span>生效时间</span><b>2026-11-01 10:00（UTC+08:00）</b></div><div class="f"><span>初始单位价值</span><b>0.980000 USD / DEMO-A</b></div><div class="f"><span>初始生效时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div><div class="f"><span>对应数量</span><b>800,000.000001 DEMO-A</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值</span><b class="locked">暂不输出 · 计算精度待确认</b></div><div class="f"><span>生效交易</span><b class="mono">0x71d0c3b2…180f7e</b></div></div><div class="rec"><div class="rec-h"><span>成功变动记录</span><span>调整前 → 调整后（USD / DEMO-A）</span><span>生效时间</span></div><div class="rec-r"><span>初始</span><b>— → 0.980000</b><span>2026-09-15 14:20（UTC+08:00）</span></div><div class="rec-r"><span>第 1 次调整</span><b>0.980000 → 1.000000</b><span>2026-11-01 10:00（UTC+08:00）</span></div></div><p class="note">业务时点 2026-11-01 10:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>1,000,000.000001 DEMO-A</b></div><div class="f"><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b>7,200,000.01 CNY</b></div><div class="f"><span>到期记录</span><b>2027-04-30（UTC+08:00 日期）</b></div><div class="f"><span>发行申请</span><b>示例申请 A</b></div><div class="f"><span>铸造到账地址</span><b>0xA1B2…C3D4（私有账户已隐藏）</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="mono">0x9c1e4f7a2b3d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7</b></div><p class="note">业务时点 2026-09-15 14:20（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag ok">有效</span></b></div><div class="f"><span>有效性依据</span><b>来源有效性记录</b></div><div class="f"><span>当前持有地址</span><b>2 个地址</b></div><div class="f"><span>当前持有数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="rec"><div class="rec-h"><span>持有地址 · 持有企业</span><span>持有数量</span></div><div class="rec-r"><span class="mono">0xB2C3…D4E5 · 企业乙（演示）</span><b>600,000.000001 DEMO-A</b></div><div class="rec-r"><span class="mono">0xC3D4…E5F6 · 企业未确认</span><b>200,000.000000 DEMO-A</b></div></div><p class="note">查询时点 2026-12-10 08:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>200,000.000000 DEMO-A</b></div><div class="f"><span>未销毁数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 80.0%，成功销毁 20.0%"><i class="s1" style="width:80.0%"></i><i class="s2" style="width:20.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 800,000.000001</span><span><i class="sw s2"></i>成功销毁 200,000.000000</span></div></div><div class="rec"><div class="rec-h"><span>成功销毁时间</span><span>数量</span></div><div class="rec-r"><span>2026-11-20 10:05（UTC+08:00）</span><b>200,000.000000 DEMO-A</b></div><div class="rec-r"><span><span class="tag warn">确认中</span> 尚未计入</span><b>50,000.000000 DEMO-A</b></div></div><div class="f wide"><span>成功销毁凭据</span><b class="mono">0x4b2a91c07d3e5f6a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a</b></div><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b><span>1 项</span></div><div class="rel-r"><span>可信资产</span><a class="link" href="../DISC-03-底层应收与交易/index.html#/receivable">示例应收资产 A</a></div><div class="rel-r"><span>发行申请</span><b>示例申请 A</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>文件目录与原文</span><a class="link" href="../DISC-02-发行文件只读/index.html">查看文件</a></div></div><div class="rel"><div class="rel-h"><b>质押记录</b><span>1 条</span></div><div class="rel-r"><span>PLG-D04-01 · 企业丙（演示）</span><a class="link" href="../DISC-04-融资与履约/index.html#/pledge">PLG-D04-01</a></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>实际融资企业</span><b>企业乙（演示）</b></div><div class="rel-r"><span>项目当前状态</span><span class="tag info">融资中</span></div><div class="rel-r"><span>结束结果</span><b>尚未形成</b></div><div class="rel-r"><span>项目</span><a class="link" href="../DISC-04-融资与履约/index.html#/project">项目乙一 · P-D04-01</a></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-invalid" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens">代币</a><i>/</i><span aria-current="page">示例应收代币 B</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 B</h1><span class="tag warn">失效</span></div>
+      <p class="t-sub"><span class="sym">DEMO-B</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div class="kv"><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token-invalid" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token-invalid" data-to="sec-issue">发行</a><a href="#/token-invalid" data-to="sec-value">单位价值与代币价值</a><a href="#/token-invalid" data-to="sec-hold">持有与有效性</a><a href="#/token-invalid" data-to="sec-burn">销毁</a><a href="#/token-invalid" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-B</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>A</b></div><div class="f"><span>链上代币 ID</span><b>102</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>生效时间</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>初始单位价值</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>初始生效时间</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>对应数量</span><b>500,000.000000 DEMO-B</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值</span><b>500,000.00 USD</b></div><div class="f"><span>生效交易</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><p class="note">业务时点 2026-11-01 10:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>500,000.000000 DEMO-B</b></div><div class="f"><span>成功铸造时间</span><b>2026-09-02 10:12（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>到期记录</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>发行申请</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>铸造到账地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><p class="note">业务时点 2026-09-02 10:12（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag warn">失效</span></b></div><div class="f"><span>有效性依据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有数量</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><p class="note">查询时点 2026-12-10 08:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>0.000000 DEMO-B</b></div><div class="f"><span>未销毁数量</span><b>500,000.000000 DEMO-B</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 100.0%，成功销毁 0.0%"><i class="s1" style="width:100.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 500,000.000000</span><span><i class="sw s2"></i>成功销毁 0.000000</span></div></div><p class="note">来源已确认：已覆盖范围内无成功销毁记录。</p><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b></div><div class="rel-r"><span>可信资产与发行申请</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>原文</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>质押记录</b></div><div class="rel-r"><span>质押记录与质押主体</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>实际融资企业与项目状态</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="lock-bar"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>标有“权限不足”的内容需连接钱包后查看。</span><a class="pill solid" href="#/token-invalid-wallet">连接钱包</a></div>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-invalid-wallet" data-nav="tokens" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens-wallet">代币</a><i>/</i><span aria-current="page">示例应收代币 B</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 B</h1><span class="tag warn">失效</span></div>
+      <p class="t-sub"><span class="sym">DEMO-B</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业甲（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div class="kv"><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token-invalid-wallet" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token-invalid-wallet" data-to="sec-issue">发行</a><a href="#/token-invalid-wallet" data-to="sec-value">单位价值与代币价值</a><a href="#/token-invalid-wallet" data-to="sec-hold">持有与有效性</a><a href="#/token-invalid-wallet" data-to="sec-burn">销毁</a><a href="#/token-invalid-wallet" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-B</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>A</b></div><div class="f"><span>链上代币 ID</span><b>102</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b>1.000000 USD / DEMO-B</b></div><div class="f"><span>生效时间</span><b>2026-11-01 10:00（UTC+08:00）</b></div><div class="f"><span>初始单位价值</span><b>0.980000 USD / DEMO-B</b></div><div class="f"><span>初始生效时间</span><b>2026-09-02 10:12（UTC+08:00）</b></div><div class="f"><span>对应数量</span><b>500,000.000000 DEMO-B</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值</span><b>500,000.00 USD</b></div><div class="f"><span>生效交易</span><b class="mono">0x71d0c3b2…180f7e</b></div></div><div class="rec"><div class="rec-h"><span>成功变动记录</span><span>调整前 → 调整后（USD / DEMO-B）</span><span>生效时间</span></div><div class="rec-r"><span>初始</span><b>— → 0.980000</b><span>2026-09-02 10:12（UTC+08:00）</span></div><div class="rec-r"><span>第 1 次调整</span><b>0.980000 → 1.000000</b><span>2026-11-01 10:00（UTC+08:00）</span></div></div><p class="note">业务时点 2026-11-01 10:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>500,000.000000 DEMO-B</b></div><div class="f"><span>成功铸造时间</span><b>2026-09-02 10:12（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b>3,600,000.00 CNY</b></div><div class="f"><span>到期记录</span><b>2027-04-30（UTC+08:00 日期）</b></div><div class="f"><span>发行申请</span><b>示例申请 B</b></div><div class="f"><span>铸造到账地址</span><b>0xA1B2…C3D4（私有账户已隐藏）</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="mono">0x9c1e4f7a2b3d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7</b></div><p class="note">业务时点 2026-09-02 10:12（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag warn">失效</span></b></div><div class="f"><span>有效性依据</span><b>来源失效记录</b></div><div class="f"><span>当前持有地址</span><b>2 个地址</b></div><div class="f"><span>当前持有数量</span><b>500,000.000000 DEMO-B</b></div></div><div class="rec"><div class="rec-h"><span>持有地址 · 持有企业</span><span>持有数量</span></div><div class="rec-r"><span class="mono">0xB2C3…D4E5 · 企业乙（演示）</span><b>600,000.000001 DEMO-B</b></div><div class="rec-r"><span class="mono">0xC3D4…E5F6 · 企业未确认</span><b>200,000.000000 DEMO-B</b></div></div><p class="note">查询时点 2026-12-10 08:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>0.000000 DEMO-B</b></div><div class="f"><span>未销毁数量</span><b>500,000.000000 DEMO-B</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 100.0%，成功销毁 0.0%"><i class="s1" style="width:100.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 500,000.000000</span><span><i class="sw s2"></i>成功销毁 0.000000</span></div></div><p class="note">来源已确认：已覆盖范围内无成功销毁记录。</p><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b><span>1 项</span></div><div class="rel-r"><span>可信资产</span><a class="link" href="../DISC-03-底层应收与交易/index.html#/receivable">示例应收资产 B</a></div><div class="rel-r"><span>发行申请</span><b>示例申请 B</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>文件目录与原文</span><a class="link" href="../DISC-02-发行文件只读/index.html">查看文件</a></div></div><div class="rel"><div class="rel-h"><b>质押记录</b><span>0 条</span></div><div class="rel-r"><span>来源已确认</span><b>无质押记录</b></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>来源已确认</span><b>无融资项目</b></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-burned-public" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens">代币</a><i>/</i><span aria-current="page">示例应收代币 C</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 C</h1><span class="tag warn">失效</span><span class="tag neutral">已全部销毁</span></div>
+      <p class="t-sub"><span class="sym">DEMO-C</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业乙（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>300,000.000000<small>DEMO-C</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>0.000000<small>DEMO-C</small></b></div>
+    <div class="kv"><span>代币价值</span><b>不形成<small>已全部销毁</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token-burned-public" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token-burned-public" data-to="sec-issue">发行</a><a href="#/token-burned-public" data-to="sec-value">单位价值与代币价值</a><a href="#/token-burned-public" data-to="sec-hold">持有与有效性</a><a href="#/token-burned-public" data-to="sec-burn">销毁</a><a href="#/token-burned-public" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-C</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>B</b></div><div class="f"><span>链上代币 ID</span><b>201</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>生效时间</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>初始单位价值</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>初始生效时间</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>对应数量</span><b>0.000000 DEMO-C</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值</span><b class="locked">不形成 · 已全部销毁</b></div><div class="f"><span>生效交易</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><p class="note">业务时点 2026-11-01 10:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>300,000.000000 DEMO-C</b></div><div class="f"><span>成功铸造时间</span><b>2026-08-21 16:40（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>到期记录</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>发行申请</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>铸造到账地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><p class="note">业务时点 2026-08-21 16:40（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag warn">失效</span></b></div><div class="f"><span>有效性依据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有数量</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><p class="note">查询时点 2026-12-10 08:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>300,000.000000 DEMO-C</b></div><div class="f"><span>未销毁数量</span><b>0.000000 DEMO-C</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 0.0%，成功销毁 100.0%"><i class="s2" style="width:100.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 0.000000</span><span><i class="sw s2"></i>成功销毁 300,000.000000</span></div></div><div class="rec"><div class="rec-h"><span>成功销毁时间</span><span>数量</span></div><div class="rec-r"><span>2026-11-20 10:05（UTC+08:00）</span><b>300,000.000000 DEMO-C</b></div></div><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b></div><div class="rel-r"><span>可信资产与发行申请</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>原文</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>质押记录</b></div><div class="rel-r"><span>质押记录与质押主体</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>实际融资企业与项目状态</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="lock-bar"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>标有“权限不足”的内容需连接钱包后查看。</span><a class="pill solid" href="#/token-burned">连接钱包</a></div>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-burned" data-nav="tokens" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens-wallet">代币</a><i>/</i><span aria-current="page">示例应收代币 C</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 C</h1><span class="tag warn">失效</span><span class="tag neutral">已全部销毁</span></div>
+      <p class="t-sub"><span class="sym">DEMO-C</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="../DISC-06-企业披露与统计/index.html#/issuer">企业乙（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>300,000.000000<small>DEMO-C</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>0.000000<small>DEMO-C</small></b></div>
+    <div class="kv"><span>代币价值</span><b>不形成<small>已全部销毁</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token-burned" data-to="sec-id" aria-current="true">代币身份</a><a href="#/token-burned" data-to="sec-issue">发行</a><a href="#/token-burned" data-to="sec-value">单位价值与代币价值</a><a href="#/token-burned" data-to="sec-hold">持有与有效性</a><a href="#/token-burned" data-to="sec-burn">销毁</a><a href="#/token-burned" data-to="sec-rel">资产、文件、质押与融资项目</a>
+</nav>
+<div class="dgrid">
+<div class="dcol"><section class="dcard" data-sec="sec-id"><h3>代币身份</h3><div class="fgrid"><div class="f"><span>来源发行平台</span><b>代币发行平台</b></div><div class="f"><span>业务代币编号</span><b>DEMO-TOKEN-C</b></div><div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b>31337</b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b>ERC-3525</b></div><div class="f"><span>资产槽位</span><b>B</b></div><div class="f"><span>链上代币 ID</span><b>201</b></div></div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-value"><h3>单位价值与代币价值</h3><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b>1.000000 USD / DEMO-C</b></div><div class="f"><span>生效时间</span><b>2026-11-01 10:00（UTC+08:00）</b></div><div class="f"><span>初始单位价值</span><b>0.980000 USD / DEMO-C</b></div><div class="f"><span>初始生效时间</span><b>2026-08-21 16:40（UTC+08:00）</b></div><div class="f"><span>对应数量</span><b>0.000000 DEMO-C</b></div><div class="f"><span>数量时点</span><b>2026-12-10 08:00（UTC+08:00）</b></div><div class="f"><span>代币价值</span><b class="locked">不形成 · 已全部销毁</b></div><div class="f"><span>生效交易</span><b class="mono">0x71d0c3b2…180f7e</b></div></div><div class="rec"><div class="rec-h"><span>成功变动记录</span><span>调整前 → 调整后（USD / DEMO-C）</span><span>生效时间</span></div><div class="rec-r"><span>初始</span><b>— → 0.980000</b><span>2026-08-21 16:40（UTC+08:00）</span></div><div class="rec-r"><span>第 1 次调整</span><b>0.980000 → 1.000000</b><span>2026-11-01 10:00（UTC+08:00）</span></div></div><p class="note">业务时点 2026-11-01 10:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+<div class="dcol"><section class="dcard" data-sec="sec-issue"><h3>发行</h3><div class="fgrid"><div class="f"><span>成功铸造数量</span><b>300,000.000000 DEMO-C</b></div><div class="f"><span>成功铸造时间</span><b>2026-08-21 16:40（UTC+08:00）</b></div><div class="f"><span>发行时原币金额</span><b>2,160,000.00 CNY</b></div><div class="f"><span>到期记录</span><b>2027-04-30（UTC+08:00 日期）</b></div><div class="f"><span>发行申请</span><b>示例申请 C</b></div><div class="f"><span>铸造到账地址</span><b>0xA1B2…C3D4（私有账户已隐藏）</b></div></div><div class="f wide"><span>成功交易凭据</span><b class="mono">0x9c1e4f7a2b3d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7</b></div><p class="note">业务时点 2026-08-21 16:40（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-hold"><h3>持有与有效性</h3><div class="fgrid"><div class="f"><span>有效性</span><b><span class="tag warn">失效</span></b></div><div class="f"><span>有效性依据</span><b>来源失效记录</b></div><div class="f"><span>当前持有</span><b>来源已确认：当前无持有记录</b></div></div><p class="note">查询时点 2026-12-10 08:00（UTC+08:00） · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<section class="dcard" data-sec="sec-burn"><h3>销毁</h3><div class="fgrid"><div class="f"><span>成功销毁数量</span><b>300,000.000000 DEMO-C</b></div><div class="f"><span>未销毁数量</span><b>0.000000 DEMO-C</b></div></div><div class="burn-bar"><div class="segbar" role="img" aria-label="未销毁 0.0%，成功销毁 100.0%"><i class="s2" style="width:100.0%"></i></div><div class="legend"><span><i class="sw s1"></i>未销毁 0.000000</span><span><i class="sw s2"></i>成功销毁 300,000.000000</span></div></div><div class="rec"><div class="rec-h"><span>成功销毁时间</span><span>数量</span></div><div class="rec-r"><span>2026-11-20 10:05（UTC+08:00）</span><b>300,000.000000 DEMO-C</b></div></div><div class="f wide"><span>成功销毁凭据</span><b class="mono">0x4b2a91c07d3e5f6a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a</b></div><p class="note">含平台入口外已确认的有效销毁 · 取得时间 2026-12-10 09:00（UTC+08:00）</p></section></div>
+</div>
+<section class="dcard rel-wide" data-sec="sec-rel"><h3>资产、文件、质押与融资项目</h3><div class="rels rels-4"><div class="rel"><div class="rel-h"><b>底层资产</b><span>1 项</span></div><div class="rel-r"><span>可信资产</span><a class="link" href="../DISC-03-底层应收与交易/index.html#/receivable">示例应收资产 C</a></div><div class="rel-r"><span>发行申请</span><b>示例申请 C</b></div></div><div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div><div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div><div class="rel-r"><span>文件目录与原文</span><a class="link" href="../DISC-02-发行文件只读/index.html">查看文件</a></div></div><div class="rel"><div class="rel-h"><b>质押记录</b><span>0 条</span></div><div class="rel-r"><span>来源已确认</span><b>无质押记录</b></div></div><div class="rel"><div class="rel-h"><b>融资项目</b></div><div class="rel-r"><span>来源已确认</span><b>无融资项目</b></div></div></div><p class="note">取得时间 2026-12-10 09:00（UTC+08:00）</p></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-empty" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens">代币</a><i>/</i><span aria-current="page">示例应收代币 A</span></nav>
+<section class="state-box"><span class="state-mark" aria-hidden="true">≡</span><h2>暂无该代币的披露信息</h2><p>来源已确认：当前披露范围内没有该代币的记录。</p><a class="pill solid" href="#/tokens">返回代币列表</a></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token-error" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="../_shared/参考页面.html#/home">首页</a><i>/</i><a href="#/tokens">代币</a><i>/</i><span aria-current="page">示例应收代币 A</span></nav>
+<section class="state-box"><span class="state-mark" aria-hidden="true">!</span><h2>代币信息读取失败</h2><p>本次未取得该代币的信息，暂无可用的已取得数据。</p><a class="pill solid" href="#/token">重新读取</a></section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+</main>
+<footer>
+  <svg class="ring" viewBox="0 0 620 620" aria-hidden="true" fill="none" stroke="var(--wave-brand-on-ink)">
+    <circle cx="310" cy="310" r="300" stroke-opacity=".25" stroke-width="16" stroke-dasharray="1.4 8"/>
+    <circle cx="310" cy="310" r="260" stroke-opacity=".18" stroke-width="1.2"/>
+    <circle cx="310" cy="310" r="200" stroke-opacity=".12" stroke-width="1.2"/>
+  </svg>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>代币信息披露</div>
+        <p class="f-slogan">发行企业可查，<br>代币信息可溯</p>
+      </div>
+      <div class="f-cols">
+        <div><h4>披露内容</h4><a href="../DISC-06-企业披露与统计/index.html#/issuers">发行企业</a><a href="#/tokens">代币</a></div>
+        <div><h4>账户</h4><a href="#/tokens-wallet">连接钱包</a></div>
+      </div>
+    </div>
+    <div class="f-bottom"><span>数据定时同步；同步失败时显示最近一次成功取得的时间。</span><span>页面数据均为演示数据</span></div>
+  </div>
+</footer>
+<details id="catalogue"><summary>画面目录 · 演示数据</summary><div>
+<a href="#/tokens">代币列表 · 全部 · 公开</a><a href="#/tokens-wallet">代币列表 · 全部 · 已连接钱包</a><a href="#/tokens-noaccess">代币列表 · 已连接钱包 · 权限不足</a><a href="#/tokens-jia">代币列表 · 按企业甲筛选（DISC-06 跳入）</a><a href="#/tokens-ding">代币列表 · 按企业丁筛选 · 空</a><a href="#/tokens-error">代币列表 · 读取失败</a><a href="#/tokens-stale">代币列表 · 数据未更新</a><a href="#/token">代币详情 · DEMO-A · 公开</a><a href="#/token-wallet">代币详情 · DEMO-A · 已连接钱包</a><a href="#/token-noaccess">代币详情 · DEMO-A · 已连接钱包 · 权限不足</a><a href="#/token-stale">代币详情 · DEMO-A · 数据未更新</a><a href="#/token-value-pending">代币详情 · DEMO-A · 代币价值暂不输出</a><a href="#/token-invalid">代币详情 · DEMO-B · 已失效 · 公开</a><a href="#/token-invalid-wallet">代币详情 · DEMO-B · 已失效 · 已连接钱包</a><a href="#/token-burned-public">代币详情 · DEMO-C · 已全部销毁 · 公开</a><a href="#/token-burned">代币详情 · DEMO-C · 已全部销毁 · 已连接钱包</a><a href="#/token-empty">代币详情 · 无记录</a><a href="#/token-error">代币详情 · 读取失败</a>
+</div></details>
+<script src="../_shared/disclosure.js"></script>
+<script>
+/* 详情页内分段定位（模块内行为，不涉及画面切换） */
+document.addEventListener('click',function(e){var a=e.target.closest('.seg a[data-to]');if(!a)return;e.preventDefault();var scr=a.closest('.screen');var t=scr.querySelector('[data-sec="'+a.dataset.to+'"]');if(t)t.scrollIntoView({block:'start'});scr.querySelectorAll('.seg a').forEach(function(x){if(x===a)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});});
+</script>
+</body>
+</html>
