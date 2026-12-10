@@ -30,7 +30,11 @@
 /* ---------- 主视觉 ---------- */
 .focus.is-wave .wave-hero{grid-column:1;grid-row:2;display:grid;grid-template-rows:auto minmax(0,1fr);gap:2vh;
   position:sticky;top:0;align-self:start;height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:440px;padding:2vh var(--sp-4) 4vh 5vw}
-.wave-slogan{font:600 clamp(22px,2.6vw,46px)/1.1 var(--wave-display);text-transform:uppercase;letter-spacing:.005em;text-align:center;color:var(--wave-ink)}
+/* 口号 + 说明（WS-756 第十一轮）：英文口号 Syne、中文回落系统黑体；说明为小号正文、灰色、最多两行 */
+.wave-copy{display:grid;justify-items:center;gap:clamp(8px,1.4vh,16px);text-align:center}
+.wave-slogan{font:600 clamp(22px,2.6vw,46px)/1.15 var(--wave-display);letter-spacing:-.01em;text-align:center;color:var(--wave-ink);margin:0}
+.wave-tagline{margin:0;max-width:min(680px,92%);font:400 clamp(13px,1.05vw,16px)/1.6 var(--wave-sans);color:var(--wave-copy)}
+html:lang(en) .wave-copy .wave-zh,html:not(:lang(en)) .wave-copy .wave-en{display:none}
 .wave-slogan em{font-style:normal;background:var(--wave-accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* 液态主体有独立宿主（.wave-object）：在主视觉中水平居中，高度封顶，避免高屏上过大 */
 .wave-stage{position:relative;min-height:0}
