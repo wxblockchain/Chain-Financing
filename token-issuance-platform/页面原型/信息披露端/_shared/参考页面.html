@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代币信息披露 · 参考页面（演示数据）</title>
+<link rel="stylesheet" href="disclosure.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-face" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="var(--coin-hi)"/>
+      <stop offset=".45" stop-color="var(--coin-mid)"/>
+      <stop offset="1" stop-color="var(--coin-lo)"/>
+    </radialGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--coin-hi)"/>
+      <stop offset=".5" stop-color="var(--coin-rim)"/>
+      <stop offset="1" stop-color="var(--coin-lo)"/>
+    </linearGradient>
+    <linearGradient id="g-glint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--coin-glint)"/>
+      <stop offset=".4" stop-color="var(--coin-glint)" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 通用代币图案：等轴区块（立方体），不含任何机构标志 -->
+    <g id="glyph" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M100 64L131 82V118L100 136L69 118V82Z" stroke-width="5"/>
+      <path d="M69 82L100 100L131 82M100 100V136" stroke-width="5"/>
+      <circle cx="100" cy="100" r="5" stroke="none" fill="currentColor"/>
+    </g>
+    <symbol id="net" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="12" style="fill:var(--wave-ink)"/>
+      <path d="M12 6.5L6.8 15.5H17.2Z" style="fill:none;stroke:var(--wave-sky);stroke-width:1.4;stroke-linejoin:round"/>
+      <circle cx="12" cy="6.5" r="2.3" style="fill:var(--wave-card)"/>
+      <circle cx="6.8" cy="15.5" r="2.3" style="fill:var(--wave-card)"/>
+      <circle cx="17.2" cy="15.5" r="2.3" style="fill:var(--wave-sky)"/>
+    </symbol>
+    <!-- 一枚完整代币：厚度（侧边）+ 齿边 + 币面 + 内圈 + 门形标 + 高光 -->
+    <symbol id="coin" viewBox="0 0 200 200">
+      <ellipse cx="104" cy="108" rx="92" ry="92" fill="var(--coin-lo)"/>
+      <circle cx="100" cy="100" r="92" fill="url(#g-rim)"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="var(--coin-glint)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1.2 3.4"/>
+      <circle cx="100" cy="100" r="80" fill="url(#g-face)"/>
+      <circle cx="100" cy="100" r="68" fill="none" stroke="var(--coin-glint)" stroke-opacity=".28" stroke-width="1.2"/>
+      <circle cx="100" cy="100" r="64" fill="none" stroke="var(--coin-lo)" stroke-opacity=".35" stroke-width="1"/>
+      <use href="#glyph" stroke="var(--coin-glint)" style="color:var(--coin-glint)"/>
+      <path d="M38 72a68 68 0 0 1 60-50" fill="none" stroke="url(#g-glint)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>代币信息披露</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#/home" data-nav="home">首页</a>
+      <a href="#/issuers" data-nav="issuers">发行企业</a>
+      <a href="#/tokens" data-nav="tokens">代币</a>
+    </nav>
+    <div class="head-tools">
+      <span class="demo-tag">演示数据</span>
+      <button class="pill" type="button">中文 ▾</button>
+      <button class="pill solid" type="button" data-wallet-btn>连接钱包</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="screen" data-screen="home" data-nav="home">
+<section class="hero" aria-labelledby="hero-title">
+  <!-- 背景：代币齿边环 + 轨道 + 链上区块网格，全部为品牌蓝低透明度 -->
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1180 1180">
+      <defs>
+        <pattern id="blocks" width="44" height="44" patternUnits="userSpaceOnUse">
+          <rect x="1" y="1" width="42" height="42" rx="6" fill="none" stroke="var(--wave-brand)" stroke-opacity=".06"/>
+        </pattern>
+        <radialGradient id="fade" cx="50%" cy="50%" r="50%">
+          <stop offset=".25" stop-color="#fff" stop-opacity="1"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="m-fade"><rect width="1180" height="1180" fill="url(#fade)"/></mask>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="var(--wave-sky)" stop-opacity=".45"/>
+          <stop offset=".55" stop-color="var(--wave-sky)" stop-opacity=".08"/>
+          <stop offset="1" stop-color="var(--wave-sky)" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1180" height="1180" fill="url(#blocks)" mask="url(#m-fade)"/>
+      <circle cx="590" cy="590" r="300" fill="url(#halo)"/>
+      <g class="orbit-spin" fill="none" stroke="var(--wave-brand)">
+        <circle cx="590" cy="590" r="250" stroke-opacity=".22" stroke-width="10" stroke-dasharray="1.5 6"/>
+        <circle cx="590" cy="590" r="330" stroke-opacity=".14" stroke-width="1.2"/>
+        <circle cx="590" cy="590" r="420" stroke-opacity=".10" stroke-width="18" stroke-dasharray="1.2 9"/>
+        <circle cx="590" cy="590" r="500" stroke-opacity=".10" stroke-width="1" stroke-dasharray="6 8"/>
+        <circle cx="590" cy="590" r="570" stroke-opacity=".07" stroke-width="1.2"/>
+        <circle cx="920" cy="590" r="5" fill="var(--wave-brand)" fill-opacity=".5" stroke="none"/>
+        <circle cx="380" cy="300" r="4" fill="var(--wave-brand)" fill-opacity=".4" stroke="none"/>
+        <circle cx="300" cy="905" r="6" fill="var(--wave-sky)" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>TOKEN DISCLOSURE · 代币信息披露</span>
+      <h1 id="hero-title">每一枚<em>代币</em>，<br>都能追溯到<em>真实资产</em></h1>
+      <p class="lead">先看哪些企业发行了代币，再查阅每枚代币的发行、链上身份、有效性与销毁情况，并追溯发行文件、底层资产与融资项目。</p>
+      <div class="hero-actions">
+        <a class="pill solid lg" href="#/issuers">查看发行企业</a>
+        <a class="pill lg" href="#/tokens">浏览代币</a>
+      </div>
+      <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <div class="ground"></div>
+      <div class="chip c1">代币数量<b>1,000,000.000001 DEMO</b><span class="tag ok">有效</span></div>
+      <div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    </div>
+  </div>
+</section>
+<div class="stats">
+  <div class="wrap">
+    <div class="grid">
+      <div class="stat"><span>发行企业</span><b>3<small>家</small></b></div>
+      <div class="stat"><span>纳入披露的代币</span><b>12<small>枚</small></b></div>
+      <div class="stat"><span>已成立项目</span><b>5<small>个</small></b></div>
+      <div class="stat"><span>成功融资</span><b>8<small>笔</small></b></div>
+    </div>
+  </div>
+</div>
+
+
+<section class="block"><div class="wrap">
+<div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2><p>以发行企业归集其发行的代币与企业统计。</p></div><a class="link" href="#/issuers">全部企业 →</a></div>
+<div class="issuers"><article class="ecard">
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">甲</span>
+    <div class="ec-id"><a class="ec-name" href="#/issuer">企业甲（演示）</a><span>中国香港 · 原发行企业</span></div>
+    <a class="ec-go" href="#/issuer" aria-label="进入企业甲（演示）">→</a></div>
+  <div class="ec-fin" aria-label="近 6 月每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">3<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 1 笔"><i class="on" style="height:34px"></i><span>06</span></div><div title="2026-07 成功融资 0 笔"><i class="" style="height:4px"></i><span>07</span></div><div title="2026-08 成功融资 0 笔"><i class="" style="height:4px"></i><span>08</span></div><div title="2026-09 成功融资 1 笔"><i class="on" style="height:34px"></i><span>09</span></div><div title="2026-10 成功融资 0 笔"><i class="" style="height:4px"></i><span>10</span></div><div title="2026-11 成功融资 1 笔"><i class="on" style="height:34px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>5</b><span>发行代币</span></div>
+    <div><b>2</b><span>已成立项目</span></div>
+    <div><b>3</b><span>已发布需求</span></div>
+  </div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="#/tokens-jia">查看 5 枚代币 →</a></div>
+</article><article class="ecard">
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">乙</span>
+    <div class="ec-id"><a class="ec-name" href="#/issuer">企业乙（演示）</a><span>新加坡 · 原发行企业</span></div>
+    <a class="ec-go" href="#/issuer" aria-label="进入企业乙（演示）">→</a></div>
+  <div class="ec-fin" aria-label="近 6 月每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">3<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 0 笔"><i class="" style="height:4px"></i><span>06</span></div><div title="2026-07 成功融资 1 笔"><i class="on" style="height:34px"></i><span>07</span></div><div title="2026-08 成功融资 1 笔"><i class="on" style="height:34px"></i><span>08</span></div><div title="2026-09 成功融资 0 笔"><i class="" style="height:4px"></i><span>09</span></div><div title="2026-10 成功融资 0 笔"><i class="" style="height:4px"></i><span>10</span></div><div title="2026-11 成功融资 1 笔"><i class="on" style="height:34px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>4</b><span>发行代币</span></div>
+    <div><b>2</b><span>已成立项目</span></div>
+    <div><b>2</b><span>已发布需求</span></div>
+  </div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="#/tokens">查看 4 枚代币 →</a></div>
+</article><article class="ecard">
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">丙</span>
+    <div class="ec-id"><a class="ec-name" href="#/issuer">企业丙（演示）</a><span>阿联酋 · 原发行企业</span></div>
+    <a class="ec-go" href="#/issuer" aria-label="进入企业丙（演示）">→</a></div>
+  <div class="ec-fin" aria-label="近 6 月每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">2<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 0 笔"><i class="" style="height:4px"></i><span>06</span></div><div title="2026-07 成功融资 0 笔"><i class="" style="height:4px"></i><span>07</span></div><div title="2026-08 成功融资 1 笔"><i class="on" style="height:34px"></i><span>08</span></div><div title="2026-09 成功融资 0 笔"><i class="" style="height:4px"></i><span>09</span></div><div title="2026-10 成功融资 1 笔"><i class="on" style="height:34px"></i><span>10</span></div><div title="2026-11 成功融资 0 笔"><i class="" style="height:4px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>3</b><span>发行代币</span></div>
+    <div><b>1</b><span>已成立项目</span></div>
+    <div><b>2</b><span>已发布需求</span></div>
+  </div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="#/tokens">查看 3 枚代币 →</a></div>
+</article></div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="sec-head"><div><span class="idx">02 · TOKENS</span><h2>代币</h2><p>包含已失效与已全部销毁的代币，每枚代币标明原发行企业。</p></div><a class="link" href="#/tokens">全部代币 →</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 A</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 B</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 10:12</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 C</a><a class="t-iss" href="#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>0.000000<small>DEMO-C</small></b></div>
+    <div><span>代币价值</span><b class="muted-v">不形成</b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-C · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>B · 201</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-21 16:40</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">已全部销毁</span></div>
+</article></div>
+</div></section>
+<section class="block" aria-labelledby="trace-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="idx">03 · TRACE</span><h2 id="trace-title">沿一枚代币，读懂它背后的资产</h2><p>公开内容可直接阅读；权限不足的内容仅显示公开概要。</p></div>
+    </div>
+    <div class="trace">
+      <div class="trace-line" aria-hidden="true"></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-node first"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg></div>
+          <h3>代币</h3>
+          <p>发行归属、完整链上身份、成功铸造、有效性与销毁。</p>
+          <div class="access"><div><em class="pub">公开</em>发行概要与链上身份</div><div><em class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</em>当前持有、单位价值与变动</div></div>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div>
+          <h3>发行文件</h3>
+          <p>与本次发行实际关联的申请、协议与机构材料。</p>
+          <div class="access"><div><em class="pub">公开</em>文件类别与取得情况</div><div><em class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</em>阅读原文（仅查看）</div></div>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+          <h3>底层资产</h3>
+          <p>可信资产对应的应收、合同发票与上下游交易。</p>
+          <div class="access"><div><em class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</em>应收与交易明细</div></div>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>融资与履约</h3>
+          <p>代币的质押记录、所属融资项目与项目状态。</p>
+          <div class="access"><div><em class="pub">公开</em>已成立项目、成功融资笔数</div><div><em class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</em>质押与项目明细</div></div>
+        </div>
+      </div>
+      <div class="trace-foot">标有“权限不足”的内容需连接钱包后查看；权限不足时仅显示公开内容。<a class="pill solid" href="#">连接钱包</a></div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+<div class="screen" data-screen="issuers" data-nav="issuers"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="#/home">首页</a><i>/</i><span aria-current="page">发行企业</span></nav>
+<div class="page-head"><div><h1>发行企业</h1><p>共 3 家 · 点击企业名称查看企业披露，点击“查看代币”直接进入该企业的代币。</p></div></div>
+<div class="issuers"><article class="ecard">
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">甲</span>
+    <div class="ec-id"><a class="ec-name" href="#/issuer">企业甲（演示）</a><span>中国香港 · 原发行企业</span></div>
+    <a class="ec-go" href="#/issuer" aria-label="进入企业甲（演示）">→</a></div>
+  <div class="ec-fin" aria-label="近 6 月每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">3<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 1 笔"><i class="on" style="height:34px"></i><span>06</span></div><div title="2026-07 成功融资 0 笔"><i class="" style="height:4px"></i><span>07</span></div><div title="2026-08 成功融资 0 笔"><i class="" style="height:4px"></i><span>08</span></div><div title="2026-09 成功融资 1 笔"><i class="on" style="height:34px"></i><span>09</span></div><div title="2026-10 成功融资 0 笔"><i class="" style="height:4px"></i><span>10</span></div><div title="2026-11 成功融资 1 笔"><i class="on" style="height:34px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>5</b><span>发行代币</span></div>
+    <div><b>2</b><span>已成立项目</span></div>
+    <div><b>3</b><span>已发布需求</span></div>
+  </div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="#/tokens-jia">查看 5 枚代币 →</a></div>
+</article><article class="ecard">
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">乙</span>
+    <div class="ec-id"><a class="ec-name" href="#/issuer">企业乙（演示）</a><span>新加坡 · 原发行企业</span></div>
+    <a class="ec-go" href="#/issuer" aria-label="进入企业乙（演示）">→</a></div>
+  <div class="ec-fin" aria-label="近 6 月每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">3<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 0 笔"><i class="" style="height:4px"></i><span>06</span></div><div title="2026-07 成功融资 1 笔"><i class="on" style="height:34px"></i><span>07</span></div><div title="2026-08 成功融资 1 笔"><i class="on" style="height:34px"></i><span>08</span></div><div title="2026-09 成功融资 0 笔"><i class="" style="height:4px"></i><span>09</span></div><div title="2026-10 成功融资 0 笔"><i class="" style="height:4px"></i><span>10</span></div><div title="2026-11 成功融资 1 笔"><i class="on" style="height:34px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>4</b><span>发行代币</span></div>
+    <div><b>2</b><span>已成立项目</span></div>
+    <div><b>2</b><span>已发布需求</span></div>
+  </div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="#/tokens">查看 4 枚代币 →</a></div>
+</article><article class="ecard">
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">丙</span>
+    <div class="ec-id"><a class="ec-name" href="#/issuer">企业丙（演示）</a><span>阿联酋 · 原发行企业</span></div>
+    <a class="ec-go" href="#/issuer" aria-label="进入企业丙（演示）">→</a></div>
+  <div class="ec-fin" aria-label="近 6 月每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">2<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 0 笔"><i class="" style="height:4px"></i><span>06</span></div><div title="2026-07 成功融资 0 笔"><i class="" style="height:4px"></i><span>07</span></div><div title="2026-08 成功融资 1 笔"><i class="on" style="height:34px"></i><span>08</span></div><div title="2026-09 成功融资 0 笔"><i class="" style="height:4px"></i><span>09</span></div><div title="2026-10 成功融资 1 笔"><i class="on" style="height:34px"></i><span>10</span></div><div title="2026-11 成功融资 0 笔"><i class="" style="height:4px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>3</b><span>发行代币</span></div>
+    <div><b>1</b><span>已成立项目</span></div>
+    <div><b>2</b><span>已发布需求</span></div>
+  </div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="#/tokens">查看 3 枚代币 →</a></div>
+</article></div>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="issuer" data-nav="issuers" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="#/home">首页</a><i>/</i><a href="#/issuers">发行企业</a><i>/</i><span aria-current="page">企业甲（演示）</span></nav>
+
+<section class="ihero">
+  <div class="ih-top">
+    <div class="ih-id"><span class="i-avatar xl inv" aria-hidden="true">甲</span>
+      <div><span class="eyebrow-d">ISSUER · 原发行企业</span><h1>企业甲（演示）</h1>
+      <p>Enterprise A (Demo) Limited · 中国香港 · 州／省 不适用 · 香港中环示例道 1 号示例大厦 18 楼（演示）</p></div></div>
+    
+  </div>
+  <div class="hkpis"><div class="hk"><span>同口径代币价值</span><b>1,750,000.00<small>USD</small></b><em>时点 2026-11-30 · 可比单位 A</em></div>
+<div class="hk"><span>成功融资本金 · 近 6 月</span><b>1,750,000.00<small>USDT</small></b><em>3 笔成功融资</em></div>
+<div class="hk"><span>月末未偿本金 · 2026-11</span><b>1,040,000.00<small>USDT</small></b><em>月末当前逾期 0 笔</em></div>
+<div class="hk"><span>销售金额 · 近 6 月</span><b>2,990,000.00<small>USD</small></b><em>合同 · 原币</em></div></div>
+</section>
+<div class="period"><span>统计月份</span><button class="fchip" type="button" aria-current="true">2026-06 — 2026-11（UTC）▾</button></div>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">01 · FINANCING</span><h2>融资统计</h2></div><p>按 UTC 自然月 · 本金以 USDT 记账</p></div>
+  <div class="g2">
+    <div class="panel"><div class="ctiles">
+  <div class="kv"><span>成功融资本金</span><b>1,750,000.00<small>USDT</small></b></div>
+  <div class="kv"><span>已还本金</span><b>710,000.00<small>USDT</small></b></div>
+  <div class="kv"><span>已还利息</span><b>24,850.00<small>USDT</small></b></div>
+  <div class="kv"><span>月末未偿本金 · 11月</span><b>1,040,000.00<small>USDT</small></b></div>
+  <div class="kv"><span>月末当前逾期 · 11月</span><b>0 笔<small>0.00 USDT</small></b></div>
+</div>
+<div class="chart-box"><div class="chart-h"><b>月度融资本金与已还本金</b><div class="legend"><span><i class="sw s1"></i>成功融资本金</span><span><i class="sw s2"></i>已还本金</span></div><span class="unit">USDT</span></div><svg class="chart" viewBox="0 0 720 250" role="img" aria-label="成功融资本金、已还本金，按月，单位 USDT"><line x1="64" x2="708" y1="220.0" y2="220.0" class="grid"/><text x="56" y="224.0" class="ax" text-anchor="end">0</text><line x1="64" x2="708" y1="152.0" y2="152.0" class="grid"/><text x="56" y="156.0" class="ax" text-anchor="end">300K</text><line x1="64" x2="708" y1="84.0" y2="84.0" class="grid"/><text x="56" y="88.0" class="ax" text-anchor="end">600K</text><line x1="64" x2="708" y1="16.0" y2="16.0" class="grid"/><text x="56" y="20.0" class="ax" text-anchor="end">900K</text><path d="M100.66666666666666,220.0V156.0Q100.66666666666666,152.0 104.66666666666666,152.0H112.66666666666666Q116.66666666666666,152.0 116.66666666666666,156.0V220.0Z" class="s1"><title>2026-06 · 成功融资本金 300K USDT</title></path><rect x="118.66666666666666" y="218" width="16" height="2" class="zero"><title>2026-06 · 已还本金 0 USDT</title></rect><text x="117.7" y="242" class="ax" text-anchor="middle">06月</text><rect x="207.99999999999997" y="218" width="16" height="2" class="zero"><title>2026-07 · 成功融资本金 0 USDT</title></rect><path d="M225.99999999999997,220.0V196.8Q225.99999999999997,192.8 229.99999999999997,192.8H237.99999999999997Q241.99999999999997,192.8 241.99999999999997,196.8V220.0Z" class="s2"><title>2026-07 · 已还本金 120K USDT</title></path><text x="225.0" y="242" class="ax" text-anchor="middle">07月</text><rect x="315.3333333333333" y="218" width="16" height="2" class="zero"><title>2026-08 · 成功融资本金 0 USDT</title></rect><rect x="333.3333333333333" y="218" width="16" height="2" class="zero"><title>2026-08 · 已还本金 0 USDT</title></rect><text x="332.3" y="242" class="ax" text-anchor="middle">08月</text><path d="M422.6666666666667,220.0V88.0Q422.6666666666667,84.0 426.6666666666667,84.0H434.6666666666667Q438.6666666666667,84.0 438.6666666666667,88.0V220.0Z" class="s1"><title>2026-09 · 成功融资本金 600K USDT</title></path><path d="M440.6666666666667,220.0V190.0Q440.6666666666667,186.0 444.6666666666667,186.0H452.6666666666667Q456.6666666666667,186.0 456.6666666666667,190.0V220.0Z" class="s2"><title>2026-09 · 已还本金 150K USDT</title></path><text x="439.7" y="242" class="ax" text-anchor="middle">09月</text><rect x="530.0" y="218" width="16" height="2" class="zero"><title>2026-10 · 成功融资本金 0 USDT</title></rect><path d="M548.0,220.0V183.2Q548.0,179.2 552.0,179.2H560.0Q564.0,179.2 564.0,183.2V220.0Z" class="s2"><title>2026-10 · 已还本金 180K USDT</title></path><text x="547.0" y="242" class="ax" text-anchor="middle">10月</text><path d="M637.3333333333333,220.0V31.333333333333343Q637.3333333333333,27.333333333333343 641.3333333333333,27.333333333333343H649.3333333333333Q653.3333333333333,27.333333333333343 653.3333333333333,31.333333333333343V220.0Z" class="s1"><title>2026-11 · 成功融资本金 850K USDT</title></path><path d="M655.3333333333333,220.0V165.06666666666666Q655.3333333333333,161.06666666666666 659.3333333333333,161.06666666666666H667.3333333333333Q671.3333333333333,161.06666666666666 671.3333333333333,165.06666666666666V220.0Z" class="s2"><title>2026-11 · 已还本金 260K USDT</title></path><text x="654.3" y="242" class="ax" text-anchor="middle">11月</text><line x1="64" x2="708" y1="220" y2="220" class="base"/></svg></div></div>
+    <div class="panel"><div class="chart-h"><b>月度业务计数</b><span class="unit">各项分别统计，不相加</span></div>
+      <div class="mcs"><div class="mc"><div class="mc-h"><span>已成立项目</span><b>2</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 已成立项目 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 已成立项目 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-08 · 已成立项目 0"></i><em></em><span>08</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-09 · 已成立项目 1"></i><em>1</em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 已成立项目 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-11 · 已成立项目 0"></i><em></em><span>11</span></div></div></div><div class="mc"><div class="mc-h"><span>已发布需求</span><b>3</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 已发布需求 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 已发布需求 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-08 · 已发布需求 1"></i><em>1</em><span>08</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-09 · 已发布需求 0"></i><em></em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 已发布需求 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-11 · 已发布需求 1"></i><em>1</em><span>11</span></div></div></div><div class="mc"><div class="mc-h"><span>成功融资</span><b>3</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 成功融资 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 成功融资 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-08 · 成功融资 0"></i><em></em><span>08</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-09 · 成功融资 1"></i><em>1</em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 成功融资 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-11 · 成功融资 1"></i><em>1</em><span>11</span></div></div></div></div></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">02 · OPERATIONS</span><h2>经营统计</h2></div><p>本企业与直接交易方 · 原币，不折算</p></div>
+  <div class="g2">
+    <div class="panel"><div class="ctiles c4">
+  <div class="kv"><span>销售金额</span><b>2,990,000.00<small>USD</small></b></div>
+  <div class="kv"><span>销售回款</span><b>2,640,000.00<small>USD</small></b></div>
+  <div class="kv"><span>采购金额</span><b>2,130,000.00<small>USD</small></b></div>
+  <div class="kv"><span>采购付款</span><b>1,980,000.00<small>USD</small></b></div>
+</div>
+<div class="chart-box"><div class="chart-h"><b>月度销售与采购金额</b><div class="legend"><span><i class="sw s1"></i>销售金额</span><span><i class="sw s2"></i>采购金额</span></div><span class="unit">USD · 合同 · 原币</span></div><svg class="chart" viewBox="0 0 720 250" role="img" aria-label="销售金额、采购金额，按月，单位 USD"><line x1="64" x2="708" y1="220.0" y2="220.0" class="grid"/><text x="56" y="224.0" class="ax" text-anchor="end">0</text><line x1="64" x2="708" y1="169.0" y2="169.0" class="grid"/><text x="56" y="173.0" class="ax" text-anchor="end">200K</text><line x1="64" x2="708" y1="118.0" y2="118.0" class="grid"/><text x="56" y="122.0" class="ax" text-anchor="end">400K</text><line x1="64" x2="708" y1="67.0" y2="67.0" class="grid"/><text x="56" y="71.0" class="ax" text-anchor="end">600K</text><line x1="64" x2="708" y1="16.0" y2="16.0" class="grid"/><text x="56" y="20.0" class="ax" text-anchor="end">800K</text><path d="M100.66666666666666,220.0V116.89999999999999Q100.66666666666666,112.89999999999999 104.66666666666666,112.89999999999999H112.66666666666666Q116.66666666666666,112.89999999999999 116.66666666666666,116.89999999999999V220.0Z" class="s1"><title>2026-06 · 销售金额 420K USD</title></path><path d="M118.66666666666666,220.0V144.95Q118.66666666666666,140.95 122.66666666666666,140.95H130.66666666666666Q134.66666666666666,140.95 134.66666666666666,144.95V220.0Z" class="s2"><title>2026-06 · 采购金额 310K USD</title></path><text x="117.7" y="242" class="ax" text-anchor="middle">06月</text><path d="M207.99999999999997,220.0V127.10000000000001Q207.99999999999997,123.10000000000001 211.99999999999997,123.10000000000001H219.99999999999997Q223.99999999999997,123.10000000000001 223.99999999999997,127.10000000000001V220.0Z" class="s1"><title>2026-07 · 销售金额 380K USD</title></path><path d="M225.99999999999997,220.0V150.05Q225.99999999999997,146.05 229.99999999999997,146.05H237.99999999999997Q241.99999999999997,146.05 241.99999999999997,150.05V220.0Z" class="s2"><title>2026-07 · 采购金额 290K USD</title></path><text x="225.0" y="242" class="ax" text-anchor="middle">07月</text><path d="M315.3333333333333,220.0V93.95000000000002Q315.3333333333333,89.95000000000002 319.3333333333333,89.95000000000002H327.3333333333333Q331.3333333333333,89.95000000000002 331.3333333333333,93.95000000000002V220.0Z" class="s1"><title>2026-08 · 销售金额 510K USD</title></path><path d="M333.3333333333333,220.0V134.75Q333.3333333333333,130.75 337.3333333333333,130.75H345.3333333333333Q349.3333333333333,130.75 349.3333333333333,134.75V220.0Z" class="s2"><title>2026-08 · 采购金额 350K USD</title></path><text x="332.3" y="242" class="ax" text-anchor="middle">08月</text><path d="M422.6666666666667,220.0V106.7Q422.6666666666667,102.7 426.6666666666667,102.7H434.6666666666667Q438.6666666666667,102.7 438.6666666666667,106.7V220.0Z" class="s1"><title>2026-09 · 销售金额 460K USD</title></path><path d="M440.6666666666667,220.0V139.85000000000002Q440.6666666666667,135.85000000000002 444.6666666666667,135.85000000000002H452.6666666666667Q456.6666666666667,135.85000000000002 456.6666666666667,139.85000000000002V220.0Z" class="s2"><title>2026-09 · 采购金额 330K USD</title></path><text x="439.7" y="242" class="ax" text-anchor="middle">09月</text><path d="M530.0,220.0V73.54999999999998Q530.0,69.54999999999998 534.0,69.54999999999998H542.0Q546.0,69.54999999999998 546.0,73.54999999999998V220.0Z" class="s1"><title>2026-10 · 销售金额 590K USD</title></path><path d="M548.0,220.0V119.45Q548.0,115.45 552.0,115.45H560.0Q564.0,115.45 564.0,119.45V220.0Z" class="s2"><title>2026-10 · 采购金额 410K USD</title></path><text x="547.0" y="242" class="ax" text-anchor="middle">10月</text><path d="M637.3333333333333,220.0V63.349999999999994Q637.3333333333333,59.349999999999994 641.3333333333333,59.349999999999994H649.3333333333333Q653.3333333333333,59.349999999999994 653.3333333333333,63.349999999999994V220.0Z" class="s1"><title>2026-11 · 销售金额 630K USD</title></path><path d="M655.3333333333333,220.0V111.8Q655.3333333333333,107.8 659.3333333333333,107.8H667.3333333333333Q671.3333333333333,107.8 671.3333333333333,111.8V220.0Z" class="s2"><title>2026-11 · 采购金额 440K USD</title></path><text x="654.3" y="242" class="ax" text-anchor="middle">11月</text><line x1="64" x2="708" y1="220" y2="220" class="base"/></svg></div></div>
+    <div class="panel"><div class="chart-h"><b>月度客户数与供应商数</b><div class="legend"><span><i class="sw s1"></i>客户数</span><span><i class="sw s2"></i>供应商数</span></div><span class="unit">家 · 按月，不跨月相加</span></div><svg class="chart" viewBox="0 0 440 330" role="img" aria-label="客户数与供应商数，按月"><line x1="34" x2="384" y1="300.0" y2="300.0" class="grid"/><text x="26" y="304.0" class="ax" text-anchor="end">0</text><line x1="34" x2="384" y1="228.5" y2="228.5" class="grid"/><text x="26" y="232.5" class="ax" text-anchor="end">2</text><line x1="34" x2="384" y1="157.0" y2="157.0" class="grid"/><text x="26" y="161.0" class="ax" text-anchor="end">4</text><line x1="34" x2="384" y1="85.5" y2="85.5" class="grid"/><text x="26" y="89.5" class="ax" text-anchor="end">6</text><line x1="34" x2="384" y1="14.0" y2="14.0" class="grid"/><text x="26" y="18.0" class="ax" text-anchor="end">8</text><polyline points="34.0,121.2 104.0,157.0 174.0,85.5 244.0,121.2 314.0,49.8 384.0,85.5" class="ln s1"/><circle cx="34.0" cy="121.2" r="4.5" class="dot s1"><title>2026-06 · 客户数 5 家</title></circle><circle cx="104.0" cy="157.0" r="4.5" class="dot s1"><title>2026-07 · 客户数 4 家</title></circle><circle cx="174.0" cy="85.5" r="4.5" class="dot s1"><title>2026-08 · 客户数 6 家</title></circle><circle cx="244.0" cy="121.2" r="4.5" class="dot s1"><title>2026-09 · 客户数 5 家</title></circle><circle cx="314.0" cy="49.8" r="4.5" class="dot s1"><title>2026-10 · 客户数 7 家</title></circle><circle cx="384.0" cy="85.5" r="4.5" class="dot s1"><title>2026-11 · 客户数 6 家</title></circle><text x="394.0" y="89.5" class="dl">客户数 6</text><polyline points="34.0,192.8 104.0,192.8 174.0,157.0 244.0,192.8 314.0,157.0 384.0,157.0" class="ln s2"/><circle cx="34.0" cy="192.8" r="4.5" class="dot s2"><title>2026-06 · 供应商数 3 家</title></circle><circle cx="104.0" cy="192.8" r="4.5" class="dot s2"><title>2026-07 · 供应商数 3 家</title></circle><circle cx="174.0" cy="157.0" r="4.5" class="dot s2"><title>2026-08 · 供应商数 4 家</title></circle><circle cx="244.0" cy="192.8" r="4.5" class="dot s2"><title>2026-09 · 供应商数 3 家</title></circle><circle cx="314.0" cy="157.0" r="4.5" class="dot s2"><title>2026-10 · 供应商数 4 家</title></circle><circle cx="384.0" cy="157.0" r="4.5" class="dot s2"><title>2026-11 · 供应商数 4 家</title></circle><text x="394.0" y="161.0" class="dl">供应商数 4</text><text x="34.0" y="322" class="ax" text-anchor="middle">06月</text><text x="104.0" y="322" class="ax" text-anchor="middle">07月</text><text x="174.0" y="322" class="ax" text-anchor="middle">08月</text><text x="244.0" y="322" class="ax" text-anchor="middle">09月</text><text x="314.0" y="322" class="ax" text-anchor="middle">10月</text><text x="384.0" y="322" class="ax" text-anchor="middle">11月</text></svg></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">03 · TOKENS &amp; PLEDGE</span><h2>代币与质押</h2></div><a class="link" href="#/tokens-jia">在代币模块查看 5 枚代币 →</a></div>
+  <div class="g2">
+    <div class="panel"><div class="chart-h"><b>代币统计</b><span class="unit">可比单位 A · 时点 2026-11-30</span></div>
+      <div class="ctiles c3 flat">
+        <div class="kv"><span>成功发行</span><b>5<small>笔</small></b></div>
+        <div class="kv"><span>时点未销毁</span><b>4<small>笔</small></b></div>
+        <div class="kv"><span>成功铸造数量</span><b>2,030,000.000001</b></div>
+      </div>
+      <div class="segbar" role="img" aria-label="可比单位 A：时点未销毁 1,750,000.000001，成功销毁 280,000.000000">
+  <i class="s1" style="flex:1750000"><title>时点未销毁 1,750,000.000001</title></i><i class="s2" style="flex:280000"><title>成功销毁 280,000.000000</title></i></div>
+      <div class="legend"><span><i class="sw s1"></i>时点未销毁 1,750,000.000001</span><span><i class="sw s2"></i>成功销毁 280,000.000000</span></div>
+    </div>
+    <div class="panel"><div class="chart-h"><b>质押摘要</b><span class="unit">按当前去向</span></div><div class="pl"><div class="pl-r"><span>已计入有效质押</span><i><b style="width:67%"></b></i><em>4 条</em></div><div class="pl-r"><span>已质押但不计入有效质押</span><i><b style="width:17%"></b></i><em>1 条</em></div><div class="pl-r"><span>质押上链处理中</span><i><b style="width:0%"></b></i><em>0 条</em></div><div class="pl-r"><span>解押处理中</span><i><b style="width:0%"></b></i><em>0 条</em></div><div class="pl-r"><span>已解押退回</span><i><b style="width:17%"></b></i><em>1 条</em></div><div class="pl-r"><span>已释放待提取</span><i><b style="width:0%"></b></i><em>0 条</em></div></div><p class="note">质押代币 3 笔 · 代币关联他人融资 1 个项目</p></div>
+  </div>
+</section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="issuer-public" data-nav="issuers"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="#/home">首页</a><i>/</i><a href="#/issuers">发行企业</a><i>/</i><span aria-current="page">企业甲（演示）</span></nav>
+
+<section class="ihero">
+  <div class="ih-top">
+    <div class="ih-id"><span class="i-avatar xl inv" aria-hidden="true">甲</span>
+      <div><span class="eyebrow-d">ISSUER · 原发行企业</span><h1>企业甲（演示）</h1>
+      <p>Enterprise A (Demo) Limited · 中国香港 · 州／省 不适用 · 香港中环示例道 1 号示例大厦 18 楼（演示）</p></div></div>
+    
+  </div>
+  <div class="hkpis"><div class="hk"><span>同口径代币价值</span><b>1,750,000.00<small>USD</small></b><em>时点 2026-11-30 · 可比单位 A</em></div>
+<div class="hk"><span>成功融资 · 近 6 月</span><b>3<small>笔</small></b><em>已成立项目 2 · 已发布需求 3</em></div>
+<div class="hk"><span>客户数 · 2026-11</span><b>6<small>家</small></b><em>供应商数 4 家</em></div>
+<div class="hk lockd"><span>融资与经营金额</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b><em>连接钱包后查看</em></div></div>
+</section>
+<div class="period"><span>统计月份</span><button class="fchip" type="button" aria-current="true">2026-06 — 2026-11（UTC）▾</button></div>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">01 · FINANCING</span><h2>融资统计</h2></div><p>按 UTC 自然月 · 本金以 USDT 记账</p></div>
+  <div class="g2">
+    <div class="panel"><div class="lock-panel"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>权限不足</b><p>成功融资本金、实际放款、已还本金与利息、月末未偿及逾期</p></div><button class="pill solid" type="button">连接钱包</button></div></div>
+    <div class="panel"><div class="chart-h"><b>月度业务计数</b><span class="unit">各项分别统计，不相加</span></div>
+      <div class="mcs"><div class="mc"><div class="mc-h"><span>已成立项目</span><b>2</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 已成立项目 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 已成立项目 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-08 · 已成立项目 0"></i><em></em><span>08</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-09 · 已成立项目 1"></i><em>1</em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 已成立项目 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-11 · 已成立项目 0"></i><em></em><span>11</span></div></div></div><div class="mc"><div class="mc-h"><span>已发布需求</span><b>3</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 已发布需求 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 已发布需求 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-08 · 已发布需求 1"></i><em>1</em><span>08</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-09 · 已发布需求 0"></i><em></em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 已发布需求 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-11 · 已发布需求 1"></i><em>1</em><span>11</span></div></div></div><div class="mc"><div class="mc-h"><span>成功融资</span><b>3</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 成功融资 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 成功融资 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-08 · 成功融资 0"></i><em></em><span>08</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-09 · 成功融资 1"></i><em>1</em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 成功融资 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-11 · 成功融资 1"></i><em>1</em><span>11</span></div></div></div></div></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">02 · OPERATIONS</span><h2>经营统计</h2></div><p>本企业与直接交易方 · 原币，不折算</p></div>
+  <div class="g2">
+    <div class="panel"><div class="lock-panel"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>权限不足</b><p>销售、采购的笔数与金额，发票张数与金额，回款与付款金额</p></div><button class="pill solid" type="button">连接钱包</button></div></div>
+    <div class="panel"><div class="chart-h"><b>月度客户数与供应商数</b><div class="legend"><span><i class="sw s1"></i>客户数</span><span><i class="sw s2"></i>供应商数</span></div><span class="unit">家 · 按月，不跨月相加</span></div><svg class="chart" viewBox="0 0 440 330" role="img" aria-label="客户数与供应商数，按月"><line x1="34" x2="384" y1="300.0" y2="300.0" class="grid"/><text x="26" y="304.0" class="ax" text-anchor="end">0</text><line x1="34" x2="384" y1="228.5" y2="228.5" class="grid"/><text x="26" y="232.5" class="ax" text-anchor="end">2</text><line x1="34" x2="384" y1="157.0" y2="157.0" class="grid"/><text x="26" y="161.0" class="ax" text-anchor="end">4</text><line x1="34" x2="384" y1="85.5" y2="85.5" class="grid"/><text x="26" y="89.5" class="ax" text-anchor="end">6</text><line x1="34" x2="384" y1="14.0" y2="14.0" class="grid"/><text x="26" y="18.0" class="ax" text-anchor="end">8</text><polyline points="34.0,121.2 104.0,157.0 174.0,85.5 244.0,121.2 314.0,49.8 384.0,85.5" class="ln s1"/><circle cx="34.0" cy="121.2" r="4.5" class="dot s1"><title>2026-06 · 客户数 5 家</title></circle><circle cx="104.0" cy="157.0" r="4.5" class="dot s1"><title>2026-07 · 客户数 4 家</title></circle><circle cx="174.0" cy="85.5" r="4.5" class="dot s1"><title>2026-08 · 客户数 6 家</title></circle><circle cx="244.0" cy="121.2" r="4.5" class="dot s1"><title>2026-09 · 客户数 5 家</title></circle><circle cx="314.0" cy="49.8" r="4.5" class="dot s1"><title>2026-10 · 客户数 7 家</title></circle><circle cx="384.0" cy="85.5" r="4.5" class="dot s1"><title>2026-11 · 客户数 6 家</title></circle><text x="394.0" y="89.5" class="dl">客户数 6</text><polyline points="34.0,192.8 104.0,192.8 174.0,157.0 244.0,192.8 314.0,157.0 384.0,157.0" class="ln s2"/><circle cx="34.0" cy="192.8" r="4.5" class="dot s2"><title>2026-06 · 供应商数 3 家</title></circle><circle cx="104.0" cy="192.8" r="4.5" class="dot s2"><title>2026-07 · 供应商数 3 家</title></circle><circle cx="174.0" cy="157.0" r="4.5" class="dot s2"><title>2026-08 · 供应商数 4 家</title></circle><circle cx="244.0" cy="192.8" r="4.5" class="dot s2"><title>2026-09 · 供应商数 3 家</title></circle><circle cx="314.0" cy="157.0" r="4.5" class="dot s2"><title>2026-10 · 供应商数 4 家</title></circle><circle cx="384.0" cy="157.0" r="4.5" class="dot s2"><title>2026-11 · 供应商数 4 家</title></circle><text x="394.0" y="161.0" class="dl">供应商数 4</text><text x="34.0" y="322" class="ax" text-anchor="middle">06月</text><text x="104.0" y="322" class="ax" text-anchor="middle">07月</text><text x="174.0" y="322" class="ax" text-anchor="middle">08月</text><text x="244.0" y="322" class="ax" text-anchor="middle">09月</text><text x="314.0" y="322" class="ax" text-anchor="middle">10月</text><text x="384.0" y="322" class="ax" text-anchor="middle">11月</text></svg></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">03 · TOKENS &amp; PLEDGE</span><h2>代币与质押</h2></div><a class="link" href="#/tokens-jia">在代币模块查看 5 枚代币 →</a></div>
+  <div class="g2">
+    <div class="panel"><div class="chart-h"><b>代币统计</b><span class="unit">可比单位 A · 时点 2026-11-30</span></div>
+      <div class="ctiles c3 flat">
+        <div class="kv"><span>成功发行</span><b>5<small>笔</small></b></div>
+        <div class="kv"><span>时点未销毁</span><b>4<small>笔</small></b></div>
+        <div class="kv"><span>成功铸造数量</span><b>2,030,000.000001</b></div>
+      </div>
+      <div class="segbar" role="img" aria-label="可比单位 A：时点未销毁 1,750,000.000001，成功销毁 280,000.000000">
+  <i class="s1" style="flex:1750000"><title>时点未销毁 1,750,000.000001</title></i><i class="s2" style="flex:280000"><title>成功销毁 280,000.000000</title></i></div>
+      <div class="legend"><span><i class="sw s1"></i>时点未销毁 1,750,000.000001</span><span><i class="sw s2"></i>成功销毁 280,000.000000</span></div>
+    </div>
+    <div class="panel"><div class="chart-h"><b>质押摘要</b><span class="unit">按当前去向</span></div><div class="lock-panel"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>权限不足</b><p>质押记录去向与代币关联他人融资</p></div><button class="pill solid" type="button">连接钱包</button></div></div>
+  </div>
+</section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="issuer-stale" data-nav="issuers" data-wallet="0x8A…3F21"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="#/home">首页</a><i>/</i><a href="#/issuers">发行企业</a><i>/</i><span aria-current="page">企业甲（演示）</span></nav>
+<div class="stale"><b>数据未更新</b><span>本次同步未成功，以下为最近一次成功取得的数据：2026-12-09 09:00（UTC+08:00）。</span><button class="pill" type="button">重新读取</button></div>
+<section class="ihero is-stale">
+  <div class="ih-top">
+    <div class="ih-id"><span class="i-avatar xl inv" aria-hidden="true">甲</span>
+      <div><span class="eyebrow-d">ISSUER · 原发行企业</span><h1>企业甲（演示）</h1>
+      <p>Enterprise A (Demo) Limited · 中国香港 · 州／省 不适用 · 香港中环示例道 1 号示例大厦 18 楼（演示）</p></div></div>
+    
+  </div>
+  <div class="hkpis"><div class="hk"><span>同口径代币价值</span><b>1,750,000.00<small>USD</small></b><em>时点 2026-11-30 · 可比单位 A</em></div>
+<div class="hk"><span>成功融资本金 · 近 6 月</span><b>1,750,000.00<small>USDT</small></b><em>3 笔成功融资</em></div>
+<div class="hk"><span>月末未偿本金 · 2026-11</span><b>1,040,000.00<small>USDT</small></b><em>月末当前逾期 0 笔</em></div>
+<div class="hk"><span>销售金额 · 近 6 月</span><b>2,990,000.00<small>USD</small></b><em>合同 · 原币</em></div></div>
+</section>
+<div class="period"><span>统计月份</span><button class="fchip" type="button" aria-current="true">2026-06 — 2026-11（UTC）▾</button></div>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">01 · FINANCING</span><h2>融资统计</h2></div><p>按 UTC 自然月 · 本金以 USDT 记账</p></div>
+  <div class="g2">
+    <div class="panel"><div class="ctiles">
+  <div class="kv"><span>成功融资本金</span><b>1,750,000.00<small>USDT</small></b></div>
+  <div class="kv"><span>已还本金</span><b>710,000.00<small>USDT</small></b></div>
+  <div class="kv"><span>已还利息</span><b>24,850.00<small>USDT</small></b></div>
+  <div class="kv"><span>月末未偿本金 · 11月</span><b>1,040,000.00<small>USDT</small></b></div>
+  <div class="kv"><span>月末当前逾期 · 11月</span><b>0 笔<small>0.00 USDT</small></b></div>
+</div>
+<div class="chart-box"><div class="chart-h"><b>月度融资本金与已还本金</b><div class="legend"><span><i class="sw s1"></i>成功融资本金</span><span><i class="sw s2"></i>已还本金</span></div><span class="unit">USDT</span></div><svg class="chart" viewBox="0 0 720 250" role="img" aria-label="成功融资本金、已还本金，按月，单位 USDT"><line x1="64" x2="708" y1="220.0" y2="220.0" class="grid"/><text x="56" y="224.0" class="ax" text-anchor="end">0</text><line x1="64" x2="708" y1="152.0" y2="152.0" class="grid"/><text x="56" y="156.0" class="ax" text-anchor="end">300K</text><line x1="64" x2="708" y1="84.0" y2="84.0" class="grid"/><text x="56" y="88.0" class="ax" text-anchor="end">600K</text><line x1="64" x2="708" y1="16.0" y2="16.0" class="grid"/><text x="56" y="20.0" class="ax" text-anchor="end">900K</text><path d="M100.66666666666666,220.0V156.0Q100.66666666666666,152.0 104.66666666666666,152.0H112.66666666666666Q116.66666666666666,152.0 116.66666666666666,156.0V220.0Z" class="s1"><title>2026-06 · 成功融资本金 300K USDT</title></path><rect x="118.66666666666666" y="218" width="16" height="2" class="zero"><title>2026-06 · 已还本金 0 USDT</title></rect><text x="117.7" y="242" class="ax" text-anchor="middle">06月</text><rect x="207.99999999999997" y="218" width="16" height="2" class="zero"><title>2026-07 · 成功融资本金 0 USDT</title></rect><path d="M225.99999999999997,220.0V196.8Q225.99999999999997,192.8 229.99999999999997,192.8H237.99999999999997Q241.99999999999997,192.8 241.99999999999997,196.8V220.0Z" class="s2"><title>2026-07 · 已还本金 120K USDT</title></path><text x="225.0" y="242" class="ax" text-anchor="middle">07月</text><rect x="315.3333333333333" y="218" width="16" height="2" class="zero"><title>2026-08 · 成功融资本金 0 USDT</title></rect><rect x="333.3333333333333" y="218" width="16" height="2" class="zero"><title>2026-08 · 已还本金 0 USDT</title></rect><text x="332.3" y="242" class="ax" text-anchor="middle">08月</text><path d="M422.6666666666667,220.0V88.0Q422.6666666666667,84.0 426.6666666666667,84.0H434.6666666666667Q438.6666666666667,84.0 438.6666666666667,88.0V220.0Z" class="s1"><title>2026-09 · 成功融资本金 600K USDT</title></path><path d="M440.6666666666667,220.0V190.0Q440.6666666666667,186.0 444.6666666666667,186.0H452.6666666666667Q456.6666666666667,186.0 456.6666666666667,190.0V220.0Z" class="s2"><title>2026-09 · 已还本金 150K USDT</title></path><text x="439.7" y="242" class="ax" text-anchor="middle">09月</text><rect x="530.0" y="218" width="16" height="2" class="zero"><title>2026-10 · 成功融资本金 0 USDT</title></rect><path d="M548.0,220.0V183.2Q548.0,179.2 552.0,179.2H560.0Q564.0,179.2 564.0,183.2V220.0Z" class="s2"><title>2026-10 · 已还本金 180K USDT</title></path><text x="547.0" y="242" class="ax" text-anchor="middle">10月</text><path d="M637.3333333333333,220.0V31.333333333333343Q637.3333333333333,27.333333333333343 641.3333333333333,27.333333333333343H649.3333333333333Q653.3333333333333,27.333333333333343 653.3333333333333,31.333333333333343V220.0Z" class="s1"><title>2026-11 · 成功融资本金 850K USDT</title></path><path d="M655.3333333333333,220.0V165.06666666666666Q655.3333333333333,161.06666666666666 659.3333333333333,161.06666666666666H667.3333333333333Q671.3333333333333,161.06666666666666 671.3333333333333,165.06666666666666V220.0Z" class="s2"><title>2026-11 · 已还本金 260K USDT</title></path><text x="654.3" y="242" class="ax" text-anchor="middle">11月</text><line x1="64" x2="708" y1="220" y2="220" class="base"/></svg></div></div>
+    <div class="panel"><div class="chart-h"><b>月度业务计数</b><span class="unit">各项分别统计，不相加</span></div>
+      <div class="mcs"><div class="mc"><div class="mc-h"><span>已成立项目</span><b>2</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 已成立项目 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 已成立项目 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-08 · 已成立项目 0"></i><em></em><span>08</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-09 · 已成立项目 1"></i><em>1</em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 已成立项目 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-11 · 已成立项目 0"></i><em></em><span>11</span></div></div></div><div class="mc"><div class="mc-h"><span>已发布需求</span><b>3</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 已发布需求 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 已发布需求 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-08 · 已发布需求 1"></i><em>1</em><span>08</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-09 · 已发布需求 0"></i><em></em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 已发布需求 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-11 · 已发布需求 1"></i><em>1</em><span>11</span></div></div></div><div class="mc"><div class="mc-h"><span>成功融资</span><b>3</b></div><div class="mc-bars"><div class="mc-col"><i style="height:60px" class="" title="2026-06 · 成功融资 1"></i><em>1</em><span>06</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-07 · 成功融资 0"></i><em></em><span>07</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-08 · 成功融资 0"></i><em></em><span>08</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-09 · 成功融资 1"></i><em>1</em><span>09</span></div><div class="mc-col"><i style="height:2px" class="z" title="2026-10 · 成功融资 0"></i><em></em><span>10</span></div><div class="mc-col"><i style="height:60px" class="" title="2026-11 · 成功融资 1"></i><em>1</em><span>11</span></div></div></div></div></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">02 · OPERATIONS</span><h2>经营统计</h2></div><p>本企业与直接交易方 · 原币，不折算</p></div>
+  <div class="g2">
+    <div class="panel"><div class="ctiles c4">
+  <div class="kv"><span>销售金额</span><b>2,990,000.00<small>USD</small></b></div>
+  <div class="kv"><span>销售回款</span><b>2,640,000.00<small>USD</small></b></div>
+  <div class="kv"><span>采购金额</span><b>2,130,000.00<small>USD</small></b></div>
+  <div class="kv"><span>采购付款</span><b>1,980,000.00<small>USD</small></b></div>
+</div>
+<div class="chart-box"><div class="chart-h"><b>月度销售与采购金额</b><div class="legend"><span><i class="sw s1"></i>销售金额</span><span><i class="sw s2"></i>采购金额</span></div><span class="unit">USD · 合同 · 原币</span></div><svg class="chart" viewBox="0 0 720 250" role="img" aria-label="销售金额、采购金额，按月，单位 USD"><line x1="64" x2="708" y1="220.0" y2="220.0" class="grid"/><text x="56" y="224.0" class="ax" text-anchor="end">0</text><line x1="64" x2="708" y1="169.0" y2="169.0" class="grid"/><text x="56" y="173.0" class="ax" text-anchor="end">200K</text><line x1="64" x2="708" y1="118.0" y2="118.0" class="grid"/><text x="56" y="122.0" class="ax" text-anchor="end">400K</text><line x1="64" x2="708" y1="67.0" y2="67.0" class="grid"/><text x="56" y="71.0" class="ax" text-anchor="end">600K</text><line x1="64" x2="708" y1="16.0" y2="16.0" class="grid"/><text x="56" y="20.0" class="ax" text-anchor="end">800K</text><path d="M100.66666666666666,220.0V116.89999999999999Q100.66666666666666,112.89999999999999 104.66666666666666,112.89999999999999H112.66666666666666Q116.66666666666666,112.89999999999999 116.66666666666666,116.89999999999999V220.0Z" class="s1"><title>2026-06 · 销售金额 420K USD</title></path><path d="M118.66666666666666,220.0V144.95Q118.66666666666666,140.95 122.66666666666666,140.95H130.66666666666666Q134.66666666666666,140.95 134.66666666666666,144.95V220.0Z" class="s2"><title>2026-06 · 采购金额 310K USD</title></path><text x="117.7" y="242" class="ax" text-anchor="middle">06月</text><path d="M207.99999999999997,220.0V127.10000000000001Q207.99999999999997,123.10000000000001 211.99999999999997,123.10000000000001H219.99999999999997Q223.99999999999997,123.10000000000001 223.99999999999997,127.10000000000001V220.0Z" class="s1"><title>2026-07 · 销售金额 380K USD</title></path><path d="M225.99999999999997,220.0V150.05Q225.99999999999997,146.05 229.99999999999997,146.05H237.99999999999997Q241.99999999999997,146.05 241.99999999999997,150.05V220.0Z" class="s2"><title>2026-07 · 采购金额 290K USD</title></path><text x="225.0" y="242" class="ax" text-anchor="middle">07月</text><path d="M315.3333333333333,220.0V93.95000000000002Q315.3333333333333,89.95000000000002 319.3333333333333,89.95000000000002H327.3333333333333Q331.3333333333333,89.95000000000002 331.3333333333333,93.95000000000002V220.0Z" class="s1"><title>2026-08 · 销售金额 510K USD</title></path><path d="M333.3333333333333,220.0V134.75Q333.3333333333333,130.75 337.3333333333333,130.75H345.3333333333333Q349.3333333333333,130.75 349.3333333333333,134.75V220.0Z" class="s2"><title>2026-08 · 采购金额 350K USD</title></path><text x="332.3" y="242" class="ax" text-anchor="middle">08月</text><path d="M422.6666666666667,220.0V106.7Q422.6666666666667,102.7 426.6666666666667,102.7H434.6666666666667Q438.6666666666667,102.7 438.6666666666667,106.7V220.0Z" class="s1"><title>2026-09 · 销售金额 460K USD</title></path><path d="M440.6666666666667,220.0V139.85000000000002Q440.6666666666667,135.85000000000002 444.6666666666667,135.85000000000002H452.6666666666667Q456.6666666666667,135.85000000000002 456.6666666666667,139.85000000000002V220.0Z" class="s2"><title>2026-09 · 采购金额 330K USD</title></path><text x="439.7" y="242" class="ax" text-anchor="middle">09月</text><path d="M530.0,220.0V73.54999999999998Q530.0,69.54999999999998 534.0,69.54999999999998H542.0Q546.0,69.54999999999998 546.0,73.54999999999998V220.0Z" class="s1"><title>2026-10 · 销售金额 590K USD</title></path><path d="M548.0,220.0V119.45Q548.0,115.45 552.0,115.45H560.0Q564.0,115.45 564.0,119.45V220.0Z" class="s2"><title>2026-10 · 采购金额 410K USD</title></path><text x="547.0" y="242" class="ax" text-anchor="middle">10月</text><path d="M637.3333333333333,220.0V63.349999999999994Q637.3333333333333,59.349999999999994 641.3333333333333,59.349999999999994H649.3333333333333Q653.3333333333333,59.349999999999994 653.3333333333333,63.349999999999994V220.0Z" class="s1"><title>2026-11 · 销售金额 630K USD</title></path><path d="M655.3333333333333,220.0V111.8Q655.3333333333333,107.8 659.3333333333333,107.8H667.3333333333333Q671.3333333333333,107.8 671.3333333333333,111.8V220.0Z" class="s2"><title>2026-11 · 采购金额 440K USD</title></path><text x="654.3" y="242" class="ax" text-anchor="middle">11月</text><line x1="64" x2="708" y1="220" y2="220" class="base"/></svg></div></div>
+    <div class="panel"><div class="chart-h"><b>月度客户数与供应商数</b><div class="legend"><span><i class="sw s1"></i>客户数</span><span><i class="sw s2"></i>供应商数</span></div><span class="unit">家 · 按月，不跨月相加</span></div><svg class="chart" viewBox="0 0 440 330" role="img" aria-label="客户数与供应商数，按月"><line x1="34" x2="384" y1="300.0" y2="300.0" class="grid"/><text x="26" y="304.0" class="ax" text-anchor="end">0</text><line x1="34" x2="384" y1="228.5" y2="228.5" class="grid"/><text x="26" y="232.5" class="ax" text-anchor="end">2</text><line x1="34" x2="384" y1="157.0" y2="157.0" class="grid"/><text x="26" y="161.0" class="ax" text-anchor="end">4</text><line x1="34" x2="384" y1="85.5" y2="85.5" class="grid"/><text x="26" y="89.5" class="ax" text-anchor="end">6</text><line x1="34" x2="384" y1="14.0" y2="14.0" class="grid"/><text x="26" y="18.0" class="ax" text-anchor="end">8</text><polyline points="34.0,121.2 104.0,157.0 174.0,85.5 244.0,121.2 314.0,49.8 384.0,85.5" class="ln s1"/><circle cx="34.0" cy="121.2" r="4.5" class="dot s1"><title>2026-06 · 客户数 5 家</title></circle><circle cx="104.0" cy="157.0" r="4.5" class="dot s1"><title>2026-07 · 客户数 4 家</title></circle><circle cx="174.0" cy="85.5" r="4.5" class="dot s1"><title>2026-08 · 客户数 6 家</title></circle><circle cx="244.0" cy="121.2" r="4.5" class="dot s1"><title>2026-09 · 客户数 5 家</title></circle><circle cx="314.0" cy="49.8" r="4.5" class="dot s1"><title>2026-10 · 客户数 7 家</title></circle><circle cx="384.0" cy="85.5" r="4.5" class="dot s1"><title>2026-11 · 客户数 6 家</title></circle><text x="394.0" y="89.5" class="dl">客户数 6</text><polyline points="34.0,192.8 104.0,192.8 174.0,157.0 244.0,192.8 314.0,157.0 384.0,157.0" class="ln s2"/><circle cx="34.0" cy="192.8" r="4.5" class="dot s2"><title>2026-06 · 供应商数 3 家</title></circle><circle cx="104.0" cy="192.8" r="4.5" class="dot s2"><title>2026-07 · 供应商数 3 家</title></circle><circle cx="174.0" cy="157.0" r="4.5" class="dot s2"><title>2026-08 · 供应商数 4 家</title></circle><circle cx="244.0" cy="192.8" r="4.5" class="dot s2"><title>2026-09 · 供应商数 3 家</title></circle><circle cx="314.0" cy="157.0" r="4.5" class="dot s2"><title>2026-10 · 供应商数 4 家</title></circle><circle cx="384.0" cy="157.0" r="4.5" class="dot s2"><title>2026-11 · 供应商数 4 家</title></circle><text x="394.0" y="161.0" class="dl">供应商数 4</text><text x="34.0" y="322" class="ax" text-anchor="middle">06月</text><text x="104.0" y="322" class="ax" text-anchor="middle">07月</text><text x="174.0" y="322" class="ax" text-anchor="middle">08月</text><text x="244.0" y="322" class="ax" text-anchor="middle">09月</text><text x="314.0" y="322" class="ax" text-anchor="middle">10月</text><text x="384.0" y="322" class="ax" text-anchor="middle">11月</text></svg></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="sec-t"><div><span class="idx">03 · TOKENS &amp; PLEDGE</span><h2>代币与质押</h2></div><a class="link" href="#/tokens-jia">在代币模块查看 5 枚代币 →</a></div>
+  <div class="g2">
+    <div class="panel"><div class="chart-h"><b>代币统计</b><span class="unit">可比单位 A · 时点 2026-11-30</span></div>
+      <div class="ctiles c3 flat">
+        <div class="kv"><span>成功发行</span><b>5<small>笔</small></b></div>
+        <div class="kv"><span>时点未销毁</span><b>4<small>笔</small></b></div>
+        <div class="kv"><span>成功铸造数量</span><b>2,030,000.000001</b></div>
+      </div>
+      <div class="segbar" role="img" aria-label="可比单位 A：时点未销毁 1,750,000.000001，成功销毁 280,000.000000">
+  <i class="s1" style="flex:1750000"><title>时点未销毁 1,750,000.000001</title></i><i class="s2" style="flex:280000"><title>成功销毁 280,000.000000</title></i></div>
+      <div class="legend"><span><i class="sw s1"></i>时点未销毁 1,750,000.000001</span><span><i class="sw s2"></i>成功销毁 280,000.000000</span></div>
+    </div>
+    <div class="panel"><div class="chart-h"><b>质押摘要</b><span class="unit">按当前去向</span></div><div class="pl"><div class="pl-r"><span>已计入有效质押</span><i><b style="width:67%"></b></i><em>4 条</em></div><div class="pl-r"><span>已质押但不计入有效质押</span><i><b style="width:17%"></b></i><em>1 条</em></div><div class="pl-r"><span>质押上链处理中</span><i><b style="width:0%"></b></i><em>0 条</em></div><div class="pl-r"><span>解押处理中</span><i><b style="width:0%"></b></i><em>0 条</em></div><div class="pl-r"><span>已解押退回</span><i><b style="width:17%"></b></i><em>1 条</em></div><div class="pl-r"><span>已释放待提取</span><i><b style="width:0%"></b></i><em>0 条</em></div></div><p class="note">质押代币 3 笔 · 代币关联他人融资 1 个项目</p></div>
+  </div>
+</section>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="tokens" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="#/home">首页</a><i>/</i><span aria-current="page">代币</span></nav>
+
+<div class="page-head"><div><h1>代币</h1><p>共 12 枚 · 包含已失效与已全部销毁的代币。</p></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens" aria-current="true">全部</a><a class="fchip" href="#/tokens-jia">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 A</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 B</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 10:12</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 C</a><a class="t-iss" href="#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>0.000000<small>DEMO-C</small></b></div>
+    <div><span>代币价值</span><b class="muted-v">不形成</b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-C · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>B · 201</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-21 16:40</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">已全部销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 D</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>代币价值</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-08 09:30</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 E</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>150,000.000000<small>DEMO-E</small></b></div>
+    <div><span>代币价值</span><b>150,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-27 15:05</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 F</a><a class="t-iss" href="#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>420,000.000000<small>DEMO-F</small></b></div>
+    <div><span>代币价值</span><b>420,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>C · 301</b></div>
+    <div><span>成功铸造时间</span><b>2026-11-03 11:18</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article></div>
+<nav class="pager" aria-label="分页"><span aria-current="page">1</span><a href="#/tokens">2</a><a href="#/tokens">下一页 →</a></nav>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="tokens-jia" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="#/home">首页</a><i>/</i><a href="#/issuers">发行企业</a><i>/</i><a href="#/issuer">企业甲（演示）</a><i>/</i><span aria-current="page">代币</span></nav>
+<a class="back" href="#/issuer">← 返回企业甲（演示）</a>
+<div class="page-head"><div><h1>代币</h1><p>共 5 枚 · 包含已失效与已全部销毁的代币。</p></div></div>
+<div class="filters"><span class="f-label">发行企业</span><a class="fchip" href="#/tokens">全部</a><a class="fchip" href="#/tokens-jia" aria-current="true">企业甲（演示）</a><a class="fchip" href="#/tokens">企业乙（演示）</a><a class="fchip" href="#/tokens">企业丙（演示）</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 A</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值</span><b>800,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 B</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div>
+    <div><span>代币价值</span><b>500,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 10:12</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 D</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>代币价值</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-08 09:30</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 E</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>150,000.000000<small>DEMO-E</small></b></div>
+    <div><span>代币价值</span><b>150,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-27 15:05</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">无成功销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 G</a><a class="t-iss" href="#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>0.000000<small>DEMO-G</small></b></div>
+    <div><span>代币价值</span><b class="muted-v">不形成</b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>符号 · 标准</span><b>DEMO-G · ERC-3525</b></div>
+    <div><span>资产槽位 · 代币 ID</span><b>A · 105</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-30 13:50</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">已全部销毁</span></div>
+</article></div>
+
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+<div class="screen" data-screen="token" data-nav="tokens"><div class="wrap page">
+<nav class="crumbs" aria-label="位置"><a href="#/home">首页</a><i>/</i><a href="#/tokens">代币</a><i>/</i><span aria-current="page">示例应收代币 A</span></nav>
+<section class="thead">
+  <div class="th-id">
+    <span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>
+    <div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">有效</span></div>
+      <p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · 应收账款代币</p>
+      <p class="th-iss">原发行企业　<a href="#/issuer">企业甲（演示）</a></p></div>
+  </div>
+  <div class="th-kpis">
+    <div class="kv"><span>成功铸造数量</span><b>1,000,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div class="kv"><span>成功销毁数量</span><b>200,000.000000<small>DEMO-A</small></b></div>
+  </div>
+</section>
+<nav class="seg" aria-label="代币详情分段">
+  <a href="#/token" aria-current="true">链上身份</a><a href="#/token">发行</a><a href="#/token">单位价值</a><a href="#/token">持有与有效性</a><a href="#/token">销毁</a><a href="#/token">关联资料</a>
+</nav>
+<div class="dgrid">
+  <section class="dcard"><h3>链上身份</h3><div class="fgrid">
+    <div class="f"><span>网络</span><b class="net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>链 ID</span><b class="">31337</b></div>
+    <div class="f"><span>发行合约名称</span><b class="">DemoReceivableToken</b></div><div class="f"><span>代币标准</span><b class="">ERC-3525</b></div>
+    <div class="f"><span>资产槽位</span><b class="">A</b></div><div class="f"><span>链上代币 ID</span><b class="">101</b></div>
+  </div><div class="f wide"><span>发行合约地址</span><b class="mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</b></div></section>
+  <div class="dcol">
+    <section class="dcard"><h3>发行</h3><div class="fgrid">
+      <div class="f"><span>成功铸造数量</span><b class="">1,000,000.000001 DEMO-A</b></div><div class="f"><span>成功铸造时间</span><b class="">2026-09-15 14:20（UTC+08:00）</b></div>
+      <div class="f"><span>成功交易凭据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>发行时原币金额</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div>
+    </div></section>
+    <section class="dcard grow"><h3>单位价值</h3><div class="fgrid">
+      <div class="f"><span>当前有效单位价值（USD）</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>成功变动记录</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div>
+    </div></section>
+  </div>
+  <section class="dcard"><h3>持有与有效性</h3><div class="fgrid">
+    <div class="f"><span>有效性</span><b class=""><span class="tag ok">有效</span></b></div><div class="f"><span>有效性依据</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div>
+    <div class="f"><span>当前持有地址</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div><div class="f"><span>当前持有数量</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div>
+  </div></section>
+  <section class="dcard"><h3>销毁</h3><div class="fgrid">
+    <div class="f"><span>成功销毁数量</span><b class="">200,000.000000 DEMO-A</b></div><div class="f"><span>未销毁数量</span><b class="">800,000.000001 DEMO-A</b></div>
+  </div>
+  <div class="rec"><div class="rec-h"><span>成功销毁时间</span><span>数量</span></div>
+    <div class="rec-r"><span>2026-11-20 10:05（UTC+08:00）</span><b>200,000.000000 DEMO-A</b></div></div></section>
+</div>
+<section class="dcard rel-wide"><h3>关联资料</h3><div class="rels">
+  <div class="rel"><div class="rel-h"><b>发行文件</b><span>2 类</span></div>
+    <div class="rel-r"><span>法律意见书</span><span class="tag ok">已取得</span></div>
+    <div class="rel-r"><span>审计报告</span><span class="tag ok">已取得</span></div>
+    <div class="rel-r"><span>原文</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div>
+  <div class="rel"><div class="rel-h"><b>底层资产与交易</b></div><div class="rel-r"><span>应收与交易明细</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div>
+  <div class="rel"><div class="rel-h"><b>质押与融资项目</b></div><div class="rel-r"><span>质押记录与所属项目</span><b class="locked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>权限不足</b></div></div>
+</div></section>
+<div class="lock-bar"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>标有“权限不足”的内容需连接钱包后查看；权限不足时仅显示公开内容。</span><button class="pill solid" type="button">连接钱包</button></div>
+<div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+</div></div>
+</main>
+<footer>
+  <svg class="ring" viewBox="0 0 620 620" aria-hidden="true" fill="none" stroke="var(--wave-brand-on-ink)">
+    <circle cx="310" cy="310" r="300" stroke-opacity=".25" stroke-width="16" stroke-dasharray="1.4 8"/>
+    <circle cx="310" cy="310" r="260" stroke-opacity=".18" stroke-width="1.2"/>
+    <circle cx="310" cy="310" r="200" stroke-opacity=".12" stroke-width="1.2"/>
+  </svg>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>代币信息披露</div>
+        <p class="f-slogan">发行企业可查，<br>代币信息可溯</p>
+      </div>
+      <div class="f-cols">
+        <div><h4>披露内容</h4><a href="#/issuers">发行企业</a><a href="#/tokens">代币</a></div>
+        <div><h4>账户</h4><a href="#">连接钱包</a></div>
+      </div>
+    </div>
+    <div class="f-bottom"><span>数据定时同步；同步失败时显示最近一次成功取得的时间。</span><span>页面数据均为演示数据</span></div>
+  </div>
+</footer>
+<details id="catalogue"><summary>画面目录 · 演示数据</summary><div>
+<a href="#/home">首页</a><a href="#/issuers">发行企业列表</a><a href="#/issuer">企业页 · 已连接钱包</a><a href="#/issuer-public">企业页 · 权限不足</a><a href="#/issuer-stale">企业页 · 数据未更新</a>
+<a href="#/tokens">代币列表 · 全部</a><a href="#/tokens-jia">代币列表 · 按企业甲筛选</a><a href="#/token">代币详情 · DEMO-A</a>
+</div></details>
+<script src="disclosure.js"></script>
+</body>
+</html>
