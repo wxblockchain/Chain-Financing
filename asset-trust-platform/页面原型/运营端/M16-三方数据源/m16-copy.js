@@ -9,7 +9,7 @@ TP.addCopy({
   "无": "None",
   "清除条件": "Clear filters",
   "可以调整或清除查找与筛选条件后再查询。": "Adjust or clear the search and filters, then search again.",
-  "三方数据源 · 资产可信平台": "Third-party data sources · Asset Trust Platform",
+  "三方数据源 · 路明金融科技资产可信平台": "Third-party data sources · LumenFront Asset Verification & Trust Platform",
   "数据源概况": "Data source overview",
   "数据源": "Data source",
   "Traqo 航运跟踪": "Traqo shipment tracking",

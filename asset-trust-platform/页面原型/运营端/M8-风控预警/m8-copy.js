@@ -137,7 +137,7 @@ TP.addCopy({
 "30 天": "30 days",
 "10 天": "10 days",
 "5 天": "5 days",
-"风控预警 · 资产可信平台": "Risk alerts · Asset Trust Platform",
+"风控预警 · 路明金融科技资产可信平台": "Risk alerts · LumenFront Asset Verification & Trust Platform",
 "预警详情": "Alert details",
 "风控预警列表": "Risk alert list",
 "记录处理": "Record handling",

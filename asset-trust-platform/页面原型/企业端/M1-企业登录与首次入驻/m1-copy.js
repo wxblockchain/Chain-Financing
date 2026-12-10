@@ -1,6 +1,6 @@
 /* M1 企业登录与首次入驻：本模块界面文案的英文。只做展示切换；邮箱、地址、姓名、企业名称等业务值按原值展示（data-upstream），不翻译。 */
 TP.addCopy({
-  '企业登录与首次入驻 · 资产可信平台':'Sign in & onboarding · Asset Trust Platform',
+  '企业登录与首次入驻 · 路明金融科技资产可信平台':'Sign in & onboarding · LumenFront Asset Verification & Trust Platform',
   /* 登录 */
   '企业登录':'Enterprise sign-in','使用平台运营分配的登录邮箱和密码登录。':'Sign in with the login email and password assigned by platform operations.',
   '登录邮箱':'Login email','密码':'Password','登录':'Sign in','忘记密码':'Forgot password',

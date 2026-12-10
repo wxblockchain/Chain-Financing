@@ -1,7 +1,7 @@
 /* M14 资金收付 · 运营端 · 模块文案英文（业务值不翻译）。 */
 TP.addCopy({
 "1 份": "1 file",
-"资金收付 · 资产可信平台": "Payments & receipts · Asset Trust Platform",
+"资金收付 · 路明金融科技资产可信平台": "Payments & receipts · LumenFront Asset Verification & Trust Platform",
 "资金收付": "Payments & receipts",
 "资金收付列表": "Payments & receipts list",
 "收付记录列表": "Payment and receipt records",

@@ -1,6 +1,6 @@
 /* M17 展示文案；企业名称、编号、原始日期与金额不翻译。 */
 TP.addCopy({
-  "首页 · 资产可信平台": "Home · Asset Trust Platform",
+  "首页 · 路明金融科技资产可信平台": "Home · LumenFront Asset Verification & Trust Platform",
   "首页": "Home",
   "刷新": "Refresh",
   "数据更新时间": "Data updated",

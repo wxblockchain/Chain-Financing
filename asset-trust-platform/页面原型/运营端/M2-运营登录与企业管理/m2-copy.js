@@ -297,7 +297,7 @@ TP.addCopy({
 "资料完善": "Profile completion",
 "资料提交时间": "Profile submitted at",
 "输入运营账号当前的登录邮箱。": "Enter the current login email of your operations account.",
-"运营登录与企业管理 · 资产可信平台": "Operations sign-in & enterprise management · Asset Trust Platform",
+"运营登录与企业管理 · 路明金融科技资产可信平台": "Operations sign-in & enterprise management · LumenFront Asset Verification & Trust Platform",
 "运营端登录": "Operations sign-in",
 "返回企业管理": "Back to enterprise management",
 "还剩 2 次机会。连续输错 5 次，账号将被临时锁定。": "2 attempts left. After 5 consecutive failures, the account is temporarily locked.",

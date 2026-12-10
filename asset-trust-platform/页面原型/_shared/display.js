@@ -1,10 +1,10 @@
-/* 资产可信平台原型展示层：中英文文案与 IANA 时区格式化（基线：代币发行平台 display.js，组件规范 v1.96）。
+/* 路明金融科技资产可信平台原型展示层：中英文文案与 IANA 时区格式化（基线：代币发行平台 display.js，组件规范 v1.96）。
    不实现钱包、鉴权、校验、账户持久化或请求模拟；浏览器只记住访客的界面语言，账户偏好需接口接入。
    这里只放壳层与评审工具的通用文案，模块文案由模块用 TP.addCopy 追加。 */
 (function(TP){
   'use strict';
   var EN = {
-    '资产可信平台':'Asset Trust Platform','企业端':'Enterprise portal','主导航':'Main navigation','当前位置':'Current location',
+    '路明金融科技资产可信平台':'LumenFront Asset Verification & Trust Platform','企业端':'Enterprise portal','主导航':'Main navigation','当前位置':'Current location',
     '业务':'Business','账户':'Account','应收账款':'Receivables','确权申请':'Confirmation requests','账户信息':'Account information',
     '界面语言':'Interface language','语言':'Language','退出登录':'Sign out','已退出登录':'Signed out','关闭':'Close','取消':'Cancel',
     '复制失败，请重试。':'Could not copy. Please try again.','已复制':'Copied','该入口尚未纳入原型。':'This destination is not included in the prototype.',
@@ -58,7 +58,7 @@
       });originalAttrs.set(el,attrs);
     });
     document.documentElement.lang=TP.language==='en'?'en':'zh-CN';
-    var title=TP.pageTitle||'资产可信平台';
+    var title=TP.pageTitle||'路明金融科技资产可信平台';
     document.title=TP.language==='en'?(EN[title]||title):title;
   };
   TP.renderDisplay=function(){

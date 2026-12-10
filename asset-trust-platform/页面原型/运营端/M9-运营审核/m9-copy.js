@@ -232,7 +232,7 @@ TP.addCopy({
 "待运营审核（预警类预警未处理）": "Pending review (open warning-level alert)",
 "待运营审核 · 存在阻断类风控预警（不能审核通过）": "Pending review · Blocking alert (cannot approve)",
 "关联风控预警读取失败（不能审核通过）": "Related alerts failed to load (cannot approve)",
-"运营审核 · 资产可信平台": "Operations review · Asset Trust Platform",
+"运营审核 · 路明金融科技资产可信平台": "Operations review · LumenFront Asset Verification & Trust Platform",
 "上链": "On chain",
 "上链中": "Recording on chain",
 "上链失败": "On-chain recording failed",

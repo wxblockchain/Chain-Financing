@@ -3,7 +3,7 @@ TP.addCopy({
 "申请状态 · 待处理": "Request status · Pending",
 "申请状态 · 已处理": "Request status · Processed",
 "申请状态": "Request status",
-"确权申请 · 资产可信平台": "Confirmation requests · Asset Trust Platform",
+"确权申请 · 路明金融科技资产可信平台": "Confirmation requests · LumenFront Asset Verification & Trust Platform",
 "债权人发给本企业的确权申请": "Confirmation requests sent to your company by creditors",
 "申请分组": "Request group",
 "待处理": "Pending",

@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 
 <html data-theme="wave" data-end="enterprise" data-module="enterprise-claims" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>应收查看与确权申请 · 资产可信平台</title>
+<title>应收查看与确权申请 · 路明金融科技资产可信平台</title>
 <link rel="stylesheet" href="../../_shared/tokens.css">
 <link rel="stylesheet" href="../../_shared/components.css">
 <link rel="stylesheet" href="m7a-ui.css">
 <link rel="stylesheet" href="../../_shared/wave/wave-app.css">
 </head>
 <body>
-<!-- 资产可信平台 · 企业端 · M7a 应收查看与确权申请（债权人）。
+<!-- 路明金融科技资产可信平台 · 企业端 · M7a 应收查看与确权申请（债权人）。
      由 PRD 2026-11-25 需求评审稿（PRD/企业端/M7a-应收查看与确权申请，提交 36f756a6）出屏；规则、校验与异常分支以 PRD 为准。
      每屏一个 <section data-screen>，约定见 ../../_shared/frame.js 文件头；企业、编号、金额、汇率、日期、VIN、姓名与文件均为演示数据。
      债权人的应收账款详情（F-M7a-09）在本模块内（A 组画面），不再进入 M3。 -->
 <div class="app" hidden="" id="app">
 <aside class="sidebar">
-<div class="brand"><span aria-hidden="true" class="brand-mark">AT</span><div><span class="brand-name">资产可信平台</span><span class="brand-sub">企业端</span></div></div>
+<div class="brand"><span aria-hidden="true" class="brand-mark">AT</span><div><span class="brand-name">路明金融科技资产可信平台</span><span class="brand-sub">企业端</span></div></div>
 <nav aria-label="主导航" class="nav" id="nav"></nav>
 </aside>
 <div class="main">
@@ -23,7 +23,7 @@
 </div>
 </div>
 <div class="focus" hidden="" id="focus">
-<header class="focus-head"><div class="brand"><span aria-hidden="true" class="brand-mark">AT</span><span class="brand-name">资产可信平台</span></div><div class="topbar-tools" id="focusTools"></div></header>
+<header class="focus-head"><div class="brand"><span aria-hidden="true" class="brand-mark">AT</span><span class="brand-name">路明金融科技资产可信平台</span></div><div class="topbar-tools" id="focusTools"></div></header>
 <main class="focus-main" id="focusMain"></main>
 </div>
 <section id="l-list" data-no="L1" data-name="列表 · 默认" data-group="应收账款列表" data-crumb="业务/应收账款" data-nav="receivables" data-layout="app" data-next="l-batch" data-screen="" data-who="creditor">
@@ -241,7 +241,7 @@
 <script src="m7a-copy.js"></script>
 <script src="../../_shared/wave/wave-app.js"></script>
 <script>
-TP.pageTitle = "应收查看与确权申请 · 资产可信平台";
+TP.pageTitle = "应收查看与确权申请 · 路明金融科技资产可信平台";
 TP.routes = {receivables:"l-list"};
 // 这些复选框用于跳转到预设选择画面，保留源画面的预设值，避免返回时残留原生勾选。
 document.addEventListener("click", function(event){

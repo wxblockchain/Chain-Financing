@@ -6,7 +6,7 @@ TP.addCopy({
 "外销未收款金额（美元）": "Export outstanding (USD)", "外销合同金额（美元）": "Export contract amount (USD)", "外采合同金额（美元）": "Purchase contract amount (USD)",
 "外销收款情况": "Export receipt status", "已收款": "Paid", "无外销合同": "No export contract", "部分收款": "Partly paid", "未收款": "Unpaid",
 "详情 · 收款超过外销合同金额（零售、未出库）": "Detail · Receipts exceed contract amount (retail, not out)",
-"合同信息 · 资产可信平台": "Contracts · Asset Trust Platform",
+"合同信息 · 路明金融科技资产可信平台": "Contracts · LumenFront Asset Verification & Trust Platform",
 "合同类型": "Contract type",
 "主合同": "Main contracts",
 "外采合同": "Purchase contracts",

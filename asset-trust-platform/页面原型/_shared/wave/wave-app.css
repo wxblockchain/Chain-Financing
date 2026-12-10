@@ -59,15 +59,19 @@
 @media(max-width:900px){[data-theme="wave"] body:has(#app:not([hidden])){background:linear-gradient(90deg,var(--wave-ink) 180px,var(--bg) 180px)}}
 @media(max-width:600px){[data-theme="wave"] body:has(#app:not([hidden])){background:var(--bg)}}
 [data-theme="wave"] .sidebar .brand{border-bottom:1px solid var(--wave-ink-line);min-height:var(--topbar-h)}
-[data-theme="wave"] .brand-mark{background:var(--wave-accent-grad);color:#FFFFFF;border-radius:var(--radius-pill);font-family:var(--wave-display);font-weight:700}
+/* 品牌标：LumenFront “门”形矢量图标（_shared/brand/）。侧栏为品牌蓝圆角方块 + 白色门；原 “AT” 文字隐藏 */
+[data-theme="wave"] .brand-mark{width:36px;height:36px;border-radius:10px;font-size:0;color:transparent;
+  background:var(--wave-brand) url("../brand/lumenfront-mark-white.svg") center/14px 23px no-repeat}
+[data-theme="wave"] .sidebar .brand-name{font-size:var(--fs-14);line-height:1.3}
+[data-theme="wave"] .sidebar .brand{gap:12px}
 [data-theme="wave"] .sidebar .brand-name{color:#FFFFFF;font-weight:700;letter-spacing:.01em}
 [data-theme="wave"] .sidebar .brand-sub{color:var(--wave-on-ink-faint);letter-spacing:.08em;text-transform:uppercase}
 [data-theme="wave"] .nav-group{color:var(--wave-on-ink-faint);font-size:var(--fs-11);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 [data-theme="wave"] .nav-item{color:var(--wave-on-ink);border-radius:var(--radius-pill);font-weight:400;padding-inline:16px}
 [data-theme="wave"] .nav-item:hover{background:var(--wave-ink-hover);color:#FFFFFF}
 /* 当前菜单仍在墨黑底上：略亮的深色胶囊 + 白字 + 紫色图标，整条侧栏保持全黑（WS-756 反馈） */
-[data-theme="wave"] .nav-item[aria-current="page"]{background:var(--wave-ink-active);color:#FFFFFF;box-shadow:inset 3px 0 var(--wave-violet);font-weight:700}
-[data-theme="wave"] .nav-item[aria-current="page"] svg.i{color:var(--wave-violet)}
+[data-theme="wave"] .nav-item[aria-current="page"]{background:var(--wave-ink-active);color:#FFFFFF;box-shadow:inset 3px 0 var(--wave-brand-on-ink);font-weight:700}
+[data-theme="wave"] .nav-item[aria-current="page"] svg.i{color:var(--wave-brand-on-ink)}
 [data-theme="wave"] .nav-item[aria-disabled="true"]{color:var(--wave-on-ink-faint)}
 [data-theme="wave"] .nav-item .lock{color:var(--wave-on-ink-faint)}
 [data-theme="wave"] .nav-pending-count{background:var(--wave-accent-grad);color:#FFFFFF}
@@ -361,10 +365,10 @@
   --hx-s2:var(--wave-chart-sky);        /* 外销 */
   --hx-profit:var(--wave-violet); --hx-balance:var(--wave-violet);
   --hx-raised:var(--wave-chart-sky);    /* 应收账款本月发生额 */
-  --hx-cycle:var(--wave-chart-navy);    /* 业务周期 */
-  --hx-cycle-1:#9FB0EA; --hx-cycle-2:#8599E2; --hx-cycle-3:#6C82D8; --hx-cycle-4:#566DCB;
-  --hx-cycle-5:#445ABE; --hx-cycle-6:#3449AE; --hx-cycle-7:#283C9C;
-  --hx-profit-1:#C3AEF4; --hx-profit-2:#AC90EE; --hx-profit-3:#9572E8; --hx-profit-4:#7B4AE2; --hx-profit-5:#6537CC; --hx-profit-6:#4F28AA;
+  --hx-cycle:#3191D2;                   /* 业务周期：浅蓝色阶 */
+  --hx-cycle-1:#A9DCF7; --hx-cycle-2:#8ACDF3; --hx-cycle-3:#69BBEC; --hx-cycle-4:#4AA7E2;
+  --hx-cycle-5:#3191D2; --hx-cycle-6:#1F7BBD; --hx-cycle-7:#1566A3;
+  --hx-profit-1:#AEBBEF; --hx-profit-2:#8597E3; --hx-profit-3:#5C73D6; --hx-profit-4:#3450C4; --hx-profit-5:#1530A8; --hx-profit-6:#001392;
   --hx-closed:var(--wave-chart-sky); --hx-live:var(--wave-chart-teal);
   --hx-now:var(--wave-sky-soft); --hx-last:var(--wave-sky);
 }
@@ -470,3 +474,9 @@
 [data-theme="wave"] .fulfil-track>li{display:flex;flex-direction:column}
 [data-theme="wave"] .fulfil-track>li>.fulfil-step-meta{flex:1}
 [data-theme="wave"] .status-grid>div{padding:var(--sp-2) var(--sp-3) !important;align-items:center}
+
+/* 第九轮：品牌蓝很深，墨黑底上改用提亮的品牌蓝（侧栏滚动条滑块、深色概览卡片里的第一色块） */
+[data-theme="wave"] .sidebar ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--wave-brand-on-ink),var(--wave-violet-2)) padding-box}
+[data-theme="wave"] .sidebar ::-webkit-scrollbar-thumb:hover{background:var(--wave-brand-on-ink) padding-box}
+@supports (-moz-appearance:none){[data-theme="wave"] .sidebar{scrollbar-color:var(--wave-brand-on-ink) transparent}}
+.wv-kpi.is-ink .wv-c1{background:var(--wave-brand-on-ink)}

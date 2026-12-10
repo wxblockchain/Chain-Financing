@@ -1,6 +1,6 @@
 /* M12 提单信息 · 运营端 · 模块文案英文（船公司、船名航次、港口、当事方、航程动态等来源原值不翻译）。 */
 TP.addCopy({
-"提单信息 · 资产可信平台": "Bills of lading · Asset Trust Platform",
+"提单信息 · 路明金融科技资产可信平台": "Bills of lading · LumenFront Asset Verification & Trust Platform",
 "演示仅提供部分提单的详情画面。": "This demo includes details for some bills of lading only.",
 "演示文件，不提供真实文件。": "Demo file. No real file is provided.",
 

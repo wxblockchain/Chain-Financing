@@ -146,7 +146,7 @@ TP.addCopy({
   "币种 · EUR": "Currency · EUR",
   "币种 · USD": "Currency · USD",
   "币种 · 全部": "Currency · All",
-  "应收账款 · 资产可信平台": "Receivables · Asset Trust Platform",
+  "应收账款 · 路明金融科技资产可信平台": "Receivables · LumenFront Asset Verification & Trust Platform",
   "应收账款与发票": "Receivables & invoices",
   "应收账款信息": "Receivable information",
   "应收账款到期日": "Receivable due date",

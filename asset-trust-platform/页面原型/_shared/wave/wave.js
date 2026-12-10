@@ -1,13 +1,13 @@
-/* WAVE 登录视觉层（资产可信平台 · 未登录画面）。
+/* WAVE 登录视觉层（路明金融科技资产可信平台 · 未登录画面）。
    须在 liquid-car.js 之前加载（建立 window.CF）。frame.js 在每次切屏时调用 TP.waveLogin(on)：on 为 true 的条件是 focus 骨架且 data-who="none"
    （登录、找回密码、未登录时的改密），此时给 #focus 加 is-wave，并在页头与表单之间放入左侧主视觉：
-   标语 + 居中的液态主体（liquid-car.js：车辆 → 链上区块 → 资金）。所有画面都不放数据气泡（WS-755 第三轮去掉）。
+   标语 + 居中的液态主体（liquid-car.js：LumenFront 标志 → 链上区块 → 资金）。所有画面都不放数据气泡（WS-755 第三轮去掉）。
    只做展示，不改变画面、字段、文案与跳转；主视觉对读屏隐藏。
-   主登录画面（id="login"）按设计稿首页（.is-home）：标语 + 居中的车；右上角“登录”按钮打开登录弹窗（.is-sheet），
-   弹窗内容就是原 login 画面的表单卡片。只有这一屏播放动画；其余未登录画面（错误、锁定、找回密码等）为静态参考：
-   左侧主视觉（车在其中居中）+ 右侧表单，主体为预渲染静态图（.is-static），不创建 WebGL。
-   加载：先显示 car-poster.webp（约 12 KB）；页面 load 后空闲时再建 WebGL，着色器后台编译完成后画布淡入（.is-live）。
-   不支持 WebGL 或 prefers-reduced-motion 时一直显示静态图；离开主登录画面时动画暂停。 */
+   主登录画面（id="login"）按设计稿首页（.is-home）：标语 + 居中的 LumenFront 标志；右上角“登录”按钮打开登录弹窗（.is-sheet），
+   弹窗内容就是原 login 画面的表单卡片。所有未登录画面都播放同一段动画（WS-756 第九轮）；其余未登录画面（错误、锁定、找回密码等）为
+   左侧主视觉（LumenFront 标志在其中居中）+ 右侧表单。
+   加载：先显示 logo-poster.webp（约 12 KB）；页面 load 后空闲时再建 WebGL，着色器后台编译完成后画布淡入（.is-live）。
+   不支持 WebGL 或 prefers-reduced-motion 时一直显示静态图；离开未登录画面时动画暂停。 */
 (function(TP){
   'use strict';
   var CF = window.CF = window.CF || {};
@@ -47,7 +47,7 @@
     if(reduce && reduce.addEventListener) reduce.addEventListener('change', sync);
   }
 
-  function card(){ var sec = document.getElementById('login'); return sec && sec.querySelector('.focus-card'); }
+  function card(){ var sec = lastId && document.getElementById(lastId); return sec && sec.querySelector('.focus-card'); }
   function openSheet(){
     var c = card(); if(!c) return;
     if(!c.querySelector('.wave-sheet-close')){
@@ -75,15 +75,16 @@
   function start(){
     if(started || !CF.HomeLiquid) return;
     started = true;
-    var ok = CF.HomeLiquid.mount(object, !home, function(ready){ live = !!ready; sync(); });
+    var ok = CF.HomeLiquid.mount(object, false, function(ready){ live = !!ready; sync(); });
     if(!ok) CF.HomeLiquid = null;
   }
   function schedule(){
-    var go = function(){ (window.requestIdleCallback || function(f){ return setTimeout(f, 200); })(function(){ if(home) start(); }, {timeout:1500}); };
+    var go = function(){ (window.requestIdleCallback || function(f){ return setTimeout(f, 200); })(function(){ if(lastId) start(); }, {timeout:1500}); };
     if(document.readyState === 'complete') go(); else window.addEventListener('load', go, {once:true});
   }
   function sync(){
-    var still = !home || !!(reduce && reduce.matches);
+    /* WS-756 第九轮：所有未登录画面（主页、登录弹窗、找回密码、错误与锁定提示等）都播放同一段 LumenFront 动画；只有减少动态效果时为静态图 */
+    var still = !lastId || !!(reduce && reduce.matches);
     hero.classList.toggle('is-static', still);
     hero.classList.toggle('is-live', live && !still);
     if(CF.HomeLiquid && live) CF.HomeLiquid.setPaused(still);
@@ -94,15 +95,18 @@
   TP.waveLogin = function(on, screenId){
     var focus = document.getElementById('focus');
     if(!focus) return;
-    var prev = lastId; lastId = on ? screenId : null;
+    lastId = on ? screenId : null;
     focus.classList.toggle('is-wave', !!on);
     if(!on){ focus.classList.remove('is-home'); if(focusEl) closeSheet(false); home = false; if(hero) sync(); return; }
     if(!hero) build(focus);
-    home = screenId === 'login';
+    /* 登录及其各种提示（退出登录、重置 / 修改密码后、登录已结束、错误与锁定等，id 以 login 开头）都用首页布局：
+       标语 + 动画，点“登录”才弹出该画面的登录卡片（WS-756 反馈）；首次登录改密、找回密码仍是左侧主视觉 + 右侧表单 */
+    home = /^login(?!-initial)/.test(screenId);
     focus.classList.toggle('is-home', home);
     if(!home) closeSheet(false);
     sync();
-    /* 从其他未登录画面（找回密码、错误提示等）回到登录时直接展开弹窗；首次打开只显示首页 */
-    if(home && prev && prev !== 'login') openSheet();
+    /* 退出登录、重置密码完成等回到登录时，统一停在首页（标语 + 动画），点右上角“登录”才打开登录弹窗（WS-756 反馈）。
+       弹窗已打开时在登录各提示之间切换（如提交后显示“密码错误”），弹窗保持打开并换成新画面的卡片 */
+    if(home && focus.classList.contains('is-sheet')) openSheet();
   };
 })(window.TP = window.TP || {});

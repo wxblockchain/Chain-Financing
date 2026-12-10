@@ -1,18 +1,18 @@
 <!doctype html>
 <html data-theme="wave" lang="en" data-end="ops" data-module="ops-contracts"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>合同信息 · 资产可信平台</title>
+<title>合同信息 · 路明金融科技资产可信平台</title>
 <link rel="stylesheet" href="../../_shared/tokens.css">
 <link rel="stylesheet" href="../../_shared/components.css">
 <link rel="stylesheet" href="m4.css">
 <link rel="stylesheet" href="../../_shared/wave/wave-app.css">
 </head>
 <body>
-<!-- 资产可信平台 · 运营端 · M4 合同信息（内销合同 / 外采合同 / 外销合同）。
+<!-- 路明金融科技资产可信平台 · 运营端 · M4 合同信息（内销合同 / 外采合同 / 外销合同）。
      由 PRD 2026-11-20 需求评审稿（PRD/运营端/M4-合同信息，提交 fda173d）出屏，并按用户 2026-11-23 反馈调整（内销列表字段、详情页头买卖双方、“-”占位），按 PRD 9670e87 同步内采单价（未开票车辆取内销合同价并标“合同价”），同日按 WS-655 与资产数据其他模块统一呈现（单一查找框、当事方合列、进度与核对 / 明细分层、附件表头、折算标记）；按 PRD a8e28f8a 展示时区随 M2 设置；按 PRD 2e326f30 把三类合同执行进度改为统一图表（已完成 / 未完成 / 总量 / 比率），内销车辆清单改为外销合同号与外销收款情况，外采车辆清单删去上游交货单据；按 PRD 8aa67f74 终端回款进度按金额，批售合同按本合同车辆外销单价比例分摊；按 PRD 42029246 逐笔收付美元值取 M14（收付日期汇率），合计按原币计入后按当前汇率折算并注明；按 PRD fafb8e39 个人客户姓名遮盖、外销客户筛选个人合并为“个人客户”；2026-11-30 按用户要求外采发票清单与内销同为表格，付款记录另列一表（同外销收款记录）；按 PRD 0b4c6251 统一规则改名（主合同 / 主发票 / 收付日期）、列表一列一字段、金额（原币）/ 金额（美元）/ 账期相邻、车辆单价拆列、外采供应商与外销客户名称遮盖；按 PRD c5a93fe2（ERP V1.7）合同不展示账期、主合同价格条款与付款条件相邻；规则、校验与异常分支以 PRD 为准。
      每屏一个 <section data-screen>，约定见 ../../_shared/frame.js 文件头；企业、客户、编号、金额、VIN、日期与文件均为演示数据，汇率按 1 USD = 1,500.00 NGN、1 USD = 7.12345 CNY 演示；2026-12-08 按 PRD 9ce95f9a（WS-748）CNY 按 USD/CNY 折算并按 PRD 范围补齐折算标识，收付记录逐笔美元值不带标识。 -->
 <div class="app" id="app" hidden>
   <aside class="sidebar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">AT</span><div><span class="brand-name">资产可信平台</span><span class="brand-sub">运营端</span></div></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">AT</span><div><span class="brand-name">路明金融科技资产可信平台</span><span class="brand-sub">运营端</span></div></div>
     <nav class="nav" id="nav" aria-label="主导航"></nav>
   </aside>
   <div class="main">
@@ -21,7 +21,7 @@
   </div>
 </div>
 <div class="focus" id="focus" hidden>
-  <header class="focus-head"><div class="brand"><span class="brand-mark" aria-hidden="true">AT</span><span class="brand-name">资产可信平台</span></div><div class="topbar-tools" id="focusTools"></div></header>
+  <header class="focus-head"><div class="brand"><span class="brand-mark" aria-hidden="true">AT</span><span class="brand-name">路明金融科技资产可信平台</span></div><div class="topbar-tools" id="focusTools"></div></header>
   <main class="focus-main" id="focusMain"></main>
 </div>
 
@@ -184,7 +184,7 @@
 <script src="m4-copy.js"></script>
 <script src="../../_shared/wave/wave-app.js"></script>
 <script>
-TP.pageTitle = "合同信息 · 资产可信平台";
+TP.pageTitle = "合同信息 · 路明金融科技资产可信平台";
 TP.routes = {contracts:"c-list"};
 TP.initDetailNav();
 TP.initListFilters();

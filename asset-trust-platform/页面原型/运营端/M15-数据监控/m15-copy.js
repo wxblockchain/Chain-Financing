@@ -88,7 +88,7 @@ TP.addCopy({
 "筛选无结果": "No matching results",
 "·": "·",
 "条": "records",
-"数据监控 · 资产可信平台": "Data monitoring · Asset Trust Platform",
+"数据监控 · 路明金融科技资产可信平台": "Data monitoring · LumenFront Asset Verification & Trust Platform",
 "时间范围": "Time range",
 "今日": "Today",
 "近 7 天": "Last 7 days",

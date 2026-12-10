@@ -16,7 +16,7 @@ TP.addCopy({
 "基础交易": "Underlying transaction",
 "展开": "Expand",
 "已收款金额（美元）": "Collected (USD)",
-"应收账款详情 · 资产可信平台": "Receivable details · Asset Trust Platform",
+"应收账款详情 · 路明金融科技资产可信平台": "Receivable details · LumenFront Asset Verification & Trust Platform",
 "应收账款详情读取失败": "Receivable details could not be loaded",
 "应收账款起算日": "Receivable start date",
 "待债务人确认": "Awaiting debtor confirmation",

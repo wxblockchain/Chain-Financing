@@ -1,6 +1,6 @@
 /* M13 保单信息 · 运营端 · 模块文案英文（业务值不翻译）。 */
 TP.addCopy({
-"保单信息 · 资产可信平台": "Policy information · Asset Trust Platform",
+"保单信息 · 路明金融科技资产可信平台": "Policy information · LumenFront Asset Verification & Trust Platform",
 "保单信息列表": "Policy list",
 "保单列表": "Policy list",
 "筛选保单": "Filter policies",

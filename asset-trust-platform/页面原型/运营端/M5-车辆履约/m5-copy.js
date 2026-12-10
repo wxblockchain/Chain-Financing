@@ -1,6 +1,6 @@
 /* M5 车辆履约 · 运营端 · 模块文案英文（单据编号、主体与客户名称等原值不翻译）。 */
 TP.addCopy({
-"车辆履约 · 资产可信平台": "Vehicle fulfilment · Asset Trust Platform",
+"车辆履约 · 路明金融科技资产可信平台": "Vehicle fulfilment · LumenFront Asset Verification & Trust Platform",
 "演示仅提供部分车辆的详情画面。": "This demo includes details for some vehicles only.",
 "演示仅提供部分应收账款的详情画面。": "This demo includes details for some receivables only.",
 "演示仅提供部分提单的详情画面。": "This demo includes details for some bills of lading only.",

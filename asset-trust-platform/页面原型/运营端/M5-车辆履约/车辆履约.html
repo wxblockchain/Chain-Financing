@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>车辆履约 · 资产可信平台</title>
+<title>车辆履约 · 路明金融科技资产可信平台</title>
 <link rel="stylesheet" href="../../_shared/tokens.css">
 <link rel="stylesheet" href="../../_shared/components.css">
 <link rel="stylesheet" href="m5.css">
 <link rel="stylesheet" href="../../_shared/wave/wave-app.css">
 </head>
 <body>
-<!-- 资产可信平台 · 运营端 · M5 车辆履约（单车维度，WS-660）。
+<!-- 路明金融科技资产可信平台 · 运营端 · M5 车辆履约（单车维度，WS-660）。
      由 PRD（PRD/运营端/M5-车辆履约，cly-v6.0.0 @ e26c0485，WS-674）出屏；规则、校验与异常分支以 PRD 为准。
      详情整页上下排列、物流节点进度横向（用户 2026-11-30 裁定，取代右栏竖排时间线）。
      每屏一个 <section data-screen>，约定见 ../../_shared/frame.js 文件头；企业、客户、VIN、单据号码、金额、汇率与日期均为演示数据。
      2026-12-08 按 PRD 9ce95f9a（WS-748）：CNY 按 USD/CNY 当前汇率折算并带折算标识；外销收款美元值取自 M14，不带折算标识；未找到 VIN 可返回来源位置。 -->
 <div class="app" hidden="" id="app">
 <aside class="sidebar">
-<div class="brand"><span aria-hidden="true" class="brand-mark">AT</span><div><span class="brand-name">资产可信平台</span><span class="brand-sub">运营端</span></div></div>
+<div class="brand"><span aria-hidden="true" class="brand-mark">AT</span><div><span class="brand-name">路明金融科技资产可信平台</span><span class="brand-sub">运营端</span></div></div>
 <nav aria-label="主导航" class="nav" id="nav"></nav>
 </aside>
 <div class="main">
@@ -26,7 +26,7 @@
 </div>
 </div>
 <div class="focus" hidden="" id="focus">
-<header class="focus-head"><div class="brand"><span aria-hidden="true" class="brand-mark">AT</span><span class="brand-name">资产可信平台</span></div><div class="topbar-tools" id="focusTools"></div></header>
+<header class="focus-head"><div class="brand"><span aria-hidden="true" class="brand-mark">AT</span><span class="brand-name">路明金融科技资产可信平台</span></div><div class="topbar-tools" id="focusTools"></div></header>
 <main class="focus-main" id="focusMain"></main>
 </div>
 <section data-crumb="资产数据/车辆履约" data-group="车辆履约列表" data-layout="app" data-name="列表" data-nav="vehicles" data-no="L1" data-screen="" data-who="ops" id="f-list" data-next="f-detail">
@@ -109,7 +109,7 @@
 <script src="m5-copy.js"></script>
 <script src="../../_shared/wave/wave-app.js"></script>
 <script>
-TP.pageTitle = "车辆履约 · 资产可信平台";
+TP.pageTitle = "车辆履约 · 路明金融科技资产可信平台";
 TP.routes = {vehicles:"f-list"};
 TP.initDetailNav();
 TP.initListFilters();

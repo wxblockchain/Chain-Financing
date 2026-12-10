@@ -1,6 +1,6 @@
 /* M11 · 只读汇率与获取情况；来源、来源时间按原值展示。 */
 TP.addCopy({
-  "汇率管理 · 资产可信平台": "Exchange rates · Asset Trust Platform",
+  "汇率管理 · 路明金融科技资产可信平台": "Exchange rates · LumenFront Asset Verification & Trust Platform",
   "汇率详情": "Rate details",
   "汇率列表": "Exchange rate list",
   "当前汇率": "Current rate",

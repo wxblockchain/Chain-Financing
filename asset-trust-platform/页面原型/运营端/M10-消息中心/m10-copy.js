@@ -1,6 +1,6 @@
 /* M10 消息中心（运营端）：本模块界面文案的英文。消息标题与正文的中英文由 _shared/inbox.js 随消息提供；企业名称、单据编号、VIN 按原值展示，不翻译。 */
 TP.addCopy({
-  '消息中心 · 运营端 · 资产可信平台':'Message center · Operations · Asset Trust Platform',
+  '消息中心 · 运营端 · 路明金融科技资产可信平台':'Message center · Operations · LumenFront Asset Verification & Trust Platform',
   /* 页面与画面目录 */
   '消息中心':'Message center','消息详情':'Message details',
   '消息列表':'Message list','全部已读':'Mark all as read','最近消息预览':'Recent messages','消息详情异常':'Message detail exceptions','逐条消息详情':'Message details',

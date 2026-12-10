@@ -2,7 +2,7 @@
    只在 #focus 带 .is-wave 时生效（由 wave.js 按画面切换），其余 focus 画面（入驻准备、首登改密、数据大屏）与业务页不受影响。
    版式：页头通栏 → 左侧主视觉（标语 + 居中的液态主体），右侧表单卡片；≤1100 px 上下排列，≤600 px 主视觉压缩。
    主登录画面（.is-home）按设计稿首页：标语 + 居中的车；右上角“登录”按钮打开登录弹窗（.is-sheet）。
-   主体先显示预渲染静态图 car-poster.webp，WebGL 就绪后画布淡入（.is-live）；静态参考画面只用静态图。
+   主体先显示预渲染静态图 logo-poster.webp，WebGL 就绪后画布淡入（.is-live）；静态参考画面只用静态图。
    取值全部引用 tokens.css 中的 --wave-*；字体随本目录本地打包（SIL OFL，见 *-OFL.txt），不联网加载。 */
 @font-face{font-family:"Syne";font-weight:400 800;font-display:swap;src:url("Syne-latin.woff2") format("woff2")}
 @font-face{font-family:"Lato";font-weight:400;font-display:swap;src:url("Lato-400-latin.woff2") format("woff2")}
@@ -20,7 +20,8 @@
 .focus.is-wave .focus-main:has(>.login-screen:not([hidden])){align-content:center}
 
 /* 页头：品牌墨黑圆标；语言与账号入口为描边胶囊 */
-.focus.is-wave .brand-mark{background:var(--wave-ink);color:var(--card);border-radius:var(--radius-pill);font-family:var(--wave-display);font-weight:700}
+/* 主页与登录页左上角：LumenFront 品牌蓝“门”形矢量图标（WS-756 第九轮），替换原 “AT” 圆标 */
+.focus.is-wave .brand-mark{width:22px;height:36px;border-radius:0;font-size:0;color:transparent;background:url("../brand/lumenfront-mark.svg") center/contain no-repeat}
 .focus.is-wave .brand-name{color:var(--wave-ink);font-weight:700;letter-spacing:.01em}
 .focus.is-wave .focus-head .dd-btn{border:1.5px solid var(--wave-ink);border-radius:var(--radius-pill);background:transparent;color:var(--wave-ink);
   padding-inline:var(--sp-4);font-weight:700;letter-spacing:.06em;transition:background var(--dur-base),color var(--dur-base)}
@@ -34,7 +35,7 @@
 /* 液态主体有独立宿主（.wave-object）：在主视觉中水平居中，高度封顶，避免高屏上过大 */
 .wave-stage{position:relative;min-height:0}
 .wave-object{position:absolute;left:0;right:0;top:50%;height:min(100%,420px);transform:translateY(-50%);
-  background:url("car-poster.webp") center/contain no-repeat;transition:background-size 0s}
+  background:url("logo-poster.webp") center/contain no-repeat;transition:background-size 0s}
 .wave-object .lq-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s var(--ease-out)}
 .wave-object::after{content:"";position:absolute;left:50%;bottom:9%;width:min(40%,280px);height:20px;border-radius:50%;
   background:radial-gradient(closest-side,var(--wave-ground),transparent);transform:translateX(-50%);opacity:.55;pointer-events:none}
@@ -56,13 +57,13 @@
 .focus.is-wave .inp{border:1.5px solid var(--wave-line);border-radius:var(--wave-radius-ctrl);background:var(--card);transition:border-color var(--dur-base)}
 .focus.is-wave .inp:hover{border-color:var(--wave-muted)}
 .focus.is-wave .inp:focus{border-color:var(--wave-ink)}
-.focus.is-wave :focus-visible{outline-color:var(--wave-blue)}
+.focus.is-wave :focus-visible{outline-color:var(--wave-brand)}
 .focus.is-wave .note{border-radius:var(--wave-radius-ctrl)}
 
 /* 按钮：主操作为墨黑胶囊（悬停转蓝），次操作为描边胶囊，文字链保持轻量 */
 .focus.is-wave .btn{border-radius:var(--radius-pill);font-family:var(--wave-sans);font-weight:700;letter-spacing:.06em}
 .focus.is-wave .btn.primary{background:var(--wave-ink);border-color:var(--wave-ink);color:var(--card);text-transform:uppercase}
-.focus.is-wave .btn.primary:hover{background:var(--wave-blue);border-color:var(--wave-blue)}
+.focus.is-wave .btn.primary:hover{background:var(--wave-brand);border-color:var(--wave-brand)}
 .focus.is-wave .btn.primary[aria-disabled="true"],.focus.is-wave .btn.primary:disabled{background:var(--wave-muted);border-color:var(--wave-muted)}
 .focus.is-wave .btn.secondary,.focus.is-wave .btn.outline{border:1.5px solid var(--wave-ink);background:transparent;color:var(--wave-ink)}
 .focus.is-wave .btn.secondary:hover,.focus.is-wave .btn.outline:hover{background:var(--wave-ink);color:var(--card)}
