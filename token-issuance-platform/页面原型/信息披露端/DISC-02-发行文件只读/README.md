@@ -2,7 +2,7 @@
 
 WS-726 · 2026-12-10 · 信息披露端模块原型（静态多屏 + 主流程跳转）
 
-- **业务依据**：`token-issuance-platform/PRD/信息披露端/DISC-02-发行文件只读/` v1.1（01 功能与业务规则、04 验收）。字段、规则、可见范围、校验与异常分支以 PRD 为准，原型只呈现规则生效后的画面。
+- **业务依据**：已改为 `token-issuance-platform/PRD/信息披露端/P3-代币详情/` 与 `token-issuance-platform/PRD/信息披露端/C-公共规则/` v2.0（原 DISC-02 PRD 目录已在 PRD 重组中删除）。本目录只作素材，不再迭代；正式画面见 `../整合原型/`（WS-760）。字段、规则、可见范围、校验与异常分支以 PRD 为准，原型只呈现规则生效后的画面。
 - **视觉与交互基线**：`../_shared/` v9（WS-757，提交 `68ab0052`）。样式、字体和画面切换引用 `../_shared/disclosure.css`、`../_shared/disclosure.js`，没有复制或修改共用文件；模块特有样式写在 `index.html` 的 `<style>` 中，只使用 `disclosure.css` 已有的变量。
 - **业务内容来源**：2026-12-10 按 PRD v1.1 交付的发行文件原型（40 屏），迁移到新基线。旧整合原型的壳层、`host.js`、`adapter.js`、`inventory.json` 不再使用。
 - 页面数据均为演示数据。

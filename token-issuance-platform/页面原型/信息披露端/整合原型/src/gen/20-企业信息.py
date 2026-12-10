@@ -425,6 +425,45 @@ S.append(screen('issuer-nonissuer', '企业页', '从代币详情进入的实际
                      + nd_fin + nd_ops + token_section(False, nonissuer=True),
                      [('代币', 'tokens'), ('示例应收代币 A', 'token'), ('企业丁（演示）', '')]), connect='issuer-connect'))
 
+# 阶段 3（WS-760）：资金方从代币详情质押分区“查看 企业丁 企业融资月度统计”进入，同一企业的资金方画面
+ND = {'loan': [0, 1, 0, 0, 1, 0], 'prin': [0, 450000, 0, 0, 500000, 0], 'rp': [0, 0, 0, 90000, 90000, 90000],
+      'ri': [0, 0, 0, 3150, 3150, 3150], 'out': [0, 450000, 450000, 360000, 770000, 680000], 'clr': [0] * 6,
+      'disb': {'USDT': [0, 450000, 0, 0, 500000, 0]}}
+nd_kpis_f = ('<div class="hk"><span>成功发行笔数</span><b>0<small>笔</small></b><em>本端没有该企业的成功发行记录</em></div>'
+             f'<div class="hk"><span>成功融资笔数</span><b>{sum(ND["loan"])}<small>笔</small></b><em>{FIN_RANGE}（UTC）</em></div>'
+             f'<div class="hk"><span>成功融资本金</span><b>{money(sum(ND["prin"]))}<small>USDT</small></b><em>{FIN_RANGE}（UTC）</em></div>'
+             f'<div class="hk"><span>月末未偿本金 · {FIN_M[-1]}</span><b>{money(ND["out"][-1])}<small>USDT</small></b><em>月末当前逾期 0 笔</em></div>')
+nd_tiles = (f'<p class="cap">期间小计 {FIN_RANGE}（UTC）· 月末值取 {FIN_M[-1]}</p><div class="ctiles c4">'
+            f'<div class="kv"><span>成功融资本金</span><b>{money(sum(ND["prin"]))}<small>USDT</small></b></div>'
+            f'<div class="kv"><span>已还本金</span><b>{money(sum(ND["rp"]))}<small>USDT</small></b></div>'
+            f'<div class="kv"><span>已还利息</span><b>{money(sum(ND["ri"]))}<small>USDT</small></b></div>'
+            f'<div class="kv"><span>当月结清</span><b>0 笔</b></div>'
+            f'<div class="kv"><span>月末未偿本金</span><b>{money(ND["out"][-1])}<small>USDT</small></b></div>'
+            f'<div class="kv"><span>月末当前逾期</span><b>0 笔<small>0.00 USDT</small></b></div>'
+            f'<div class="kv multi span2"><span>实际放款金额 · 按结算币种</span><div><b>{money(sum(ND["disb"]["USDT"]))}<small>USDT</small></b></div></div></div>')
+nd_chart = ('<div class="chart-box"><div class="chart-h"><b>月度成功融资本金与已还本金</b>' + legend(('成功融资本金', 's1'), ('已还本金', 's2'))
+            + '<span class="unit">USDT</span></div>'
+            + bar_chart(FIN_M, [('成功融资本金', 's1', ND['prin']), ('已还本金', 's2', ND['rp'])], '企业丁成功融资本金与已还本金，按月，单位 USDT', 'USDT') + '</div>')
+nd_fin_f = (f'<section class="sec">{sec_head("01 · FINANCING", "企业融资月度统计", nd_meta, nd_link.replace("fin-detail-public", "fin-detail"))}'
+            f'<div class="pbar"><span>统计月份</span><button class="fchip" type="button" aria-current="true">{FIN_RANGE}（UTC）▾</button></div>'
+            f'<div class="g2"><div class="panel">{nd_tiles}{nd_chart}</div>{nd_counts}</div></section>')
+nd_pledge = ('<section class="sec">' + sec_head('03 · TOKENS &amp; PLEDGE', '代币与质押', '本企业作为实际融资企业的项目')
+             + '<div class="g2 even"><div class="panel"><div class="chart-h"><b>企业代币统计</b></div>'
+             + state_box('本端没有该企业的成功发行记录', '', empty=True) + '</div>'
+             + '<div class="panel"><div class="chart-h"><b>质押摘要</b><span class="unit">本企业项目中的质押记录 · 按当前去向</span></div>'
+             + '<div class="pl"><div class="pl-r"><span>已计入有效质押</span><i><b style="width:100%"></b></i><em>3 条</em></div>'
+             + '<div class="pl-r"><span>质押上链处理中</span><i><b style="width:34%"></b></i><em>1 条</em></div></div>'
+             + '<div class="ctiles c2 flat"><div class="kv"><span>质押代币笔数</span><b>3 笔</b></div>'
+             + '<div class="kv"><span>质押价值 · 计价时点 2026-11-30</span><b>1,240,000.00<small>USD</small></b></div></div>'
+             + '<p class="note">具体质押记录在各代币详情中查看。</p></div></div></section>')
+S.append(screen('issuer-nonissuer-funder', '企业页', '从代币详情进入的实际融资企业 · 无发行记录 · 已连接',
+                page('<a class="back" href="#/token-funder">← 返回 示例应收代币 A</a>'
+                     + hero(funder=True, name='企业丁（演示）', av='丁', eyebrow='ENTERPRISE · 实际融资企业',
+                            fields=nd_fields + [('企业登记号码', '<span class="mask">SG-•••••417</span>')], kpis=nd_kpis_f)
+                     + nd_fin_f + nd_ops + nd_pledge,
+                     [('代币', 'tokens'), ('示例应收代币 A', 'token-funder'), ('企业丁（演示）', '')]),
+                wallet=WALLET, wallet_panel='issuer-wallet'))
+
 # ======================= 完整月度统计表 =======================
 def fin_table(funder):
     hdr1 = '<tr><th rowspan="2" class="stick">月份（UTC）</th><th colspan="3" class="grp">计数 · 笔</th>'

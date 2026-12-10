@@ -239,3 +239,126 @@
 .kv.multi>div{display:flex;flex-wrap:wrap;gap:4px 22px}
 .sec .mcs{align-content:start}
 .lock-panel .pill{white-space:nowrap;flex:none}
+
+/* ---------- 代币（阶段 3 · WS-760）：代币列表、代币详情 ---------- */
+/* 代币列表：三组筛选 */
+.fpanel{display:grid;gap:10px;background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);padding:18px 22px;margin-bottom:20px}
+.fpanel .filters{margin:0}
+.fpanel .f-label{min-width:72px}
+.fpanel .clear{margin-left:auto;font-size:13px;font-weight:700;color:var(--wave-brand)}
+.fsum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-6px 0 18px;font-size:13px;color:var(--wave-muted-ink)}
+.fsum .sec-time{margin:0}
+.t-metrics .na{font-size:14px;margin-top:8px}
+.t-tags .na{font-size:12px}
+.t-iss.none{color:var(--wave-muted-ink)}
+/* 代币详情：头部 */
+.thead .th-iss .meta{margin-left:8px;color:var(--wave-muted-ink)}
+.thead .th-kpis .kv b small{display:block}
+.thead .th-kpis .kv em{display:block;margin-top:4px;font-style:normal;font-size:11px;color:var(--wave-muted-ink)}
+.seg{max-width:100%;overflow-x:auto}
+.seg a{white-space:nowrap}
+.tsec{scroll-margin-top:76px}
+.tsec .sec-t .sec-meta{max-width:760px}
+.sub-h{display:flex;align-items:baseline;gap:10px;margin:0}
+.sub-h b{font-size:15px}
+.sub-h span{font-size:12px;color:var(--wave-muted-ink)}
+.sub-h .tag{margin-left:auto}
+.fgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fgrid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fgrid .f.span2{grid-column:span 2}
+.fgrid .f.span3{grid-column:span 3}
+.fgrid .f.all{grid-column:1/-1}
+.f b small{font-size:12px;font-weight:400;color:var(--wave-muted-ink)}
+.f b .na,.f b .prot{font-size:13px}
+.f em{font-style:normal;font-size:12px;color:var(--wave-muted-ink)}
+.f.flagged{box-shadow:inset 0 0 0 1.5px var(--wave-c-warn-bg)}
+/* 公众：受限内容的行内说明 */
+.lock-line{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--wave-line);border-radius:var(--radius-ctrl);padding:10px 14px;font-size:13px;color:var(--wave-muted-ink)}
+.lock-line .ic{width:15px;height:15px;color:var(--wave-c-neutral)}
+.lock-line b{color:var(--wave-c-neutral)}
+.lock-line .pill{margin-left:auto;height:32px;font-size:13px;white-space:nowrap}
+/* 记录表 */
+.ltable{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.ltable th,.ltable td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--wave-line-faint)}
+.ltable thead th{font-size:12px;font-weight:700;color:var(--wave-muted-ink);white-space:nowrap}
+.ltable td.n,.ltable th.n{text-align:right;white-space:nowrap}
+.ltable td small{display:block;color:var(--wave-muted-ink);font-size:12px;margin-top:2px}
+.ltable tr:last-child td{border-bottom:0}
+.ltable .mono{font-size:12px;word-break:break-all}
+.ltable tr.void td{color:var(--wave-muted-ink)}
+.tbl-x{overflow-x:auto}
+/* 文件目录 */
+.flist{display:grid;gap:10px}
+.fcat{display:grid;gap:8px}
+.fcat>h4{margin:6px 0 0;font-size:13px;color:var(--wave-muted-ink);font-weight:700}
+.frow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--wave-tile);border-radius:var(--radius-ctrl);padding:12px 16px}
+.frow>.ic{width:22px;height:22px;color:var(--wave-brand)}
+.frow .fn{display:grid;gap:4px;min-width:0}
+.frow .fn b{font-size:14px}
+.frow .fn span{font-size:12px;color:var(--wave-muted-ink)}
+.frow .fn .mono{font-size:11px;word-break:break-all;color:var(--wave-muted-ink)}
+.frow .fa{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.frow .fa .pill{height:32px;font-size:13px;white-space:nowrap}
+.frow .fa .muted{font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
+.frow.void{background:var(--wave-card);border:1.5px dashed var(--wave-line)}
+.frow.void>.ic{color:var(--wave-muted)}
+.fpub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+/* 交易链：上游 → 本笔 → 下游 */
+.flow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.fcol{display:grid;gap:10px;align-content:start;min-width:0}
+.fcol>h4{margin:0;font-size:13px;display:flex;align-items:center;gap:8px}
+.fcol>h4 .tag{height:20px;font-size:11px}
+.doc{background:var(--wave-tile);border-radius:var(--radius-ctrl);padding:12px 14px;display:grid;gap:6px;font-size:13px}
+.doc-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.doc-h b{font-size:13px}
+.doc-h span{font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
+.doc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.doc dt{color:var(--wave-muted-ink);font-size:12px;white-space:nowrap}
+.doc dd{margin:0;font-weight:700;font-size:12px;text-align:right;word-break:break-all}
+.doc dd small{font-weight:400;color:var(--wave-muted-ink)}
+/* 履约节点 */
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.tl li{position:relative;padding:22px 8px 0 0;display:grid;gap:3px;font-size:12px;color:var(--wave-muted-ink)}
+.tl li::before{content:"";position:absolute;left:0;top:5px;width:10px;height:10px;border-radius:50%;background:var(--chart-1)}
+.tl li::after{content:"";position:absolute;left:12px;right:2px;top:9px;height:2px;background:var(--wave-line)}
+.tl li:last-child::after{display:none}
+.tl li b{font-size:13px;color:var(--wave-ink)}
+.tl li.ret::before{background:var(--wave-c-warn)}
+/* 提单与航程 */
+.bl{border:1.5px solid var(--wave-line-soft);border-radius:var(--radius-ctrl);padding:16px;display:grid;gap:12px}
+.bl-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bl-h b{font-size:15px}
+.bl-h .mono{font-size:13px}
+.bl-h .tag{margin-left:auto}
+.voy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dyn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.dyn h5{margin:0 0 4px;font-size:12px;color:var(--wave-muted-ink)}
+/* 质押记录 */
+.pcard{border:1.5px solid var(--wave-line-soft);border-radius:var(--radius-ctrl);padding:18px;display:grid;gap:14px}
+.pc-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pc-h b{font-size:15px}
+.pc-h .mono{font-size:12px;color:var(--wave-muted-ink)}
+.pc-h .tags{margin-left:auto;display:flex;gap:8px}
+.proj{background:var(--wave-tile);border-radius:var(--radius-ctrl);padding:14px 16px;display:grid;gap:12px}
+.proj .fgrid .f{background:var(--wave-card)}
+.proj-h{display:flex;align-items:center;gap:10px}
+.proj-h b{font-size:14px}
+.proj-h .link{margin-left:auto;font-size:13px}
+.hist{font-size:12px;color:var(--wave-muted-ink)}
+.hist b{color:var(--wave-ink)}
+.panel .state-box{box-shadow:none;background:var(--wave-tile);padding:22px 24px}
+.lock-panel.tall{min-height:240px}
+.lock-panel ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.lock-panel li{font-size:12px;background:var(--wave-card);border-radius:var(--radius-pill);padding:3px 10px;color:var(--wave-copy)}
+.g2.even>.panel{min-width:0}
+.ratio{display:grid;gap:6px}
+.ratio .segbar{height:10px}
+/* 代币详情：字段值按文本排版，补充说明另起一行；分区内多块面板留间距 */
+.tsec .f b{display:block;line-height:1.5}
+.tsec .f b .net-i{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.tsec .f b small{display:block;margin-top:2px;font-weight:400}
+.tsec .f b .tag{vertical-align:middle}
+.tsec .f b.mono{font-size:12px}
+.tsec>.panel+.panel{margin-top:20px}
+.stack{display:grid;gap:20px}
+.pub-hold{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
