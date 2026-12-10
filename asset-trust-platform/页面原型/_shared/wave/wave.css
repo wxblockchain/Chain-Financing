@@ -2,7 +2,7 @@
    只在 #focus 带 .is-wave 时生效（由 wave.js 按画面切换），其余 focus 画面（入驻准备、首登改密、数据大屏）与业务页不受影响。
    版式：页头通栏 → 左侧主视觉（标语 + 居中的液态主体），右侧表单卡片；≤1100 px 上下排列，≤600 px 主视觉压缩。
    主登录画面（.is-home）按设计稿首页：标语 + 居中的车；右上角“登录”按钮打开登录弹窗（.is-sheet）。
-   主体先显示预渲染静态图 logo-poster.webp，WebGL 就绪后画布淡入（.is-live）；静态参考画面只用静态图。
+   主体先显示预渲染静态图 logo-poster.webp，预渲染动画加载后淡入（.is-live）；静态参考画面只用静态图。
    取值全部引用 tokens.css 中的 --wave-*；字体随本目录本地打包（SIL OFL，见 *-OFL.txt），不联网加载。 */
 @font-face{font-family:"Syne";font-weight:400 800;font-display:swap;src:url("Syne-latin.woff2") format("woff2")}
 @font-face{font-family:"Lato";font-weight:400;font-display:swap;src:url("Lato-400-latin.woff2") format("woff2")}
@@ -40,14 +40,14 @@ html:lang(en) .wave-copy .wave-zh,html:not(:lang(en)) .wave-copy .wave-en{displa
 .wave-stage{position:relative;min-height:0}
 .wave-object{position:absolute;left:0;right:0;top:50%;height:min(100%,420px);transform:translateY(-50%);
   background:url("logo-poster.webp") center/contain no-repeat;transition:background-size 0s}
-.wave-object .lq-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s var(--ease-out)}
+.wave-object .lq-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .6s var(--ease-out)}
 .wave-object::after{content:"";position:absolute;left:50%;bottom:9%;width:min(40%,280px);height:20px;border-radius:50%;
   background:radial-gradient(closest-side,var(--wave-ground),transparent);transform:translateX(-50%);opacity:.55;pointer-events:none}
-/* 动画就绪：画布淡入后隐去静态图，地面阴影交给动画 */
+/* 动画就绪：动画淡入后隐去静态图，保留地面阴影 */
 .wave-hero.is-live .wave-object{background-image:none}
 .wave-hero.is-live .lq-canvas{opacity:1}
 .wave-hero:not(.is-live) .lq-shadow{display:none}
-.wave-hero.is-live .wave-object::after{display:none}
+
 .wave-object .lq-shadow{position:absolute;left:50%;bottom:9%;width:min(40%,280px);height:20px;border-radius:50%;
   background:radial-gradient(closest-side,var(--wave-ground),transparent);transform:translateX(-50%);pointer-events:none}
 

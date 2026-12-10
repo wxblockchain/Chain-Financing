@@ -1,16 +1,15 @@
 /* WAVE 登录视觉层（路明金融科技资产可信平台 · 未登录画面）。
-   须在 liquid-door.js 之前加载（建立 window.CF）。frame.js 在每次切屏时调用 TP.waveLogin(on)：on 为 true 的条件是 focus 骨架且 data-who="none"
+   frame.js 在每次切屏时调用 TP.waveLogin(on)：on 为 true 的条件是 focus 骨架且 data-who="none"
    （登录、找回密码、未登录时的改密），此时给 #focus 加 is-wave，并在页头与表单之间放入左侧主视觉：
-   标语 + 居中的液态主体（liquid-door.js：LumenFront 标志 → 链上区块 → 资金）。所有画面都不放数据气泡（WS-755 第三轮去掉）。
+   标语 + 居中的液态主体（LumenFront 标志 → 链上区块 → 资金）。所有画面都不放数据气泡（WS-755 第三轮去掉）。
    只做展示，不改变画面、字段、文案与跳转；主视觉对读屏隐藏。
    主登录画面（id="login"）按设计稿首页（.is-home）：标语 + 居中的 LumenFront 标志；右上角“登录”按钮打开登录弹窗（.is-sheet），
    弹窗内容就是原 login 画面的表单卡片。所有未登录画面都播放同一段动画（WS-756 第九轮）；其余未登录画面（错误、锁定、找回密码等）为
    左侧主视觉（LumenFront 标志在其中居中）+ 右侧表单。
-   加载：先显示 logo-poster.webp（约 12 KB）；页面 load 后空闲时再建 WebGL，着色器后台编译完成后画布淡入（.is-live）。
-   不支持 WebGL 或 prefers-reduced-motion 时一直显示静态图；离开未登录画面时动画暂停。 */
+   加载：先显示静态海报，预渲染动画加载完后淡入；减少动态效果时保留静态图。 */
 (function(TP){
   'use strict';
-  var CF = window.CF = window.CF || {};
+  var motionUrl = new URL('hero-motion.webp', document.currentScript.src).href;
   if(TP.addCopy) TP.addCopy({
     '登录':'Sign in','关闭登录弹窗':'Close sign-in dialog'
   });
@@ -20,7 +19,7 @@
     '<div class="wave-copy">'+
       '<p class="wave-slogan">'+
         '<span class="wave-en">Verify <em>assets</em>. Build <em>trust</em>. Connect <em>value</em>.</span>'+
-        '<span class="wave-zh">以真实建立<em>信任</em>，以<em>信任</em>链接价值</span>'+
+        '<span class="wave-zh">以<em>真实</em>建立<em>信任</em>，以<em>信任</em>链接<em>价值</em></span>'+
       '</p>'+
       '<p class="wave-tagline">'+
         '<span class="wave-zh">通过资产核验、全程追溯与链上存证，为现实资产链接全球资本建立信任基础。</span>'+
@@ -32,7 +31,7 @@
     '</div>';
 
   var hero = null, object = null, focusEl = null, loginBtn = null;
-  var started = false, live = false, home = false, lastId = null, opener = null;
+  var motion = null, live = false, home = false, lastId = null, opener = null;
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
@@ -81,24 +80,19 @@
     if(returnFocus && home) loginBtn.focus();
   }
 
-  /* 动画只在主登录画面、页面加载完且浏览器空闲后启动，不和首屏抢主线程 */
-  function start(){
-    if(started || !CF.HomeLiquid) return;
-    started = true;
-    var ok = CF.HomeLiquid.mount(object, false, function(ready){ live = !!ready; sync(); });
-    if(!ok) CF.HomeLiquid = null;
-  }
-  function schedule(){
-    var go = function(){ (window.requestIdleCallback || function(f){ return setTimeout(f, 200); })(function(){ if(lastId) start(); }, {timeout:1500}); };
-    if(document.readyState === 'complete') go(); else window.addEventListener('load', go, {once:true});
-  }
+  /* 预渲染动画避免首屏编译着色器；加载完成前保留静态海报。 */
   function sync(){
-    /* WS-756 第九轮：所有未登录画面（主页、登录弹窗、找回密码、错误与锁定提示等）都播放同一段 LumenFront 动画；只有减少动态效果时为静态图 */
     var still = !lastId || !!(reduce && reduce.matches);
+    if(still && motion){ motion.remove(); motion = null; live = false; }
+    if(!still && !motion){
+      var img = new Image();
+      motion = img; img.className = 'lq-canvas'; img.alt = '';
+      img.onload = function(){ if(motion === img){ live = true; hero.classList.add('is-live'); } };
+      img.onerror = function(){ if(motion === img){ motion = null; img.remove(); } };
+      object.appendChild(img); img.src = motionUrl;
+    }
     hero.classList.toggle('is-static', still);
     hero.classList.toggle('is-live', live && !still);
-    if(CF.HomeLiquid && live) CF.HomeLiquid.setPaused(still);
-    if(!still && !started) schedule();
   }
 
   /* on：是否未登录 focus 画面；screenId：当前画面 id */
