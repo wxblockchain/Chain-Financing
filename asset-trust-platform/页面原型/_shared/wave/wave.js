@@ -1,7 +1,7 @@
 /* WAVE 登录视觉层（路明金融科技资产可信平台 · 未登录画面）。
-   须在 liquid-car.js 之前加载（建立 window.CF）。frame.js 在每次切屏时调用 TP.waveLogin(on)：on 为 true 的条件是 focus 骨架且 data-who="none"
+   须在 liquid-door.js 之前加载（建立 window.CF）。frame.js 在每次切屏时调用 TP.waveLogin(on)：on 为 true 的条件是 focus 骨架且 data-who="none"
    （登录、找回密码、未登录时的改密），此时给 #focus 加 is-wave，并在页头与表单之间放入左侧主视觉：
-   标语 + 居中的液态主体（liquid-car.js：LumenFront 标志 → 链上区块 → 资金）。所有画面都不放数据气泡（WS-755 第三轮去掉）。
+   标语 + 居中的液态主体（liquid-door.js：LumenFront 标志 → 链上区块 → 资金）。所有画面都不放数据气泡（WS-755 第三轮去掉）。
    只做展示，不改变画面、字段、文案与跳转；主视觉对读屏隐藏。
    主登录画面（id="login"）按设计稿首页（.is-home）：标语 + 居中的 LumenFront 标志；右上角“登录”按钮打开登录弹窗（.is-sheet），
    弹窗内容就是原 login 画面的表单卡片。所有未登录画面都播放同一段动画（WS-756 第九轮）；其余未登录画面（错误、锁定、找回密码等）为

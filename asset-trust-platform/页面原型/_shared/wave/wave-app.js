@@ -190,6 +190,12 @@
   if(MODULE === 'messages') messages();
   collection();
 
+  /* 侧栏名称只排一行：英文全称较长时省略号收尾，悬停时提示全称（文案在切换语言后才确定，所以悬停时再取） */
+  (function(){
+    var n = document.querySelector('.sidebar .brand-name');
+    if(n) n.addEventListener('mouseenter', function(){ n.title = n.scrollWidth > n.clientWidth ? n.textContent.trim() : ''; });
+  })();
+
   /* 顶栏工具（语言、消息、账号）移到侧栏左下角（WS-756 第二轮）；frame.js 仍按 #tools 渲染与定位 */
   (function(){
     var bar = document.querySelector('.main>.topbar'), side = document.querySelector('.app>.sidebar');
