@@ -69,6 +69,7 @@ TP.addCopy({
 "可以调整或清除条件后再查询。": "Adjust or clear the conditions and search again.",
 "清除条件": "Clear conditions",
 "应收账款列表读取失败": "Unable to load receivables",
+"申请详情读取失败": "Unable to load request details",
 "暂时无法读取，请稍后重试。已填写的条件已保留。": "Unable to load right now. Try again later. Your conditions are kept.",
 "重试": "Retry",
 

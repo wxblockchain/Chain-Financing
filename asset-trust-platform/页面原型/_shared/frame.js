@@ -488,19 +488,28 @@
   /* 列表进入的详情页（三级及以上面包屑）：标题行滚动时吸附在顶栏下方，编号与操作按钮始终可见。
      --sticky-head-h 供详情分区导航与锚点偏移使用；吸附后加底线区分滚动内容。 */
   var stickyHead = null;
-  /* 列表分页（PRD M2 §5.8 业务列表通用规则）：卡片加 data-pager 即在表格下方生成分页条；
-     data-pager 的值为符合条件的总数（缺省为本页行数），每页 10 条。只展示第 1 页，不实现翻页。 */
-  var PAGE_TOAST = '演示数据只提供第 1 页。';
+  /* 列表分页（全平台统一，设计规范见 design-system/列表与详情规范.md §2.4）：卡片加 data-pager 即在表格下方生成分页条；
+     data-pager 的值为符合条件的总数（缺省为本页行数）。左侧“共 N 条”与每页条数（10 / 20 / 50，默认 10），右侧页码。
+     只展示每页 10 条的第 1 页，不实现翻页与切换条数。详情内的子列表（回款记录、车辆清单等）全部列出，不加分页。 */
+  var PAGE_TOAST = '演示数据只提供第 1 页。', SIZE_TOAST = '演示数据只提供每页 10 条。', SIZES = [10, 20, 50];
   TP.buildPager = function(count, label){
     var pager = document.createElement('nav'); pager.className = 'asset-pagination'; pager.setAttribute('aria-label', label || '分页');
     var pages = Math.max(1, Math.ceil(count/10)), later = pages>1 ? ' data-toast="'+PAGE_TOAST+'"' : ' disabled', buttons = '';
     for(var n=2; n<=pages; n++) buttons += '<button class="btn sm ghost" type="button" aria-label="第 '+n+' 页" data-toast="'+PAGE_TOAST+'">'+n+'</button>';
-    pager.innerHTML = '<span class="pagination-total"><span>共</span> '+count+' <span>条</span></span><div class="pagination-controls">'+
+    var sizes = SIZES.map(function(n){ return '<option value="'+n+'"'+(n===10?' selected':'')+'>'+n+' 条/页</option>'; }).join('');
+    pager.innerHTML = '<div class="pagination-info"><span class="pagination-total"><span>共</span> '+count+' <span>条</span></span>'+
+      '<label class="page-size"><span class="sr-only">每页条数</span><select class="inp" aria-label="每页条数">'+sizes+'</select></label></div><div class="pagination-controls">'+
       '<button class="btn sm ghost" type="button" disabled aria-label="上一页">'+TP.icon('back')+'</button>'+
       '<button class="btn sm page-current" type="button" aria-current="page" aria-label="第 1 页">1</button>'+buttons+
       '<button class="btn sm ghost" type="button"'+later+' aria-label="下一页">'+TP.icon('chev')+'</button></div>';
     return pager;
   };
+  /* 每页条数只呈现可切换，选择后提示演示范围并回到 10 条。 */
+  document.addEventListener('change', function(e){
+    var sel = e.target;
+    if(!sel.closest || !sel.closest('.asset-pagination .page-size')) return;
+    if(sel.value !== '10'){ toast(SIZE_TOAST); sel.value = '10'; }
+  });
   function fillPagers(){
     $$('[data-pager]').forEach(function(card){
       if(card.querySelector(':scope > .asset-pagination')) return;
@@ -509,7 +518,8 @@
     });
   }
   if(TP.addCopy) TP.addCopy({'分页':'Pages','共':'Total','条':'records','上一页':'Previous page','下一页':'Next page','第 1 页':'Page 1','第 2 页':'Page 2','第 3 页':'Page 3',
-    '演示数据只提供第 1 页。':'This demo includes page 1 only.'});
+    '演示数据只提供第 1 页。':'This demo includes page 1 only.','每页条数':'Rows per page','10 条/页':'10 / page','20 条/页':'20 / page','50 条/页':'50 / page',
+    '演示数据只提供每页 10 条。':'This demo shows 10 rows per page only.'});
 
   function markStickyHeads(){
     order.forEach(function(sec){
