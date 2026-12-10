@@ -1,0 +1,162 @@
+"""信息披露端构建：把共用框架、公共框架与三个页面模块的源文件拼成各模块页面，可选再导出全站单文件离线件。
+
+用法（在 信息披露端/ 目录执行）：
+  python3 _shared/build.py                生成 P1-首页/首页.html、P2-企业信息/企业信息.html、P3-代币详情/代币详情.html
+  python3 _shared/build.py <输出.html>    同时导出全站单文件离线件（三页全部画面在同一文件内互通，内联样式、脚本、字体）
+
+目录约定（与 PRD/信息披露端/ 的模块目录同名）：
+  _shared/frame.html        页头、页脚、全局 SVG 定义；<!--@screens--> 放画面，<!--@catalogue--> 生成画面目录，<!--@module--> 写页面名
+  _shared/site.css, site.js 三页共用样式与交互，构建时内联
+  _shared/公共框架.html     连接钱包、当前钱包、文件只读查看（公共规则）；按画面的 data-nav 归入首页或代币详情
+  _shared/parts/*.html      跨模块共用片段（发行企业卡）
+  P?-*/src/生成.py          页面生成器（企业信息、代币详情）：构建前先运行，写出同目录 画面.html
+  P?-*/src/画面.html        该模块全部画面；每个画面以 <div class="screen" …> 开始、以 </div><!--/screen--> 结束
+  P?-*/src/parts/*.html     该模块片段；<!--@include parts/xxx.html--> 先在本模块 src/ 下找，找不到再到 _shared/ 下找
+画面属性：
+  data-screen  画面 ID（地址 模块页面.html#/ID），全站唯一
+  data-nav     所属主导航 home | issuers | tokens，同时决定画面归入哪个模块
+  data-group   画面目录分组（页面），data-title 目录中的名称（状态 / 身份 / 步骤）
+  data-wallet  已连接画面写缩略地址；data-wallet-panel 点页头地址打开的面板画面；data-connect 未连接时点按钮打开的画面
+  data-bg      弹层画面的背景画面 ID：构建时把该画面内容复制到弹层之后，作为不可操作的背景
+  data-close   弹层关闭（×、Esc、点面板外）后回到的画面
+源文件里一律写 href="#/画面ID"；目标在其他模块时，构建改写为 ../模块/页面.html#/画面ID。
+构建会检查：画面 ID 重复、DOM id 重复、链接或 data-close 等指向不存在的画面、弹层背景与关闭目标跨模块。
+"""
+import html, json, pathlib, re, subprocess, sys
+
+SHARED = pathlib.Path(__file__).resolve().parent
+ROOT = SHARED.parent
+# (目录, 页面名, 负责的主导航)
+MODULES = [('P1-首页', '首页', 'home'), ('P2-企业信息', '企业信息', 'issuers'), ('P3-代币详情', '代币详情', 'tokens')]
+NAV_TO_MOD = {nav: d for d, _, nav in MODULES}
+FILE = {d: f'{d}/{name}.html' for d, name, _ in MODULES}
+SCREEN_RE = re.compile(r'(<div class="screen"[^>]*>)(.*?)</div><!--/screen-->', re.S)
+
+
+def includes(text, base, depth=0):
+    if depth > 8:
+        sys.exit('片段嵌套过深')
+
+    def one(m):
+        rel = m.group(1)
+        for d in (base, SHARED):
+            p = d / rel
+            if p.exists():
+                return includes(p.read_text(encoding='utf-8'), base, depth + 1)
+        sys.exit(f'找不到片段：{rel}（{base} 或 _shared/）')
+    return re.sub(r'<!--@include ([^ ]+?)-->', one, text)
+
+
+def attr(tag, name):
+    m = re.search(r'\s%s="([^"]*)"' % re.escape(name), tag)
+    return m.group(1) if m else None
+
+
+def collect():
+    for d, _, _ in MODULES:
+        g = ROOT / d / 'src' / '生成.py'
+        if g.exists():
+            subprocess.run([sys.executable, str(g)], check=True)
+    sources = [(ROOT / d / 'src' / '画面.html', ROOT / d / 'src') for d, _, _ in MODULES]
+    sources.append((SHARED / '公共框架.html', SHARED))
+    body = '\n'.join(includes(p.read_text(encoding='utf-8'), base) for p, base in sources)
+    screens = SCREEN_RE.findall(body)
+    opened = body.count('<div class="screen"')
+    if opened != len(screens):
+        sys.exit(f'画面起止不匹配：{opened} 个开始，{len(screens)} 个以 <!--/screen--> 结束')
+    inner, owner = {}, {}
+    for tag, content in screens:
+        sid, nav = attr(tag, 'data-screen'), attr(tag, 'data-nav')
+        if sid in inner:
+            sys.exit(f'画面 ID 重复：{sid}')
+        if nav not in NAV_TO_MOD:
+            sys.exit(f'{sid}：data-nav="{nav}" 不属于任何模块')
+        inner[sid], owner[sid] = content, NAV_TO_MOD[nav]
+    # 按模块排列（模块内保持源文件顺序：模块画面在前，公共框架画面在后）
+    order = {d: i for i, (d, _, _) in enumerate(MODULES)}
+    screens.sort(key=lambda s: order[owner[attr(s[0], 'data-screen')]])
+    return screens, inner, owner
+
+
+def strip_ids(t):
+    return re.sub(r'\s(id|aria-labelledby|aria-describedby)="[^"]*"', '', t)
+
+
+def render(title, screens, inner, owner, mod=None):
+    """mod 为 None 时生成全站单文件（链接不改写）。"""
+    def href(sid):
+        if mod is None or owner[sid] == mod:
+            return f'#/{sid}'
+        return f'../{FILE[owner[sid]]}#/{sid}'
+
+    def relink(t):
+        def one(m):
+            sid = m.group(1)
+            if sid not in inner:
+                sys.exit(f'{title}：链接指向不存在的画面：{sid}')
+            return f'href="{href(sid)}"'
+        return re.sub(r'href="#/([^"]+)"', one, t)
+
+    out = []
+    for tag, content in screens:
+        sid = attr(tag, 'data-screen')
+        if mod is not None and owner[sid] != mod:
+            continue
+        for a in ('data-bg', 'data-close', 'data-wallet-panel', 'data-connect'):
+            v = attr(tag, a)
+            if v and v not in inner:
+                sys.exit(f'{sid}：{a}={v} 不存在')
+            if v and a in ('data-bg', 'data-close', 'data-wallet-panel') and owner[v] != owner[sid]:
+                sys.exit(f'{sid}：{a}={v} 在其他模块，弹层与背景、关闭目标须在同一模块')
+        bg = attr(tag, 'data-bg')
+        if bg:
+            content = content + f'<div class="bg" inert aria-hidden="true">{strip_ids(inner[bg])}</div>'
+        out.append(f'{tag}{relink(content)}</div>')
+
+    # 画面目录：全站画面，按模块、再按 data-group 首次出现的顺序分组；其他模块的画面链到对应页面
+    groups = {}
+    for tag, _ in screens:
+        groups.setdefault(attr(tag, 'data-group') or '其他', []).append(attr(tag, 'data-screen'))
+    cat = ['<details id="catalogue"><summary>画面目录 · 演示数据</summary><div>']
+    for g, ids in groups.items():
+        cat.append(f'<h4>{html.escape(g)}</h4>')
+        for sid in ids:
+            t = next(t for t, _ in screens if attr(t, 'data-screen') == sid)
+            cat.append(f'<a href="{href(sid)}">{html.escape(attr(t, "data-title") or sid)}</a>')
+    cat.append('</div></details>')
+
+    # 页头钱包按钮等脚本跳转用：本页没有的画面在哪个页面
+    routes = {} if mod is None else {sid: f'../{FILE[o]}' for sid, o in owner.items() if o != mod}
+
+    frame = (SHARED / 'frame.html').read_text(encoding='utf-8')
+    frame = re.sub(r'<!--@style ([^ ]+?)-->', lambda m: '<style>\n' + (SHARED / m.group(1)).read_text(encoding='utf-8') + '</style>', frame)
+    frame = re.sub(r'<!--@script ([^ ]+?)-->', lambda m: f'<script>window.DISC_ROUTES={json.dumps(routes, ensure_ascii=False)};</script>\n<script>\n'
+                   + (SHARED / m.group(1)).read_text(encoding='utf-8') + '</script>', frame)
+    frame = relink(frame.replace('<!--@module-->', html.escape(title)))
+    doc = frame.replace('<!--@screens-->', '\n'.join(out)).replace('<!--@catalogue-->', '\n'.join(cat))
+
+    ids = re.findall(r'\sid="([^"]+)"', doc)
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        sys.exit(f'{title}：DOM id 重复：{dup}')
+    return doc, len(out), len({attr(t, "data-group") for t, _ in screens if mod is None or owner[attr(t, "data-screen")] == mod})
+
+
+def build():
+    screens, inner, owner = collect()
+    for d, name, _ in MODULES:
+        doc, n, g = render(name, screens, inner, owner, d)
+        # 模块页面在 P?-*/ 下，与 _shared/ 同级，共用层引用写作 ../_shared/
+        (ROOT / FILE[d]).write_text(doc, encoding='utf-8')
+        print(f'{FILE[d]}：{n} 屏，{g} 组')
+    return screens, inner, owner
+
+
+if __name__ == '__main__':
+    screens, inner, owner = build()
+    if len(sys.argv) > 1:
+        out = pathlib.Path(sys.argv[1]).resolve()
+        doc, n, _ = render('全站', screens, inner, owner)
+        out.write_text(doc, encoding='utf-8')
+        subprocess.run([sys.executable, str(SHARED / 'export.py'), str(out), str(out)], check=True)
+        print(f'全站单文件：{out}（{n} 屏）')

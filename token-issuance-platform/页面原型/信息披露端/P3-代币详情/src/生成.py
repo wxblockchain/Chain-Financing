@@ -1,7 +1,7 @@
-"""阶段 3（WS-760）代币列表与代币详情页面生成器：写出 src/pages/30-代币.html。
+"""阶段 3（WS-760）代币列表与代币详情页面生成器：写出 P3-代币详情/src/画面.html（由 _shared/build.py 拼装为 P3-代币详情/代币详情.html）。
 
 代币卡与代币详情各分区由同一份演示数据生成，公众与资金方画面共用分区片段，避免两套画面数值不一致。
-build.py 会先运行 src/gen/*.py 再拼装。
+_shared/build.py 会先运行各模块 src/生成.py 再拼装。
 
 画面（data-screen）：
   tokens / tokens-issuer / tokens-empty / tokens-fail / tokens-partial      代币列表
@@ -12,8 +12,9 @@ build.py 会先运行 src/gen/*.py 再拼装。
 """
 import pathlib, re
 
-SRC = pathlib.Path(__file__).resolve().parent.parent
-OUT = SRC / 'pages' / '30-代币.html'
+SRC = pathlib.Path(__file__).resolve().parent            # 本模块 src/
+SHARED = SRC.parent.parent / '_shared'
+OUT = SRC / '画面.html'
 
 WALLET = '0x8A…3F21'
 TZ8 = '（UTC+08:00）'
@@ -173,7 +174,7 @@ def list_page(body, crumb, head_note, top='', back=''):
 
 TIME_LINE = f'<p class="sec-time">未销毁数量与代币价值时点 <b>{SYNC_OK}</b>{TZ8}</p>'
 
-S = ['<!-- 代币列表与代币详情（DISC-01、DISC-02、DISC-03、DISC-04、DISC-07）：阶段 3（WS-760）。本文件由 src/gen/30-代币.py 生成，请改生成器，勿手改。 -->']
+S = ['<!-- 代币列表与代币详情（DISC-01、DISC-02、DISC-03、DISC-04、DISC-07）：阶段 3（WS-760）。本文件由 src/生成.py 生成，请改生成器，勿手改。 -->']
 
 page1 = TOKENS[:9]
 S.append(screen('tokens', '代币列表', '默认 · 全部（公众与已连接相同）',
@@ -623,7 +624,7 @@ S.append(screen('file-view-bl', '代币详情 · 文件只读查看', '底层资
                 wallet=WALLET, wallet_panel='token-wallet', bg='token-funder', close='token-funder'))
 
 # ======================= 从代币详情连接钱包、当前钱包（复制公共框架画面） =======================
-FRAME = (SRC / 'pages' / '15-公共框架.html').read_text(encoding='utf-8')
+FRAME = (SHARED / '公共框架.html').read_text(encoding='utf-8')
 LINKS = {'home': 'token', 'home-funder': 'token-funder', 'home-revert': 'token-revert', 'connect': 'token-connect',
          'connect-wallet': 'token-connect-wallet', 'connect-verify': 'token-connect-verify', 'connect-ok': 'token-connect-ok',
          'connect-cancel': 'token', 'wallet': 'token-wallet', 'wallet-stale': 'token-wallet-stale'}

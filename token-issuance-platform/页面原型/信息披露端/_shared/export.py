@@ -3,7 +3,7 @@
 用法：python3 export.py <源页面.html> <输出.html>
 示例：python3 _shared/export.py _shared/参考页面.html /tmp/信息披露-参考页面.html
 源页面须各以一处 <link rel="stylesheet" href="…/disclosure.css"> 和 <script src="…/disclosure.js"></script> 引用共用层；
-跨模块链接（../DISC-0X-…/index.html#/画面）在离线件中不可用，评审附件请按模块分别导出。
+模块页面之间的链接（../P?-*/页面.html#/画面）在单个模块的离线件中不可用；评审附件用 python3 _shared/build.py <输出.html> 导出全站单文件。
 """
 import base64, pathlib, re, sys
 

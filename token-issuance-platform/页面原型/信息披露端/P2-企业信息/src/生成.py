@@ -1,20 +1,21 @@
-"""阶段 2（WS-759）企业信息页面生成器：写出 src/pages/20-企业信息.html。
+"""阶段 2（WS-759）企业信息页面生成器：写出 P2-企业信息/src/画面.html（由 _shared/build.py 拼装为 P2-企业信息/企业信息.html）。
 
 企业页的图表是按演示数据计算出的 SVG，手写容易与明细表对不上，所以统一由本脚本从同一份演示数据生成：
-图表、指标块、完整月度统计表取同一组数，改数只改下方 DATA 区。build.py 会先运行 src/gen/*.py 再拼装。
+图表、指标块、完整月度统计表取同一组数，改数只改下方 DATA 区。_shared/build.py 会先运行各模块 src/生成.py 再拼装。
 
 画面（data-screen）：
   issuers / issuers-empty / issuers-fail                       发行企业列表
   issuer / issuer-funder / issuer-revert / issuer-stale / issuer-fail / issuer-empty / issuer-missing / issuer-nonissuer   企业页
-  issuer-connect* / issuer-wallet / issuer-wallet-stale         从企业页连接钱包、当前钱包（由 15-公共框架.html 的同名画面复制，背景换成企业页）
+  issuer-connect* / issuer-wallet / issuer-wallet-stale         从企业页连接钱包、当前钱包（由 _shared/公共框架.html 的同名画面复制，背景换成企业页）
   fin-detail / fin-detail-public / fin-detail-revert            企业融资月度统计 · 完整月度统计表
   ops-detail / ops-detail-public / detail-fail                  企业经营月度统计 · 完整月度统计表、明细读取失败
 页面数据均为演示数据。规则、校验与异常分支以 PRD v2.0 P2-企业信息 为准。
 """
 import pathlib, re
 
-SRC = pathlib.Path(__file__).resolve().parent.parent
-OUT = SRC / 'pages' / '20-企业信息.html'
+SRC = pathlib.Path(__file__).resolve().parent            # 本模块 src/
+SHARED = SRC.parent.parent / '_shared'
+OUT = SRC / '画面.html'
 
 # ======================= DATA（演示数据） =======================
 GAP, PEND, NA = 'gap', 'pend', 'na'   # 来源没有该月数据 / 尚未形成 / 不适用
@@ -362,7 +363,7 @@ ISSUER_CRUMB = [('发行企业', 'issuers'), ('企业甲（演示）', '')]
 
 # ======================= 发行企业列表 =======================
 S = []
-S.append('<!-- 企业信息（DISC-06）：阶段 2（WS-759）。本文件由 src/gen/20-企业信息.py 生成，请改生成器，勿手改。 -->')
+S.append('<!-- 企业信息（DISC-06）：阶段 2（WS-759）。本文件由 src/生成.py 生成，请改生成器，勿手改。 -->')
 list_head = '<div class="page-head"><div><h1>发行企业</h1><p>共 3 家 · 按最近一次成功铸造时间由近到远排列</p></div></div>'
 S.append(screen('issuers', '发行企业列表', '默认（公众与已连接相同）',
                 page(list_head + '<div class="issuers"><!--@include parts/issuer-cards.html--></div>', [('发行企业', '')])))
@@ -577,7 +578,7 @@ S.append(screen('detail-fail', '企业经营月度统计 · 全部明细', '明�
                 wallet=WALLET, wallet_panel='issuer-wallet'))
 
 # ======================= 从企业页连接钱包、当前钱包（复制公共框架画面） =======================
-FRAME = (SRC / 'pages' / '15-公共框架.html').read_text(encoding='utf-8')
+FRAME = (SHARED / '公共框架.html').read_text(encoding='utf-8')
 LINKS = {'home': 'issuer', 'home-funder': 'issuer-funder', 'home-revert': 'issuer-revert', 'connect': 'issuer-connect',
          'connect-wallet': 'issuer-connect-wallet', 'connect-verify': 'issuer-connect-verify', 'connect-ok': 'issuer-connect-ok',
          'connect-cancel': 'issuer', 'wallet': 'issuer-wallet', 'wallet-stale': 'issuer-wallet-stale'}
