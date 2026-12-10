@@ -81,10 +81,13 @@
 [data-module="ops-sources"] .ds-mk:is(:hover,[aria-expanded="true"]) circle:not(.hit){stroke:var(--accent);stroke-width:3}
 [data-module="ops-sources"] .ds-mk:focus-visible circle.hit{fill:none;stroke:var(--accent);stroke-width:2}
 [data-module="ops-sources"] .ds-mk-now{pointer-events:none}
+[data-module="ops-sources"] .ds-mk text .ds-mk-role{font-size:15px;font-weight:500;fill:var(--muted)}
+[data-module="ops-sources"] .ds-map-note{position:absolute;left:var(--sp-3);top:calc(var(--sp-3) + 48px);display:flex;align-items:center;gap:var(--sp-2);max-width:calc(100% - 2 * var(--sp-3));margin:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--warn-border);border-radius:var(--radius-xs);background:var(--warn-bg);color:var(--warn);font-size:var(--fs-13)}
+[data-module="ops-sources"] .ds-map-note i{flex:none;width:16px;height:16px}
 [data-module="ops-sources"] .ds-mk-start circle{fill:var(--ok)}
 [data-module="ops-sources"] .ds-mk-stop circle{fill:var(--warn)}
 [data-module="ops-sources"] .ds-mk-end circle{fill:var(--text)}
-[data-module="ops-sources"] .ds-mk text{font-family:var(--sans);font-size:16px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+[data-module="ops-sources"] .ds-mk text{font-family:var(--sans);font-size:19px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 [data-module="ops-sources"] .ds-mk-now circle{fill:var(--accent);stroke:var(--card);stroke-width:2.5}
 [data-module="ops-sources"] .ds-mk-now .halo{fill:var(--accent);stroke:none;opacity:.2}
 [data-module="ops-sources"] .ds-map-title{position:absolute;top:var(--sp-3);left:var(--sp-3);display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);max-width:calc(100% - 2 * var(--sp-3));padding:var(--sp-2) var(--sp-3);border:1px solid var(--border);border-radius:var(--radius-xs);background:var(--card);font-size:var(--fs-13)}

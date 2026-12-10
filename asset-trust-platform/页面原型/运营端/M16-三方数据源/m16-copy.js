@@ -1,9 +1,14 @@
 /* M16 · 三方数据源：本模块独有或译法不同的英文文案。来源值（船公司、港口、代码、集装箱号、地点、来源时区）按原值展示，不翻译。 */
 TP.addCopy({
   "已航行": "Sailed",
-  "待航行": "Remaining voyage",
   "中转港": "Transshipment port",
   "最近动态": "Latest event",
+  "最近动态地点": "Latest event location",
+  "未航行（预计）": "Not yet sailed (planned)",
+  "航线加载失败": "Route failed to load",
+  "位置未提供，未标在地图上": "location not provided, not shown on the map",
+  "航线加载失败（其他信息正常）": "Route failed to load (other information normal)",
+  "已结束 · 数据源未提供中转港位置": "Ended · Transshipment port location not provided",
   "航程路线": "Voyage route",
   "额度不足，2 张提单待跟踪": "Quota insufficient: 2 bills of lading queued",
   "跟踪额度不足": "Insufficient tracking quota",
@@ -110,7 +115,6 @@ TP.addCopy({
   "交付收货人": "Delivered to consignee",
   "空箱返还": "Empty container returned",
   "无跟踪数据": "No tracking data",
-  "跟踪数据加载失败": "Could not load tracking data",
   "未找到该提单": "Bill of lading not found",
   "返回三方数据源": "Back to third-party data sources",
   "1 个": "1",
@@ -131,6 +135,5 @@ TP.addCopy({
   "待跟踪 · 跟踪额度已用完": "Queued · Tracking quota used up",
   "无法跟踪 · 船公司无法对应且未登记集装箱号": "Cannot track · Carrier not matched, no container number",
   "不跟踪 · 上线时已全部清关": "Not tracked · Fully cleared at launch",
-  "跟踪数据加载失败（其他部分正常）": "Tracking data failed to load (other parts normal)",
   "未找到该提单（从提单信息进入）": "Bill of lading not found (from Bills of lading)"
 });
