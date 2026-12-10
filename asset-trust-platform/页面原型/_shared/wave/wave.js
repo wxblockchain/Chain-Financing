@@ -20,7 +20,7 @@
     '<div class="wave-copy">'+
       '<p class="wave-slogan">'+
         '<span class="wave-en">Verify <em>assets</em>. Build <em>trust</em>. Connect <em>value</em>.</span>'+
-        '<span class="wave-zh">以<em>真实</em>建立信任，以<em>信任</em>连接<em>价值</em></span>'+
+        '<span class="wave-zh">以真实建立<em>信任</em>，以<em>信任</em>链接价值</span>'+
       '</p>'+
       '<p class="wave-tagline">'+
         '<span class="wave-zh">通过资产核验、全程追溯与链上存证，为现实资产链接全球资本建立信任基础。</span>'+

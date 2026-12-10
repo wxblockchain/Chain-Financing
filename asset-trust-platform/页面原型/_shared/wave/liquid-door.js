@@ -13,7 +13,7 @@
 
   // 时间轴（秒）：0 门 · 1 门→区块 · 2 区块 · 3 区块→两枚币 · 4 两枚币 · 5 两枚币→门
   const SEG = [2.8, 1.9, 1.2, 2.6, 2.6, 3.6];
-  const SPEED = 1.2;
+  const SPEED = 1.0;
   const CYCLE = SEG.reduce((a, b) => a + b, 0);
   const START = SEG.reduce((acc, d, i) => (acc.push(i ? acc[i - 1] + SEG[i - 1] : 0), acc), []);
   const STAGE = [0, 1, 1, 2, 2, 0];   // 0 资产（门）· 1 上链（区块）· 2 稳定币融资（币）
@@ -128,12 +128,11 @@ float map(vec3 p){
   }
   else if(uSeg<4.5) d=lobes(p,1.,1.,0.,.68);
   else{                                                     // 两枚币靠拢、融成一滴，再拉出门形
-    float sep=1.-smoothstep(0.,.5,e);
-    float k=.7*smoothstep(.2,.5,e);
-    float blob=lobes(p,sep,1.-smoothstep(.25,.6,e)*.8,k,mix(.68,.86,smoothstep(.3,.6,e)));
-    float f=smoothstep(.5,.92,e);
-    float core=sdRBox(p,vec3(.36,.62,.1),.09);
-    d=smin(mix(blob,door(p),f),core+.7*f*f,.3*(1.-f)+.002);    // 内核随门形长出而收进表面以内
+    float sep=1.-smoothstep(.02,.52,e);
+    float k=.55*smoothstep(.12,.48,e)*(1.-smoothstep(.48,.86,e));
+    float blob=lobes(p,sep,1.-smoothstep(.2,.65,e)*.8,k,mix(.68,.86,smoothstep(.25,.65,e)));
+    float f=smoothstep(.38,1.,e);
+    d=mix(blob,door(p),f);    // 最终精确回到门形，避免循环接缝
   }
   d*=min(s.x,min(s.y,s.z));
   if(uWob>.0005){
@@ -166,7 +165,7 @@ void main(){
   float b=dot(ro,rd), c=dot(ro,ro)-1.42*1.42, h=b*b-c;
   if(h<0.){gl_FragColor=vec4(0.);return;}
   float t=max(-b-sqrt(h),0.), tmax=-b+sqrt(h), dmin=1e3, tAt=t; bool hit=false;
-  for(int i=0;i<90;i++){
+  for(int i=0;i<72;i++){
     vec3 p=ro+rd*t; float d=map(p);
     if(d<dmin){dmin=d;tAt=t;}
     if(d<.0006*t){hit=true;break;}
@@ -178,14 +177,14 @@ void main(){
   float ndv=clamp(dot(n,v),0.,1.), fres=.04+.96*pow(1.-ndv,5.);
   vec3 L=normalize(vec3(-.5,.75,.6));
   float wrap=clamp(dot(n,L)*.5+.5,0.,1.);
-  vec3 base=vec3(.004,.05,.46);                                   // 品牌蓝 #001392（线性空间附近）
+  vec3 base=vec3(.012,.075,.53);                                   // 略微提亮的品牌蓝
   float sheen=.8+.45*smoothstep(-.9,.9,p.y+.35*p.x);                // 正面自上而下的明暗渐变
   vec3 col=base*(.3+1.05*wrap*wrap)*sheen+vec3(.02,.06,.22)*clamp(-n.y*.5+.5,0.,1.)*.35;
   vec3 rf=reflect(rd,n); rf.xz=r2(rf.xz,uTime*.3); rf.xy=r2(rf.xy,.2*sin(uTime*.45));
   vec3 film=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+ndv*1.1+.6));      // 轻微珠光
   vec3 refl=env(rf)*mix(vec3(1.),film*.6+.55,.18);
-  col=mix(col,refl,clamp(fres*.85+.1,0.,1.));                     // 清漆反射
-  vec3 hv=normalize(L+v); col+=pow(max(dot(n,hv),0.),90.)*vec3(1.)*.9;
+  col=mix(col,refl,clamp(fres*.9+.14,0.,1.));                     // 清漆反射
+  vec3 hv=normalize(L+v); col+=pow(max(dot(n,hv),0.),90.)*vec3(1.)*1.1;
   vec3 L2=normalize(vec3(.75,.25,.6)); col+=pow(max(dot(n,normalize(L2+v)),0.),140.)*vec3(.85,.92,1.)*.55;
   col+=pow(1.-ndv,3.)*vec3(.35,.5,1.)*.25;                       // 蓝色轮廓光
   float ao=clamp(.55+.45*map(p+n*.1)/.1,0.,1.); col*=.8+.2*ao;
@@ -240,8 +239,8 @@ void main(){
 
   function resize(S) {
     const w = S.host.clientWidth, h = S.host.clientHeight; if (!w || !h) return;
-    // 逐像素光线步进：门形距离函数很轻，像素预算提高到约 80 万、设备像素比上限 1.5，边缘更细；慢帧时自动降分辨率。
-    const k = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(8e5 / (w * h))) * S.quality;
+    // 逐像素光线步进：门形距离函数很轻，像素预算约 40 万、设备像素比上限 1.25，以降低启动和动画时负载；慢帧时自动降分辨率。
+    const k = Math.min(window.devicePixelRatio || 1, 1.25, Math.sqrt(4e5 / (w * h))) * S.quality;
     S.canvas.width = Math.round(w * k); S.canvas.height = Math.round(h * k);
     S.gl.viewport(0, 0, S.canvas.width, S.canvas.height);
     if (S.paused || !S.raf) draw(S, 0);
@@ -250,7 +249,7 @@ void main(){
   function state(t) {
     const tc = ((t % CYCLE) + CYCLE) % CYCLE;
     let seg = 0; while (seg < 5 && tc >= START[seg + 1]) seg++;
-    const raw = Math.min(1, Math.max(0, (tc - START[seg]) / SEG[seg])), e = seg === 5 ? raw : ease(raw);
+    const raw = Math.min(1, Math.max(0, (tc - START[seg]) / SEG[seg])), e = ease(raw);
     const moving = seg % 2 === 1 || seg === 5;
     const pulse = moving ? Math.sin(Math.PI * e) : 0;
     return { tc, seg, e, pulse };
@@ -264,7 +263,7 @@ void main(){
     const spinA = -0.95 + 1.5 * hold + 0.12 * Math.sin(t * 0.7), spinB = 0.85 - 1.5 * hold + 0.12 * Math.sin(t * 0.6 + 1);
     // 门形所占比例：门静止时摆幅小、不加波纹，保持图标外形清楚
     const door = st.seg === 0 ? 1 : st.seg === 1 ? 1 - st.e : st.seg === 5 ? ease(Math.min(1, Math.max(0, (st.e - 0.55) / 0.4))) : 0;
-    const yaw = (0.42 - 0.12 * door) + Math.sin(t * 0.32) * (0.3 - 0.08 * door) * (1 - 0.75 * coins);
+    const yaw = (0.42 - 0.30 * door) + Math.sin(t * 0.32) * (0.3 - 0.22 * door) * (1 - 0.75 * coins);
     gl.uniform2f(U.uRes, S.canvas.width, S.canvas.height);
     const aspect = S.canvas.width / S.canvas.height; gl.uniform1f(U.uZoom, Math.max(1.25, 1.05 / aspect));
     gl.uniform1f(U.uTime, t); gl.uniform1f(U.uSeg, st.seg); gl.uniform1f(U.uE, st.e);
