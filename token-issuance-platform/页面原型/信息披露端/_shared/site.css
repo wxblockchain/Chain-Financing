@@ -514,3 +514,6 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .ld-end{display:flex;align-items:center;gap:16px;margin:28px 0 0;color:var(--wave-muted-ink);font-size:13px}
 .ld-end::before,.ld-end::after{content:"";flex:1;height:1px;background:var(--wave-line)}
 .ld-end[hidden]{display:none}
+/* WS-758 · 公共规则 v2.5：签名登录与退出登录 */
+.wpop .wp-foot{margin:-4px 0 0;font-size:12px;line-height:1.5;color:var(--wave-muted-ink)}
+.wpop .wp-a .pill.solid:only-child{margin-left:auto}

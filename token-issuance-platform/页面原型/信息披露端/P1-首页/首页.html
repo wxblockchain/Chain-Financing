@@ -522,6 +522,9 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .ld-end{display:flex;align-items:center;gap:16px;margin:28px 0 0;color:var(--wave-muted-ink);font-size:13px}
 .ld-end::before,.ld-end::after{content:"";flex:1;height:1px;background:var(--wave-line)}
 .ld-end[hidden]{display:none}
+/* WS-758 · 公共规则 v2.5：签名登录与退出登录 */
+.wpop .wp-foot{margin:-4px 0 0;font-size:12px;line-height:1.5;color:var(--wave-muted-ink)}
+.wpop .wp-a .pill.solid:only-child{margin-left:auto}
 </style>
 </head>
 <body>
@@ -2161,7 +2164,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div>
 <div class="screen" data-screen="connect" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 1 步 · 连接钱包" data-bg="home" data-close="home">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Wallet connection" tabindex="-1"><a class="dx" href="#/home" aria-label="Close">×</a><ol class="dsteps"><li class="on" aria-current="step"><i>1</i>Connect wallet</li><li class=""><i>2</i>Confirm in wallet</li><li class=""><i>3</i>Verify identity</li><li class=""><i>4</i>Result</li></ol><div class="dh"><h2>Connect wallet</h2></div><p class="dp">After you connect, we verify what this wallet can view. You can keep reading public content without connecting.</p><p class="dnote">Connecting a wallet doesn't create an account or require any verification documents.</p><div class="da"><a class="pill" href="#/home">Cancel</a><a class="pill solid" href="#/connect-wallet">Connect</a></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><a class="dx" href="#/home" aria-label="Close">×</a><ol class="dsteps"><li class="on" aria-current="step"><i>1</i>Connect wallet</li><li class=""><i>2</i>Confirm signature</li><li class=""><i>3</i>Verify identity</li><li class=""><i>4</i>Result</li></ol><div class="dh"><h2>Log in with wallet</h2></div><p class="dp">Connect your wallet and sign once to log in. What you can read is then determined from funder identity data. You can keep reading public content without logging in.</p><p class="dnote">Connecting a wallet doesn't create an account or require any verification documents.</p><div class="da"><a class="pill" href="#/home">Cancel</a><a class="pill solid" href="#/connect-wallet">Connect wallet</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -2386,8 +2389,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" data-screen="connect-wallet" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 2 步 · 在钱包中确认" data-bg="home" data-close="connect-cancel">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Wallet connection" tabindex="-1"><a class="dx" href="#/connect-cancel" aria-label="Close">×</a><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="on" aria-current="step"><i>2</i>Confirm in wallet</li><li class=""><i>3</i>Verify identity</li><li class=""><i>4</i>Result</li></ol><div class="dh"><h2>Confirm the connection in your wallet</h2></div><div class="wait"><span class="spin" aria-hidden="true"></span><div><b>Waiting for wallet confirmation</b><p>Continues automatically once confirmed. If you reject or close the request, you stay on public content.</p></div></div><div class="da"><a class="pill" href="#/connect-cancel">Cancel</a></div></div></div>
+<div class="screen" data-screen="connect-wallet" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 2 步 · 确认登录签名" data-bg="home" data-close="connect-cancel">
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><a class="dx" href="#/connect-cancel" aria-label="Close">×</a><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="on" aria-current="step"><i>2</i>Confirm signature</li><li class=""><i>3</i>Verify identity</li><li class=""><i>4</i>Result</li></ol><div class="dh"><h2>Confirm login signature</h2></div><div class="fgrid"><div class="f"><span>Wallet address</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dnote">You'll be asked to sign one login message. The signature only proves you own this wallet. It doesn't send a transaction, use gas, or transfer or approve any assets.</p><div class="da"><a class="pill" href="#/connect-cancel">Cancel</a><a class="pill solid" href="#/connect-verify">Confirm signature</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -2613,7 +2616,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div></div>
 <div class="screen" data-screen="connect-verify" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 3 步 · 核实身份" data-bg="home" data-wallet="0x8A…3F21" data-wallet-panel="connect-verify">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Wallet connection" tabindex="-1"><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="done"><i>2</i>Confirm in wallet</li><li class="on" aria-current="step"><i>3</i>Verify identity</li><li class=""><i>4</i>Result</li></ol><div class="dh"><h2>Verifying identity</h2></div><div class="wait"><span class="spin" aria-hidden="true"></span><div><b>Wallet connected, verifying</b><p>Only public content is shown until verification completes.</p></div></div><div class="fgrid"><div class="f"><span>Current wallet</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Current network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="done"><i>2</i>Confirm signature</li><li class="on" aria-current="step"><i>3</i>Verify identity</li><li class=""><i>4</i>Result</li></ol><div class="dh"><h2>Verifying identity</h2></div><div class="wait"><span class="spin" aria-hidden="true"></span><div><b>Verifying signature and identity</b><p>Complete the signature in your wallet. Only public content is shown until verification completes.</p></div></div><div class="fgrid"><div class="f"><span>Wallet address</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -2839,7 +2842,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div></div>
 <div class="screen" data-screen="connect-ok" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 4 步 · 资格有效（不另给结论或范围标签）" data-bg="home" data-close="home-funder" data-wallet="0x8A…3F21" data-wallet-panel="wallet">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Wallet connection" tabindex="-1"><a class="dx" href="#/home-funder" aria-label="Close">×</a><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="done"><i>2</i>Confirm in wallet</li><li class="done"><i>3</i>Verify identity</li><li class="on" aria-current="step"><i>4</i>Result</li></ol><div class="dh"><span class="rmark ok" aria-hidden="true">✓</span><h2>Wallet connected</h2></div><div class="fgrid"><div class="f"><span>Current wallet</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Current network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>Institution</span><b>示例机构 M（演示）</b></div></div><p class="dtime">Identity data synced daily · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</p><div class="da"><a class="pill solid" href="#/home-funder">Continue reading</a></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><a class="dx" href="#/home-funder" aria-label="Close">×</a><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="done"><i>2</i>Confirm signature</li><li class="done"><i>3</i>Verify identity</li><li class="on" aria-current="step"><i>4</i>Result</li></ol><div class="dh"><span class="rmark ok" aria-hidden="true">✓</span><h2>Logged in</h2></div><div class="fgrid"><div class="f"><span>Login wallet address</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Login network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>Institution</span><b>示例机构 M（演示）</b></div></div><p class="dtime">Identity data synced daily · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</p><div class="da"><a class="pill solid" href="#/home-funder">Continue reading</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -3065,7 +3068,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div></div>
 <div class="screen" data-screen="verify-nomatch" data-nav="home" data-group="公共框架 · 连接钱包" data-title="核实结果 · 未获得资金方阅读范围（按公众阅读）" data-bg="home" data-close="home-limited" data-wallet="0x8A…3F21" data-wallet-panel="wallet-nomatch">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Wallet connection" tabindex="-1"><a class="dx" href="#/home-limited" aria-label="Close">×</a><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="done"><i>2</i>Confirm in wallet</li><li class="done"><i>3</i>Verify identity</li><li class="on" aria-current="step"><i>4</i>Result</li></ol><div class="dh"><span class="rmark" aria-hidden="true">—</span><h2>Funder access not granted</h2></div><p class="dp">You're reading as the public and see the same content as without a wallet.</p><div class="fgrid"><div class="f"><span>Current wallet</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Current network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dtime">Identity data synced daily · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</p><div class="da"><a class="pill" href="#/home">Disconnect</a><a class="pill solid" href="#/home-limited">Continue reading</a></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><a class="dx" href="#/home-limited" aria-label="Close">×</a><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="done"><i>2</i>Confirm signature</li><li class="done"><i>3</i>Verify identity</li><li class="on" aria-current="step"><i>4</i>Result</li></ol><div class="dh"><span class="rmark" aria-hidden="true">—</span><h2>Funder access not granted</h2></div><p class="dp">You're reading as the public and see the same content as without a wallet.</p><div class="fgrid"><div class="f"><span>Login wallet address</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Login network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dtime">Identity data synced daily · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</p><div class="da"><a class="pill" href="#/home">Log out</a><a class="pill solid" href="#/home-limited">Continue reading</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -3291,7 +3294,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div></div>
 <div class="screen" data-screen="verify-unconfirmed" data-nav="home" data-group="公共框架 · 连接钱包" data-title="核实结果 · 当前资格暂时无法确认（按公众阅读）" data-bg="home" data-close="home-revert" data-wallet="0x8A…3F21" data-wallet-panel="wallet-stale">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Wallet connection" tabindex="-1"><a class="dx" href="#/home-revert" aria-label="Close">×</a><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="done"><i>2</i>Confirm in wallet</li><li class="done"><i>3</i>Verify identity</li><li class="on" aria-current="step"><i>4</i>Result</li></ol><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>Eligibility can't be confirmed right now</h2></div><p class="dp">You're reading as the public and see the same content as without a wallet. Eligibility is checked again automatically once identity data syncs.</p><div class="fgrid"><div class="f"><span>Current wallet</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Current network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dtime">Identity data last retrieved <b>2026-12-09 09:00</b> (UTC+08:00)</p><div class="da"><a class="pill" href="#/home">Disconnect</a><a class="pill solid" href="#/home-revert">Continue reading</a></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><a class="dx" href="#/home-revert" aria-label="Close">×</a><ol class="dsteps"><li class="done"><i>1</i>Connect wallet</li><li class="done"><i>2</i>Confirm signature</li><li class="done"><i>3</i>Verify identity</li><li class="on" aria-current="step"><i>4</i>Result</li></ol><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>Eligibility can't be confirmed right now</h2></div><p class="dp">You're reading as the public and see the same content as without a wallet. Eligibility is checked again automatically once identity data syncs.</p><div class="fgrid"><div class="f"><span>Login wallet address</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>Login network</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dtime">Identity data last retrieved <b>2026-12-09 09:00</b> (UTC+08:00)</p><div class="da"><a class="pill" href="#/home">Log out</a><a class="pill solid" href="#/home-revert">Continue reading</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -3516,8 +3519,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" data-screen="connect-cancel" data-nav="home" data-group="公共框架 · 连接钱包" data-title="连接未完成（取消或在钱包中拒绝）" data-bg="home" data-close="home">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Wallet connection" tabindex="-1"><a class="dx" href="#/home" aria-label="Close">×</a><div class="dh"><span class="rmark" aria-hidden="true">—</span><h2>Connection not completed</h2></div><p class="dp">The connection was cancelled. You can keep reading public content.</p><div class="da"><a class="pill" href="#/home">Continue with public content</a><a class="pill solid" href="#/connect">Reconnect</a></div></div></div>
+<div class="screen" data-screen="connect-cancel" data-nav="home" data-group="公共框架 · 连接钱包" data-title="登录未完成（取消连接、取消或拒绝签名、验签失败）" data-bg="home" data-close="home">
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><a class="dx" href="#/home" aria-label="Close">×</a><div class="dh"><span class="rmark" aria-hidden="true">—</span><h2>Login not completed</h2></div><p class="dp">The connection or signature wasn't completed, so you're not logged in. You can keep reading public content.</p><div class="da"><a class="pill" href="#/home">Continue with public content</a><a class="pill solid" href="#/connect">Log in again</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -3742,8 +3745,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" data-screen="connect-fail" data-nav="home" data-group="公共框架 · 连接钱包" data-title="连接失败（钱包不可用）· 代表性异常" data-bg="home" data-close="home">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Wallet connection" tabindex="-1"><a class="dx" href="#/home" aria-label="Close">×</a><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>Connection failed</h2></div><p class="dp">The wallet can't complete the connection right now. Reconnect, or continue with public content.</p><div class="da"><a class="pill" href="#/home">Continue with public content</a><a class="pill solid" href="#/connect">Reconnect</a></div></div></div>
+<div class="screen" data-screen="connect-fail" data-nav="home" data-group="公共框架 · 连接钱包" data-title="连接失败（没有可用钱包、钱包锁定或无法唤起）· 代表性异常" data-bg="home" data-close="home">
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><a class="dx" href="#/home" aria-label="Close">×</a><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>Connection failed</h2></div><p class="dp">No wallet is available, or the wallet is locked or can't be opened. Reconnect, or continue with public content.</p><div class="da"><a class="pill" href="#/home">Continue with public content</a><a class="pill solid" href="#/connect">Reconnect</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -3968,8 +3971,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" data-screen="wallet" data-nav="home" data-group="公共框架 · 当前钱包" data-title="资格有效（不另给结论或范围标签）" data-bg="home-funder" data-close="home-funder" data-wallet="0x8A…3F21" data-wallet-panel="home-funder">
-<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="Current wallet" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>示例 EVM 网络</span></div></div><div class="fgrid"><div class="f"><span>Institution</span><b>示例机构 M（演示）</b></div></div><p class="dtime">Identity data synced daily · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</p><div class="wp-a"><a class="pill" href="#/connect">Switch wallet</a><a class="pill solid" href="#/home">Disconnect</a></div></div></div>
+<div class="screen" data-screen="sign-changed" data-nav="home" data-group="公共框架 · 连接钱包" data-title="登录已中止（签名前钱包切换了地址或网络）" data-bg="home" data-close="home">
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="Log in with wallet" tabindex="-1"><a class="dx" href="#/home" aria-label="Close">×</a><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>Login stopped</h2></div><p class="dp">The wallet's address or network changed before signing, so this login was stopped. You can log in again with the wallet's current address.</p><div class="da"><a class="pill" href="#/home">Continue with public content</a><a class="pill solid" href="#/connect">Log in again</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -4194,8 +4197,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" data-screen="wallet-nomatch" data-nav="home" data-group="公共框架 · 当前钱包" data-title="未获得资金方阅读范围 · 按公众阅读" data-bg="home-limited" data-close="home-limited" data-wallet="0x8A…3F21" data-wallet-panel="home-limited">
-<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="Current wallet" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>示例 EVM 网络</span></div></div><p class="dnote">Funder access not granted. Reading as the public.</p><p class="dtime">Identity data synced daily · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</p><div class="wp-a"><a class="pill" href="#/connect">Switch wallet</a><a class="pill solid" href="#/home">Disconnect</a></div></div></div>
+<div class="screen" data-screen="wallet" data-nav="home" data-group="公共框架 · 登录钱包" data-title="资格有效（不另给结论或范围标签）" data-bg="home-funder" data-close="home-funder" data-wallet="0x8A…3F21" data-wallet-panel="home-funder">
+<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="Login wallet" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><span>Login wallet address</span><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>Login network · 示例 EVM 网络</span></div></div><div class="fgrid"><div class="f"><span>Institution</span><b>示例机构 M（演示）</b></div></div><p class="dtime">Identity data synced daily · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</p><div class="wp-a"><a class="pill solid" href="#/home">Log out</a></div><p class="wp-foot">Logging out doesn't disconnect your wallet extension from this site. To disconnect, use the wallet extension.</p></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -4420,8 +4423,234 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" data-screen="wallet-stale" data-nav="home" data-group="公共框架 · 当前钱包" data-title="当前资格暂时无法确认 · 按公众阅读" data-bg="home-revert" data-close="home-revert" data-wallet="0x8A…3F21" data-wallet-panel="home-revert">
-<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="Current wallet" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>示例 EVM 网络</span></div></div><p class="dnote">Eligibility can't be confirmed right now. Reading as the public.</p><p class="dtime">Identity data last retrieved <b>2026-12-09 09:00</b> (UTC+08:00)</p><div class="wp-a"><a class="pill" href="#/connect">Switch wallet</a><a class="pill solid" href="#/home">Disconnect</a></div></div></div>
+<div class="screen" data-screen="wallet-nomatch" data-nav="home" data-group="公共框架 · 登录钱包" data-title="未获得资金方阅读范围 · 按公众阅读" data-bg="home-limited" data-close="home-limited" data-wallet="0x8A…3F21" data-wallet-panel="home-limited">
+<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="Login wallet" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><span>Login wallet address</span><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>Login network · 示例 EVM 网络</span></div></div><p class="dnote">Funder access not granted. Reading as the public.</p><p class="dtime">Identity data synced daily · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</p><div class="wp-a"><a class="pill solid" href="#/home">Log out</a></div><p class="wp-foot">Logging out doesn't disconnect your wallet extension from this site. To disconnect, use the wallet extension.</p></div></div>
+<div class="bg" inert aria-hidden="true">
+<section class="hero" aria-label="Information Disclosure">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1180 1180">
+      <rect width="1180" height="1180" fill="url(#blocks)" mask="url(#m-fade)"/>
+      <circle cx="590" cy="590" r="300" fill="url(#halo)"/>
+      <g class="orbit-spin" fill="none" stroke="var(--wave-brand)">
+        <circle cx="590" cy="590" r="250" stroke-opacity=".22" stroke-width="10" stroke-dasharray="1.5 6"/>
+        <circle cx="590" cy="590" r="330" stroke-opacity=".14" stroke-width="1.2"/>
+        <circle cx="590" cy="590" r="420" stroke-opacity=".10" stroke-width="18" stroke-dasharray="1.2 9"/>
+        <circle cx="590" cy="590" r="500" stroke-opacity=".10" stroke-width="1" stroke-dasharray="6 8"/>
+        <circle cx="590" cy="590" r="570" stroke-opacity=".07" stroke-width="1.2"/>
+        <circle cx="920" cy="590" r="5" fill="var(--wave-brand)" fill-opacity=".5" stroke="none"/>
+        <circle cx="380" cy="300" r="4" fill="var(--wave-brand)" fill-opacity=".4" stroke="none"/>
+        <circle cx="300" cy="905" r="6" fill="var(--wave-sky)" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>INFORMATION DISCLOSURE</span>
+      <h1>Every <em>token</em>,<br>traceable to <em>real assets</em></h1>
+      <p class="lead">See which companies issued tokens, then check each token's issuance, on-chain identity, validity and burns, and trace its issuance documents, underlying assets and financing projects.</p>
+      <div class="hero-actions">
+        <a class="pill solid lg" href="../P2-企业信息/企业信息.html#/issuers">View issuers</a>
+        <a class="pill lg" href="../P3-代币详情/代币详情.html#/tokens">Browse tokens</a>
+      </div>
+      <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <div class="ground"></div>
+      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    </div>
+  </div>
+</section>
+<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
+<div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
+<article class="ecard">
+  <a class="ec-cover" href="../P2-企业信息/企业信息.html#/issuer" aria-label="Open 企业丙（演示）"></a>
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">丙</span>
+    <div class="ec-id"><span class="ec-name">企业丙（演示）</span><span>United Arab Emirates</span></div></div>
+  <div class="ec-fin" aria-label="Successful financings per month, 2026-06 to 2026-11 (UTC)">
+    <div class="ec-fin-h"><span class="ec-l">Successful financings (last 6 months)</span><b class="ec-v">1<small></small></b></div>
+    <div class="ec-fin-c"><div title="2026-06: 0 successful financings"><i style="height:4px"></i><span>06</span></div><div title="2026-07: 0 successful financings"><i style="height:4px"></i><span>07</span></div><div title="2026-08: 0 successful financings"><i style="height:4px"></i><span>08</span></div><div title="2026-09: 0 successful financings"><i style="height:4px"></i><span>09</span></div><div title="2026-10: 1 successful financings"><i class="on" style="height:34px"></i><span>10</span></div><div title="2026-11: 0 successful financings"><i style="height:4px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>3</b><span>Successful issuances</span></div>
+    <div><b>1</b><span>Projects established</span></div>
+    <div><b>2</b><span>Requests published</span></div>
+  </div>
+  <div class="ec-asof">Projects and requests as of 2026-11 (UTC)</div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="../P3-代币详情/代币详情.html#/tokens-issuer">View 3 tokens →</a></div>
+</article><article class="ecard">
+  <a class="ec-cover" href="../P2-企业信息/企业信息.html#/issuer" aria-label="Open 企业甲（演示）"></a>
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">甲</span>
+    <div class="ec-id"><span class="ec-name">企业甲（演示）</span><span>Hong Kong, China</span></div></div>
+  <div class="ec-fin" aria-label="Successful financings per month, 2026-06 to 2026-11 (UTC)">
+    <div class="ec-fin-h"><span class="ec-l">Successful financings (last 6 months)</span><b class="ec-v">3<small></small></b></div>
+    <div class="ec-fin-c"><div title="2026-06: 1 successful financings"><i class="on" style="height:34px"></i><span>06</span></div><div title="2026-07: 0 successful financings"><i style="height:4px"></i><span>07</span></div><div title="2026-08: 0 successful financings"><i style="height:4px"></i><span>08</span></div><div title="2026-09: 1 successful financings"><i class="on" style="height:34px"></i><span>09</span></div><div title="2026-10: 0 successful financings"><i style="height:4px"></i><span>10</span></div><div title="2026-11: 1 successful financings"><i class="on" style="height:34px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>5</b><span>Successful issuances</span></div>
+    <div><b>2</b><span>Projects established</span></div>
+    <div><b>3</b><span>Requests published</span></div>
+  </div>
+  <div class="ec-asof">Projects and requests as of 2026-11 (UTC)</div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="../P3-代币详情/代币详情.html#/tokens-issuer">View 5 tokens →</a></div>
+</article><article class="ecard">
+  <a class="ec-cover" href="../P2-企业信息/企业信息.html#/issuer" aria-label="Open 企业乙（演示）"></a>
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">乙</span>
+    <div class="ec-id"><span class="ec-name">企业乙（演示）</span><span>Singapore</span></div></div>
+  <div class="ec-fin" aria-label="Successful financings per month, 2026-06 to 2026-11 (UTC)">
+    <div class="ec-fin-h"><span class="ec-l">Successful financings (last 6 months)</span><b class="ec-v">3<small></small></b></div>
+    <div class="ec-fin-c"><div title="2026-06: 0 successful financings"><i style="height:4px"></i><span>06</span></div><div title="2026-07: 1 successful financings"><i class="on" style="height:34px"></i><span>07</span></div><div title="2026-08: 1 successful financings"><i class="on" style="height:34px"></i><span>08</span></div><div title="2026-09: 0 successful financings"><i style="height:4px"></i><span>09</span></div><div title="2026-10: 0 successful financings"><i style="height:4px"></i><span>10</span></div><div title="2026-11: 1 successful financings"><i class="on" style="height:34px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>4</b><span>Successful issuances</span></div>
+    <div><b>2</b><span>Projects established</span></div>
+    <div><b>2</b><span>Requests published</span></div>
+  </div>
+  <div class="ec-asof">Projects and requests as of 2026-11 (UTC)</div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="../P3-代币详情/代币详情.html#/tokens-issuer">View 4 tokens →</a></div>
+</article>
+</div>
+</div></section>
+<section class="block home-tokens"><div class="wrap">
+<div class="sec-head"><div><span class="idx">02 · TOKENS</span><h2>Tokens</h2></div><a class="link" href="../P3-代币详情/代币详情.html#/tokens">View all tokens →</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/token">示例应收代币 F</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>Unburned quantity</span><b>1,200,000.000000<small>DEMO-F</small></b></div>
+    <div><span>Token value</span><b>1,200,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>C · 301</b></div>
+    <div><span>Minted at</span><b>2026-12-02 10:15 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/token">示例应收代币 E</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>Unburned quantity</span><b>450,000.000000<small>DEMO-E</small></b></div>
+    <div><span>Token value</span><b>450,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>B · 202</b></div>
+    <div><span>Minted at</span><b>2026-11-18 16:40 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/token">示例应收代币 D</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>Unburned quantity</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>Token value</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 103</b></div>
+    <div><span>Minted at</span><b>2026-10-21 09:30 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/token">示例应收代币 A</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>Unburned quantity</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>Token value</span><b>800,000.000001<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 101</b></div>
+    <div><span>Minted at</span><b>2026-09-15 14:20 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag info">Partially burned</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/token">示例应收代币 C</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>Unburned quantity</span><b>650,000.000000<small>DEMO-C</small></b></div>
+    <div><span>Token value</span><b>650,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-C · ERC-1155</b></div>
+    <div><span>Token ID</span><b>7</b></div>
+    <div><span>Minted at</span><b>2026-08-21 16:40 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag info">Partially burned</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/token">示例应收代币 K</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>Unburned quantity</span><b>380,000.000000<small>DEMO-K</small></b></div>
+    <div><span>Token value</span><b>380,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>B · 204</b></div>
+    <div><span>Minted at</span><b>2026-07-12 11:05 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article></div>
+</div></section>
+<section class="block" aria-label="Token traceability">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="idx">03 · TRACE</span><h2>Follow a token to the assets behind it</h2></div>
+    </div>
+    <div class="trace">
+      <div class="trace-line" aria-hidden="true"></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-node first"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg></div>
+          <h3>Tokens</h3>
+          <p>Issuer, on-chain identity, successful mint, validity and burns.</p>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#i-file"/></svg></div>
+          <h3>Issuance documents</h3>
+          <p>Basis documents, agreements and institutional materials actually linked to the issuance.</p>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+          <h3>Underlying assets</h3>
+          <p>Receivables, contracts, invoices and trades behind the trusted assets.</p>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Pledges and financing projects</h3>
+          <p>The token's pledge records, financing projects and project status.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</div></div>
+<div class="screen" data-screen="wallet-stale" data-nav="home" data-group="公共框架 · 登录钱包" data-title="当前资格暂时无法确认 · 按公众阅读" data-bg="home-revert" data-close="home-revert" data-wallet="0x8A…3F21" data-wallet-panel="home-revert">
+<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="Login wallet" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><span>Login wallet address</span><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>Login network · 示例 EVM 网络</span></div></div><p class="dnote">Eligibility can't be confirmed right now. Reading as the public.</p><p class="dtime">Identity data last retrieved <b>2026-12-09 09:00</b> (UTC+08:00)</p><div class="wp-a"><a class="pill solid" href="#/home">Log out</a></div><p class="wp-foot">Logging out doesn't disconnect your wallet extension from this site. To disconnect, use the wallet extension.</p></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="Information Disclosure">
   <div class="hero-bg" aria-hidden="true">
@@ -6420,7 +6649,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/connect" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 1 步 · 连接钱包" data-bg="zh/home" data-close="zh/home">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="钱包连接" tabindex="-1"><a class="dx" href="#/zh/home" aria-label="关闭">×</a><ol class="dsteps"><li class="on" aria-current="step"><i>1</i>连接钱包</li><li class=""><i>2</i>钱包确认</li><li class=""><i>3</i>核实身份</li><li class=""><i>4</i>核实结果</li></ol><div class="dh"><h2>连接钱包</h2></div><p class="dp">连接后核实当前钱包可查看的范围。不连接也可以继续阅读公开内容。</p><p class="dnote">连接钱包不会创建账户，也不需要提交认证资料。</p><div class="da"><a class="pill" href="#/zh/home">取消</a><a class="pill solid" href="#/zh/connect-wallet">连接</a></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><a class="dx" href="#/zh/home" aria-label="关闭">×</a><ol class="dsteps"><li class="on" aria-current="step"><i>1</i>连接钱包</li><li class=""><i>2</i>确认签名</li><li class=""><i>3</i>核实身份</li><li class=""><i>4</i>核实结果</li></ol><div class="dh"><h2>连接钱包登录</h2></div><p class="dp">连接钱包并完成一次登录签名后，按资金方身份资料判断可阅读的内容。不登录也可以继续阅读公开内容。</p><p class="dnote">连接钱包不会创建账户，也不需要提交认证资料。</p><div class="da"><a class="pill" href="#/zh/home">取消</a><a class="pill solid" href="#/zh/connect-wallet">连接钱包</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -6645,8 +6874,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" lang="zh-CN" data-screen="zh/connect-wallet" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 2 步 · 在钱包中确认" data-bg="zh/home" data-close="zh/connect-cancel">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="钱包连接" tabindex="-1"><a class="dx" href="#/zh/connect-cancel" aria-label="关闭">×</a><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="on" aria-current="step"><i>2</i>钱包确认</li><li class=""><i>3</i>核实身份</li><li class=""><i>4</i>核实结果</li></ol><div class="dh"><h2>请在钱包中确认连接</h2></div><div class="wait"><span class="spin" aria-hidden="true"></span><div><b>等待钱包确认</b><p>确认后自动继续。在钱包中拒绝或关闭，将保持公开阅读。</p></div></div><div class="da"><a class="pill" href="#/zh/connect-cancel">取消</a></div></div></div>
+<div class="screen" lang="zh-CN" data-screen="zh/connect-wallet" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 2 步 · 确认登录签名" data-bg="zh/home" data-close="zh/connect-cancel">
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><a class="dx" href="#/zh/connect-cancel" aria-label="关闭">×</a><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="on" aria-current="step"><i>2</i>确认签名</li><li class=""><i>3</i>核实身份</li><li class=""><i>4</i>核实结果</li></ol><div class="dh"><h2>确认登录签名</h2></div><div class="fgrid"><div class="f"><span>钱包地址</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dnote">本次将请求一次登录签名。签名只用于证明你拥有该钱包，不发起交易、不消耗 gas，也不转移或授权任何资产。</p><div class="da"><a class="pill" href="#/zh/connect-cancel">取消</a><a class="pill solid" href="#/zh/connect-verify">确认签名</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -6872,7 +7101,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div></div>
 <div class="screen" lang="zh-CN" data-screen="zh/connect-verify" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 3 步 · 核实身份" data-bg="zh/home" data-wallet="0x8A…3F21" data-wallet-panel="zh/connect-verify">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="钱包连接" tabindex="-1"><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="done"><i>2</i>钱包确认</li><li class="on" aria-current="step"><i>3</i>核实身份</li><li class=""><i>4</i>核实结果</li></ol><div class="dh"><h2>正在核实身份</h2></div><div class="wait"><span class="spin" aria-hidden="true"></span><div><b>钱包已连接，正在核实</b><p>核实完成前仅显示公开内容。</p></div></div><div class="fgrid"><div class="f"><span>当前钱包</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>当前网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="done"><i>2</i>确认签名</li><li class="on" aria-current="step"><i>3</i>核实身份</li><li class=""><i>4</i>核实结果</li></ol><div class="dh"><h2>正在核实身份</h2></div><div class="wait"><span class="spin" aria-hidden="true"></span><div><b>正在验签并核实身份</b><p>请在钱包中完成签名。核实完成前仅显示公开内容。</p></div></div><div class="fgrid"><div class="f"><span>钱包地址</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -7098,7 +7327,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div></div>
 <div class="screen" lang="zh-CN" data-screen="zh/connect-ok" data-nav="home" data-group="公共框架 · 连接钱包" data-title="第 4 步 · 资格有效（不另给结论或范围标签）" data-bg="zh/home" data-close="zh/home-funder" data-wallet="0x8A…3F21" data-wallet-panel="zh/wallet">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="钱包连接" tabindex="-1"><a class="dx" href="#/zh/home-funder" aria-label="关闭">×</a><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="done"><i>2</i>钱包确认</li><li class="done"><i>3</i>核实身份</li><li class="on" aria-current="step"><i>4</i>核实结果</li></ol><div class="dh"><span class="rmark ok" aria-hidden="true">✓</span><h2>钱包已连接</h2></div><div class="fgrid"><div class="f"><span>当前钱包</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>当前网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>机构</span><b>示例机构 M（演示）</b></div></div><p class="dtime">身份资料定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</p><div class="da"><a class="pill solid" href="#/zh/home-funder">继续阅读</a></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><a class="dx" href="#/zh/home-funder" aria-label="关闭">×</a><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="done"><i>2</i>确认签名</li><li class="done"><i>3</i>核实身份</li><li class="on" aria-current="step"><i>4</i>核实结果</li></ol><div class="dh"><span class="rmark ok" aria-hidden="true">✓</span><h2>已登录</h2></div><div class="fgrid"><div class="f"><span>登录钱包地址</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>登录网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div><div class="f"><span>机构</span><b>示例机构 M（演示）</b></div></div><p class="dtime">身份资料定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</p><div class="da"><a class="pill solid" href="#/zh/home-funder">继续阅读</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -7324,7 +7553,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div></div>
 <div class="screen" lang="zh-CN" data-screen="zh/verify-nomatch" data-nav="home" data-group="公共框架 · 连接钱包" data-title="核实结果 · 未获得资金方阅读范围（按公众阅读）" data-bg="zh/home" data-close="zh/home-limited" data-wallet="0x8A…3F21" data-wallet-panel="zh/wallet-nomatch">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="钱包连接" tabindex="-1"><a class="dx" href="#/zh/home-limited" aria-label="关闭">×</a><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="done"><i>2</i>钱包确认</li><li class="done"><i>3</i>核实身份</li><li class="on" aria-current="step"><i>4</i>核实结果</li></ol><div class="dh"><span class="rmark" aria-hidden="true">—</span><h2>未获得资金方阅读范围</h2></div><p class="dp">现在按公众阅读，看到的内容与未连接钱包时相同。</p><div class="fgrid"><div class="f"><span>当前钱包</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>当前网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dtime">身份资料定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</p><div class="da"><a class="pill" href="#/zh/home">断开钱包</a><a class="pill solid" href="#/zh/home-limited">继续阅读</a></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><a class="dx" href="#/zh/home-limited" aria-label="关闭">×</a><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="done"><i>2</i>确认签名</li><li class="done"><i>3</i>核实身份</li><li class="on" aria-current="step"><i>4</i>核实结果</li></ol><div class="dh"><span class="rmark" aria-hidden="true">—</span><h2>未获得资金方阅读范围</h2></div><p class="dp">现在按公众阅读，看到的内容与未连接钱包时相同。</p><div class="fgrid"><div class="f"><span>登录钱包地址</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>登录网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dtime">身份资料定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</p><div class="da"><a class="pill" href="#/zh/home">退出登录</a><a class="pill solid" href="#/zh/home-limited">继续阅读</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -7550,7 +7779,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 
 </div></div>
 <div class="screen" lang="zh-CN" data-screen="zh/verify-unconfirmed" data-nav="home" data-group="公共框架 · 连接钱包" data-title="核实结果 · 当前资格暂时无法确认（按公众阅读）" data-bg="zh/home" data-close="zh/home-revert" data-wallet="0x8A…3F21" data-wallet-panel="zh/wallet-stale">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="钱包连接" tabindex="-1"><a class="dx" href="#/zh/home-revert" aria-label="关闭">×</a><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="done"><i>2</i>钱包确认</li><li class="done"><i>3</i>核实身份</li><li class="on" aria-current="step"><i>4</i>核实结果</li></ol><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>当前资格暂时无法确认</h2></div><p class="dp">现在按公众阅读，看到的内容与未连接钱包时相同。身份资料同步恢复后会自动重新判断。</p><div class="fgrid"><div class="f"><span>当前钱包</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>当前网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dtime">身份资料最近成功取得 <b>2026-12-09 09:00</b>（UTC+08:00）</p><div class="da"><a class="pill" href="#/zh/home">断开钱包</a><a class="pill solid" href="#/zh/home-revert">继续阅读</a></div></div></div>
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><a class="dx" href="#/zh/home-revert" aria-label="关闭">×</a><ol class="dsteps"><li class="done"><i>1</i>连接钱包</li><li class="done"><i>2</i>确认签名</li><li class="done"><i>3</i>核实身份</li><li class="on" aria-current="step"><i>4</i>核实结果</li></ol><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>当前资格暂时无法确认</h2></div><p class="dp">现在按公众阅读，看到的内容与未连接钱包时相同。身份资料同步恢复后会自动重新判断。</p><div class="fgrid"><div class="f"><span>登录钱包地址</span><b><span class="mono" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</span></b></div><div class="f"><span>登录网络</span><b><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</b></div></div><p class="dtime">身份资料最近成功取得 <b>2026-12-09 09:00</b>（UTC+08:00）</p><div class="da"><a class="pill" href="#/zh/home">退出登录</a><a class="pill solid" href="#/zh/home-revert">继续阅读</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -7775,8 +8004,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" lang="zh-CN" data-screen="zh/connect-cancel" data-nav="home" data-group="公共框架 · 连接钱包" data-title="连接未完成（取消或在钱包中拒绝）" data-bg="zh/home" data-close="zh/home">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="钱包连接" tabindex="-1"><a class="dx" href="#/zh/home" aria-label="关闭">×</a><div class="dh"><span class="rmark" aria-hidden="true">—</span><h2>连接未完成</h2></div><p class="dp">本次连接已取消，公开内容可以继续阅读。</p><div class="da"><a class="pill" href="#/zh/home">继续阅读公开内容</a><a class="pill solid" href="#/zh/connect">重新连接</a></div></div></div>
+<div class="screen" lang="zh-CN" data-screen="zh/connect-cancel" data-nav="home" data-group="公共框架 · 连接钱包" data-title="登录未完成（取消连接、取消或拒绝签名、验签失败）" data-bg="zh/home" data-close="zh/home">
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><a class="dx" href="#/zh/home" aria-label="关闭">×</a><div class="dh"><span class="rmark" aria-hidden="true">—</span><h2>登录未完成</h2></div><p class="dp">本次连接或签名没有完成，未登录。公开内容可以继续阅读。</p><div class="da"><a class="pill" href="#/zh/home">继续阅读公开内容</a><a class="pill solid" href="#/zh/connect">重新登录</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -8001,8 +8230,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" lang="zh-CN" data-screen="zh/connect-fail" data-nav="home" data-group="公共框架 · 连接钱包" data-title="连接失败（钱包不可用）· 代表性异常" data-bg="zh/home" data-close="zh/home">
-<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="钱包连接" tabindex="-1"><a class="dx" href="#/zh/home" aria-label="关闭">×</a><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>连接失败</h2></div><p class="dp">当前无法使用钱包完成连接，可以重新连接，或继续阅读公开内容。</p><div class="da"><a class="pill" href="#/zh/home">继续阅读公开内容</a><a class="pill solid" href="#/zh/connect">重新连接</a></div></div></div>
+<div class="screen" lang="zh-CN" data-screen="zh/connect-fail" data-nav="home" data-group="公共框架 · 连接钱包" data-title="连接失败（没有可用钱包、钱包锁定或无法唤起）· 代表性异常" data-bg="zh/home" data-close="zh/home">
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><a class="dx" href="#/zh/home" aria-label="关闭">×</a><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>连接失败</h2></div><p class="dp">没有可用的钱包，或钱包已锁定、无法唤起。可以重新连接，或继续阅读公开内容。</p><div class="da"><a class="pill" href="#/zh/home">继续阅读公开内容</a><a class="pill solid" href="#/zh/connect">重新连接</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -8227,8 +8456,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" lang="zh-CN" data-screen="zh/wallet" data-nav="home" data-group="公共框架 · 当前钱包" data-title="资格有效（不另给结论或范围标签）" data-bg="zh/home-funder" data-close="zh/home-funder" data-wallet="0x8A…3F21" data-wallet-panel="zh/home-funder">
-<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="当前钱包" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>示例 EVM 网络</span></div></div><div class="fgrid"><div class="f"><span>机构</span><b>示例机构 M（演示）</b></div></div><p class="dtime">身份资料定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</p><div class="wp-a"><a class="pill" href="#/zh/connect">切换钱包</a><a class="pill solid" href="#/zh/home">断开钱包</a></div></div></div>
+<div class="screen" lang="zh-CN" data-screen="zh/sign-changed" data-nav="home" data-group="公共框架 · 连接钱包" data-title="登录已中止（签名前钱包切换了地址或网络）" data-bg="zh/home" data-close="zh/home">
+<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="连接钱包登录" tabindex="-1"><a class="dx" href="#/zh/home" aria-label="关闭">×</a><div class="dh"><span class="rmark warn" aria-hidden="true">!</span><h2>登录已中止</h2></div><p class="dp">签名完成前，钱包中的地址或网络发生了变化，本次登录已中止。可以用钱包当前的地址重新登录。</p><div class="da"><a class="pill" href="#/zh/home">继续阅读公开内容</a><a class="pill solid" href="#/zh/connect">重新登录</a></div></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -8453,8 +8682,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" lang="zh-CN" data-screen="zh/wallet-nomatch" data-nav="home" data-group="公共框架 · 当前钱包" data-title="未获得资金方阅读范围 · 按公众阅读" data-bg="zh/home-limited" data-close="zh/home-limited" data-wallet="0x8A…3F21" data-wallet-panel="zh/home-limited">
-<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="当前钱包" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>示例 EVM 网络</span></div></div><p class="dnote">未获得资金方阅读范围，按公众阅读。</p><p class="dtime">身份资料定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</p><div class="wp-a"><a class="pill" href="#/zh/connect">切换钱包</a><a class="pill solid" href="#/zh/home">断开钱包</a></div></div></div>
+<div class="screen" lang="zh-CN" data-screen="zh/wallet" data-nav="home" data-group="公共框架 · 登录钱包" data-title="资格有效（不另给结论或范围标签）" data-bg="zh/home-funder" data-close="zh/home-funder" data-wallet="0x8A…3F21" data-wallet-panel="zh/home-funder">
+<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="登录钱包" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><span>登录钱包地址</span><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>登录网络 · 示例 EVM 网络</span></div></div><div class="fgrid"><div class="f"><span>机构</span><b>示例机构 M（演示）</b></div></div><p class="dtime">身份资料定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</p><div class="wp-a"><a class="pill solid" href="#/zh/home">退出登录</a></div><p class="wp-foot">退出登录不会断开钱包插件与本站的连接，如需断开请在钱包插件中操作。</p></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -8679,8 +8908,234 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 </section>
 
 </div></div>
-<div class="screen" lang="zh-CN" data-screen="zh/wallet-stale" data-nav="home" data-group="公共框架 · 当前钱包" data-title="当前资格暂时无法确认 · 按公众阅读" data-bg="zh/home-revert" data-close="zh/home-revert" data-wallet="0x8A…3F21" data-wallet-panel="zh/home-revert">
-<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="当前钱包" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>示例 EVM 网络</span></div></div><p class="dnote">当前资格暂时无法确认，按公众阅读。</p><p class="dtime">身份资料最近成功取得 <b>2026-12-09 09:00</b>（UTC+08:00）</p><div class="wp-a"><a class="pill" href="#/zh/connect">切换钱包</a><a class="pill solid" href="#/zh/home">断开钱包</a></div></div></div>
+<div class="screen" lang="zh-CN" data-screen="zh/wallet-nomatch" data-nav="home" data-group="公共框架 · 登录钱包" data-title="未获得资金方阅读范围 · 按公众阅读" data-bg="zh/home-limited" data-close="zh/home-limited" data-wallet="0x8A…3F21" data-wallet-panel="zh/home-limited">
+<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="登录钱包" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><span>登录钱包地址</span><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>登录网络 · 示例 EVM 网络</span></div></div><p class="dnote">未获得资金方阅读范围，按公众阅读。</p><p class="dtime">身份资料定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</p><div class="wp-a"><a class="pill solid" href="#/zh/home">退出登录</a></div><p class="wp-foot">退出登录不会断开钱包插件与本站的连接，如需断开请在钱包插件中操作。</p></div></div>
+<div class="bg" inert aria-hidden="true">
+<section class="hero" aria-label="信息披露">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1180 1180">
+      <rect width="1180" height="1180" fill="url(#blocks)" mask="url(#m-fade)"/>
+      <circle cx="590" cy="590" r="300" fill="url(#halo)"/>
+      <g class="orbit-spin" fill="none" stroke="var(--wave-brand)">
+        <circle cx="590" cy="590" r="250" stroke-opacity=".22" stroke-width="10" stroke-dasharray="1.5 6"/>
+        <circle cx="590" cy="590" r="330" stroke-opacity=".14" stroke-width="1.2"/>
+        <circle cx="590" cy="590" r="420" stroke-opacity=".10" stroke-width="18" stroke-dasharray="1.2 9"/>
+        <circle cx="590" cy="590" r="500" stroke-opacity=".10" stroke-width="1" stroke-dasharray="6 8"/>
+        <circle cx="590" cy="590" r="570" stroke-opacity=".07" stroke-width="1.2"/>
+        <circle cx="920" cy="590" r="5" fill="var(--wave-brand)" fill-opacity=".5" stroke="none"/>
+        <circle cx="380" cy="300" r="4" fill="var(--wave-brand)" fill-opacity=".4" stroke="none"/>
+        <circle cx="300" cy="905" r="6" fill="var(--wave-sky)" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>INFORMATION DISCLOSURE</span>
+      <h1>每一枚<em>代币</em>，<br>都能追溯到<em>真实资产</em></h1>
+      <p class="lead">先看哪些企业发行了代币，再查阅每枚代币的发行、链上身份、有效性与销毁情况，并追溯发行文件、底层资产与融资项目。</p>
+      <div class="hero-actions">
+        <a class="pill solid lg" href="../P2-企业信息/企业信息.html#/zh/issuers">查看发行企业</a>
+        <a class="pill lg" href="../P3-代币详情/代币详情.html#/zh/tokens">浏览代币</a>
+      </div>
+      <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
+      <div class="ground"></div>
+      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    </div>
+  </div>
+</section>
+<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
+<div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
+<article class="ecard">
+  <a class="ec-cover" href="../P2-企业信息/企业信息.html#/zh/issuer" aria-label="进入企业丙（演示）"></a>
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">丙</span>
+    <div class="ec-id"><span class="ec-name">企业丙（演示）</span><span>阿联酋</span></div></div>
+  <div class="ec-fin" aria-label="2026-06 至 2026-11（UTC）每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">1<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 0 笔"><i style="height:4px"></i><span>06</span></div><div title="2026-07 成功融资 0 笔"><i style="height:4px"></i><span>07</span></div><div title="2026-08 成功融资 0 笔"><i style="height:4px"></i><span>08</span></div><div title="2026-09 成功融资 0 笔"><i style="height:4px"></i><span>09</span></div><div title="2026-10 成功融资 1 笔"><i class="on" style="height:34px"></i><span>10</span></div><div title="2026-11 成功融资 0 笔"><i style="height:4px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>3</b><span>成功发行笔数</span></div>
+    <div><b>1</b><span>已成立项目数</span></div>
+    <div><b>2</b><span>已发布需求数</span></div>
+  </div>
+  <div class="ec-asof">项目与需求截至 2026-11（UTC）</div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="../P3-代币详情/代币详情.html#/zh/tokens-issuer">查看 3 枚代币 →</a></div>
+</article><article class="ecard">
+  <a class="ec-cover" href="../P2-企业信息/企业信息.html#/zh/issuer" aria-label="进入企业甲（演示）"></a>
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">甲</span>
+    <div class="ec-id"><span class="ec-name">企业甲（演示）</span><span>中国香港</span></div></div>
+  <div class="ec-fin" aria-label="2026-06 至 2026-11（UTC）每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">3<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 1 笔"><i class="on" style="height:34px"></i><span>06</span></div><div title="2026-07 成功融资 0 笔"><i style="height:4px"></i><span>07</span></div><div title="2026-08 成功融资 0 笔"><i style="height:4px"></i><span>08</span></div><div title="2026-09 成功融资 1 笔"><i class="on" style="height:34px"></i><span>09</span></div><div title="2026-10 成功融资 0 笔"><i style="height:4px"></i><span>10</span></div><div title="2026-11 成功融资 1 笔"><i class="on" style="height:34px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>5</b><span>成功发行笔数</span></div>
+    <div><b>2</b><span>已成立项目数</span></div>
+    <div><b>3</b><span>已发布需求数</span></div>
+  </div>
+  <div class="ec-asof">项目与需求截至 2026-11（UTC）</div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="../P3-代币详情/代币详情.html#/zh/tokens-issuer">查看 5 枚代币 →</a></div>
+</article><article class="ecard">
+  <a class="ec-cover" href="../P2-企业信息/企业信息.html#/zh/issuer" aria-label="进入企业乙（演示）"></a>
+  <div class="ec-top"><span class="ec-av" aria-hidden="true">乙</span>
+    <div class="ec-id"><span class="ec-name">企业乙（演示）</span><span>新加坡</span></div></div>
+  <div class="ec-fin" aria-label="2026-06 至 2026-11（UTC）每月成功融资笔数">
+    <div class="ec-fin-h"><span class="ec-l">近 6 月成功融资</span><b class="ec-v">3<small>笔</small></b></div>
+    <div class="ec-fin-c"><div title="2026-06 成功融资 0 笔"><i style="height:4px"></i><span>06</span></div><div title="2026-07 成功融资 1 笔"><i class="on" style="height:34px"></i><span>07</span></div><div title="2026-08 成功融资 1 笔"><i class="on" style="height:34px"></i><span>08</span></div><div title="2026-09 成功融资 0 笔"><i style="height:4px"></i><span>09</span></div><div title="2026-10 成功融资 0 笔"><i style="height:4px"></i><span>10</span></div><div title="2026-11 成功融资 1 笔"><i class="on" style="height:34px"></i><span>11</span></div></div>
+  </div>
+  <div class="ec-nums">
+    <div><b>4</b><span>成功发行笔数</span></div>
+    <div><b>2</b><span>已成立项目数</span></div>
+    <div><b>2</b><span>已发布需求数</span></div>
+  </div>
+  <div class="ec-asof">项目与需求截至 2026-11（UTC）</div>
+  <div class="ec-foot"><div class="coins-row" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg><svg viewBox="0 0 200 200"><use href="#coin"/></svg></div><a href="../P3-代币详情/代币详情.html#/zh/tokens-issuer">查看 4 枚代币 →</a></div>
+</article>
+</div>
+</div></section>
+<section class="block home-tokens"><div class="wrap">
+<div class="sec-head"><div><span class="idx">02 · TOKENS</span><h2>代币</h2></div><a class="link" href="../P3-代币详情/代币详情.html#/zh/tokens">查看全部代币 →</a></div>
+<div class="tokens"><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/zh/token">示例应收代币 F</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>1,200,000.000000<small>DEMO-F</small></b></div>
+    <div><span>代币价值</span><b>1,200,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>C · 301</b></div>
+    <div><span>成功铸造时间</span><b>2026-12-02 10:15（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/zh/token">示例应收代币 E</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>450,000.000000<small>DEMO-E</small></b></div>
+    <div><span>代币价值</span><b>450,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>B · 202</b></div>
+    <div><span>成功铸造时间</span><b>2026-11-18 16:40（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/zh/token">示例应收代币 D</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div>
+    <div><span>代币价值</span><b>300,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-21 09:30（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/zh/token">示例应收代币 A</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div>
+    <div><span>代币价值</span><b>800,000.000001<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/zh/token">示例应收代币 C</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>650,000.000000<small>DEMO-C</small></b></div>
+    <div><span>代币价值</span><b>650,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-C · ERC-1155</b></div>
+    <div><span>链上代币 ID</span><b>7</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-21 16:40（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><a class="t-name" href="../P3-代币详情/代币详情.html#/zh/token">示例应收代币 K</a><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics">
+    <div><span>未销毁数量</span><b>380,000.000000<small>DEMO-K</small></b></div>
+    <div><span>代币价值</span><b>380,000.00<small>USD</small></b></div>
+  </div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>B · 204</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-12 11:05（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article></div>
+</div></section>
+<section class="block" aria-label="代币追溯">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="idx">03 · TRACE</span><h2>沿一枚代币，读懂它背后的资产</h2></div>
+    </div>
+    <div class="trace">
+      <div class="trace-line" aria-hidden="true"></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-node first"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg></div>
+          <h3>代币</h3>
+          <p>发行归属、链上身份、成功铸造、有效性与销毁。</p>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#i-file"/></svg></div>
+          <h3>发行文件</h3>
+          <p>与本次发行实际关联的依据、协议与机构材料。</p>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+          <h3>底层资产</h3>
+          <p>可信资产对应的应收、合同发票与上下游交易。</p>
+        </div>
+        <div class="step">
+          <div class="step-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>质押与融资项目</h3>
+          <p>代币的质押记录、所属融资项目与项目状态。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</div></div>
+<div class="screen" lang="zh-CN" data-screen="zh/wallet-stale" data-nav="home" data-group="公共框架 · 登录钱包" data-title="当前资格暂时无法确认 · 按公众阅读" data-bg="zh/home-revert" data-close="zh/home-revert" data-wallet="0x8A…3F21" data-wallet-panel="zh/home-revert">
+<div class="wrap wanchor"><div class="wpop" role="dialog" aria-label="登录钱包" tabindex="-1"><div class="wp-h"><span class="wp-av"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div><span>登录钱包地址</span><b class="mono wp-addr" title="0x8A3c5D9e1F2b4a6C8d0E7f9A1b3C5d7E9f0a3F21">0x8A3c…3F21</b><span>登录网络 · 示例 EVM 网络</span></div></div><p class="dnote">当前资格暂时无法确认，按公众阅读。</p><p class="dtime">身份资料最近成功取得 <b>2026-12-09 09:00</b>（UTC+08:00）</p><div class="wp-a"><a class="pill solid" href="#/zh/home">退出登录</a></div><p class="wp-foot">退出登录不会断开钱包插件与本站的连接，如需断开请在钱包插件中操作。</p></div></div>
 <div class="bg" inert aria-hidden="true">
 <section class="hero" aria-label="信息披露">
   <div class="hero-bg" aria-hidden="true">
@@ -9153,7 +9608,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 <details id="catalogue"><summary>画面目录 · 演示数据</summary><div class="cat"></div></details>
 <script src="../_shared/disclosure.js"></script>
 <script>window.DISC_ROUTES={"issuers": "../P2-企业信息/企业信息.html", "zh/issuers": "../P2-企业信息/企业信息.html", "issuers-empty": "../P2-企业信息/企业信息.html", "zh/issuers-empty": "../P2-企业信息/企业信息.html", "issuers-fail": "../P2-企业信息/企业信息.html", "zh/issuers-fail": "../P2-企业信息/企业信息.html", "issuer": "../P2-企业信息/企业信息.html", "zh/issuer": "../P2-企业信息/企业信息.html", "issuer-funder": "../P2-企业信息/企业信息.html", "zh/issuer-funder": "../P2-企业信息/企业信息.html", "issuer-revert": "../P2-企业信息/企业信息.html", "zh/issuer-revert": "../P2-企业信息/企业信息.html", "issuer-stale": "../P2-企业信息/企业信息.html", "zh/issuer-stale": "../P2-企业信息/企业信息.html", "issuer-fail": "../P2-企业信息/企业信息.html", "zh/issuer-fail": "../P2-企业信息/企业信息.html", "issuer-empty": "../P2-企业信息/企业信息.html", "zh/issuer-empty": "../P2-企业信息/企业信息.html", "issuer-missing": "../P2-企业信息/企业信息.html", "zh/issuer-missing": "../P2-企业信息/企业信息.html", "issuer-nonissuer-funder": "../P2-企业信息/企业信息.html", "zh/issuer-nonissuer-funder": "../P2-企业信息/企业信息.html", "fin-detail": "../P2-企业信息/企业信息.html", "zh/fin-detail": "../P2-企业信息/企业信息.html", "fin-detail-public": "../P2-企业信息/企业信息.html", "zh/fin-detail-public": "../P2-企业信息/企业信息.html", "fin-detail-revert": "../P2-企业信息/企业信息.html", "zh/fin-detail-revert": "../P2-企业信息/企业信息.html", "ops-detail": "../P2-企业信息/企业信息.html", "zh/ops-detail": "../P2-企业信息/企业信息.html", "ops-detail-public": "../P2-企业信息/企业信息.html", "zh/ops-detail-public": "../P2-企业信息/企业信息.html", "detail-fail": "../P2-企业信息/企业信息.html", "zh/detail-fail": "../P2-企业信息/企业信息.html", "issuer-connect": "../P2-企业信息/企业信息.html", "zh/issuer-connect": "../P2-企业信息/企业信息.html", "issuer-connect-wallet": "../P2-企业信息/企业信息.html", "zh/issuer-connect-wallet": "../P2-企业信息/企业信息.html", "issuer-connect-verify": "../P2-企业信息/企业信息.html", "zh/issuer-connect-verify": "../P2-企业信息/企业信息.html", "issuer-connect-ok": "../P2-企业信息/企业信息.html", "zh/issuer-connect-ok": "../P2-企业信息/企业信息.html", "issuer-wallet": "../P2-企业信息/企业信息.html", "zh/issuer-wallet": "../P2-企业信息/企业信息.html", "issuer-wallet-stale": "../P2-企业信息/企业信息.html", "zh/issuer-wallet-stale": "../P2-企业信息/企业信息.html", "tokens": "../P3-代币详情/代币详情.html", "zh/tokens": "../P3-代币详情/代币详情.html", "tokens-dd-issuer": "../P3-代币详情/代币详情.html", "zh/tokens-dd-issuer": "../P3-代币详情/代币详情.html", "tokens-dd-net": "../P3-代币详情/代币详情.html", "zh/tokens-dd-net": "../P3-代币详情/代币详情.html", "tokens-dd-valid": "../P3-代币详情/代币详情.html", "zh/tokens-dd-valid": "../P3-代币详情/代币详情.html", "tokens-more": "../P3-代币详情/代币详情.html", "zh/tokens-more": "../P3-代币详情/代币详情.html", "tokens-more-fail": "../P3-代币详情/代币详情.html", "zh/tokens-more-fail": "../P3-代币详情/代币详情.html", "tokens-issuer": "../P3-代币详情/代币详情.html", "zh/tokens-issuer": "../P3-代币详情/代币详情.html", "tokens-empty": "../P3-代币详情/代币详情.html", "zh/tokens-empty": "../P3-代币详情/代币详情.html", "tokens-fail": "../P3-代币详情/代币详情.html", "zh/tokens-fail": "../P3-代币详情/代币详情.html", "tokens-partial": "../P3-代币详情/代币详情.html", "zh/tokens-partial": "../P3-代币详情/代币详情.html", "token": "../P3-代币详情/代币详情.html", "zh/token": "../P3-代币详情/代币详情.html", "token-funder": "../P3-代币详情/代币详情.html", "zh/token-funder": "../P3-代币详情/代币详情.html", "token-revert": "../P3-代币详情/代币详情.html", "zh/token-revert": "../P3-代币详情/代币详情.html", "token-fail": "../P3-代币详情/代币详情.html", "zh/token-fail": "../P3-代币详情/代币详情.html", "token-burned": "../P3-代币详情/代币详情.html", "zh/token-burned": "../P3-代币详情/代币详情.html", "token-missing": "../P3-代币详情/代币详情.html", "zh/token-missing": "../P3-代币详情/代币详情.html", "file-view-bl": "../P3-代币详情/代币详情.html", "zh/file-view-bl": "../P3-代币详情/代币详情.html", "token-connect": "../P3-代币详情/代币详情.html", "zh/token-connect": "../P3-代币详情/代币详情.html", "token-connect-wallet": "../P3-代币详情/代币详情.html", "zh/token-connect-wallet": "../P3-代币详情/代币详情.html", "token-connect-verify": "../P3-代币详情/代币详情.html", "zh/token-connect-verify": "../P3-代币详情/代币详情.html", "token-connect-ok": "../P3-代币详情/代币详情.html", "zh/token-connect-ok": "../P3-代币详情/代币详情.html", "token-wallet": "../P3-代币详情/代币详情.html", "zh/token-wallet": "../P3-代币详情/代币详情.html", "token-wallet-stale": "../P3-代币详情/代币详情.html", "zh/token-wallet-stale": "../P3-代币详情/代币详情.html", "file-view": "../P3-代币详情/代币详情.html", "zh/file-view": "../P3-代币详情/代币详情.html", "file-fail": "../P3-代币详情/代币详情.html", "zh/file-fail": "../P3-代币详情/代币详情.html", "file-locked": "../P3-代币详情/代币详情.html", "zh/file-locked": "../P3-代币详情/代币详情.html", "file-revoked": "../P3-代币详情/代币详情.html", "zh/file-revoked": "../P3-代币详情/代币详情.html"};
-window.DISC_DEMO={"mod": "P1-首页", "wallet": "0x8A…3F21", "identities": [["public", "公众 · 未连接钱包", "公众"], ["funder", "资金方 · 可查看全部", "资金方"], ["nomatch", "已连接 · 未获得资金方阅读范围", "未获范围"], ["stale", "已连接 · 当前资格暂时无法确认", "资格待确认"]], "variants": {"home": {"public": "home", "funder": "home-funder", "nomatch": "home-limited", "stale": "home-revert"}, "issuer": {"public": "issuer", "funder": "issuer-funder", "stale": "issuer-revert"}, "fin-detail": {"public": "fin-detail-public", "funder": "fin-detail", "stale": "fin-detail-revert"}, "ops-detail": {"public": "ops-detail-public", "funder": "ops-detail"}, "token": {"public": "token", "funder": "token-funder", "stale": "token-revert"}}, "panels": {"P1-首页": {"funder": "wallet", "nomatch": "wallet-nomatch", "stale": "wallet-stale"}, "P2-企业信息": {"funder": "issuer-wallet", "stale": "issuer-wallet-stale"}, "P3-代币详情": {"funder": "token-wallet", "stale": "token-wallet-stale"}}, "pages": [["首页", "home"], ["发行企业", "issuers"], ["企业页", "issuer"], ["代币列表", "tokens"], ["代币详情", "token"]], "flow": ["home", "connect", "connect-wallet", "connect-verify", "connect-ok", "home-funder", "issuers", "issuer-funder", "fin-detail", "ops-detail", "tokens-issuer", "token-funder", "file-view"], "screens": [["home", "默认 · 公众", "首页", "P1-首页", "public"], ["home-funder", "已连接 · 资金方（首页内容与公众相同）", "首页", "P1-首页", "funder"], ["home-limited", "已连接 · 未获得资金方阅读范围（首页内容不变）", "首页", "P1-首页", "nomatch"], ["home-revert", "已连接 · 当前资格暂时无法确认（首页内容不变）", "首页", "P1-首页", "stale"], ["home-empty", "空 · 尚无发行企业与代币", "首页", "P1-首页", null], ["home-partial", "数据不完整 · 缺初始单位价值与企业缺月", "首页", "P1-首页", null], ["home-stale", "数据未更新 · 发行数据保留旧值", "首页", "P1-首页", null], ["home-fail", "读取失败 · 代币暂时无法取得", "首页", "P1-首页", null], ["connect", "第 1 步 · 连接钱包", "公共框架 · 连接钱包", "P1-首页", null], ["connect-wallet", "第 2 步 · 在钱包中确认", "公共框架 · 连接钱包", "P1-首页", null], ["connect-verify", "第 3 步 · 核实身份", "公共框架 · 连接钱包", "P1-首页", null], ["connect-ok", "第 4 步 · 资格有效（不另给结论或范围标签）", "公共框架 · 连接钱包", "P1-首页", "funder"], ["verify-nomatch", "核实结果 · 未获得资金方阅读范围（按公众阅读）", "公共框架 · 连接钱包", "P1-首页", "nomatch"], ["verify-unconfirmed", "核实结果 · 当前资格暂时无法确认（按公众阅读）", "公共框架 · 连接钱包", "P1-首页", "stale"], ["connect-cancel", "连接未完成（取消或在钱包中拒绝）", "公共框架 · 连接钱包", "P1-首页", null], ["connect-fail", "连接失败（钱包不可用）· 代表性异常", "公共框架 · 连接钱包", "P1-首页", null], ["wallet", "资格有效（不另给结论或范围标签）", "公共框架 · 当前钱包", "P1-首页", "funder"], ["wallet-nomatch", "未获得资金方阅读范围 · 按公众阅读", "公共框架 · 当前钱包", "P1-首页", "nomatch"], ["wallet-stale", "当前资格暂时无法确认 · 按公众阅读", "公共框架 · 当前钱包", "P1-首页", "stale"], ["lang-menu", "下拉浮层展开（当前语言已选）", "公共框架 · 语言切换", "P1-首页", null], ["issuers", "默认（公众与已连接相同）", "发行企业列表", "P2-企业信息", null], ["issuers-empty", "空 · 尚无已披露的发行企业", "发行企业列表", "P2-企业信息", null], ["issuers-fail", "读取失败（代表性异常）", "发行企业列表", "P2-企业信息", null], ["issuer", "默认 · 公众", "企业页", "P2-企业信息", "public"], ["issuer-funder", "已连接 · 可查看全部", "企业页", "P2-企业信息", "funder"], ["issuer-revert", "资格暂时无法确认 · 回到公开内容", "企业页", "P2-企业信息", "stale"], ["issuer-stale", "数据未更新 · 融资统计保留旧值", "企业页", "P2-企业信息", "funder"], ["issuer-fail", "读取失败 · 经营统计暂时无法取得（代表性异常）", "企业页", "P2-企业信息", "funder"], ["issuer-empty", "空 · 企业暂无可读披露内容", "企业页", "P2-企业信息", null], ["issuer-missing", "企业不可读（不存在或未纳入披露）", "企业页", "P2-企业信息", null], ["issuer-nonissuer-funder", "从代币详情进入的实际融资企业 · 无发行记录 · 已连接", "企业页", "P2-企业信息", "funder"], ["fin-detail", "已连接 · 可查看全部", "企业融资月度统计 · 全部明细", "P2-企业信息", "funder"], ["fin-detail-public", "公众 · 只含公开计数", "企业融资月度统计 · 全部明细", "P2-企业信息", "public"], ["fin-detail-revert", "阅读中资格暂时无法确认 · 受限项停止展示", "企业融资月度统计 · 全部明细", "P2-企业信息", "stale"], ["ops-detail", "已连接 · 可查看全部", "企业经营月度统计 · 全部明细", "P2-企业信息", "funder"], ["ops-detail-public", "公众 · 只含客户数与供应商数", "企业经营月度统计 · 全部明细", "P2-企业信息", "public"], ["detail-fail", "明细读取失败（代表性异常）", "企业经营月度统计 · 全部明细", "P2-企业信息", "funder"], ["issuer-connect", "第 1 步 · 连接钱包", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-wallet", "第 2 步 · 在钱包中确认", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-verify", "第 3 步 · 核实身份", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-ok", "第 4 步 · 资格有效（不另给结论或范围标签）", "企业页 · 连接钱包", "P2-企业信息", "funder"], ["issuer-wallet", "资格有效（不另给结论或范围标签）", "企业页 · 当前钱包", "P2-企业信息", "funder"], ["issuer-wallet-stale", "当前资格暂时无法确认 · 按公众阅读", "企业页 · 当前钱包", "P2-企业信息", "stale"], ["tokens", "默认 · 全部，先显示 9 枚，滚动到底自动加载（公众与已连接相同）", "代币列表", "P3-代币详情", null], ["tokens-dd-issuer", "原发行企业下拉展开 · 单选，可输入搜索", "代币列表", "P3-代币详情", null], ["tokens-dd-net", "网络下拉展开 · 带网络图标", "代币列表", "P3-代币详情", null], ["tokens-dd-valid", "有效性下拉展开", "代币列表", "P3-代币详情", null], ["tokens-more", "滚动加载 · 已全部加载", "代币列表", "P3-代币详情", null], ["tokens-more-fail", "滚动加载 · 下一批加载失败（可重新加载）", "代币列表", "P3-代币详情", null], ["tokens-issuer", "按原发行企业筛选 · 企业甲（从企业页进入）", "代币列表", "P3-代币详情", null], ["tokens-empty", "空 · 当前筛选条件下没有代币", "代币列表", "P3-代币详情", null], ["tokens-fail", "读取失败（代表性异常）", "代币列表", "P3-代币详情", null], ["tokens-partial", "单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值", "代币列表", "P3-代币详情", null], ["token", "默认 · 公众", "代币详情", "P3-代币详情", "public"], ["token-funder", "已连接 · 可查看全部", "代币详情", "P3-代币详情", "funder"], ["token-revert", "资格暂时无法确认 · 回到公开内容", "代币详情", "P3-代币详情", "stale"], ["token-fail", "读取失败：当前持有、质押记录暂时无法取得；单位价值未更新（代表性异常）", "代币详情", "P3-代币详情", "funder"], ["token-burned", "已全部销毁 · 无持有、质押与行业资料，分区按已有数据出现", "代币详情", "P3-代币详情", "funder"], ["token-missing", "代币不可读（不存在或未纳入披露）", "代币详情", "P3-代币详情", null], ["file-view-bl", "底层资产业务文件 · 提单原文预览 · 可下载原件", "代币详情 · 文件预览与下载", "P3-代币详情", "funder"], ["token-connect", "第 1 步 · 连接钱包", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-wallet", "第 2 步 · 在钱包中确认", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-verify", "第 3 步 · 核实身份", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-ok", "第 4 步 · 资格有效（不另给结论或范围标签）", "代币详情 · 连接钱包", "P3-代币详情", "funder"], ["token-wallet", "资格有效（不另给结论或范围标签）", "代币详情 · 当前钱包", "P3-代币详情", "funder"], ["token-wallet-stale", "当前资格暂时无法确认 · 按公众阅读", "代币详情 · 当前钱包", "P3-代币详情", "stale"], ["file-view", "预览原文 · 可下载原件", "公共框架 · 文件预览与下载", "P3-代币详情", "funder"], ["file-fail", "原文读取失败 · 代表性异常", "公共框架 · 文件预览与下载", "P3-代币详情", "funder"], ["file-locked", "公众经旧链接或旧下载链接进入 · 权限不足", "公共框架 · 文件预览与下载", "P3-代币详情", null], ["file-revoked", "预览中资格无法确认 · 停止并回到公开内容", "公共框架 · 文件预览与下载", "P3-代币详情", "stale"]]};</script>
+window.DISC_DEMO={"mod": "P1-首页", "wallet": "0x8A…3F21", "identities": [["public", "公众 · 未连接钱包", "公众"], ["funder", "资金方 · 可查看全部", "资金方"], ["nomatch", "已连接 · 未获得资金方阅读范围", "未获范围"], ["stale", "已连接 · 当前资格暂时无法确认", "资格待确认"]], "variants": {"home": {"public": "home", "funder": "home-funder", "nomatch": "home-limited", "stale": "home-revert"}, "issuer": {"public": "issuer", "funder": "issuer-funder", "stale": "issuer-revert"}, "fin-detail": {"public": "fin-detail-public", "funder": "fin-detail", "stale": "fin-detail-revert"}, "ops-detail": {"public": "ops-detail-public", "funder": "ops-detail"}, "token": {"public": "token", "funder": "token-funder", "stale": "token-revert"}}, "panels": {"P1-首页": {"funder": "wallet", "nomatch": "wallet-nomatch", "stale": "wallet-stale"}, "P2-企业信息": {"funder": "issuer-wallet", "stale": "issuer-wallet-stale"}, "P3-代币详情": {"funder": "token-wallet", "stale": "token-wallet-stale"}}, "pages": [["首页", "home"], ["发行企业", "issuers"], ["企业页", "issuer"], ["代币列表", "tokens"], ["代币详情", "token"]], "flow": ["home", "connect", "connect-wallet", "connect-verify", "connect-ok", "home-funder", "issuers", "issuer-funder", "fin-detail", "ops-detail", "tokens-issuer", "token-funder", "file-view"], "screens": [["home", "默认 · 公众", "首页", "P1-首页", "public"], ["home-funder", "已连接 · 资金方（首页内容与公众相同）", "首页", "P1-首页", "funder"], ["home-limited", "已连接 · 未获得资金方阅读范围（首页内容不变）", "首页", "P1-首页", "nomatch"], ["home-revert", "已连接 · 当前资格暂时无法确认（首页内容不变）", "首页", "P1-首页", "stale"], ["home-empty", "空 · 尚无发行企业与代币", "首页", "P1-首页", null], ["home-partial", "数据不完整 · 缺初始单位价值与企业缺月", "首页", "P1-首页", null], ["home-stale", "数据未更新 · 发行数据保留旧值", "首页", "P1-首页", null], ["home-fail", "读取失败 · 代币暂时无法取得", "首页", "P1-首页", null], ["connect", "第 1 步 · 连接钱包", "公共框架 · 连接钱包", "P1-首页", null], ["connect-wallet", "第 2 步 · 确认登录签名", "公共框架 · 连接钱包", "P1-首页", null], ["connect-verify", "第 3 步 · 核实身份", "公共框架 · 连接钱包", "P1-首页", null], ["connect-ok", "第 4 步 · 资格有效（不另给结论或范围标签）", "公共框架 · 连接钱包", "P1-首页", "funder"], ["verify-nomatch", "核实结果 · 未获得资金方阅读范围（按公众阅读）", "公共框架 · 连接钱包", "P1-首页", "nomatch"], ["verify-unconfirmed", "核实结果 · 当前资格暂时无法确认（按公众阅读）", "公共框架 · 连接钱包", "P1-首页", "stale"], ["connect-cancel", "登录未完成（取消连接、取消或拒绝签名、验签失败）", "公共框架 · 连接钱包", "P1-首页", null], ["connect-fail", "连接失败（没有可用钱包、钱包锁定或无法唤起）· 代表性异常", "公共框架 · 连接钱包", "P1-首页", null], ["sign-changed", "登录已中止（签名前钱包切换了地址或网络）", "公共框架 · 连接钱包", "P1-首页", null], ["wallet", "资格有效（不另给结论或范围标签）", "公共框架 · 登录钱包", "P1-首页", "funder"], ["wallet-nomatch", "未获得资金方阅读范围 · 按公众阅读", "公共框架 · 登录钱包", "P1-首页", "nomatch"], ["wallet-stale", "当前资格暂时无法确认 · 按公众阅读", "公共框架 · 登录钱包", "P1-首页", "stale"], ["lang-menu", "下拉浮层展开（当前语言已选）", "公共框架 · 语言切换", "P1-首页", null], ["issuers", "默认（公众与已连接相同）", "发行企业列表", "P2-企业信息", null], ["issuers-empty", "空 · 尚无已披露的发行企业", "发行企业列表", "P2-企业信息", null], ["issuers-fail", "读取失败（代表性异常）", "发行企业列表", "P2-企业信息", null], ["issuer", "默认 · 公众", "企业页", "P2-企业信息", "public"], ["issuer-funder", "已连接 · 可查看全部", "企业页", "P2-企业信息", "funder"], ["issuer-revert", "资格暂时无法确认 · 回到公开内容", "企业页", "P2-企业信息", "stale"], ["issuer-stale", "数据未更新 · 融资统计保留旧值", "企业页", "P2-企业信息", "funder"], ["issuer-fail", "读取失败 · 经营统计暂时无法取得（代表性异常）", "企业页", "P2-企业信息", "funder"], ["issuer-empty", "空 · 企业暂无可读披露内容", "企业页", "P2-企业信息", null], ["issuer-missing", "企业不可读（不存在或未纳入披露）", "企业页", "P2-企业信息", null], ["issuer-nonissuer-funder", "从代币详情进入的实际融资企业 · 无发行记录 · 已连接", "企业页", "P2-企业信息", "funder"], ["fin-detail", "已连接 · 可查看全部", "企业融资月度统计 · 全部明细", "P2-企业信息", "funder"], ["fin-detail-public", "公众 · 只含公开计数", "企业融资月度统计 · 全部明细", "P2-企业信息", "public"], ["fin-detail-revert", "阅读中资格暂时无法确认 · 受限项停止展示", "企业融资月度统计 · 全部明细", "P2-企业信息", "stale"], ["ops-detail", "已连接 · 可查看全部", "企业经营月度统计 · 全部明细", "P2-企业信息", "funder"], ["ops-detail-public", "公众 · 只含客户数与供应商数", "企业经营月度统计 · 全部明细", "P2-企业信息", "public"], ["detail-fail", "明细读取失败（代表性异常）", "企业经营月度统计 · 全部明细", "P2-企业信息", "funder"], ["issuer-connect", "第 1 步 · 连接钱包", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-wallet", "第 2 步 · 确认登录签名", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-verify", "第 3 步 · 核实身份", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-ok", "第 4 步 · 资格有效（不另给结论或范围标签）", "企业页 · 连接钱包", "P2-企业信息", "funder"], ["issuer-wallet", "资格有效（不另给结论或范围标签）", "企业页 · 当前钱包", "P2-企业信息", "funder"], ["issuer-wallet-stale", "当前资格暂时无法确认 · 按公众阅读", "企业页 · 当前钱包", "P2-企业信息", "stale"], ["tokens", "默认 · 全部，先显示 9 枚，滚动到底自动加载（公众与已连接相同）", "代币列表", "P3-代币详情", null], ["tokens-dd-issuer", "原发行企业下拉展开 · 单选，可输入搜索", "代币列表", "P3-代币详情", null], ["tokens-dd-net", "网络下拉展开 · 带网络图标", "代币列表", "P3-代币详情", null], ["tokens-dd-valid", "有效性下拉展开", "代币列表", "P3-代币详情", null], ["tokens-more", "滚动加载 · 已全部加载", "代币列表", "P3-代币详情", null], ["tokens-more-fail", "滚动加载 · 下一批加载失败（可重新加载）", "代币列表", "P3-代币详情", null], ["tokens-issuer", "按原发行企业筛选 · 企业甲（从企业页进入）", "代币列表", "P3-代币详情", null], ["tokens-empty", "空 · 当前筛选条件下没有代币", "代币列表", "P3-代币详情", null], ["tokens-fail", "读取失败（代表性异常）", "代币列表", "P3-代币详情", null], ["tokens-partial", "单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值", "代币列表", "P3-代币详情", null], ["token", "默认 · 公众", "代币详情", "P3-代币详情", "public"], ["token-funder", "已连接 · 可查看全部", "代币详情", "P3-代币详情", "funder"], ["token-revert", "资格暂时无法确认 · 回到公开内容", "代币详情", "P3-代币详情", "stale"], ["token-fail", "读取失败：当前持有、质押记录暂时无法取得；单位价值未更新（代表性异常）", "代币详情", "P3-代币详情", "funder"], ["token-burned", "已全部销毁 · 无持有、质押与行业资料，分区按已有数据出现", "代币详情", "P3-代币详情", "funder"], ["token-missing", "代币不可读（不存在或未纳入披露）", "代币详情", "P3-代币详情", null], ["file-view-bl", "底层资产业务文件 · 提单原文预览 · 可下载原件", "代币详情 · 文件预览与下载", "P3-代币详情", "funder"], ["token-connect", "第 1 步 · 连接钱包", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-wallet", "第 2 步 · 确认登录签名", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-verify", "第 3 步 · 核实身份", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-ok", "第 4 步 · 资格有效（不另给结论或范围标签）", "代币详情 · 连接钱包", "P3-代币详情", "funder"], ["token-wallet", "资格有效（不另给结论或范围标签）", "代币详情 · 当前钱包", "P3-代币详情", "funder"], ["token-wallet-stale", "当前资格暂时无法确认 · 按公众阅读", "代币详情 · 当前钱包", "P3-代币详情", "stale"], ["file-view", "预览原文 · 可下载原件", "公共框架 · 文件预览与下载", "P3-代币详情", "funder"], ["file-fail", "原文读取失败 · 代表性异常", "公共框架 · 文件预览与下载", "P3-代币详情", "funder"], ["file-locked", "公众经旧链接或旧下载链接进入 · 权限不足", "公共框架 · 文件预览与下载", "P3-代币详情", null], ["file-revoked", "预览中资格无法确认 · 停止并回到公开内容", "公共框架 · 文件预览与下载", "P3-代币详情", "stale"]]};</script>
 <script>
 /* 信息披露端 · 三个页面模块共用交互（WS-758 起）。画面切换由 disclosure.js 负责，本文件只补：
  * - 页头钱包按钮：画面写了 data-wallet-panel 时打开该面板画面；未连接时打开连接弹窗（data-connect，默认 connect）。
