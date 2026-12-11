@@ -126,7 +126,6 @@
   "出库": "Outbound",
   "出库单": "Outbound note",
   "出库单 12 辆": "Outbound note · 12 vehicles",
-  "分页": "Pagination",
   "初始单位价值": "Initial unit value",
   "初始装船": "Initial loading",
   "到期": "Maturity",
@@ -448,8 +447,6 @@
   "成功销毁 200,000.000000 DEMO-A": "Burned 200,000.000000 DEMO-A",
   "所属融资项目 · 示例融资项目 P1（演示）": "Financing project · 示例融资项目 P1（演示）",
   "所属融资项目 · 示例融资项目 P2（演示）": "Financing project · 示例融资项目 P2（演示）",
-  "‹ 上一页": "‹ Previous",
-  "下一页 ›": "Next ›",
   "代币信息": "Token information",
   "代币的身份、发行、持有、销毁与价值": "Identity, issuance, holding, burns and value of the token",
   "代币的身份、发行、持有、销毁与价值，以及发行文件": "Identity, issuance, holding, burns and value of the token, plus issuance documents",
@@ -460,20 +457,18 @@
   "复制完整交易哈希": "Copy full transaction hash",
   "复制完整合约地址": "Copy full contract address",
   "复制完整地址": "Copy full address",
-  "按成功铸造时间由近到远排列；点击代币卡查看代币详情。": "Sorted by most recent successful mint. Click a token card to view its details.",
+  "按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。": "Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.",
+  "更多代币暂时无法加载": "More tokens can't be loaded right now",
+  "正在加载更多代币…": "Loading more tokens…",
+  "重新加载": "Reload",
   "搜索原发行企业": "Search original issuers",
   "本币对应的可信资产、关联交易与行业资料，以及底层资产业务文件": "Trusted asset, linked transactions and industry data of this token, plus underlying asset documents",
   "本币对应的可信资产及关联记录；本币没有行业资料与底层资产业务文件": "Trusted asset and linked records of this token; no industry data or underlying asset documents",
   "本币的准入、融资占用、质押记录及所属项目；不展示放款、还款等融资金额": "Admission, financing use, pledges and their projects; financing amounts such as disbursements and repayments are not shown",
   "本币的准入与融资占用": "Admission and financing use of this token",
-  "每页条数": "Items per page",
   "没有匹配的企业": "No matching issuers",
   "融资": "Financing",
-  "跳至": "Go to",
-  "跳转": "Go",
   "输入企业名称搜索": "Search by issuer name",
-  "页": "",
-  "页码": "Page number",
   "· ERC-3525 · 应收账款代币 ·": "· ERC-3525 · Receivable token ·",
   "一般商品贸易 · 取得 2026-12-10 09:00（UTC+08:00）": "General goods trade · Retrieved 2026-12-10 09:00 (UTC+08:00)",
   "主发票日期起算": "From main invoice date",
@@ -512,20 +507,16 @@
    "Hash \\1"
   ],
   [
+   "^已全部加载 · 共 (\\d+) 枚$",
+   "All \\1 tokens loaded"
+  ],
+  [
    "^(\\d+) 枚$",
    "\\1 tokens"
   ],
   [
-   "^共 (\\d+) 枚 · 第 (\\d+) / (\\d+) 页$",
-   "\\1 tokens · Page \\2 of \\3"
-  ],
-  [
    "^查看 (示例应收代币 [A-Z]) 详情$",
    "View \\1"
-  ],
-  [
-   "^每页 (\\d+) 条$",
-   "\\1 per page"
   ]
  ]
 }

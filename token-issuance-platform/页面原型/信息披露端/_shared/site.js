@@ -260,3 +260,39 @@
     setTimeout(function () { var s = cur(), i = s && s.querySelector('.dd.open [data-dd-search]'); if (i) i.focus(); }, 0);
   });
 })();
+
+/* WS-760：代币列表滚动加载。[data-autoload] 进入视口后短暂显示“正在加载”，再显示同一画面中预置的 [data-more] 卡片并显示“已全部加载”。
+ * 离开该画面后恢复初始状态，便于重复演示；加载失败状态见独立画面。 */
+(function () {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('[data-autoload]').forEach(function (s) { done(s); });
+    return;
+  }
+  function done(s) {
+    var scr = s.closest('.screen');
+    scr.querySelectorAll('[data-more]').forEach(function (c) { c.hidden = false; });
+    s.hidden = true;
+    var end = s.nextElementSibling; if (end && end.classList.contains('ld-end')) end.hidden = false;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var s = e.target;
+      if (!e.isIntersecting || s.dataset.loading) return;
+      s.dataset.loading = '1';
+      setTimeout(function () { if (s.dataset.loading) { done(s); io.unobserve(s); } }, 700);
+    });
+  }, { rootMargin: '0px 0px 120px 0px' });
+  function arm() {
+    document.querySelectorAll('[data-autoload]').forEach(function (s) {
+      var scr = s.closest('.screen');
+      if (scr.classList.contains('on')) { if (!s.dataset.armed) { s.dataset.armed = '1'; io.observe(s); } return; }
+      if (!s.dataset.armed) return;
+      io.unobserve(s); delete s.dataset.armed; delete s.dataset.loading; s.hidden = false;
+      scr.querySelectorAll('[data-more]').forEach(function (c) { c.hidden = true; });
+      var end = s.nextElementSibling; if (end && end.classList.contains('ld-end')) end.hidden = true;
+    });
+  }
+  window.addEventListener('hashchange', function () { setTimeout(arm, 0); });
+  window.addEventListener('load', function () { setTimeout(arm, 0); });
+  arm();
+})();

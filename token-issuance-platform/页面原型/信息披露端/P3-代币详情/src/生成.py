@@ -229,58 +229,53 @@ def fbar(iss='全部', net='全部', valid='全部', base='tokens', open_=None, 
             + dd('valid', '有效性', valid, base, open_, menu_valid(valid))
             + clr + TIME_LINE + '</div>')
 
-SIZES = (9, 18, 36)
+BATCH = 9  # 每次加载 9 枚（三列卡片的整行数）
 
-def pager(total, page=1, size=9, base='tokens', open_=None):
-    pages = -(-total // size)
-    href = {1: 'tokens' if size == 9 else 'tokens-s18', 2: 'tokens-p2'}
-    nums = []
-    prev = f'<a class="pg-a" href="#/{href[page - 1]}">‹ 上一页</a>' if page > 1 else '<span class="pg-a off" aria-disabled="true">‹ 上一页</span>'
-    nxt = f'<a class="pg-a" href="#/{href[page + 1]}">下一页 ›</a>' if page < pages else '<span class="pg-a off" aria-disabled="true">下一页 ›</span>'
-    for i in range(1, pages + 1):
-        nums.append(f'<span class="pg-n" aria-current="page">{i}</span>' if i == page else f'<a class="pg-n" href="#/{href[i]}">{i}</a>')
-    is_open = open_ == 'size'
-    sm = ''
-    if is_open:
-        sm = ('<div class="ddm up" role="listbox" aria-label="每页条数"><div class="dd-opts">'
-              + ''.join(opt(f'每页 {n} 条', 'tokens' if n == 9 else 'tokens-s18', n == size) for n in SIZES) + '</div></div>')
-    size_dd = (f'<div class="dd sm{" open" if is_open else ""}"><a class="dd-btn" href="#/{base if is_open else "tokens-dd-size"}" aria-haspopup="listbox" aria-expanded="{"true" if is_open else "false"}">'
-               f'<b>每页 {size} 条</b>{CHEV}</a>{sm}</div>')
-    jump = ('<div class="pg-jump"><span>跳至</span><input type="number" min="1" max="%d" inputmode="numeric" aria-label="页码" value="">'
-            '<span>页</span><a class="pill" href="#/tokens-p2">跳转</a></div>' % pages) if pages > 1 else ''
-    return (f'<nav class="pg" aria-label="分页"><span class="pg-sum">共 {total} 枚 · 第 {page} / {pages} 页</span>'
-            f'<div class="pg-nums">{prev}{"".join(nums)}{nxt}</div><div class="pg-r">{size_dd}{jump}</div></nav>')
+def load_row(total, state='more', retry='tokens-more'):
+    """列表底部的加载状态，代替页码：more 滚动到底自动加载下一批；end 已全部加载；fail 本批加载失败可重新加载"""
+    end = f'<p class="ld-end"><span>已全部加载 · 共 {total} 枚</span></p>'
+    if state == 'end':
+        return end
+    if state == 'fail':
+        return (f'<div class="ld fail" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg>'
+                f'<span>更多代币暂时无法加载</span><a class="pill" href="#/{retry}">重新加载</a></div>')
+    return (f'<div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>正在加载更多代币…</span></div>'
+            + end.replace('<p class="ld-end">', '<p class="ld-end" hidden>'))
 
 def list_page(body, head_note, top='', back=''):
     head = f'<div class="page-head"><div><h1>代币</h1><p>{head_note}</p></div></div>'
     return f'<div class="wrap page">{back}{top}{head}{body}</div>'
 
-def grid(ts, fail=None):
+def grid(ts, fail=None, state=None):
+    """滚动加载：先显示前 BATCH 枚，其余随滚动到底加载（原型中预置为隐藏卡片，由 site.js 显示）"""
     fail = fail or {}
-    return '<div class="tokens whole">' + ''.join(tcard(t, fail.get(t[0])) for t in ts) + '</div>'
+    if state is None:
+        state = 'more' if len(ts) > BATCH else 'end'
+    shown = ts if state == 'end' else ts[:BATCH]
+    more = ts[BATCH:] if state == 'more' else []
+    cards = ''.join(tcard(t, fail.get(t[0])) for t in shown)
+    cards += ''.join(tcard(t, fail.get(t[0])).replace('<article class="tcard">', '<article class="tcard" data-more hidden>', 1) for t in more)
+    return '<div class="tokens whole">' + cards + '</div>' + load_row(len(ts), state)
 
 TIME_LINE = f'<p class="sec-time">未销毁数量与代币价值时点 <b>{SYNC_OK}</b>{TZ8}</p>'
-NOTE = '按成功铸造时间由近到远排列；点击代币卡查看代币详情。'
+NOTE = '按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。'
 
 S = ['<!-- 代币列表与代币详情（DISC-01、DISC-02、DISC-03、DISC-04、DISC-07）：阶段 3（WS-760）。本文件由 src/生成.py 生成，请改生成器，勿手改。 -->']
 
-def all_list(sid, title, page=1, size=9, open_=None):
-    ts = TOKENS[:9] if (size == 9 and page == 1) else (TOKENS[9:] if page == 2 else TOKENS)
+def all_list(sid, title, state=None, open_=None):
     attrs = {'close': 'tokens'} if open_ else {}
-    S.append(screen(sid, '代币列表', title,
-                    list_page(fbar(open_=open_) + grid(ts) + pager(len(TOKENS), page, size, open_=open_), NOTE), **attrs))
+    S.append(screen(sid, '代币列表', title, list_page(fbar(open_=open_) + grid(TOKENS, state=state), NOTE), **attrs))
 
-all_list('tokens', '默认 · 全部，第 1 页（公众与已连接相同）')
+all_list('tokens', '默认 · 全部，先显示 9 枚，滚动到底自动加载（公众与已连接相同）')
 all_list('tokens-dd-issuer', '原发行企业下拉展开 · 单选，可输入搜索', open_='issuer')
 all_list('tokens-dd-net', '网络下拉展开 · 带网络图标', open_='net')
 all_list('tokens-dd-valid', '有效性下拉展开', open_='valid')
-all_list('tokens-p2', '第 2 页', page=2)
-all_list('tokens-dd-size', '每页条数下拉展开', open_='size')
-all_list('tokens-s18', '每页 18 条 · 共 1 页', size=18)
+all_list('tokens-more', '滚动加载 · 已全部加载', state='end')
+all_list('tokens-more-fail', '滚动加载 · 下一批加载失败（可重新加载）', state='fail')
 
 jia = [t for t in TOKENS if t[1] == '企业甲（演示）']
 S.append(screen('tokens-issuer', '代币列表', '按原发行企业筛选 · 企业甲（从企业页进入）',
-                list_page(fbar(iss='企业甲（演示）', base='tokens-issuer', clear=True) + grid(jia) + pager(len(jia), base='tokens-issuer'), NOTE,
+                list_page(fbar(iss='企业甲（演示）', base='tokens-issuer', clear=True) + grid(jia), NOTE,
                           back='<a class="back" href="#/issuer">← 返回 企业甲（演示）</a>')))
 
 S.append(screen('tokens-empty', '代币列表', '空 · 当前筛选条件下没有代币',
@@ -292,7 +287,7 @@ S.append(screen('tokens-fail', '代币列表', '读取失败（代表性异常�
 
 part_fail = {'C': {'qty'}, 'B': {'valid'}, 'H': {'val'}}
 S.append(screen('tokens-partial', '代币列表', '单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值',
-                list_page(fbar(base='tokens-partial') + grid(TOKENS[:9], part_fail) + pager(len(TOKENS), base='tokens-partial'), NOTE)))
+                list_page(fbar(base='tokens-partial') + grid(TOKENS, part_fail), NOTE)))
 
 # ======================= 代币详情：分区片段 =======================
 def thead(funder, burned=False, stale_val=False):

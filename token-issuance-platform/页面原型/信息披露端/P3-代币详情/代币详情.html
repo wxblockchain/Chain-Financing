@@ -454,7 +454,6 @@ html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filte
 .dd.open .dd-btn .chev{transform:rotate(180deg)}
 .ddm{position:absolute;left:0;top:calc(100% + 8px);z-index:12;min-width:220px;padding:8px;background:var(--wave-card);border-radius:14px;box-shadow:var(--wave-card-shadow);display:grid;gap:6px}
 .ddm.wide{min-width:280px}
-.ddm.up{top:auto;bottom:calc(100% + 8px)}
 .dd-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1.5px solid var(--wave-line);border-radius:10px;color:var(--wave-muted-ink)}
 .dd-search:focus-within{border-color:var(--wave-ink)}
 .dd-search .ic{width:16px;height:16px;flex:none}
@@ -476,17 +475,6 @@ html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filte
 .tcard .t-iss{position:relative;z-index:2}
 .tcard span.t-name{font-weight:700;font-size:17px;color:var(--wave-ink)}
 .tokens.whole .tcard:hover span.t-name{color:var(--wave-brand)}
-.pg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:32px;font-size:14px}
-.pg-sum{color:var(--wave-muted-ink);font-size:13px}
-.pg-nums{display:flex;align-items:center;gap:8px;font-weight:700}
-.pg-n,.pg-a{min-width:36px;height:36px;padding:0 12px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--wave-line);background:var(--wave-card);color:var(--wave-ink);white-space:nowrap}
-.pg-n[aria-current]{background:var(--wave-ink);border-color:var(--wave-ink);color:var(--wave-card)}
-.pg-a.off{color:var(--wave-muted-ink);border-color:var(--wave-line-faint);background:none}
-.pg-r{display:flex;align-items:center;gap:12px;justify-content:flex-end}
-.pg-r .dd-btn{height:36px}
-.pg-jump{display:flex;align-items:center;gap:6px;color:var(--wave-copy);white-space:nowrap}
-.pg-jump input{width:52px;height:36px;border:1.5px solid var(--wave-line);border-radius:10px;text-align:center;font:inherit;font-size:14px}
-.pg-jump .pill{height:36px;font-size:13px}
 .hx{display:inline-flex;align-items:center;gap:2px;max-width:100%;vertical-align:middle}
 .hx .mono{font-size:13px;white-space:nowrap}
 .hx-b{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:var(--wave-muted-ink);cursor:pointer;position:relative;flex:none}
@@ -525,6 +513,15 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .mtable thead th.conv{color:var(--wave-ink);vertical-align:middle;text-align:right;line-height:1.4}
 .mtable.rates{width:auto;min-width:60%}
 .mtable thead th.stick{text-align:left}
+/* WS-760：代币列表滚动加载（代替页码）：底部为加载中 / 已全部加载 / 本批加载失败 */
+.tcard[hidden]{display:none}
+.ld{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;min-height:48px;color:var(--wave-copy);font-size:14px}
+.ld.fail{color:var(--wave-ink)}
+.ld.fail .ic{width:18px;height:18px;color:var(--wave-muted-ink)}
+.ld.fail .pill{height:36px;font-size:13px}
+.ld-end{display:flex;align-items:center;gap:16px;margin:28px 0 0;color:var(--wave-muted-ink);font-size:13px}
+.ld-end::before,.ld-end::after{content:"";flex:1;height:1px;background:var(--wave-line)}
+.ld-end[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -615,8 +612,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
   </div>
 </header>
 <main>
-<div class="screen" data-screen="tokens" data-nav="tokens" data-group="代币列表" data-title="默认 · 全部，第 1 页（公众与已连接相同）">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+<div class="screen" data-screen="tokens" data-nav="tokens" data-group="代币列表" data-title="默认 · 全部，先显示 9 枚，滚动到底自动加载（公众与已连接相同）">
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 F"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -742,10 +739,52 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-07-22 10:10 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">12 tokens · Page 1 of 2</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ Previous</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/tokens-p2">2</a><a class="pg-a" href="#/tokens-p2">Next ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>9 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>Go to</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="Page number" value=""><span></span><a class="pill" href="#/tokens-p2">Go</a></div></div></nav></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 K"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 K</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>380,000.000000<small>DEMO-K</small></b></div><div><span>Token value</span><b>380,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>B · 204</b></div>
+    <div><span>Minted at</span><b>2026-07-12 11:05 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 L"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 L</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>520,000.000000<small>DEMO-L</small></b></div><div><span>Token value</span><b>520,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-L · ERC-1155</b></div>
+    <div><span>Token ID</span><b>9</b></div>
+    <div><span>Minted at</span><b>2026-06-28 09:45 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 N"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 N</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>250,000.000000<small>DEMO-N</small></b></div><div><span>Token value</span><b>250,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-N · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 104</b></div>
+    <div><span>Minted at</span><b>2026-06-15 14:00 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>Loading more tokens…</span></div><p class="ld-end" hidden><span>All 12 tokens loaded</span></p></div>
 </div>
 <div class="screen" data-screen="tokens-dd-issuer" data-nav="tokens" data-group="代币列表" data-title="原发行企业下拉展开 · 单选，可输入搜索" data-close="tokens">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd open"><a class="dd-btn" href="#/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm wide" role="listbox" aria-label="Original issuer"><label class="dd-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" data-dd-search placeholder="Search by issuer name" aria-label="Search original issuers"></label><div class="dd-opts"><a role="option" href="#/tokens" aria-selected="true">All issuers</a><a role="option" href="#/tokens-issuer" aria-selected="false">企业甲（演示）<small>5 tokens</small></a><a role="option" href="#/tokens" aria-selected="false">企业乙（演示）<small>4 tokens</small></a><a role="option" href="#/tokens" aria-selected="false">企业丙（演示）<small>3 tokens</small></a></div><p class="dd-empty" hidden>No matching issuers</p></div></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd open"><a class="dd-btn" href="#/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm wide" role="listbox" aria-label="Original issuer"><label class="dd-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" data-dd-search placeholder="Search by issuer name" aria-label="Search original issuers"></label><div class="dd-opts"><a role="option" href="#/tokens" aria-selected="true">All issuers</a><a role="option" href="#/tokens-issuer" aria-selected="false">企业甲（演示）<small>5 tokens</small></a><a role="option" href="#/tokens" aria-selected="false">企业乙（演示）<small>4 tokens</small></a><a role="option" href="#/tokens" aria-selected="false">企业丙（演示）<small>3 tokens</small></a></div><p class="dd-empty" hidden>No matching issuers</p></div></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 F"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -871,10 +910,52 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-07-22 10:10 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">12 tokens · Page 1 of 2</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ Previous</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/tokens-p2">2</a><a class="pg-a" href="#/tokens-p2">Next ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>9 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>Go to</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="Page number" value=""><span></span><a class="pill" href="#/tokens-p2">Go</a></div></div></nav></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 K"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 K</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>380,000.000000<small>DEMO-K</small></b></div><div><span>Token value</span><b>380,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>B · 204</b></div>
+    <div><span>Minted at</span><b>2026-07-12 11:05 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 L"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 L</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>520,000.000000<small>DEMO-L</small></b></div><div><span>Token value</span><b>520,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-L · ERC-1155</b></div>
+    <div><span>Token ID</span><b>9</b></div>
+    <div><span>Minted at</span><b>2026-06-28 09:45 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 N"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 N</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>250,000.000000<small>DEMO-N</small></b></div><div><span>Token value</span><b>250,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-N · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 104</b></div>
+    <div><span>Minted at</span><b>2026-06-15 14:00 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>Loading more tokens…</span></div><p class="ld-end" hidden><span>All 12 tokens loaded</span></p></div>
 </div>
 <div class="screen" data-screen="tokens-dd-net" data-nav="tokens" data-group="代币列表" data-title="网络下拉展开 · 带网络图标" data-close="tokens">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd open"><a class="dd-btn" href="#/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm" role="listbox" aria-label="Network"><div class="dd-opts"><a role="option" href="#/tokens" aria-selected="true">All networks</a><a role="option" href="#/tokens" aria-selected="false"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</a><a role="option" href="#/tokens-empty" aria-selected="false"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</a></div></div></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd open"><a class="dd-btn" href="#/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm" role="listbox" aria-label="Network"><div class="dd-opts"><a role="option" href="#/tokens" aria-selected="true">All networks</a><a role="option" href="#/tokens" aria-selected="false"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</a><a role="option" href="#/tokens-empty" aria-selected="false"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</a></div></div></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 F"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1000,10 +1081,52 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-07-22 10:10 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">12 tokens · Page 1 of 2</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ Previous</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/tokens-p2">2</a><a class="pg-a" href="#/tokens-p2">Next ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>9 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>Go to</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="Page number" value=""><span></span><a class="pill" href="#/tokens-p2">Go</a></div></div></nav></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 K"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 K</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>380,000.000000<small>DEMO-K</small></b></div><div><span>Token value</span><b>380,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>B · 204</b></div>
+    <div><span>Minted at</span><b>2026-07-12 11:05 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 L"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 L</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>520,000.000000<small>DEMO-L</small></b></div><div><span>Token value</span><b>520,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-L · ERC-1155</b></div>
+    <div><span>Token ID</span><b>9</b></div>
+    <div><span>Minted at</span><b>2026-06-28 09:45 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 N"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 N</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>250,000.000000<small>DEMO-N</small></b></div><div><span>Token value</span><b>250,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-N · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 104</b></div>
+    <div><span>Minted at</span><b>2026-06-15 14:00 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>Loading more tokens…</span></div><p class="ld-end" hidden><span>All 12 tokens loaded</span></p></div>
 </div>
 <div class="screen" data-screen="tokens-dd-valid" data-nav="tokens" data-group="代币列表" data-title="有效性下拉展开" data-close="tokens">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd open"><a class="dd-btn" href="#/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm" role="listbox" aria-label="Validity"><div class="dd-opts"><a role="option" href="#/tokens" aria-selected="true">All</a><a role="option" href="#/tokens" aria-selected="false">Valid</a><a role="option" href="#/tokens" aria-selected="false">Invalid</a></div></div></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd open"><a class="dd-btn" href="#/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm" role="listbox" aria-label="Validity"><div class="dd-opts"><a role="option" href="#/tokens" aria-selected="true">All</a><a role="option" href="#/tokens" aria-selected="false">Valid</a><a role="option" href="#/tokens" aria-selected="false">Invalid</a></div></div></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 F"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1129,10 +1252,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-07-22 10:10 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">12 tokens · Page 1 of 2</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ Previous</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/tokens-p2">2</a><a class="pg-a" href="#/tokens-p2">Next ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>9 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>Go to</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="Page number" value=""><span></span><a class="pill" href="#/tokens-p2">Go</a></div></div></nav></div>
-</div>
-<div class="screen" data-screen="tokens-p2" data-nav="tokens" data-group="代币列表" data-title="第 2 页">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+</article><article class="tcard" data-more hidden>
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 K"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1146,7 +1266,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-07-12 11:05 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
-</article><article class="tcard">
+</article><article class="tcard" data-more hidden>
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 L"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1160,7 +1280,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-06-28 09:45 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
-</article><article class="tcard">
+</article><article class="tcard" data-more hidden>
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 N"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1174,139 +1294,10 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-06-15 14:00 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">12 tokens · Page 2 of 2</span><div class="pg-nums"><a class="pg-a" href="#/tokens">‹ Previous</a><a class="pg-n" href="#/tokens">1</a><span class="pg-n" aria-current="page">2</span><span class="pg-a off" aria-disabled="true">Next ›</span></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>9 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>Go to</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="Page number" value=""><span></span><a class="pill" href="#/tokens-p2">Go</a></div></div></nav></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>Loading more tokens…</span></div><p class="ld-end" hidden><span>All 12 tokens loaded</span></p></div>
 </div>
-<div class="screen" data-screen="tokens-dd-size" data-nav="tokens" data-group="代币列表" data-title="每页条数下拉展开" data-close="tokens">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
-  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 F"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 F</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>1,200,000.000000<small>DEMO-F</small></b></div><div><span>Token value</span><b>1,200,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-F · ERC-3525</b></div>
-    <div><span>Asset slot · Token ID</span><b>C · 301</b></div>
-    <div><span>Minted at</span><b>2026-12-02 10:15 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 E"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 E</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>450,000.000000<small>DEMO-E</small></b></div><div><span>Token value</span><b>450,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-E · ERC-3525</b></div>
-    <div><span>Asset slot · Token ID</span><b>B · 202</b></div>
-    <div><span>Minted at</span><b>2026-11-18 16:40 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 D"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 D</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>300,000.000000<small>DEMO-D</small></b></div><div><span>Token value</span><b>300,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-D · ERC-3525</b></div>
-    <div><span>Asset slot · Token ID</span><b>A · 103</b></div>
-    <div><span>Minted at</span><b>2026-10-21 09:30 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 A"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 A</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>800,000.000001<small>DEMO-A</small></b></div><div><span>Token value</span><b>800,000.000001<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-A · ERC-3525</b></div>
-    <div><span>Asset slot · Token ID</span><b>A · 101</b></div>
-    <div><span>Minted at</span><b>2026-09-15 14:20 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag info">Partially burned</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 B"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 B</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>500,000.000000<small>DEMO-B</small></b></div><div><span>Token value</span><b>500,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-B · ERC-3525</b></div>
-    <div><span>Asset slot · Token ID</span><b>A · 102</b></div>
-    <div><span>Minted at</span><b>2026-09-02 11:00 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 J"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 J</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
-    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>0.000000<small>DEMO-J</small></b></div><div><span>Token value</span><b class="muted-v">N/A</b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-J · ERC-1155</b></div>
-    <div><span>Token ID</span><b>5</b></div>
-    <div><span>Minted at</span><b>2026-08-28 15:20 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Fully burned</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 C"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 C</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
-    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>650,000.000000<small>DEMO-C</small></b></div><div><span>Token value</span><b>650,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-C · ERC-1155</b></div>
-    <div><span>Token ID</span><b>7</b></div>
-    <div><span>Minted at</span><b>2026-08-21 16:40 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag info">Partially burned</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/token-burned" aria-label="View 示例应收代币 G"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 G</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>0.000000<small>DEMO-G</small></b></div><div><span>Token value</span><b class="muted-v">N/A</b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-G · ERC-3525</b></div>
-    <div><span>Asset slot · Token ID</span><b>A · 105</b></div>
-    <div><span>Minted at</span><b>2026-07-30 13:50 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Fully burned</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 H"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 H</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>Unburned quantity</span><b>900,000.000000<small>DEMO-H</small></b></div><div><span>Token value</span><b>900,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>Symbol · Token standard</span><b>DEMO-H · ERC-3525</b></div>
-    <div><span>Asset slot · Token ID</span><b>C · 302</b></div>
-    <div><span>Minted at</span><b>2026-07-22 10:10 (UTC+08:00)</b></div>
-  </div>
-  <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">12 tokens · Page 1 of 2</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ Previous</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/tokens-p2">2</a><a class="pg-a" href="#/tokens-p2">Next ›</a></div><div class="pg-r"><div class="dd sm open"><a class="dd-btn" href="#/tokens" aria-haspopup="listbox" aria-expanded="true"><b>9 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm up" role="listbox" aria-label="Items per page"><div class="dd-opts"><a role="option" href="#/tokens" aria-selected="true">9 per page</a><a role="option" href="#/tokens-s18" aria-selected="false">18 per page</a><a role="option" href="#/tokens-s18" aria-selected="false">36 per page</a></div></div></div><div class="pg-jump"><span>Go to</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="Page number" value=""><span></span><a class="pill" href="#/tokens-p2">Go</a></div></div></nav></div>
-</div>
-<div class="screen" data-screen="tokens-s18" data-nav="tokens" data-group="代币列表" data-title="每页 18 条 · 共 1 页">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+<div class="screen" data-screen="tokens-more" data-nav="tokens" data-group="代币列表" data-title="滚动加载 · 已全部加载">
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 F"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1474,10 +1465,139 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-06-15 14:00 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">12 tokens · Page 1 of 1</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ Previous</span><span class="pg-n" aria-current="page">1</span><span class="pg-a off" aria-disabled="true">Next ›</span></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>18 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div></nav></div>
+</article></div><p class="ld-end"><span>All 12 tokens loaded</span></p></div>
+</div>
+<div class="screen" data-screen="tokens-more-fail" data-nav="tokens" data-group="代币列表" data-title="滚动加载 · 下一批加载失败（可重新加载）">
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 F"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 F</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>1,200,000.000000<small>DEMO-F</small></b></div><div><span>Token value</span><b>1,200,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>C · 301</b></div>
+    <div><span>Minted at</span><b>2026-12-02 10:15 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 E"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 E</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>450,000.000000<small>DEMO-E</small></b></div><div><span>Token value</span><b>450,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>B · 202</b></div>
+    <div><span>Minted at</span><b>2026-11-18 16:40 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 D"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 D</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>300,000.000000<small>DEMO-D</small></b></div><div><span>Token value</span><b>300,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 103</b></div>
+    <div><span>Minted at</span><b>2026-10-21 09:30 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 A"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 A</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>800,000.000001<small>DEMO-A</small></b></div><div><span>Token value</span><b>800,000.000001<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 101</b></div>
+    <div><span>Minted at</span><b>2026-09-15 14:20 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag info">Partially burned</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 B"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 B</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>500,000.000000<small>DEMO-B</small></b></div><div><span>Token value</span><b>500,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 102</b></div>
+    <div><span>Minted at</span><b>2026-09-02 11:00 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 J"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 J</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>0.000000<small>DEMO-J</small></b></div><div><span>Token value</span><b class="muted-v">N/A</b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-J · ERC-1155</b></div>
+    <div><span>Token ID</span><b>5</b></div>
+    <div><span>Minted at</span><b>2026-08-28 15:20 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Fully burned</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 C"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 C</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>650,000.000000<small>DEMO-C</small></b></div><div><span>Token value</span><b>650,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-C · ERC-1155</b></div>
+    <div><span>Token ID</span><b>7</b></div>
+    <div><span>Minted at</span><b>2026-08-21 16:40 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag info">Partially burned</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/token-burned" aria-label="View 示例应收代币 G"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 G</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>0.000000<small>DEMO-G</small></b></div><div><span>Token value</span><b class="muted-v">N/A</b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-G · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 105</b></div>
+    <div><span>Minted at</span><b>2026-07-30 13:50 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Fully burned</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 H"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 H</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>900,000.000000<small>DEMO-H</small></b></div><div><span>Token value</span><b>900,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-H · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>C · 302</b></div>
+    <div><span>Minted at</span><b>2026-07-22 10:10 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
+</article></div><div class="ld fail" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><span>More tokens can't be loaded right now</span><a class="pill" href="#/tokens-more">Reload</a></div></div>
 </div>
 <div class="screen" data-screen="tokens-issuer" data-nav="tokens" data-group="代币列表" data-title="按原发行企业筛选 · 企业甲（从企业页进入）">
-<div class="wrap page"><a class="back" href="../P2-企业信息/企业信息.html#/issuer">← Back to 企业甲（演示）</a><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>企业甲（演示）</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><a class="clear" href="#/tokens">Clear filters</a><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><a class="back" href="../P2-企业信息/企业信息.html#/issuer">← Back to 企业甲（演示）</a><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>企业甲（演示）</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><a class="clear" href="#/tokens">Clear filters</a><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 D"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1547,16 +1667,16 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-06-15 14:00 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">5 tokens · Page 1 of 1</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ Previous</span><span class="pg-n" aria-current="page">1</span><span class="pg-a off" aria-disabled="true">Next ›</span></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>9 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div></nav></div>
+</article></div><p class="ld-end"><span>All 5 tokens loaded</span></p></div>
 </div>
 <div class="screen" data-screen="tokens-empty" data-nav="tokens" data-group="代币列表" data-title="空 · 当前筛选条件下没有代币">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>企业丙（演示）</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><a class="clear" href="#/tokens">Clear filters</a><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="state-box empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg><div><b>No tokens match the current filters</b></div><div class="acts"><a class="pill solid" href="#/tokens">Clear filters</a></div></div></div>
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>企业丙（演示）</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><a class="clear" href="#/tokens">Clear filters</a><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="state-box empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg><div><b>No tokens match the current filters</b></div><div class="acts"><a class="pill solid" href="#/tokens">Clear filters</a></div></div></div>
 </div>
 <div class="screen" data-screen="tokens-fail" data-nav="tokens" data-group="代币列表" data-title="读取失败（代表性异常）">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div><div class="state-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><div><b>Token list temporarily unavailable</b><p>This read failed. You can retry.</p></div><div class="acts"><button class="pill solid" type="button">Retry</button></div></div></div>
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div><div class="state-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><div><b>Token list temporarily unavailable</b><p>This read failed. You can retry.</p></div><div class="acts"><button class="pill solid" type="button">Retry</button></div></div></div>
 </div>
 <div class="screen" data-screen="tokens-partial" data-nav="tokens" data-group="代币列表" data-title="单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值">
-<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><div class="page-head"><div><h1>Tokens</h1><p>Sorted by most recent successful mint. More load as you scroll. Click a token card to view its details.</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Original issuer</span><b>All issuers</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Network</span><b>All networks</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">Validity</span><b>All</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">Unburned quantity and token value as of <b>2026-12-10 09:00</b> (UTC+08:00)</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 F"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1682,7 +1802,49 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>Minted at</span><b>2026-07-22 10:10 (UTC+08:00)</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">Invalid</span><span class="tag neutral">Not burned</span></div>
-</article></div><nav class="pg" aria-label="Pagination"><span class="pg-sum">12 tokens · Page 1 of 2</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ Previous</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/tokens-p2">2</a><a class="pg-a" href="#/tokens-p2">Next ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>9 per page</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>Go to</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="Page number" value=""><span></span><a class="pill" href="#/tokens-p2">Go</a></div></div></nav></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 K"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 K</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>380,000.000000<small>DEMO-K</small></b></div><div><span>Token value</span><b>380,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>B · 204</b></div>
+    <div><span>Minted at</span><b>2026-07-12 11:05 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 L"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 L</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>520,000.000000<small>DEMO-L</small></b></div><div><span>Token value</span><b>520,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-L · ERC-1155</b></div>
+    <div><span>Token ID</span><b>9</b></div>
+    <div><span>Minted at</span><b>2026-06-28 09:45 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/token" aria-label="View 示例应收代币 N"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 N</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>Unburned quantity</span><b>250,000.000000<small>DEMO-N</small></b></div><div><span>Token value</span><b>250,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>Symbol · Token standard</span><b>DEMO-N · ERC-3525</b></div>
+    <div><span>Asset slot · Token ID</span><b>A · 104</b></div>
+    <div><span>Minted at</span><b>2026-06-15 14:00 (UTC+08:00)</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">Valid</span><span class="tag neutral">Not burned</span></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>Loading more tokens…</span></div><p class="ld-end" hidden><span>All 12 tokens loaded</span></p></div>
 </div>
 <div class="screen" data-screen="token" data-nav="tokens" data-group="代币详情" data-title="默认 · 公众" data-connect="token-connect">
 <div class="wrap page"><a class="back" href="#/tokens-issuer">← Back to tokens</a><section class="thead"><div class="th-id"><span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span><div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">Valid</span><span class="tag info">Partially burned</span></div><p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · Receivable token · <span class="nw"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络 · Chain ID 31337</span></p><p class="th-iss">Original issuer　<a href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a><span class="meta">Hong Kong, China</span></p></div></div><div class="th-kpis"><div class="kv"><span>Minted quantity</span><b>1,000,000.000001<small>DEMO-A</small></b><em>Precision: 6 decimals</em></div><div class="kv"><span>Unburned quantity</span><b>800,000.000001<small>DEMO-A</small></b><em>As of 2026-12-10 09:00</em></div><div class="kv"><span>Token value</span><b>800,000.000001<small>USD</small></b><em>At current unit value<br>As of 2026-12-10 09:00</em></div></div></section><nav class="seg" aria-label="Token detail sections"><a href="#/token" data-jump="g-token" aria-current="true">Token information</a><a href="#/token" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Issuance documents</a><a href="#/token" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Underlying assets</a><a href="#/token" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Underlying asset documents</a><a href="#/token" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Financing</a></nav><section class="grp" data-sec="g-token"><div class="grp-h"><span class="idx">A · TOKEN</span><h2>Token information</h2></div><section class="sec tsec" data-sec="id"><div class="sec-t"><div><span class="idx">A1 · IDENTITY</span><h3>Token identity</h3><p class="sec-meta">Retrieved 2026-12-10 09:00 (UTC+08:00)</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>Source issuance platform</span><b>示例代币发行平台（演示）</b></div><div class="f"><span>Business token number</span><b><span class="mask">****0101</span></b></div><div class="f"><span>Contract name</span><b>DemoReceivableToken</b></div><div class="f"><span>Contract address</span><b><span class="hx"><span class="mono" title="0x5FbDB2315678afecb367f032d93F642f64180aa3">0x5FbD…0aa3</span><button class="hx-b" type="button" data-copy="0x5FbDB2315678afecb367f032d93F642f64180aa3" title="Copy full contract address" aria-label="Copy full contract address"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="hx-b" type="button" data-explorer="contract" title="Open in block explorer" aria-label="Open in block explorer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></b></div><div class="f"><span>Asset slot</span><b>A</b></div><div class="f"><span>Token ID</span><b>101</b></div></div></div></section><section class="sec tsec" data-sec="issue"><div class="sec-t"><div><span class="idx">A2 · ISSUANCE</span><h3>Issuance</h3><p class="sec-meta">Successful mints only · Retrieved 2026-12-10 09:00 (UTC+08:00)</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>Minted quantity</span><b>1,000,000.000001 DEMO-A</b></div><div class="f"><span>Quantity precision</span><b>6 decimals</b></div><div class="f"><span>Minted at</span><b>2026-09-15 14:20 (UTC+08:00)</b></div></div></div></section><section class="sec tsec" data-sec="hold"><div class="sec-t"><div><span class="idx">A3 · HOLDING &amp; BURN</span><h3>Validity and burns</h3><p class="sec-meta">Retrieved 2026-12-10 09:00 (UTC+08:00)</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>Validity</span><b><span class="tag ok">Valid</span></b></div><div class="f"><span>Burned quantity</span><b>200,000.000000 DEMO-A</b></div><div class="f"><span>Unburned quantity</span><b>800,000.000001 DEMO-A</b></div></div><div class="ratio"><div class="segbar" role="img" aria-label="Unburned 800,000.000001, burned 200,000.000000"><i class="s1" style="flex:800000"><title>Unburned 800,000.000001 DEMO-A</title></i><i class="s2" style="flex:200000"><title>Burned 200,000.000000 DEMO-A</title></i></div><div class="legend"><span><i class="sw s1"></i>Not burned</span><span><i class="sw s2"></i>Burned</span></div></div><div class="tbl-x"><table class="ltable"><thead><tr><th>Burned at</th><th class="n">Quantity</th></tr></thead><tbody><tr><td>2026-11-20 10:05 (UTC+08:00)</td><td class="n">150,000.000000 DEMO-A</td></tr><tr><td>2026-11-28 16:30 (UTC+08:00)</td><td class="n">50,000.000000 DEMO-A</td></tr></tbody></table></div><p class="note">Includes 1 confirmed burn outside the platform; covers all successful mints and burns of this token.</p></div></section><section class="sec tsec" data-sec="value"><div class="sec-t"><div><span class="idx">A4 · VALUE</span><h3>Unit value and token value</h3><p class="sec-meta">Unit: USD · On-chain effective value · Last retrieved 2026-12-10 09:00 (UTC+08:00)</p></div></div><div class="panel"><div class="fgrid"><div class="f"><span>Current unit value</span><b>1.00 USD<small>Effective 2026-11-25 11:00 (UTC+08:00)</small></b></div><div class="f"><span>Token value</span><b>800,000.000001 USD<small>Unburned quantity 800,000.000001 DEMO-A × current unit value · quantity as of 2026-12-10 09:00</small></b></div></div></div></section></section><section class="sec tsec" data-sec="locked"><div class="lock-panel tall"><svg class="ic lk" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><div><b>Restricted</b><p>Connect a wallet and confirm eligibility to view the following.</p><div class="lk-cols"><div class="lk-g"><h4>Token information</h4><ul><li>Issuance proof, recipient address and amount at issuance</li><li>Current holdings and validity basis</li><li>Burn progress and burn proofs</li><li>Initial unit value and changes</li><li>Issuance documents</li></ul></div><div class="lk-g"><h4>Underlying assets</h4><ul><li>Underlying trusted asset</li><li>Effective confirmation application</li><li>Contracts and invoices</li><li>Collections on this receivable</li><li>Upstream purchases and payments</li><li>Downstream sales and collections</li><li>Industry data</li><li>Bill of lading voyage and arrival</li><li>Underlying asset documents</li></ul></div><div class="lk-g"><h4>Financing</h4><ul><li>Admission and current financing use</li><li>Pledge records</li><li>Financing projects</li></ul></div></div></div><a class="pill solid" href="#/token-connect">Connect wallet</a></div></section></div>
@@ -1757,8 +1919,8 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 <div class="bg" inert aria-hidden="true">
 <div class="wrap page"><a class="back" href="#/tokens-issuer">← Back to tokens</a><div class="revert" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><span><b>Eligibility can't be confirmed right now. Only public content is shown.</b>The latest identity data sync failed. Last retrieved 2026-12-09 09:00 (UTC+08:00).</span><a class="pill" href="#/token-wallet-stale">View current identity</a></div><section class="thead"><div class="th-id"><span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span><div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">Valid</span><span class="tag info">Partially burned</span></div><p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · Receivable token · <span class="nw"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络 · Chain ID 31337</span></p><p class="th-iss">Original issuer　<a href="../P2-企业信息/企业信息.html#/issuer">企业甲（演示）</a><span class="meta">Hong Kong, China</span></p></div></div><div class="th-kpis"><div class="kv"><span>Minted quantity</span><b>1,000,000.000001<small>DEMO-A</small></b><em>Precision: 6 decimals</em></div><div class="kv"><span>Unburned quantity</span><b>800,000.000001<small>DEMO-A</small></b><em>As of 2026-12-10 09:00</em></div><div class="kv"><span>Token value</span><b>800,000.000001<small>USD</small></b><em>At current unit value<br>As of 2026-12-10 09:00</em></div></div></section><nav class="seg" aria-label="Token detail sections"><a href="#/token-revert" data-jump="g-token" aria-current="true">Token information</a><a href="#/token-revert" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Issuance documents</a><a href="#/token-revert" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Underlying assets</a><a href="#/token-revert" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Underlying asset documents</a><a href="#/token-revert" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Financing</a></nav><section class="grp" data-sec="g-token"><div class="grp-h"><span class="idx">A · TOKEN</span><h2>Token information</h2></div><section class="sec tsec" data-sec="id"><div class="sec-t"><div><span class="idx">A1 · IDENTITY</span><h3>Token identity</h3><p class="sec-meta">Retrieved 2026-12-10 09:00 (UTC+08:00)</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>Source issuance platform</span><b>示例代币发行平台（演示）</b></div><div class="f"><span>Business token number</span><b><span class="mask">****0101</span></b></div><div class="f"><span>Contract name</span><b>DemoReceivableToken</b></div><div class="f"><span>Contract address</span><b><span class="hx"><span class="mono" title="0x5FbDB2315678afecb367f032d93F642f64180aa3">0x5FbD…0aa3</span><button class="hx-b" type="button" data-copy="0x5FbDB2315678afecb367f032d93F642f64180aa3" title="Copy full contract address" aria-label="Copy full contract address"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="hx-b" type="button" data-explorer="contract" title="Open in block explorer" aria-label="Open in block explorer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></b></div><div class="f"><span>Asset slot</span><b>A</b></div><div class="f"><span>Token ID</span><b>101</b></div></div></div></section><section class="sec tsec" data-sec="issue"><div class="sec-t"><div><span class="idx">A2 · ISSUANCE</span><h3>Issuance</h3><p class="sec-meta">Successful mints only · Retrieved 2026-12-10 09:00 (UTC+08:00)</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>Minted quantity</span><b>1,000,000.000001 DEMO-A</b></div><div class="f"><span>Quantity precision</span><b>6 decimals</b></div><div class="f"><span>Minted at</span><b>2026-09-15 14:20 (UTC+08:00)</b></div></div></div></section><section class="sec tsec" data-sec="hold"><div class="sec-t"><div><span class="idx">A3 · HOLDING &amp; BURN</span><h3>Validity and burns</h3><p class="sec-meta">Retrieved 2026-12-10 09:00 (UTC+08:00)</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>Validity</span><b><span class="tag ok">Valid</span></b></div><div class="f"><span>Burned quantity</span><b>200,000.000000 DEMO-A</b></div><div class="f"><span>Unburned quantity</span><b>800,000.000001 DEMO-A</b></div></div><div class="ratio"><div class="segbar" role="img" aria-label="Unburned 800,000.000001, burned 200,000.000000"><i class="s1" style="flex:800000"><title>Unburned 800,000.000001 DEMO-A</title></i><i class="s2" style="flex:200000"><title>Burned 200,000.000000 DEMO-A</title></i></div><div class="legend"><span><i class="sw s1"></i>Not burned</span><span><i class="sw s2"></i>Burned</span></div></div><div class="tbl-x"><table class="ltable"><thead><tr><th>Burned at</th><th class="n">Quantity</th></tr></thead><tbody><tr><td>2026-11-20 10:05 (UTC+08:00)</td><td class="n">150,000.000000 DEMO-A</td></tr><tr><td>2026-11-28 16:30 (UTC+08:00)</td><td class="n">50,000.000000 DEMO-A</td></tr></tbody></table></div><p class="note">Includes 1 confirmed burn outside the platform; covers all successful mints and burns of this token.</p></div></section><section class="sec tsec" data-sec="value"><div class="sec-t"><div><span class="idx">A4 · VALUE</span><h3>Unit value and token value</h3><p class="sec-meta">Unit: USD · On-chain effective value · Last retrieved 2026-12-10 09:00 (UTC+08:00)</p></div></div><div class="panel"><div class="fgrid"><div class="f"><span>Current unit value</span><b>1.00 USD<small>Effective 2026-11-25 11:00 (UTC+08:00)</small></b></div><div class="f"><span>Token value</span><b>800,000.000001 USD<small>Unburned quantity 800,000.000001 DEMO-A × current unit value · quantity as of 2026-12-10 09:00</small></b></div></div></div></section></section><section class="sec tsec" data-sec="locked"><div class="lock-panel tall"><svg class="ic lk" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><div><b>Restricted</b><p>Connect a wallet and confirm eligibility to view the following.</p><div class="lk-cols"><div class="lk-g"><h4>Token information</h4><ul><li>Issuance proof, recipient address and amount at issuance</li><li>Current holdings and validity basis</li><li>Burn progress and burn proofs</li><li>Initial unit value and changes</li><li>Issuance documents</li></ul></div><div class="lk-g"><h4>Underlying assets</h4><ul><li>Underlying trusted asset</li><li>Effective confirmation application</li><li>Contracts and invoices</li><li>Collections on this receivable</li><li>Upstream purchases and payments</li><li>Downstream sales and collections</li><li>Industry data</li><li>Bill of lading voyage and arrival</li><li>Underlying asset documents</li></ul></div><div class="lk-g"><h4>Financing</h4><ul><li>Admission and current financing use</li><li>Pledge records</li><li>Financing projects</li></ul></div></div></div><a class="pill solid" href="#/token-wallet-stale">View current identity</a></div></section></div>
 </div></div>
-<div class="screen" lang="zh-CN" data-screen="zh/tokens" data-nav="tokens" data-group="代币列表" data-title="默认 · 全部，第 1 页（公众与已连接相同）">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+<div class="screen" lang="zh-CN" data-screen="zh/tokens" data-nav="tokens" data-group="代币列表" data-title="默认 · 全部，先显示 9 枚，滚动到底自动加载（公众与已连接相同）">
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 F 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -1884,10 +2046,52 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-07-22 10:10（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 12 枚 · 第 1 / 2 页</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ 上一页</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/zh/tokens-p2">2</a><a class="pg-a" href="#/zh/tokens-p2">下一页 ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/zh/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>每页 9 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>跳至</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="页码" value=""><span>页</span><a class="pill" href="#/zh/tokens-p2">跳转</a></div></div></nav></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 K 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 K</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>380,000.000000<small>DEMO-K</small></b></div><div><span>代币价值</span><b>380,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>B · 204</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-12 11:05（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 L 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 L</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>520,000.000000<small>DEMO-L</small></b></div><div><span>代币价值</span><b>520,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-L · ERC-1155</b></div>
+    <div><span>链上代币 ID</span><b>9</b></div>
+    <div><span>成功铸造时间</span><b>2026-06-28 09:45（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 N 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 N</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>250,000.000000<small>DEMO-N</small></b></div><div><span>代币价值</span><b>250,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-N · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-06-15 14:00（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>正在加载更多代币…</span></div><p class="ld-end" hidden><span>已全部加载 · 共 12 枚</span></p></div>
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/tokens-dd-issuer" data-nav="tokens" data-group="代币列表" data-title="原发行企业下拉展开 · 单选，可输入搜索" data-close="zh/tokens">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd open"><a class="dd-btn" href="#/zh/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm wide" role="listbox" aria-label="原发行企业"><label class="dd-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" data-dd-search placeholder="输入企业名称搜索" aria-label="搜索原发行企业"></label><div class="dd-opts"><a role="option" href="#/zh/tokens" aria-selected="true">全部企业</a><a role="option" href="#/zh/tokens-issuer" aria-selected="false">企业甲（演示）<small>5 枚</small></a><a role="option" href="#/zh/tokens" aria-selected="false">企业乙（演示）<small>4 枚</small></a><a role="option" href="#/zh/tokens" aria-selected="false">企业丙（演示）<small>3 枚</small></a></div><p class="dd-empty" hidden>没有匹配的企业</p></div></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd open"><a class="dd-btn" href="#/zh/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm wide" role="listbox" aria-label="原发行企业"><label class="dd-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" data-dd-search placeholder="输入企业名称搜索" aria-label="搜索原发行企业"></label><div class="dd-opts"><a role="option" href="#/zh/tokens" aria-selected="true">全部企业</a><a role="option" href="#/zh/tokens-issuer" aria-selected="false">企业甲（演示）<small>5 枚</small></a><a role="option" href="#/zh/tokens" aria-selected="false">企业乙（演示）<small>4 枚</small></a><a role="option" href="#/zh/tokens" aria-selected="false">企业丙（演示）<small>3 枚</small></a></div><p class="dd-empty" hidden>没有匹配的企业</p></div></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 F 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2013,10 +2217,52 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-07-22 10:10（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 12 枚 · 第 1 / 2 页</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ 上一页</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/zh/tokens-p2">2</a><a class="pg-a" href="#/zh/tokens-p2">下一页 ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/zh/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>每页 9 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>跳至</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="页码" value=""><span>页</span><a class="pill" href="#/zh/tokens-p2">跳转</a></div></div></nav></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 K 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 K</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>380,000.000000<small>DEMO-K</small></b></div><div><span>代币价值</span><b>380,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>B · 204</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-12 11:05（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 L 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 L</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>520,000.000000<small>DEMO-L</small></b></div><div><span>代币价值</span><b>520,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-L · ERC-1155</b></div>
+    <div><span>链上代币 ID</span><b>9</b></div>
+    <div><span>成功铸造时间</span><b>2026-06-28 09:45（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 N 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 N</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>250,000.000000<small>DEMO-N</small></b></div><div><span>代币价值</span><b>250,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-N · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-06-15 14:00（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>正在加载更多代币…</span></div><p class="ld-end" hidden><span>已全部加载 · 共 12 枚</span></p></div>
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/tokens-dd-net" data-nav="tokens" data-group="代币列表" data-title="网络下拉展开 · 带网络图标" data-close="zh/tokens">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd open"><a class="dd-btn" href="#/zh/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm" role="listbox" aria-label="网络"><div class="dd-opts"><a role="option" href="#/zh/tokens" aria-selected="true">全部网络</a><a role="option" href="#/zh/tokens" aria-selected="false"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</a><a role="option" href="#/zh/tokens-empty" aria-selected="false"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</a></div></div></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd open"><a class="dd-btn" href="#/zh/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm" role="listbox" aria-label="网络"><div class="dd-opts"><a role="option" href="#/zh/tokens" aria-selected="true">全部网络</a><a role="option" href="#/zh/tokens" aria-selected="false"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</a><a role="option" href="#/zh/tokens-empty" aria-selected="false"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</a></div></div></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 F 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2142,10 +2388,52 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-07-22 10:10（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 12 枚 · 第 1 / 2 页</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ 上一页</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/zh/tokens-p2">2</a><a class="pg-a" href="#/zh/tokens-p2">下一页 ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/zh/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>每页 9 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>跳至</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="页码" value=""><span>页</span><a class="pill" href="#/zh/tokens-p2">跳转</a></div></div></nav></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 K 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 K</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>380,000.000000<small>DEMO-K</small></b></div><div><span>代币价值</span><b>380,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>B · 204</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-12 11:05（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 L 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 L</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>520,000.000000<small>DEMO-L</small></b></div><div><span>代币价值</span><b>520,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-L · ERC-1155</b></div>
+    <div><span>链上代币 ID</span><b>9</b></div>
+    <div><span>成功铸造时间</span><b>2026-06-28 09:45（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 N 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 N</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>250,000.000000<small>DEMO-N</small></b></div><div><span>代币价值</span><b>250,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-N · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-06-15 14:00（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>正在加载更多代币…</span></div><p class="ld-end" hidden><span>已全部加载 · 共 12 枚</span></p></div>
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/tokens-dd-valid" data-nav="tokens" data-group="代币列表" data-title="有效性下拉展开" data-close="zh/tokens">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd open"><a class="dd-btn" href="#/zh/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm" role="listbox" aria-label="有效性"><div class="dd-opts"><a role="option" href="#/zh/tokens" aria-selected="true">全部</a><a role="option" href="#/zh/tokens" aria-selected="false">有效</a><a role="option" href="#/zh/tokens" aria-selected="false">失效</a></div></div></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd open"><a class="dd-btn" href="#/zh/tokens" aria-haspopup="listbox" aria-expanded="true"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm" role="listbox" aria-label="有效性"><div class="dd-opts"><a role="option" href="#/zh/tokens" aria-selected="true">全部</a><a role="option" href="#/zh/tokens" aria-selected="false">有效</a><a role="option" href="#/zh/tokens" aria-selected="false">失效</a></div></div></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 F 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2271,10 +2559,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-07-22 10:10（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 12 枚 · 第 1 / 2 页</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ 上一页</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/zh/tokens-p2">2</a><a class="pg-a" href="#/zh/tokens-p2">下一页 ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/zh/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>每页 9 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>跳至</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="页码" value=""><span>页</span><a class="pill" href="#/zh/tokens-p2">跳转</a></div></div></nav></div>
-</div>
-<div class="screen" lang="zh-CN" data-screen="zh/tokens-p2" data-nav="tokens" data-group="代币列表" data-title="第 2 页">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+</article><article class="tcard" data-more hidden>
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 K 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2288,7 +2573,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-07-12 11:05（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
-</article><article class="tcard">
+</article><article class="tcard" data-more hidden>
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 L 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2302,7 +2587,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-06-28 09:45（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
-</article><article class="tcard">
+</article><article class="tcard" data-more hidden>
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 N 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2316,139 +2601,10 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-06-15 14:00（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 12 枚 · 第 2 / 2 页</span><div class="pg-nums"><a class="pg-a" href="#/zh/tokens">‹ 上一页</a><a class="pg-n" href="#/zh/tokens">1</a><span class="pg-n" aria-current="page">2</span><span class="pg-a off" aria-disabled="true">下一页 ›</span></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/zh/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>每页 9 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>跳至</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="页码" value=""><span>页</span><a class="pill" href="#/zh/tokens-p2">跳转</a></div></div></nav></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>正在加载更多代币…</span></div><p class="ld-end" hidden><span>已全部加载 · 共 12 枚</span></p></div>
 </div>
-<div class="screen" lang="zh-CN" data-screen="zh/tokens-dd-size" data-nav="tokens" data-group="代币列表" data-title="每页条数下拉展开" data-close="zh/tokens">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
-  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 F 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 F</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>1,200,000.000000<small>DEMO-F</small></b></div><div><span>代币价值</span><b>1,200,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-F · ERC-3525</b></div>
-    <div><span>资产槽位 · 链上代币 ID</span><b>C · 301</b></div>
-    <div><span>成功铸造时间</span><b>2026-12-02 10:15（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 E 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 E</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>450,000.000000<small>DEMO-E</small></b></div><div><span>代币价值</span><b>450,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-E · ERC-3525</b></div>
-    <div><span>资产槽位 · 链上代币 ID</span><b>B · 202</b></div>
-    <div><span>成功铸造时间</span><b>2026-11-18 16:40（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 D 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 D</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div><div><span>代币价值</span><b>300,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-D · ERC-3525</b></div>
-    <div><span>资产槽位 · 链上代币 ID</span><b>A · 103</b></div>
-    <div><span>成功铸造时间</span><b>2026-10-21 09:30（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 A 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 A</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div><div><span>代币价值</span><b>800,000.000001<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-A · ERC-3525</b></div>
-    <div><span>资产槽位 · 链上代币 ID</span><b>A · 101</b></div>
-    <div><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 B 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 B</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div><div><span>代币价值</span><b>500,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-B · ERC-3525</b></div>
-    <div><span>资产槽位 · 链上代币 ID</span><b>A · 102</b></div>
-    <div><span>成功铸造时间</span><b>2026-09-02 11:00（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 J 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 J</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
-    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>0.000000<small>DEMO-J</small></b></div><div><span>代币价值</span><b class="muted-v">不形成</b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-J · ERC-1155</b></div>
-    <div><span>链上代币 ID</span><b>5</b></div>
-    <div><span>成功铸造时间</span><b>2026-08-28 15:20（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">全部销毁</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 C 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 C</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
-    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>650,000.000000<small>DEMO-C</small></b></div><div><span>代币价值</span><b>650,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-C · ERC-1155</b></div>
-    <div><span>链上代币 ID</span><b>7</b></div>
-    <div><span>成功铸造时间</span><b>2026-08-21 16:40（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/zh/token-burned" aria-label="查看 示例应收代币 G 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 G</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>0.000000<small>DEMO-G</small></b></div><div><span>代币价值</span><b class="muted-v">不形成</b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-G · ERC-3525</b></div>
-    <div><span>资产槽位 · 链上代币 ID</span><b>A · 105</b></div>
-    <div><span>成功铸造时间</span><b>2026-07-30 13:50（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">全部销毁</span></div>
-</article><article class="tcard">
-  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 H 详情"></a>
-  <div class="t-top">
-    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><span class="t-name">示例应收代币 H</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
-    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
-  </div>
-  <div class="t-metrics"><div><span>未销毁数量</span><b>900,000.000000<small>DEMO-H</small></b></div><div><span>代币价值</span><b>900,000.00<small>USD</small></b></div></div>
-  <div class="t-rows">
-    <div><span>代币符号 · 代币标准</span><b>DEMO-H · ERC-3525</b></div>
-    <div><span>资产槽位 · 链上代币 ID</span><b>C · 302</b></div>
-    <div><span>成功铸造时间</span><b>2026-07-22 10:10（UTC+08:00）</b></div>
-  </div>
-  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 12 枚 · 第 1 / 2 页</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ 上一页</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/zh/tokens-p2">2</a><a class="pg-a" href="#/zh/tokens-p2">下一页 ›</a></div><div class="pg-r"><div class="dd sm open"><a class="dd-btn" href="#/zh/tokens" aria-haspopup="listbox" aria-expanded="true"><b>每页 9 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a><div class="ddm up" role="listbox" aria-label="每页条数"><div class="dd-opts"><a role="option" href="#/zh/tokens" aria-selected="true">每页 9 条</a><a role="option" href="#/zh/tokens-s18" aria-selected="false">每页 18 条</a><a role="option" href="#/zh/tokens-s18" aria-selected="false">每页 36 条</a></div></div></div><div class="pg-jump"><span>跳至</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="页码" value=""><span>页</span><a class="pill" href="#/zh/tokens-p2">跳转</a></div></div></nav></div>
-</div>
-<div class="screen" lang="zh-CN" data-screen="zh/tokens-s18" data-nav="tokens" data-group="代币列表" data-title="每页 18 条 · 共 1 页">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+<div class="screen" lang="zh-CN" data-screen="zh/tokens-more" data-nav="tokens" data-group="代币列表" data-title="滚动加载 · 已全部加载">
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 F 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2616,10 +2772,139 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-06-15 14:00（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 12 枚 · 第 1 / 1 页</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ 上一页</span><span class="pg-n" aria-current="page">1</span><span class="pg-a off" aria-disabled="true">下一页 ›</span></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/zh/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>每页 18 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div></nav></div>
+</article></div><p class="ld-end"><span>已全部加载 · 共 12 枚</span></p></div>
+</div>
+<div class="screen" lang="zh-CN" data-screen="zh/tokens-more-fail" data-nav="tokens" data-group="代币列表" data-title="滚动加载 · 下一批加载失败（可重新加载）">
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 F 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 F</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>1,200,000.000000<small>DEMO-F</small></b></div><div><span>代币价值</span><b>1,200,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-F · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>C · 301</b></div>
+    <div><span>成功铸造时间</span><b>2026-12-02 10:15（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 E 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 E</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>450,000.000000<small>DEMO-E</small></b></div><div><span>代币价值</span><b>450,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-E · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>B · 202</b></div>
+    <div><span>成功铸造时间</span><b>2026-11-18 16:40（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 D 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 D</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>300,000.000000<small>DEMO-D</small></b></div><div><span>代币价值</span><b>300,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-D · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 103</b></div>
+    <div><span>成功铸造时间</span><b>2026-10-21 09:30（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 A 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 A</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b></div><div><span>代币价值</span><b>800,000.000001<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-A · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 101</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 B 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 B</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>500,000.000000<small>DEMO-B</small></b></div><div><span>代币价值</span><b>500,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-B · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 102</b></div>
+    <div><span>成功铸造时间</span><b>2026-09-02 11:00（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 J 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 J</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>0.000000<small>DEMO-J</small></b></div><div><span>代币价值</span><b class="muted-v">不形成</b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-J · ERC-1155</b></div>
+    <div><span>链上代币 ID</span><b>5</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-28 15:20（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">全部销毁</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 C 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 C</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>650,000.000000<small>DEMO-C</small></b></div><div><span>代币价值</span><b>650,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-C · ERC-1155</b></div>
+    <div><span>链上代币 ID</span><b>7</b></div>
+    <div><span>成功铸造时间</span><b>2026-08-21 16:40（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/zh/token-burned" aria-label="查看 示例应收代币 G 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200" style="filter:grayscale(1);opacity:.55"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 G</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>0.000000<small>DEMO-G</small></b></div><div><span>代币价值</span><b class="muted-v">不形成</b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-G · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 105</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-30 13:50（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">全部销毁</span></div>
+</article><article class="tcard">
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 H 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 H</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>900,000.000000<small>DEMO-H</small></b></div><div><span>代币价值</span><b>900,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-H · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>C · 302</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-22 10:10（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
+</article></div><div class="ld fail" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><span>更多代币暂时无法加载</span><a class="pill" href="#/zh/tokens-more">重新加载</a></div></div>
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/tokens-issuer" data-nav="tokens" data-group="代币列表" data-title="按原发行企业筛选 · 企业甲（从企业页进入）">
-<div class="wrap page"><a class="back" href="../P2-企业信息/企业信息.html#/zh/issuer">← 返回 企业甲（演示）</a><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>企业甲（演示）</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><a class="clear" href="#/zh/tokens">清除筛选</a><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><a class="back" href="../P2-企业信息/企业信息.html#/zh/issuer">← 返回 企业甲（演示）</a><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>企业甲（演示）</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><a class="clear" href="#/zh/tokens">清除筛选</a><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 D 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2689,16 +2974,16 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-06-15 14:00（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 5 枚 · 第 1 / 1 页</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ 上一页</span><span class="pg-n" aria-current="page">1</span><span class="pg-a off" aria-disabled="true">下一页 ›</span></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/zh/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>每页 9 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div></nav></div>
+</article></div><p class="ld-end"><span>已全部加载 · 共 5 枚</span></p></div>
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/tokens-empty" data-nav="tokens" data-group="代币列表" data-title="空 · 当前筛选条件下没有代币">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>企业丙（演示）</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><a class="clear" href="#/zh/tokens">清除筛选</a><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="state-box empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg><div><b>当前筛选条件下没有代币</b></div><div class="acts"><a class="pill solid" href="#/zh/tokens">清除筛选</a></div></div></div>
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>企业丙（演示）</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><a class="clear" href="#/zh/tokens">清除筛选</a><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="state-box empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg><div><b>当前筛选条件下没有代币</b></div><div class="acts"><a class="pill solid" href="#/zh/tokens">清除筛选</a></div></div></div>
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/tokens-fail" data-nav="tokens" data-group="代币列表" data-title="读取失败（代表性异常）">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div><div class="state-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><div><b>代币列表暂时无法取得</b><p>本次读取未成功，可重新读取。</p></div><div class="acts"><button class="pill solid" type="button">重新读取</button></div></div></div>
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div><div class="state-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><div><b>代币列表暂时无法取得</b><p>本次读取未成功，可重新读取。</p></div><div class="acts"><button class="pill solid" type="button">重新读取</button></div></div></div>
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/tokens-partial" data-nav="tokens" data-group="代币列表" data-title="单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值">
-<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
+<div class="wrap page"><div class="page-head"><div><h1>代币</h1><p>按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。</p></div></div><div class="fbar"><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-issuer" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">原发行企业</span><b>全部企业</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-net" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">网络</span><b>全部网络</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="dd"><a class="dd-btn" href="#/zh/tokens-dd-valid" aria-haspopup="listbox" aria-expanded="false"><span class="dd-l">有效性</span><b>全部</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><p class="sec-time">未销毁数量与代币价值时点 <b>2026-12-10 09:00</b>（UTC+08:00）</p></div><div class="tokens whole"><article class="tcard">
   <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 F 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
@@ -2824,7 +3109,49 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
     <div><span>成功铸造时间</span><b>2026-07-22 10:10（UTC+08:00）</b></div>
   </div>
   <div class="t-tags"><span class="tag warn">失效</span><span class="tag neutral">未销毁</span></div>
-</article></div><nav class="pg" aria-label="分页"><span class="pg-sum">共 12 枚 · 第 1 / 2 页</span><div class="pg-nums"><span class="pg-a off" aria-disabled="true">‹ 上一页</span><span class="pg-n" aria-current="page">1</span><a class="pg-n" href="#/zh/tokens-p2">2</a><a class="pg-a" href="#/zh/tokens-p2">下一页 ›</a></div><div class="pg-r"><div class="dd sm"><a class="dd-btn" href="#/zh/tokens-dd-size" aria-haspopup="listbox" aria-expanded="false"><b>每页 9 条</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="pg-jump"><span>跳至</span><input type="number" min="1" max="2" inputmode="numeric" aria-label="页码" value=""><span>页</span><a class="pill" href="#/zh/tokens-p2">跳转</a></div></div></nav></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 K 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 K</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业乙（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>380,000.000000<small>DEMO-K</small></b></div><div><span>代币价值</span><b>380,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-K · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>B · 204</b></div>
+    <div><span>成功铸造时间</span><b>2026-07-12 11:05（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 L 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 L</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业丙（演示）</a></div>
+    <span class="t-net"><svg class="net-i net-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>示例网络 B</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>520,000.000000<small>DEMO-L</small></b></div><div><span>代币价值</span><b>520,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-L · ERC-1155</b></div>
+    <div><span>链上代币 ID</span><b>9</b></div>
+    <div><span>成功铸造时间</span><b>2026-06-28 09:45（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article><article class="tcard" data-more hidden>
+  <a class="tc-cover" href="#/zh/token" aria-label="查看 示例应收代币 N 详情"></a>
+  <div class="t-top">
+    <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
+    <div class="t-id"><span class="t-name">示例应收代币 N</span><a class="t-iss" href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a></div>
+    <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络</span>
+  </div>
+  <div class="t-metrics"><div><span>未销毁数量</span><b>250,000.000000<small>DEMO-N</small></b></div><div><span>代币价值</span><b>250,000.00<small>USD</small></b></div></div>
+  <div class="t-rows">
+    <div><span>代币符号 · 代币标准</span><b>DEMO-N · ERC-3525</b></div>
+    <div><span>资产槽位 · 链上代币 ID</span><b>A · 104</b></div>
+    <div><span>成功铸造时间</span><b>2026-06-15 14:00（UTC+08:00）</b></div>
+  </div>
+  <div class="t-tags"><span class="tag ok">有效</span><span class="tag neutral">未销毁</span></div>
+</article></div><div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>正在加载更多代币…</span></div><p class="ld-end" hidden><span>已全部加载 · 共 12 枚</span></p></div>
 </div>
 <div class="screen" lang="zh-CN" data-screen="zh/token" data-nav="tokens" data-group="代币详情" data-title="默认 · 公众" data-connect="zh/token-connect">
 <div class="wrap page"><a class="back" href="#/zh/tokens-issuer">← 返回代币列表</a><section class="thead"><div class="th-id"><span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span><div><div class="th-title"><h1>示例应收代币 A</h1><span class="tag ok">有效</span><span class="tag info">部分销毁</span></div><p class="t-sub"><span class="sym">DEMO-A</span> · ERC-3525 · 应收账款代币 · <span class="nw"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>示例 EVM 网络 · 链 ID 31337</span></p><p class="th-iss">原发行企业　<a href="../P2-企业信息/企业信息.html#/zh/issuer">企业甲（演示）</a><span class="meta">中国香港</span></p></div></div><div class="th-kpis"><div class="kv"><span>成功铸造数量</span><b>1,000,000.000001<small>DEMO-A</small></b><em>精度 6 位小数</em></div><div class="kv"><span>未销毁数量</span><b>800,000.000001<small>DEMO-A</small></b><em>时点 2026-12-10 09:00</em></div><div class="kv"><span>代币价值</span><b>800,000.000001<small>USD</small></b><em>按当前有效单位价值<br>时点 2026-12-10 09:00</em></div></div></section><nav class="seg" aria-label="代币详情分区"><a href="#/zh/token" data-jump="g-token" aria-current="true">代币信息</a><a href="#/zh/token" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>发行文件</a><a href="#/zh/token" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>底层资产</a><a href="#/zh/token" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>底层资产业务文件</a><a href="#/zh/token" data-jump="locked"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>融资</a></nav><section class="grp" data-sec="g-token"><div class="grp-h"><span class="idx">A · TOKEN</span><h2>代币信息</h2></div><section class="sec tsec" data-sec="id"><div class="sec-t"><div><span class="idx">A1 · IDENTITY</span><h3>代币身份</h3><p class="sec-meta">取得 2026-12-10 09:00（UTC+08:00）</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>来源发行平台</span><b>示例代币发行平台（演示）</b></div><div class="f"><span>业务代币编号</span><b><span class="mask">****0101</span></b></div><div class="f"><span>发行合约名称</span><b>DemoReceivableToken</b></div><div class="f"><span>发行合约地址</span><b><span class="hx"><span class="mono" title="0x5FbDB2315678afecb367f032d93F642f64180aa3">0x5FbD…0aa3</span><button class="hx-b" type="button" data-copy="0x5FbDB2315678afecb367f032d93F642f64180aa3" title="复制完整合约地址" aria-label="复制完整合约地址"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="hx-b" type="button" data-explorer="contract" title="在区块链浏览器中打开" aria-label="在区块链浏览器中打开"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></b></div><div class="f"><span>资产槽位</span><b>A</b></div><div class="f"><span>链上代币 ID</span><b>101</b></div></div></div></section><section class="sec tsec" data-sec="issue"><div class="sec-t"><div><span class="idx">A2 · ISSUANCE</span><h3>成功发行</h3><p class="sec-meta">只计成功生效的铸造 · 取得 2026-12-10 09:00（UTC+08:00）</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>成功铸造数量</span><b>1,000,000.000001 DEMO-A</b></div><div class="f"><span>数量精度</span><b>6 位小数</b></div><div class="f"><span>成功铸造时间</span><b>2026-09-15 14:20（UTC+08:00）</b></div></div></div></section><section class="sec tsec" data-sec="hold"><div class="sec-t"><div><span class="idx">A3 · HOLDING &amp; BURN</span><h3>有效性与销毁</h3><p class="sec-meta">取得 2026-12-10 09:00（UTC+08:00）</p></div></div><div class="panel"><div class="fgrid c3"><div class="f"><span>有效性</span><b><span class="tag ok">有效</span></b></div><div class="f"><span>成功销毁数量</span><b>200,000.000000 DEMO-A</b></div><div class="f"><span>未销毁数量</span><b>800,000.000001 DEMO-A</b></div></div><div class="ratio"><div class="segbar" role="img" aria-label="未销毁 800,000.000001，成功销毁 200,000.000000"><i class="s1" style="flex:800000"><title>未销毁 800,000.000001 DEMO-A</title></i><i class="s2" style="flex:200000"><title>成功销毁 200,000.000000 DEMO-A</title></i></div><div class="legend"><span><i class="sw s1"></i>未销毁</span><span><i class="sw s2"></i>成功销毁</span></div></div><div class="tbl-x"><table class="ltable"><thead><tr><th>成功销毁时间</th><th class="n">数量</th></tr></thead><tbody><tr><td>2026-11-20 10:05（UTC+08:00）</td><td class="n">150,000.000000 DEMO-A</td></tr><tr><td>2026-11-28 16:30（UTC+08:00）</td><td class="n">50,000.000000 DEMO-A</td></tr></tbody></table></div><p class="note">含 1 笔已确认的非平台入口销毁；范围为本代币全部成功铸造与成功销毁记录。</p></div></section><section class="sec tsec" data-sec="value"><div class="sec-t"><div><span class="idx">A4 · VALUE</span><h3>单位价值与代币价值</h3><p class="sec-meta">单位：USD · 链上成功生效值 · 最近成功取得 2026-12-10 09:00（UTC+08:00）</p></div></div><div class="panel"><div class="fgrid"><div class="f"><span>当前有效单位价值</span><b>1.00 USD<small>生效 2026-11-25 11:00（UTC+08:00）</small></b></div><div class="f"><span>代币价值</span><b>800,000.000001 USD<small>未销毁数量 800,000.000001 DEMO-A × 当前有效单位价值 · 数量时点 2026-12-10 09:00</small></b></div></div></div></section></section><section class="sec tsec" data-sec="locked"><div class="lock-panel tall"><svg class="ic lk" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><div><b>权限不足</b><p>以下内容需连接钱包，确认资格后查看。</p><div class="lk-cols"><div class="lk-g"><h4>代币信息</h4><ul><li>成功发行凭据、到账地址与发行时金额</li><li>当前持有与有效性依据</li><li>销毁进度与销毁凭据</li><li>初始单位价值与变动记录</li><li>发行文件</li></ul></div><div class="lk-g"><h4>底层资产</h4><ul><li>底层可信资产</li><li>有效确权申请</li><li>合同与发票</li><li>本笔应收回款</li><li>上游采购与付款</li><li>下游销售与收款</li><li>行业资料</li><li>提单航程与到港</li><li>底层资产业务文件</li></ul></div><div class="lk-g"><h4>融资</h4><ul><li>准入与当前融资占用</li><li>质押记录</li><li>融资项目</li></ul></div></div></div><a class="pill solid" href="#/zh/token-connect">连接钱包</a></div></section></div>
@@ -2922,7 +3249,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 <details id="catalogue"><summary>画面目录 · 演示数据</summary><div class="cat"></div></details>
 <script src="../_shared/disclosure.js"></script>
 <script>window.DISC_ROUTES={"home": "../P1-首页/首页.html", "zh/home": "../P1-首页/首页.html", "home-funder": "../P1-首页/首页.html", "zh/home-funder": "../P1-首页/首页.html", "home-limited": "../P1-首页/首页.html", "zh/home-limited": "../P1-首页/首页.html", "home-revert": "../P1-首页/首页.html", "zh/home-revert": "../P1-首页/首页.html", "home-empty": "../P1-首页/首页.html", "zh/home-empty": "../P1-首页/首页.html", "home-partial": "../P1-首页/首页.html", "zh/home-partial": "../P1-首页/首页.html", "home-stale": "../P1-首页/首页.html", "zh/home-stale": "../P1-首页/首页.html", "home-fail": "../P1-首页/首页.html", "zh/home-fail": "../P1-首页/首页.html", "connect": "../P1-首页/首页.html", "zh/connect": "../P1-首页/首页.html", "connect-wallet": "../P1-首页/首页.html", "zh/connect-wallet": "../P1-首页/首页.html", "connect-verify": "../P1-首页/首页.html", "zh/connect-verify": "../P1-首页/首页.html", "connect-ok": "../P1-首页/首页.html", "zh/connect-ok": "../P1-首页/首页.html", "verify-nomatch": "../P1-首页/首页.html", "zh/verify-nomatch": "../P1-首页/首页.html", "verify-unconfirmed": "../P1-首页/首页.html", "zh/verify-unconfirmed": "../P1-首页/首页.html", "connect-cancel": "../P1-首页/首页.html", "zh/connect-cancel": "../P1-首页/首页.html", "connect-fail": "../P1-首页/首页.html", "zh/connect-fail": "../P1-首页/首页.html", "wallet": "../P1-首页/首页.html", "zh/wallet": "../P1-首页/首页.html", "wallet-nomatch": "../P1-首页/首页.html", "zh/wallet-nomatch": "../P1-首页/首页.html", "wallet-stale": "../P1-首页/首页.html", "zh/wallet-stale": "../P1-首页/首页.html", "lang-menu": "../P1-首页/首页.html", "zh/lang-menu": "../P1-首页/首页.html", "issuers": "../P2-企业信息/企业信息.html", "zh/issuers": "../P2-企业信息/企业信息.html", "issuers-empty": "../P2-企业信息/企业信息.html", "zh/issuers-empty": "../P2-企业信息/企业信息.html", "issuers-fail": "../P2-企业信息/企业信息.html", "zh/issuers-fail": "../P2-企业信息/企业信息.html", "issuer": "../P2-企业信息/企业信息.html", "zh/issuer": "../P2-企业信息/企业信息.html", "issuer-funder": "../P2-企业信息/企业信息.html", "zh/issuer-funder": "../P2-企业信息/企业信息.html", "issuer-revert": "../P2-企业信息/企业信息.html", "zh/issuer-revert": "../P2-企业信息/企业信息.html", "issuer-stale": "../P2-企业信息/企业信息.html", "zh/issuer-stale": "../P2-企业信息/企业信息.html", "issuer-fail": "../P2-企业信息/企业信息.html", "zh/issuer-fail": "../P2-企业信息/企业信息.html", "issuer-empty": "../P2-企业信息/企业信息.html", "zh/issuer-empty": "../P2-企业信息/企业信息.html", "issuer-missing": "../P2-企业信息/企业信息.html", "zh/issuer-missing": "../P2-企业信息/企业信息.html", "issuer-nonissuer-funder": "../P2-企业信息/企业信息.html", "zh/issuer-nonissuer-funder": "../P2-企业信息/企业信息.html", "fin-detail": "../P2-企业信息/企业信息.html", "zh/fin-detail": "../P2-企业信息/企业信息.html", "fin-detail-public": "../P2-企业信息/企业信息.html", "zh/fin-detail-public": "../P2-企业信息/企业信息.html", "fin-detail-revert": "../P2-企业信息/企业信息.html", "zh/fin-detail-revert": "../P2-企业信息/企业信息.html", "ops-detail": "../P2-企业信息/企业信息.html", "zh/ops-detail": "../P2-企业信息/企业信息.html", "ops-detail-public": "../P2-企业信息/企业信息.html", "zh/ops-detail-public": "../P2-企业信息/企业信息.html", "detail-fail": "../P2-企业信息/企业信息.html", "zh/detail-fail": "../P2-企业信息/企业信息.html", "issuer-connect": "../P2-企业信息/企业信息.html", "zh/issuer-connect": "../P2-企业信息/企业信息.html", "issuer-connect-wallet": "../P2-企业信息/企业信息.html", "zh/issuer-connect-wallet": "../P2-企业信息/企业信息.html", "issuer-connect-verify": "../P2-企业信息/企业信息.html", "zh/issuer-connect-verify": "../P2-企业信息/企业信息.html", "issuer-connect-ok": "../P2-企业信息/企业信息.html", "zh/issuer-connect-ok": "../P2-企业信息/企业信息.html", "issuer-wallet": "../P2-企业信息/企业信息.html", "zh/issuer-wallet": "../P2-企业信息/企业信息.html", "issuer-wallet-stale": "../P2-企业信息/企业信息.html", "zh/issuer-wallet-stale": "../P2-企业信息/企业信息.html"};
-window.DISC_DEMO={"mod": "P3-代币详情", "wallet": "0x8A…3F21", "identities": [["public", "公众 · 未连接钱包", "公众"], ["funder", "资金方 · 可查看全部", "资金方"], ["nomatch", "已连接 · 未匹配到账户", "未匹配"], ["stale", "已连接 · 资格暂时无法确认", "资格待确认"]], "variants": {"home": {"public": "home", "funder": "home-funder", "nomatch": "home-limited", "stale": "home-revert"}, "issuer": {"public": "issuer", "funder": "issuer-funder", "stale": "issuer-revert"}, "fin-detail": {"public": "fin-detail-public", "funder": "fin-detail", "stale": "fin-detail-revert"}, "ops-detail": {"public": "ops-detail-public", "funder": "ops-detail"}, "token": {"public": "token", "funder": "token-funder", "stale": "token-revert"}}, "panels": {"P1-首页": {"funder": "wallet", "nomatch": "wallet-nomatch", "stale": "wallet-stale"}, "P2-企业信息": {"funder": "issuer-wallet", "stale": "issuer-wallet-stale"}, "P3-代币详情": {"funder": "token-wallet", "stale": "token-wallet-stale"}}, "pages": [["首页", "home"], ["发行企业", "issuers"], ["企业页", "issuer"], ["代币列表", "tokens"], ["代币详情", "token"]], "flow": ["home", "connect", "connect-wallet", "connect-verify", "connect-ok", "home-funder", "issuers", "issuer-funder", "fin-detail", "ops-detail", "tokens-issuer", "token-funder", "file-view"], "screens": [["home", "默认 · 公众", "首页", "P1-首页", "public"], ["home-funder", "已连接 · 资金方（首页内容与公众相同）", "首页", "P1-首页", "funder"], ["home-limited", "已连接 · 未匹配到账户（首页内容不变）", "首页", "P1-首页", "nomatch"], ["home-revert", "已连接 · 资格暂时无法确认（首页内容不变）", "首页", "P1-首页", "stale"], ["home-empty", "空 · 尚无发行企业与代币", "首页", "P1-首页", null], ["home-partial", "数据不完整 · 缺初始单位价值与企业缺月", "首页", "P1-首页", null], ["home-stale", "数据未更新 · 发行数据保留旧值", "首页", "P1-首页", null], ["home-fail", "读取失败 · 代币暂时无法取得", "首页", "P1-首页", null], ["connect", "第 1 步 · 连接钱包", "公共框架 · 连接钱包", "P1-首页", null], ["connect-wallet", "第 2 步 · 在钱包中确认", "公共框架 · 连接钱包", "P1-首页", null], ["connect-verify", "第 3 步 · 核实身份", "公共框架 · 连接钱包", "P1-首页", null], ["connect-ok", "第 4 步 · 核实通过", "公共框架 · 连接钱包", "P1-首页", "funder"], ["verify-nomatch", "核实结果 · 未匹配到账户（空）", "公共框架 · 连接钱包", "P1-首页", "nomatch"], ["verify-unconfirmed", "核实结果 · 资格暂时无法确认（身份资料同步未成功）", "公共框架 · 连接钱包", "P1-首页", "stale"], ["connect-cancel", "连接未完成（取消或在钱包中拒绝）", "公共框架 · 连接钱包", "P1-首页", null], ["connect-fail", "连接失败（钱包不可用）· 代表性异常", "公共框架 · 连接钱包", "P1-首页", null], ["wallet", "可查看全部", "公共框架 · 当前钱包", "P1-首页", "funder"], ["wallet-nomatch", "未匹配到账户 · 公开内容", "公共框架 · 当前钱包", "P1-首页", "nomatch"], ["wallet-stale", "资格暂时无法确认 · 公开内容", "公共框架 · 当前钱包", "P1-首页", "stale"], ["lang-menu", "下拉浮层展开（当前语言已选）", "公共框架 · 语言切换", "P1-首页", null], ["issuers", "默认（公众与已连接相同）", "发行企业列表", "P2-企业信息", null], ["issuers-empty", "空 · 尚无已披露的发行企业", "发行企业列表", "P2-企业信息", null], ["issuers-fail", "读取失败（代表性异常）", "发行企业列表", "P2-企业信息", null], ["issuer", "默认 · 公众", "企业页", "P2-企业信息", "public"], ["issuer-funder", "已连接 · 可查看全部", "企业页", "P2-企业信息", "funder"], ["issuer-revert", "资格暂时无法确认 · 回到公开内容", "企业页", "P2-企业信息", "stale"], ["issuer-stale", "数据未更新 · 融资统计保留旧值", "企业页", "P2-企业信息", "funder"], ["issuer-fail", "读取失败 · 经营统计暂时无法取得（代表性异常）", "企业页", "P2-企业信息", "funder"], ["issuer-empty", "空 · 企业暂无可读披露内容", "企业页", "P2-企业信息", null], ["issuer-missing", "企业不可读（不存在或未纳入披露）", "企业页", "P2-企业信息", null], ["issuer-nonissuer-funder", "从代币详情进入的实际融资企业 · 无发行记录 · 已连接", "企业页", "P2-企业信息", "funder"], ["fin-detail", "已连接 · 可查看全部", "企业融资月度统计 · 全部明细", "P2-企业信息", "funder"], ["fin-detail-public", "公众 · 只含公开计数", "企业融资月度统计 · 全部明细", "P2-企业信息", "public"], ["fin-detail-revert", "阅读中资格暂时无法确认 · 受限项停止展示", "企业融资月度统计 · 全部明细", "P2-企业信息", "stale"], ["ops-detail", "已连接 · 可查看全部", "企业经营月度统计 · 全部明细", "P2-企业信息", "funder"], ["ops-detail-public", "公众 · 只含客户数与供应商数", "企业经营月度统计 · 全部明细", "P2-企业信息", "public"], ["detail-fail", "明细读取失败（代表性异常）", "企业经营月度统计 · 全部明细", "P2-企业信息", "funder"], ["issuer-connect", "第 1 步 · 连接钱包", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-wallet", "第 2 步 · 在钱包中确认", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-verify", "第 3 步 · 核实身份", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-ok", "第 4 步 · 核实通过", "企业页 · 连接钱包", "P2-企业信息", "funder"], ["issuer-wallet", "可查看全部", "企业页 · 当前钱包", "P2-企业信息", "funder"], ["issuer-wallet-stale", "资格暂时无法确认 · 公开内容", "企业页 · 当前钱包", "P2-企业信息", "stale"], ["tokens", "默认 · 全部，第 1 页（公众与已连接相同）", "代币列表", "P3-代币详情", null], ["tokens-dd-issuer", "原发行企业下拉展开 · 单选，可输入搜索", "代币列表", "P3-代币详情", null], ["tokens-dd-net", "网络下拉展开 · 带网络图标", "代币列表", "P3-代币详情", null], ["tokens-dd-valid", "有效性下拉展开", "代币列表", "P3-代币详情", null], ["tokens-p2", "第 2 页", "代币列表", "P3-代币详情", null], ["tokens-dd-size", "每页条数下拉展开", "代币列表", "P3-代币详情", null], ["tokens-s18", "每页 18 条 · 共 1 页", "代币列表", "P3-代币详情", null], ["tokens-issuer", "按原发行企业筛选 · 企业甲（从企业页进入）", "代币列表", "P3-代币详情", null], ["tokens-empty", "空 · 当前筛选条件下没有代币", "代币列表", "P3-代币详情", null], ["tokens-fail", "读取失败（代表性异常）", "代币列表", "P3-代币详情", null], ["tokens-partial", "单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值", "代币列表", "P3-代币详情", null], ["token", "默认 · 公众", "代币详情", "P3-代币详情", "public"], ["token-funder", "已连接 · 可查看全部", "代币详情", "P3-代币详情", "funder"], ["token-revert", "资格暂时无法确认 · 回到公开内容", "代币详情", "P3-代币详情", "stale"], ["token-fail", "读取失败：当前持有、质押记录暂时无法取得；单位价值未更新（代表性异常）", "代币详情", "P3-代币详情", "funder"], ["token-burned", "已全部销毁 · 无持有、质押与行业资料，分区按已有数据出现", "代币详情", "P3-代币详情", "funder"], ["token-missing", "代币不可读（不存在或未纳入披露）", "代币详情", "P3-代币详情", null], ["file-view-bl", "底层资产业务文件 · 提单原文预览 · 可下载原件", "代币详情 · 文件预览与下载", "P3-代币详情", "funder"], ["token-connect", "第 1 步 · 连接钱包", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-wallet", "第 2 步 · 在钱包中确认", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-verify", "第 3 步 · 核实身份", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-ok", "第 4 步 · 核实通过", "代币详情 · 连接钱包", "P3-代币详情", "funder"], ["token-wallet", "可查看全部", "代币详情 · 当前钱包", "P3-代币详情", "funder"], ["token-wallet-stale", "资格暂时无法确认 · 公开内容", "代币详情 · 当前钱包", "P3-代币详情", "stale"], ["file-view", "预览原文 · 可下载原件", "公共框架 · 文件预览与下载", "P3-代币详情", "funder"], ["file-fail", "原文读取失败 · 代表性异常", "公共框架 · 文件预览与下载", "P3-代币详情", "funder"], ["file-locked", "公众经旧链接或旧下载链接进入 · 权限不足", "公共框架 · 文件预览与下载", "P3-代币详情", null], ["file-revoked", "预览中资格无法确认 · 停止并回到公开内容", "公共框架 · 文件预览与下载", "P3-代币详情", "stale"]]};</script>
+window.DISC_DEMO={"mod": "P3-代币详情", "wallet": "0x8A…3F21", "identities": [["public", "公众 · 未连接钱包", "公众"], ["funder", "资金方 · 可查看全部", "资金方"], ["nomatch", "已连接 · 未匹配到账户", "未匹配"], ["stale", "已连接 · 资格暂时无法确认", "资格待确认"]], "variants": {"home": {"public": "home", "funder": "home-funder", "nomatch": "home-limited", "stale": "home-revert"}, "issuer": {"public": "issuer", "funder": "issuer-funder", "stale": "issuer-revert"}, "fin-detail": {"public": "fin-detail-public", "funder": "fin-detail", "stale": "fin-detail-revert"}, "ops-detail": {"public": "ops-detail-public", "funder": "ops-detail"}, "token": {"public": "token", "funder": "token-funder", "stale": "token-revert"}}, "panels": {"P1-首页": {"funder": "wallet", "nomatch": "wallet-nomatch", "stale": "wallet-stale"}, "P2-企业信息": {"funder": "issuer-wallet", "stale": "issuer-wallet-stale"}, "P3-代币详情": {"funder": "token-wallet", "stale": "token-wallet-stale"}}, "pages": [["首页", "home"], ["发行企业", "issuers"], ["企业页", "issuer"], ["代币列表", "tokens"], ["代币详情", "token"]], "flow": ["home", "connect", "connect-wallet", "connect-verify", "connect-ok", "home-funder", "issuers", "issuer-funder", "fin-detail", "ops-detail", "tokens-issuer", "token-funder", "file-view"], "screens": [["home", "默认 · 公众", "首页", "P1-首页", "public"], ["home-funder", "已连接 · 资金方（首页内容与公众相同）", "首页", "P1-首页", "funder"], ["home-limited", "已连接 · 未匹配到账户（首页内容不变）", "首页", "P1-首页", "nomatch"], ["home-revert", "已连接 · 资格暂时无法确认（首页内容不变）", "首页", "P1-首页", "stale"], ["home-empty", "空 · 尚无发行企业与代币", "首页", "P1-首页", null], ["home-partial", "数据不完整 · 缺初始单位价值与企业缺月", "首页", "P1-首页", null], ["home-stale", "数据未更新 · 发行数据保留旧值", "首页", "P1-首页", null], ["home-fail", "读取失败 · 代币暂时无法取得", "首页", "P1-首页", null], ["connect", "第 1 步 · 连接钱包", "公共框架 · 连接钱包", "P1-首页", null], ["connect-wallet", "第 2 步 · 在钱包中确认", "公共框架 · 连接钱包", "P1-首页", null], ["connect-verify", "第 3 步 · 核实身份", "公共框架 · 连接钱包", "P1-首页", null], ["connect-ok", "第 4 步 · 核实通过", "公共框架 · 连接钱包", "P1-首页", "funder"], ["verify-nomatch", "核实结果 · 未匹配到账户（空）", "公共框架 · 连接钱包", "P1-首页", "nomatch"], ["verify-unconfirmed", "核实结果 · 资格暂时无法确认（身份资料同步未成功）", "公共框架 · 连接钱包", "P1-首页", "stale"], ["connect-cancel", "连接未完成（取消或在钱包中拒绝）", "公共框架 · 连接钱包", "P1-首页", null], ["connect-fail", "连接失败（钱包不可用）· 代表性异常", "公共框架 · 连接钱包", "P1-首页", null], ["wallet", "可查看全部", "公共框架 · 当前钱包", "P1-首页", "funder"], ["wallet-nomatch", "未匹配到账户 · 公开内容", "公共框架 · 当前钱包", "P1-首页", "nomatch"], ["wallet-stale", "资格暂时无法确认 · 公开内容", "公共框架 · 当前钱包", "P1-首页", "stale"], ["lang-menu", "下拉浮层展开（当前语言已选）", "公共框架 · 语言切换", "P1-首页", null], ["issuers", "默认（公众与已连接相同）", "发行企业列表", "P2-企业信息", null], ["issuers-empty", "空 · 尚无已披露的发行企业", "发行企业列表", "P2-企业信息", null], ["issuers-fail", "读取失败（代表性异常）", "发行企业列表", "P2-企业信息", null], ["issuer", "默认 · 公众", "企业页", "P2-企业信息", "public"], ["issuer-funder", "已连接 · 可查看全部", "企业页", "P2-企业信息", "funder"], ["issuer-revert", "资格暂时无法确认 · 回到公开内容", "企业页", "P2-企业信息", "stale"], ["issuer-stale", "数据未更新 · 融资统计保留旧值", "企业页", "P2-企业信息", "funder"], ["issuer-fail", "读取失败 · 经营统计暂时无法取得（代表性异常）", "企业页", "P2-企业信息", "funder"], ["issuer-empty", "空 · 企业暂无可读披露内容", "企业页", "P2-企业信息", null], ["issuer-missing", "企业不可读（不存在或未纳入披露）", "企业页", "P2-企业信息", null], ["issuer-nonissuer-funder", "从代币详情进入的实际融资企业 · 无发行记录 · 已连接", "企业页", "P2-企业信息", "funder"], ["fin-detail", "已连接 · 可查看全部", "企业融资月度统计 · 全部明细", "P2-企业信息", "funder"], ["fin-detail-public", "公众 · 只含公开计数", "企业融资月度统计 · 全部明细", "P2-企业信息", "public"], ["fin-detail-revert", "阅读中资格暂时无法确认 · 受限项停止展示", "企业融资月度统计 · 全部明细", "P2-企业信息", "stale"], ["ops-detail", "已连接 · 可查看全部", "企业经营月度统计 · 全部明细", "P2-企业信息", "funder"], ["ops-detail-public", "公众 · 只含客户数与供应商数", "企业经营月度统计 · 全部明细", "P2-企业信息", "public"], ["detail-fail", "明细读取失败（代表性异常）", "企业经营月度统计 · 全部明细", "P2-企业信息", "funder"], ["issuer-connect", "第 1 步 · 连接钱包", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-wallet", "第 2 步 · 在钱包中确认", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-verify", "第 3 步 · 核实身份", "企业页 · 连接钱包", "P2-企业信息", null], ["issuer-connect-ok", "第 4 步 · 核实通过", "企业页 · 连接钱包", "P2-企业信息", "funder"], ["issuer-wallet", "可查看全部", "企业页 · 当前钱包", "P2-企业信息", "funder"], ["issuer-wallet-stale", "资格暂时无法确认 · 公开内容", "企业页 · 当前钱包", "P2-企业信息", "stale"], ["tokens", "默认 · 全部，先显示 9 枚，滚动到底自动加载（公众与已连接相同）", "代币列表", "P3-代币详情", null], ["tokens-dd-issuer", "原发行企业下拉展开 · 单选，可输入搜索", "代币列表", "P3-代币详情", null], ["tokens-dd-net", "网络下拉展开 · 带网络图标", "代币列表", "P3-代币详情", null], ["tokens-dd-valid", "有效性下拉展开", "代币列表", "P3-代币详情", null], ["tokens-more", "滚动加载 · 已全部加载", "代币列表", "P3-代币详情", null], ["tokens-more-fail", "滚动加载 · 下一批加载失败（可重新加载）", "代币列表", "P3-代币详情", null], ["tokens-issuer", "按原发行企业筛选 · 企业甲（从企业页进入）", "代币列表", "P3-代币详情", null], ["tokens-empty", "空 · 当前筛选条件下没有代币", "代币列表", "P3-代币详情", null], ["tokens-fail", "读取失败（代表性异常）", "代币列表", "P3-代币详情", null], ["tokens-partial", "单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值", "代币列表", "P3-代币详情", null], ["token", "默认 · 公众", "代币详情", "P3-代币详情", "public"], ["token-funder", "已连接 · 可查看全部", "代币详情", "P3-代币详情", "funder"], ["token-revert", "资格暂时无法确认 · 回到公开内容", "代币详情", "P3-代币详情", "stale"], ["token-fail", "读取失败：当前持有、质押记录暂时无法取得；单位价值未更新（代表性异常）", "代币详情", "P3-代币详情", "funder"], ["token-burned", "已全部销毁 · 无持有、质押与行业资料，分区按已有数据出现", "代币详情", "P3-代币详情", "funder"], ["token-missing", "代币不可读（不存在或未纳入披露）", "代币详情", "P3-代币详情", null], ["file-view-bl", "底层资产业务文件 · 提单原文预览 · 可下载原件", "代币详情 · 文件预览与下载", "P3-代币详情", "funder"], ["token-connect", "第 1 步 · 连接钱包", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-wallet", "第 2 步 · 在钱包中确认", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-verify", "第 3 步 · 核实身份", "代币详情 · 连接钱包", "P3-代币详情", null], ["token-connect-ok", "第 4 步 · 核实通过", "代币详情 · 连接钱包", "P3-代币详情", "funder"], ["token-wallet", "可查看全部", "代币详情 · 当前钱包", "P3-代币详情", "funder"], ["token-wallet-stale", "资格暂时无法确认 · 公开内容", "代币详情 · 当前钱包", "P3-代币详情", "stale"], ["file-view", "预览原文 · 可下载原件", "公共框架 · 文件预览与下载", "P3-代币详情", "funder"], ["file-fail", "原文读取失败 · 代表性异常", "公共框架 · 文件预览与下载", "P3-代币详情", "funder"], ["file-locked", "公众经旧链接或旧下载链接进入 · 权限不足", "公共框架 · 文件预览与下载", "P3-代币详情", null], ["file-revoked", "预览中资格无法确认 · 停止并回到公开内容", "公共框架 · 文件预览与下载", "P3-代币详情", "stale"]]};</script>
 <script>
 /* 信息披露端 · 三个页面模块共用交互（WS-758 起）。画面切换由 disclosure.js 负责，本文件只补：
  * - 页头钱包按钮：画面写了 data-wallet-panel 时打开该面板画面；未连接时打开连接弹窗（data-connect，默认 connect）。
@@ -3185,6 +3512,42 @@ window.DISC_DEMO={"mod": "P3-代币详情", "wallet": "0x8A…3F21", "identities
   window.addEventListener('hashchange', function () {
     setTimeout(function () { var s = cur(), i = s && s.querySelector('.dd.open [data-dd-search]'); if (i) i.focus(); }, 0);
   });
+})();
+
+/* WS-760：代币列表滚动加载。[data-autoload] 进入视口后短暂显示“正在加载”，再显示同一画面中预置的 [data-more] 卡片并显示“已全部加载”。
+ * 离开该画面后恢复初始状态，便于重复演示；加载失败状态见独立画面。 */
+(function () {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('[data-autoload]').forEach(function (s) { done(s); });
+    return;
+  }
+  function done(s) {
+    var scr = s.closest('.screen');
+    scr.querySelectorAll('[data-more]').forEach(function (c) { c.hidden = false; });
+    s.hidden = true;
+    var end = s.nextElementSibling; if (end && end.classList.contains('ld-end')) end.hidden = false;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var s = e.target;
+      if (!e.isIntersecting || s.dataset.loading) return;
+      s.dataset.loading = '1';
+      setTimeout(function () { if (s.dataset.loading) { done(s); io.unobserve(s); } }, 700);
+    });
+  }, { rootMargin: '0px 0px 120px 0px' });
+  function arm() {
+    document.querySelectorAll('[data-autoload]').forEach(function (s) {
+      var scr = s.closest('.screen');
+      if (scr.classList.contains('on')) { if (!s.dataset.armed) { s.dataset.armed = '1'; io.observe(s); } return; }
+      if (!s.dataset.armed) return;
+      io.unobserve(s); delete s.dataset.armed; delete s.dataset.loading; s.hidden = false;
+      scr.querySelectorAll('[data-more]').forEach(function (c) { c.hidden = true; });
+      var end = s.nextElementSibling; if (end && end.classList.contains('ld-end')) end.hidden = true;
+    });
+  }
+  window.addEventListener('hashchange', function () { setTimeout(arm, 0); });
+  window.addEventListener('load', function () { setTimeout(arm, 0); });
+  arm();
 })();
 </script>
 </body>
