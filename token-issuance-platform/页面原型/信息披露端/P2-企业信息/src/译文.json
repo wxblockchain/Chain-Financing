@@ -143,9 +143,85 @@
   "采购发票 · 张": "Purchase invoices · count",
   "采购发票 · 金额": "Purchase invoices · amount",
   "销售发票与采购发票的张数与金额，回款与付款金额，销售与采购的笔数与金额": "Sales and purchase invoice counts and amounts, collection and payment amounts, sales and purchase counts and amounts",
-  "销售发票与采购发票金额，合同，按月，单位 USD": "Sales and purchase invoice amounts, contracts, by month, in USD"
+  "销售发票与采购发票金额，合同，按月，单位 USD": "Sales and purchase invoice amounts, contracts, by month, in USD",
+  "2026-05 取不到 NGN 汇率，该月含 NGN 的统计项不形成折算 USD，原币照常展示。": "No NGN rate is available for 2026-05, so items with NGN amounts in that month have no converted USD. Original-currency amounts are still shown.",
+  "2026-05 销售发票缺少 NGN 汇率，该月不形成折算 USD；原币见全部明细。": "2026-05 sales invoices: no NGN rate, so no converted USD for that month. See full details for original-currency amounts.",
+  "主发票付款": "Main invoice payment",
+  "主发票收款": "Main invoice collection",
+  "外采付款": "Outsourced purchase payment",
+  "外采订单": "Outsourced purchase order",
+  "外销收款": "Export sales collection",
+  "外销订单": "Export sales order",
+  "外销订单 · 外采订单": "Export sales order · Outsourced purchase order",
+  "取不到汇率": "No rate available",
+  "各项为同一统计项全部来源单据类型的合计，金额为折算 USD；所选月份含无数据月份（2026-07），不形成期间合计，上方为最近月份的值。": "Each item totals all source document types of that item; amounts are converted USD. The selected months include a month without data (2026-07), so no period total is formed; values above are for the latest month.",
+  "客户数与供应商数": "Customers and suppliers",
+  "客户数与供应商数完整月度统计表": "Customers and suppliers, full monthly statistics",
+  "客户数与供应商数，主合同，按月": "Customers and suppliers, main contracts, by month",
+  "家 · 主合同 · 按月，不跨月、不跨来源单据类型相加": "Companies · Main contracts · Monthly, not summed across months or source document types",
+  "张数": "Invoices",
+  "笔数": "Documents",
+  "当月合计": "Month total",
+  "往来方": "Counterparties",
+  "折算 USD": "Converted USD",
+  "折算 USD 所用汇率": "Rates used for converted USD",
+  "折算依据": "Conversion basis",
+  "月末汇率": "Month-end rates",
+  "按月份 × 来源单据类型，不按币种拆分，不跨月、不跨来源单据类型相加": "By month × source document type; not split by currency, not summed across months or source document types",
+  "本企业与直接交易方": "This company and its direct counterparties",
+  "来源没有该月数据，不折算": "No data from source for this month; not converted",
+  "汇率": "Rate",
+  "汇率日期": "Rate date",
+  "金额为原币，折算 USD 按月末汇率": "Amounts in original currency; converted USD uses month-end rates",
+  "销售发票与采购发票金额，按月，单位 折算 USD": "Sales and purchase invoice amounts, by month, in converted USD",
+  "来源单据类型：主发票、外销订单（无发票层，不适用） · 金额为原币": "Source document types: Main invoice, Export sales order (no invoice layer, not applicable) · Amounts in original currency",
+  "来源单据类型：主发票收款、外销收款 · 金额为原币": "Source document types: Main invoice collection, Export sales collection · Amounts in original currency",
+  "来源单据类型：主合同、外销订单 · 金额为原币": "Source document types: Main contract, Export sales order · Amounts in original currency",
+  "来源单据类型：主发票、外采发票 · 金额为原币": "Source document types: Main invoice, Purchase invoice · Amounts in original currency",
+  "来源单据类型：主发票付款、外采付款 · 金额为原币": "Source document types: Main invoice payment, Outsourced purchase payment · Amounts in original currency",
+  "来源单据类型：主合同、外采订单 · 金额为原币": "Source document types: Main contract, Outsourced purchase order · Amounts in original currency"
  },
  "patterns": [
+  [
+   "^本企业与直接交易方 · 按单据日期所属自然月（(UTC[^）]*)）· 覆盖 (\\S+) — (\\S+)$",
+   "This company and its direct counterparties · By document-date calendar month (\\1) · Coverage \\2 — \\3"
+  ],
+  [
+   "^本企业与直接交易方 · 按单据日期所属自然月（(UTC[^）]*)）· 覆盖 (\\S+) — (\\S+) · 折算 USD 按月末汇率 · 汇率来源 示例汇率来源（演示）$",
+   "This company and its direct counterparties · By document-date calendar month (\\1) · Coverage \\2 — \\3 · Converted USD at month-end rates · Rate source: Sample rate source (demo)"
+  ],
+  [
+   "^汇率来源 示例汇率来源（演示） · 1 单位原币折合 USD · USD 按 1 · 月末无公布时取之前最近一次$",
+   "Rate source: Sample rate source (demo) · USD per 1 unit of original currency · USD = 1 · If no rate is published on the last day, the latest earlier rate is used"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 跨来源单据类型$",
+   "\\1 · All source document types"
+  ],
+  [
+   "^缺少 (\\S+) 汇率$",
+   "No \\1 rate"
+  ],
+  [
+   "^(销售发票|销售回款|销售|采购发票|采购付款|采购) 完整月度统计表$",
+   "\\1 full monthly statistics"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 销售发票 缺少 (\\S+) 汇率，不形成折算 USD$",
+   "\\1 · Sales invoices: no \\2 rate, no converted USD"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 采购发票 缺少 (\\S+) 汇率，不形成折算 USD$",
+   "\\1 · Purchase invoices: no \\2 rate, no converted USD"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 销售发票 ([\\d,\\.]+) 折算 USD$",
+   "\\1 · Sales invoices \\2 converted USD"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 采购发票 ([\\d,\\.]+) 折算 USD$",
+   "\\1 · Purchase invoices \\2 converted USD"
+  ],
   [
    "^(\\d{4}-\\d{2}) — (\\d{4}-\\d{2})（UTC）$",
    "\\1 — \\2 (UTC)"
