@@ -362,3 +362,15 @@
 .tsec>.panel+.panel{margin-top:20px}
 .stack{display:grid;gap:20px}
 .pub-hold{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+
+/* ---------- WS-758 · PRD v2.2：中英文、主视觉代币卡片、文件下载 ---------- */
+html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:none}
+.lang-btn{min-width:92px;justify-content:center}
+.chip-tags{display:flex;gap:6px;align-items:center;margin-top:6px}
+.chip-tags .tag{margin-top:0}
+.sync .dot.warn{background:var(--wave-c-warn)}
+.wp-h b.wp-addr{font-size:12px;font-weight:400;word-break:break-all;line-height:1.45}
+.f b .mono{word-break:break-all;font-size:12px}
+.v-bar .pill .ic{width:16px;height:16px}
+.pill[disabled]{opacity:.45;cursor:not-allowed}
+.ov-cells.c4w{grid-template-columns:repeat(3,minmax(0,.8fr)) minmax(0,1.6fr)}

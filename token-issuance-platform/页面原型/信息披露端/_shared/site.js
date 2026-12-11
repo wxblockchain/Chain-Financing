@@ -1,19 +1,30 @@
 /* 信息披露端 · 三个页面模块共用交互（WS-758 起）。画面切换由 disclosure.js 负责，本文件只补：
  * - 页头钱包按钮：画面写了 data-wallet-panel 时打开该面板画面；未连接时打开连接弹窗（data-connect，默认 connect）。
  * - 弹层：带 data-close 的画面按 Esc、点 × 或点钱包面板以外区域，回到 data-close 指定的画面。
- * - 打开弹层时焦点移入；画面目录高亮当前画面。 */
+ * - 打开弹层时焦点移入；画面目录高亮当前画面。
+ * - 中英文（DISC-08-F04）：画面 ID 以 zh/ 开头为中文版，否则为英文版（默认）。页头 [data-lang-btn] 切到另一语言的同一画面并保持滚动位置；
+ *   <html data-lang> 控制页头页脚的双语文字，钱包按钮文字与画面目录链接随语言改写。 */
 (function () {
   function cur() { return document.querySelector('.screen.on'); }
+  function lang() { var s = cur(); return s && s.dataset.screen.indexOf('zh/') === 0 ? 'zh' : 'en'; }
+  function base(id) { return id.replace(/^zh\//, ''); }
+  function inLang(id, l) { return (l || lang()) === 'zh' ? 'zh/' + base(id) : base(id); }
   /* 本页没有该画面时（如企业页未连接时的“连接钱包”默认弹窗在首页），按构建写入的 DISC_ROUTES 跳到对应页面。 */
   function go(id) {
     var r = window.DISC_ROUTES || {};
     if (!document.querySelector('.screen[data-screen="' + id + '"]') && r[id]) { location.href = r[id] + '#/' + id; return; }
     location.hash = '#/' + id;
   }
+  var keepY = null;
   document.addEventListener('click', function (e) {
     var s = cur(); if (!s) return;
+    if (e.target.closest('[data-lang-btn]')) {
+      keepY = window.scrollY;
+      go(inLang(s.dataset.screen, lang() === 'zh' ? 'en' : 'zh'));
+      return;
+    }
     if (e.target.closest('[data-wallet-btn]')) {
-      go(s.dataset.wallet ? (s.dataset.walletPanel || 'wallet') : (s.dataset.connect || 'connect'));
+      go(inLang(s.dataset.wallet ? (s.dataset.walletPanel || 'wallet') : (s.dataset.connect || 'connect')));
       return;
     }
     var pop = s.querySelector('.wpop');
@@ -25,11 +36,20 @@
   });
   function sync() {
     var s = cur(); if (!s) return;
-    var d = s.querySelector('.dlg,.wpop,.viewer');
-    if (d) setTimeout(function () { d.focus(); }, 0);
+    var l = lang();
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    var btn = document.querySelector('[data-wallet-btn]');
+    if (btn && !s.dataset.wallet) btn.textContent = l === 'zh' ? '连接钱包' : 'Connect wallet';
     document.querySelectorAll('#catalogue a').forEach(function (a) {
+      if (!a.dataset.base) a.dataset.base = a.getAttribute('href');
+      var m = a.dataset.base.match(/^(.*#\/)(.+)$/);
+      if (m) a.setAttribute('href', m[1] + inLang(m[2], l));
       if (a.getAttribute('href') === '#/' + s.dataset.screen) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    if (keepY !== null) { var y = keepY; keepY = null; window.scrollTo(0, y); }
+    var d = s.querySelector('.dlg,.wpop,.viewer');
+    if (d) setTimeout(function () { d.focus({ preventScroll: true }); }, 0);
   }
   window.addEventListener('hashchange', sync);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();

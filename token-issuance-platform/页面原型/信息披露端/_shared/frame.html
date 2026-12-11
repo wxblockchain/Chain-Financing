@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>代币信息披露 · <!--@module-->（演示数据）</title>
+<title>Information Disclosure · <!--@module-->（演示数据 / Demo data）</title>
 <link rel="stylesheet" href="../_shared/disclosure.css">
 <!--@style site.css-->
 </head>
@@ -65,22 +65,23 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
   </defs>
 </svg>
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>代币信息披露</a>
-    <nav class="nav" aria-label="主导航">
-      <a href="#/home" data-nav="home">首页</a>
-      <a href="#/issuers" data-nav="issuers">发行企业</a>
-      <a href="#/tokens" data-nav="tokens">代币</a>
+    <a class="brand" href="#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/home" data-nav="home"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
+      <a href="#/issuers" data-nav="issuers"><span data-l="en">Issuers</span><span data-l="zh">发行企业</span></a>
+      <a href="#/tokens" data-nav="tokens"><span data-l="en">Tokens</span><span data-l="zh">代币</span></a>
     </nav>
     <div class="head-tools">
-      <span class="demo-tag">演示数据</span>
-      <button class="pill" type="button">中文 ▾</button>
-      <button class="pill solid" type="button" data-wallet-btn>连接钱包</button>
+      <span class="demo-tag"><span data-l="en">Demo data</span><span data-l="zh">演示数据</span></span>
+      <button class="pill lang-btn" type="button" data-lang-btn><span data-l="en" lang="zh-CN">中文</span><span data-l="zh" lang="en">English</span></button>
+      <button class="pill solid" type="button" data-wallet-btn>Connect wallet</button>
     </div>
   </div>
 </header>
@@ -96,14 +97,14 @@
   <div class="wrap">
     <div class="f-top">
       <div>
-        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>代币信息披露</div>
-        <p class="f-slogan">发行企业可查，<br>代币信息可溯</p>
+        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></div>
+        <p class="f-slogan"><span data-l="en">Know the issuer, trace every token</span><span data-l="zh">发行企业可查，代币信息可溯</span></p>
       </div>
       <div class="f-cols">
-        <div><h4>披露内容</h4><a href="#/issuers">发行企业</a><a href="#/tokens">代币</a></div>
+        <div><h4><span data-l="en">Disclosures</span><span data-l="zh">披露内容</span></h4><a href="#/issuers"><span data-l="en">Issuers</span><span data-l="zh">发行企业</span></a><a href="#/tokens"><span data-l="en">Tokens</span><span data-l="zh">代币</span></a></div>
       </div>
     </div>
-    <div class="f-bottom"><span>数据定时同步；同步未成功时显示最近一次成功取得的时间。</span><span>页面数据均为演示数据</span></div>
+    <div class="f-bottom"><span><span data-l="en">Data is synchronized on a schedule; if a sync fails, the last retrieved time is shown.</span><span data-l="zh">数据定时同步；同步未成功时显示最近一次成功取得的时间。</span></span><span><span data-l="en">All data on this page is demo data</span><span data-l="zh">页面数据均为演示数据</span></span></div>
   </div>
 </footer>
 <!--@catalogue-->

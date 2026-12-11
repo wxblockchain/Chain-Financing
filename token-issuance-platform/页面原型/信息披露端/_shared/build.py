@@ -3,13 +3,14 @@
 用法（在 信息披露端/ 目录执行）：
   python3 _shared/build.py                生成 P1-首页/首页.html、P2-企业信息/企业信息.html、P3-代币详情/代币详情.html
   python3 _shared/build.py <输出.html>    同时导出全站单文件离线件（三页全部画面在同一文件内互通，内联样式、脚本、字体）
+  python3 _shared/build.py --strict       有缺译文时报错退出
 
 目录约定（与 PRD/信息披露端/ 的模块目录同名）：
   _shared/frame.html        页头、页脚、全局 SVG 定义；<!--@screens--> 放画面，<!--@catalogue--> 生成画面目录，<!--@module--> 写页面名
   _shared/site.css, site.js 三页共用样式与交互，构建时内联
-  _shared/公共框架.html     连接钱包、当前钱包、文件只读查看（公共规则）；按画面的 data-nav 归入首页或代币详情
+  _shared/公共框架.html     连接钱包、当前钱包、文件预览与下载（公共规则）；按画面的 data-nav 归入首页或代币详情
   _shared/parts/*.html      跨模块共用片段（发行企业卡）
-  P?-*/src/生成.py          页面生成器（企业信息、代币详情）：构建前先运行，写出同目录 画面.html
+  P?-*/src/生成.py          页面生成器（首页、企业信息、代币详情）：构建前先运行，写出同目录 画面.html
   P?-*/src/画面.html        该模块全部画面；每个画面以 <div class="screen" …> 开始、以 </div><!--/screen--> 结束
   P?-*/src/parts/*.html     该模块片段；<!--@include parts/xxx.html--> 先在本模块 src/ 下找，找不到再到 _shared/ 下找
 画面属性：
@@ -20,6 +21,12 @@
   data-bg      弹层画面的背景画面 ID：构建时把该画面内容复制到弹层之后，作为不可操作的背景
   data-close   弹层关闭（×、Esc、点面板外）后回到的画面
 源文件里一律写 href="#/画面ID"；目标在其他模块时，构建改写为 ../模块/页面.html#/画面ID。
+中英文界面（DISC-08-F04，默认英文）：
+  源文字写中文。构建为每个画面生成英文版（画面 ID 不变，按 _shared/译文.json 与各模块 src/译文.json 翻译文字与 aria-label、title）
+  和中文版（画面 ID 前加 zh/，链接与 data-bg 等同步加前缀）。页头“中文／English”在两版之间切换，停留在同一画面与位置。
+  元素写 data-en="英文 HTML" 时，英文版整段替换该元素内容（同一中文在不同位置译法不同时用），中文版去掉该属性。
+  译文.json：{"exact": {"中文": "English"}, "patterns": [["正则", "替换"]]}；来源原值（企业名、代币名、网络名、文件名）写成与原文相同。
+  缺译文的文字在英文版中保留中文，构建结束时按模块列出数量。画面目录只列英文版画面，脚本按当前语言改写目录链接。
 构建会检查：画面 ID 重复、DOM id 重复、链接或 data-close 等指向不存在的画面、弹层背景与关闭目标跨模块。
 """
 import html, json, pathlib, re, subprocess, sys
@@ -30,6 +37,7 @@ ROOT = SHARED.parent
 MODULES = [('P1-首页', '首页', 'home'), ('P2-企业信息', '企业信息', 'issuers'), ('P3-代币详情', '代币详情', 'tokens')]
 NAV_TO_MOD = {nav: d for d, _, nav in MODULES}
 FILE = {d: f'{d}/{name}.html' for d, name, _ in MODULES}
+TITLE_EN = {'首页': 'Home', '企业信息': 'Issuers', '代币详情': 'Tokens', '全站': 'All pages'}
 SCREEN_RE = re.compile(r'(<div class="screen"[^>]*>)(.*?)</div><!--/screen-->', re.S)
 
 
@@ -45,6 +53,71 @@ def includes(text, base, depth=0):
                 return includes(p.read_text(encoding='utf-8'), base, depth + 1)
         sys.exit(f'找不到片段：{rel}（{base} 或 _shared/）')
     return re.sub(r'<!--@include ([^ ]+?)-->', one, text)
+
+
+CJK = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]')
+SCREEN_ATTRS = ('data-bg', 'data-close', 'data-wallet-panel', 'data-connect')
+
+
+def load_dict():
+    exact, patterns = {}, []
+    for p in [SHARED / '译文.json'] + [ROOT / d / 'src' / '译文.json' for d, _, _ in MODULES]:
+        if p.exists():
+            d = json.loads(p.read_text(encoding='utf-8'))
+            exact.update(d.get('exact', {}))
+            patterns += [(re.compile(a), b) for a, b in d.get('patterns', [])]
+    return exact, patterns
+
+
+def make_tr(exact, patterns, missing):
+    def one(text, mod):
+        core = ' '.join(text.split())
+        if not CJK.search(core):
+            return text
+        lead, trail = text[:len(text) - len(text.lstrip())], text[len(text.rstrip()):]
+        if core in exact:
+            return lead + exact[core] + trail
+        for rx, rep in patterns:
+            if rx.fullmatch(core):
+                return lead + rx.sub(rep, core) + trail
+        missing.setdefault(mod, set()).add(core)
+        return text
+
+    def tr(content, mod):
+        # data-en：整段英文覆盖（同一中文在不同位置译法不同时用），先于逐段翻译
+        content = re.sub(r'<(\w+)([^>]*?)\sdata-en="([^"]*)"([^>]*)>(.*?)</\1>',
+                         lambda m: f'<{m.group(1)}{m.group(2)}{m.group(4)}>{html.unescape(m.group(3))}</{m.group(1)}>', content, flags=re.S)
+        content = re.sub(r'>([^<>]+)<', lambda m: '>' + one(m.group(1), mod) + '<', content)
+        return re.sub(r'\s(aria-label|title|alt)="([^"]*)"', lambda m: f' {m.group(1)}="{html.escape(one(html.unescape(m.group(2)), mod), quote=True)}"', content)
+    return tr
+
+
+def zh_copy(tag, content):
+    tag = re.sub(r'data-screen="([^"]+)"', r'data-screen="zh/\1"', tag)
+    for a in SCREEN_ATTRS:
+        tag = re.sub(r'(%s)="([^"]+)"' % a, r'\1="zh/\2"', tag)
+    tag = tag.replace('<div class="screen"', '<div class="screen" lang="zh-CN"', 1)
+    content = re.sub(r'\sdata-en="[^"]*"', '', content)
+    return tag, re.sub(r'href="#/([^"]+)"', r'href="#/zh/\1"', content)
+
+
+def bilingual(screens, owner):
+    """英文版（原 ID）+ 中文版（zh/ID）。返回新的 screens、inner、owner 与缺译文。"""
+    exact, patterns = load_dict()
+    missing = {}
+    tr = make_tr(exact, patterns, missing)
+    en, zh, inner, own = [], [], {}, {}
+    for tag, content in screens:
+        sid = attr(tag, 'data-screen')
+        mod = owner[sid]
+        te, ce = tag, tr(content, mod)
+        tz, cz = zh_copy(tag, content)
+        en.append((te, ce)); zh.append((tz, cz))
+        inner[sid], own[sid] = ce, mod
+        inner['zh/' + sid], own['zh/' + sid] = cz, mod
+    order = {d: i for i, (d, _, _) in enumerate(MODULES)}
+    allsc = sorted(en, key=lambda s: order[own[attr(s[0], 'data-screen')]]) + sorted(zh, key=lambda s: order[own[attr(s[0], 'data-screen')]])
+    return allsc, inner, own, missing
 
 
 def attr(tag, name):
@@ -116,6 +189,8 @@ def render(title, screens, inner, owner, mod=None):
     # 画面目录：全站画面，按模块、再按 data-group 首次出现的顺序分组；其他模块的画面链到对应页面
     groups = {}
     for tag, _ in screens:
+        if attr(tag, 'data-screen').startswith('zh/'):
+            continue
         groups.setdefault(attr(tag, 'data-group') or '其他', []).append(attr(tag, 'data-screen'))
     cat = ['<details id="catalogue"><summary>画面目录 · 演示数据</summary><div>']
     for g, ids in groups.items():
@@ -132,7 +207,7 @@ def render(title, screens, inner, owner, mod=None):
     frame = re.sub(r'<!--@style ([^ ]+?)-->', lambda m: '<style>\n' + (SHARED / m.group(1)).read_text(encoding='utf-8') + '</style>', frame)
     frame = re.sub(r'<!--@script ([^ ]+?)-->', lambda m: f'<script>window.DISC_ROUTES={json.dumps(routes, ensure_ascii=False)};</script>\n<script>\n'
                    + (SHARED / m.group(1)).read_text(encoding='utf-8') + '</script>', frame)
-    frame = relink(frame.replace('<!--@module-->', html.escape(title)))
+    frame = relink(frame.replace('<!--@module-->', html.escape(TITLE_EN.get(title, title))))
     doc = frame.replace('<!--@screens-->', '\n'.join(out)).replace('<!--@catalogue-->', '\n'.join(cat))
 
     ids = re.findall(r'\sid="([^"]+)"', doc)
@@ -144,18 +219,28 @@ def render(title, screens, inner, owner, mod=None):
 
 def build():
     screens, inner, owner = collect()
+    screens, inner, owner, missing = bilingual(screens, owner)
     for d, name, _ in MODULES:
         doc, n, g = render(name, screens, inner, owner, d)
         # 模块页面在 P?-*/ 下，与 _shared/ 同级，共用层引用写作 ../_shared/
         (ROOT / FILE[d]).write_text(doc, encoding='utf-8')
-        print(f'{FILE[d]}：{n} 屏，{g} 组')
+        print(f'{FILE[d]}：{n} 屏（中英文各 {n // 2}），{g} 组')
+    for d, _, _ in MODULES:
+        m = sorted(missing.get(d, ()))
+        if m:
+            print(f'{d}：英文版缺译文 {len(m)} 处，保留中文，例如：' + '；'.join(m[:5]))
+    if '--strict' in sys.argv:
+        bad = [d for d in sys.argv if d.startswith('P') and missing.get(d)]
+        if bad:
+            sys.exit(f'缺译文：{bad}')
     return screens, inner, owner
 
 
 if __name__ == '__main__':
     screens, inner, owner = build()
-    if len(sys.argv) > 1:
-        out = pathlib.Path(sys.argv[1]).resolve()
+    args = [a for a in sys.argv[1:] if a.endswith('.html')]
+    if args:
+        out = pathlib.Path(args[0]).resolve()
         doc, n, _ = render('全站', screens, inner, owner)
         out.write_text(doc, encoding='utf-8')
         subprocess.run([sys.executable, str(SHARED / 'export.py'), str(out), str(out)], check=True)
