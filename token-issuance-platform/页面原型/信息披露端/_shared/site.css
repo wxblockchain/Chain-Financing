@@ -517,3 +517,26 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 /* WS-758 · 公共规则 v2.5：签名登录与退出登录 */
 .wpop .wp-foot{margin:-4px 0 0;font-size:12px;line-height:1.5;color:var(--wave-muted-ink)}
 .wpop .wp-a .pill.solid:only-child{margin-left:auto}
+/* WS-758 · 首页 v2.6：主视觉改为区块链网络构图——上方网络圆形图标、中央代币、周围平台统计（原“发行”统计卡删除） */
+.hnet-v .coin-main{width:170px;height:170px;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-8deg);z-index:1}
+.hnet-v .ground{bottom:auto;top:calc(48% + 94px);width:160px;height:18px;transform:translateX(-50%)}
+.hn-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hn-links line{stroke:var(--wave-brand);stroke-opacity:.38;stroke-width:1.5;stroke-dasharray:4 6;vector-effect:non-scaling-stroke}
+.hnet{position:absolute;left:50%;top:9%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
+  box-shadow:0 0 0 8px var(--wave-violet-wash),var(--wave-card-shadow)}
+.hnet svg{display:block;width:100%;height:100%}
+.hnode{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;background:var(--wave-card);border-radius:16px;
+  box-shadow:var(--wave-card-shadow);padding:12px 18px 12px 12px;max-width:62%}
+.hn-coin{width:44px;height:44px;flex:none}
+.hn-t{display:grid;gap:2px;min-width:0}
+.hn-l{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
+.hnode b{font:700 24px/1.2 var(--wave-display);font-variant-numeric:tabular-nums;color:var(--wave-ink);white-space:nowrap}
+.hnode b.amt{font-size:20px}
+.hnode b small{margin-left:6px;font:700 12px/1 var(--wave-sans);color:var(--wave-muted-ink)}
+.hn-sub{font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
+.hnode.n1{left:0;top:22%;transform:translateY(-50%)}
+.hnode.n2{right:0;top:24%;transform:translateY(-50%)}
+.hnode.n3{left:3%;top:77%;transform:translateY(-50%)}
+.hnet-v .chip.c1{left:auto;right:0;top:91%;bottom:auto;transform:translateY(-50%);z-index:2}
+.hnet-v .chip .hn-l{font-size:12px}
+.hero:has(.hnet-v) .hero-bg{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}

@@ -525,6 +525,29 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 /* WS-758 · 公共规则 v2.5：签名登录与退出登录 */
 .wpop .wp-foot{margin:-4px 0 0;font-size:12px;line-height:1.5;color:var(--wave-muted-ink)}
 .wpop .wp-a .pill.solid:only-child{margin-left:auto}
+/* WS-758 · 首页 v2.6：主视觉改为区块链网络构图——上方网络圆形图标、中央代币、周围平台统计（原“发行”统计卡删除） */
+.hnet-v .coin-main{width:170px;height:170px;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-8deg);z-index:1}
+.hnet-v .ground{bottom:auto;top:calc(48% + 94px);width:160px;height:18px;transform:translateX(-50%)}
+.hn-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hn-links line{stroke:var(--wave-brand);stroke-opacity:.38;stroke-width:1.5;stroke-dasharray:4 6;vector-effect:non-scaling-stroke}
+.hnet{position:absolute;left:50%;top:9%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
+  box-shadow:0 0 0 8px var(--wave-violet-wash),var(--wave-card-shadow)}
+.hnet svg{display:block;width:100%;height:100%}
+.hnode{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;background:var(--wave-card);border-radius:16px;
+  box-shadow:var(--wave-card-shadow);padding:12px 18px 12px 12px;max-width:62%}
+.hn-coin{width:44px;height:44px;flex:none}
+.hn-t{display:grid;gap:2px;min-width:0}
+.hn-l{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
+.hnode b{font:700 24px/1.2 var(--wave-display);font-variant-numeric:tabular-nums;color:var(--wave-ink);white-space:nowrap}
+.hnode b.amt{font-size:20px}
+.hnode b small{margin-left:6px;font:700 12px/1 var(--wave-sans);color:var(--wave-muted-ink)}
+.hn-sub{font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
+.hnode.n1{left:0;top:22%;transform:translateY(-50%)}
+.hnode.n2{right:0;top:24%;transform:translateY(-50%)}
+.hnode.n3{left:3%;top:77%;transform:translateY(-50%)}
+.hnet-v .chip.c1{left:auto;right:0;top:91%;bottom:auto;transform:translateY(-50%);z-index:2}
+.hnet-v .chip .hn-l{font-size:12px}
+.hero:has(.hnet-v) .hero-bg{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 </style>
 </head>
 <body>
@@ -644,16 +667,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -868,16 +892,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -1092,16 +1117,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -1316,16 +1342,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -1540,16 +1567,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>0<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>0<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">0.00<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>0<small></small></b></div><div class="stat"><span>Tokens issued</span><b>0<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>0<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">0.00<small>USD</small></b></div></div></div></div></div></div><section class="block home-tokens"><div class="wrap">
+<section class="block home-tokens"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div></div>
 <div class="state-box empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg><div><b>No issuers to show yet</b></div></div>
 </div></section><section class="block home-tokens"><div class="wrap">
@@ -1619,16 +1647,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value<span class="flag part">Incomplete</span></span><b class="amt">9,350,000.000001<small>USD</small></b><span class="hn-sub">1 token lacks an initial unit value and is excluded</span></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value<span class="flag part">Incomplete</span></span><b class="amt">9,350,000.000001<small>USD</small></b><span class="sub">1 token lacks an initial unit value and is excluded</span></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><article class="ecard">
   <a class="ec-cover" href="../P2-企业信息/企业信息.html#/issuer" aria-label="Open 企业丙（演示）"></a>
@@ -1841,16 +1870,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot warn"></span>Synced on a schedule · Last retrieved <b>2026-12-09 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b><span class="chip-tags"><span class="flag stale">Not updated</span></span></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity<span class="flag stale">Not updated</span></span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers<span class="flag stale">Not updated</span></span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued<span class="flag stale">Not updated</span></span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value<span class="flag stale">Not updated</span></span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-</div><div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b><span class="flag stale">Not updated</span></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+</div><section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -2065,16 +2095,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -2194,16 +2225,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -2420,16 +2452,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -2646,16 +2679,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -2872,16 +2906,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -3098,16 +3133,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -3324,16 +3360,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -3550,16 +3587,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -3776,16 +3814,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -4002,16 +4041,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -4228,16 +4268,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -4454,16 +4495,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -4680,16 +4722,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -4905,16 +4948,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>Synced on a schedule · Last retrieved <b>2026-12-10 09:00</b> (UTC+08:00)</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">Minted quantity<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · Chain ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="Platform statistics">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="Network · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">Minted quantity</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Issuers</span><b>3<small></small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Tokens issued</span><b>12<small></small></b><span class="hn-sub">Incl. invalid and fully burned</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>Issuance</b></div><div class="ov-cells c4w"><div class="stat"><span>Issuers</span><b>3<small></small></b></div><div class="stat"><span>Tokens issued</span><b>12<small></small></b><span class="sub">Incl. invalid and fully burned</span></div><div class="stat"><span>Unburned tokens</span><b>10<small></small></b></div><div class="stat"><span>Cumulative issuance value</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>Issuers</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/issuers">All issuers →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -5129,16 +5173,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -5353,16 +5398,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -5577,16 +5623,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -5801,16 +5848,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -6025,16 +6073,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>0<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>0<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">0.00<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>0<small>家</small></b></div><div class="stat"><span>代币数</span><b>0<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>0<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">0.00<small>USD</small></b></div></div></div></div></div></div><section class="block home-tokens"><div class="wrap">
+<section class="block home-tokens"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div></div>
 <div class="state-box empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg><div><b>当前没有可展示的发行企业</b></div></div>
 </div></section><section class="block home-tokens"><div class="wrap">
@@ -6104,16 +6153,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值<span class="flag part">不完整</span></span><b class="amt">9,350,000.000001<small>USD</small></b><span class="hn-sub">1 笔代币缺少初始单位价值，未计入</span></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值<span class="flag part">不完整</span></span><b class="amt">9,350,000.000001<small>USD</small></b><span class="sub">1 笔代币缺少初始单位价值，未计入</span></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><article class="ecard">
   <a class="ec-cover" href="../P2-企业信息/企业信息.html#/zh/issuer" aria-label="进入企业丙（演示）"></a>
@@ -6326,16 +6376,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot warn"></span>数据定时同步 · 最近成功取得 <b>2026-12-09 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b><span class="chip-tags"><span class="flag stale">未更新</span></span></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量<span class="flag stale">未更新</span></span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数<span class="flag stale">未更新</span></span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数<span class="flag stale">未更新</span></span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值<span class="flag stale">未更新</span></span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-</div><div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b><span class="flag stale">未更新</span></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+</div><section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -6550,16 +6601,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -6679,16 +6731,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -6905,16 +6958,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -7131,16 +7185,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -7357,16 +7412,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -7583,16 +7639,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -7809,16 +7866,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -8035,16 +8093,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -8261,16 +8320,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -8487,16 +8547,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -8713,16 +8774,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -8939,16 +9001,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -9165,16 +9228,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">
@@ -9390,16 +9454,17 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div><a class="link" href="../P2-企业信息/企业信息.html#/zh/issuers">全部企业 →</a></div>
 <div class="issuers whole"><!-- 发行企业卡（首页与发行企业列表共用，DISC-06-F01）：整卡进入企业页，外层容器用 class="issuers whole" -->
 <article class="ecard">

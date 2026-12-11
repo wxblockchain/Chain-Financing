@@ -1,18 +1,18 @@
-<!-- 首页（DISC-09）：平台统计（发行类）、发行企业展示、代币展示、追溯说明。由 生成.py 写出，勿手改。 -->
+<!-- 首页（DISC-09）：主视觉（区块链网络构图 + 平台统计）、发行企业展示、代币展示、追溯说明。由 生成.py 写出，勿手改。 -->
 <div class="screen" data-screen="home" data-nav="home" data-group="首页" data-title="默认 · 公众">
-<!--@include parts/home-hero.html--><div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><!--@include parts/home-issuers.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
+<!--@include parts/home-hero.html--><!--@include parts/home-issuers.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
 <!--@include parts/home-trace-z.html-->
 </div><!--/screen-->
 <div class="screen" data-screen="home-funder" data-nav="home" data-group="首页" data-title="已连接 · 资金方（首页内容与公众相同）" data-wallet="0x8A…3F21" data-wallet-panel="wallet">
-<!--@include parts/home-hero.html--><div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><!--@include parts/home-issuers.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
+<!--@include parts/home-hero.html--><!--@include parts/home-issuers.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
 <!--@include parts/home-trace-z.html-->
 </div><!--/screen-->
 <div class="screen" data-screen="home-limited" data-nav="home" data-group="首页" data-title="已连接 · 未获得资金方阅读范围（首页内容不变）" data-wallet="0x8A…3F21" data-wallet-panel="wallet-nomatch">
-<!--@include parts/home-hero.html--><div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><!--@include parts/home-issuers.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
+<!--@include parts/home-hero.html--><!--@include parts/home-issuers.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
 <!--@include parts/home-trace-z.html-->
 </div><!--/screen-->
 <div class="screen" data-screen="home-revert" data-nav="home" data-group="首页" data-title="已连接 · 当前资格暂时无法确认（首页内容不变）" data-wallet="0x8A…3F21" data-wallet-panel="wallet-stale">
-<!--@include parts/home-hero.html--><div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><!--@include parts/home-issuers.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
+<!--@include parts/home-hero.html--><!--@include parts/home-issuers.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
 <!--@include parts/home-trace-z.html-->
 </div><!--/screen-->
 <div class="screen" data-screen="home-empty" data-nav="home" data-group="首页" data-title="空 · 尚无发行企业与代币">
@@ -44,16 +44,17 @@
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>0<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>0<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">0.00<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>0<small>家</small></b></div><div class="stat"><span>代币数</span><b>0<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>0<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">0.00<small>USD</small></b></div></div></div></div></div></div><section class="block home-tokens"><div class="wrap">
+<section class="block home-tokens"><div class="wrap">
 <div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div></div>
 <div class="state-box empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg><div><b>当前没有可展示的发行企业</b></div></div>
 </div></section><section class="block home-tokens"><div class="wrap">
@@ -63,7 +64,45 @@
 <!--@include parts/home-trace-z.html-->
 </div><!--/screen-->
 <div class="screen" data-screen="home-partial" data-nav="home" data-group="首页" data-title="数据不完整 · 缺初始单位价值与企业缺月">
-<!--@include parts/home-hero.html--><div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值<span class="flag part">不完整</span></span><b class="amt">9,350,000.000001<small>USD</small></b><span class="sub">1 笔代币缺少初始单位价值，未计入</span></div></div></div></div></div></div><!--@include parts/home-issuers-gap.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
+<section class="hero" aria-label="信息披露">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1180 1180">
+      <rect width="1180" height="1180" fill="url(#blocks)" mask="url(#m-fade)"/>
+      <circle cx="590" cy="590" r="300" fill="url(#halo)"/>
+      <g class="orbit-spin" fill="none" stroke="var(--wave-brand)">
+        <circle cx="590" cy="590" r="250" stroke-opacity=".22" stroke-width="10" stroke-dasharray="1.5 6"/>
+        <circle cx="590" cy="590" r="330" stroke-opacity=".14" stroke-width="1.2"/>
+        <circle cx="590" cy="590" r="420" stroke-opacity=".10" stroke-width="18" stroke-dasharray="1.2 9"/>
+        <circle cx="590" cy="590" r="500" stroke-opacity=".10" stroke-width="1" stroke-dasharray="6 8"/>
+        <circle cx="590" cy="590" r="570" stroke-opacity=".07" stroke-width="1.2"/>
+        <circle cx="920" cy="590" r="5" fill="var(--wave-brand)" fill-opacity=".5" stroke="none"/>
+        <circle cx="380" cy="300" r="4" fill="var(--wave-brand)" fill-opacity=".4" stroke="none"/>
+        <circle cx="300" cy="905" r="6" fill="var(--wave-sky)" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>INFORMATION DISCLOSURE</span>
+      <h1 data-en="Every &lt;em&gt;token&lt;/em&gt;,&lt;br&gt;traceable to &lt;em&gt;real assets&lt;/em&gt;">每一枚<em>代币</em>，<br>都能追溯到<em>真实资产</em></h1>
+      <p class="lead">先看哪些企业发行了代币，再查阅每枚代币的发行、链上身份、有效性与销毁情况，并追溯发行文件、底层资产与融资项目。</p>
+      <div class="hero-actions">
+        <a class="pill solid lg" href="#/issuers">查看发行企业</a>
+        <a class="pill lg" href="#/tokens">浏览代币</a>
+      </div>
+      <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
+    </div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量</span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值<span class="flag part">不完整</span></span><b class="amt">9,350,000.000001<small>USD</small></b><span class="hn-sub">1 笔代币缺少初始单位价值，未计入</span></div></div>
+    </div>
+  </div>
+</section>
+<!--@include parts/home-issuers-gap.html--><!--@include parts/home-tokens.html--><!--@include parts/home-trace-a.html-->
 <!--@include parts/home-trace-z.html-->
 </div><!--/screen-->
 <div class="screen" data-screen="home-stale" data-nav="home" data-group="首页" data-title="数据未更新 · 发行数据保留旧值">
@@ -95,16 +134,17 @@
       </div>
       <div class="sync"><span class="dot warn"></span>数据定时同步 · 最近成功取得 <b>2026-12-09 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      <div class="chip c1">成功铸造数量<b>1,200,000.000000 DEMO-F</b><span class="chip-tags"><span class="flag stale">未更新</span></span></div><div class="chip c2"><svg class="net-i" viewBox="0 0 24 24"><use href="#net"/></svg><div>示例 EVM 网络 · 链 ID<b>31337</b></div></div>
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/><line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/><line x1="50" y1="48" x2="82" y2="91"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <span class="hnet" role="img" aria-label="网络 · 示例 EVM 网络" title="示例 EVM 网络"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span><div class="chip c1"><span class="hn-l">成功铸造数量<span class="flag stale">未更新</span></span><b>1,200,000.000000 DEMO-F</b></div><div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数<span class="flag stale">未更新</span></span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数<span class="flag stale">未更新</span></span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值<span class="flag stale">未更新</span></span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-</div><div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b><span class="flag stale">未更新</span></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><!--@include parts/home-issuers.html--><!--@include parts/home-tokens-stale.html--><!--@include parts/home-trace-a.html-->
+</div><!--@include parts/home-issuers.html--><!--@include parts/home-tokens-stale.html--><!--@include parts/home-trace-a.html-->
 <!--@include parts/home-trace-z.html-->
 </div><!--/screen-->
 <div class="screen" data-screen="home-fail" data-nav="home" data-group="首页" data-title="读取失败 · 代币暂时无法取得">
@@ -136,16 +176,17 @@
       </div>
       <div class="sync"><span class="dot"></span>数据定时同步 · 最近成功取得 <b>2026-12-10 09:00</b>（UTC+08:00）</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="coin-sm a" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-main" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <svg class="coin-sm b" viewBox="0 0 200 200"><use href="#coin"/></svg>
-      <div class="ground"></div>
-      
+    <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
+      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/>
+      </svg>
+      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      <div class="ground" aria-hidden="true"></div>
+      <div class="hnode n1"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">发行企业数</span><b>3<small>家</small></b></div></div><div class="hnode n2"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">代币数</span><b>12<small>笔</small></b><span class="hn-sub">含已失效、已全部销毁</span></div></div><div class="hnode n3"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><div class="hn-t"><span class="hn-l">累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div>
     </div>
   </div>
 </section>
-<div class="ov"><div class="wrap"><div class="ov-card"><div class="ov-row"><div class="ov-h"><b>发行</b></div><div class="ov-cells c4w"><div class="stat"><span>发行企业数</span><b>3<small>家</small></b></div><div class="stat"><span>代币数</span><b>12<small>笔</small></b><span class="sub">含已失效、已全部销毁</span></div><div class="stat"><span>未销毁代币笔数</span><b>10<small>笔</small></b></div><div class="stat"><span>累计发行价值</span><b class="amt">9,850,000.000001<small>USD</small></b></div></div></div></div></div></div><!--@include parts/home-issuers.html--><section class="block home-tokens"><div class="wrap">
+<!--@include parts/home-issuers.html--><section class="block home-tokens"><div class="wrap">
 <div class="sec-head"><div><span class="idx">02 · TOKENS</span><h2>代币</h2></div><a class="link" href="#/tokens">查看全部代币 →</a></div>
 <div class="state-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><div><b>代币暂时无法取得</b><p>本次读取未成功，可重新读取。</p></div><div class="acts"><button class="pill solid" type="button">重新读取</button></div></div>
 </div></section><!--@include parts/home-trace-a.html-->
