@@ -7,17 +7,70 @@
  *   点击展开下拉浮层 #lang-menu（English／简体中文，当前项标为已选）；选择后切到该语言的同一画面并保持滚动位置。
  *   画面带 data-lang-open 时浮层默认展开（画面目录中的“下拉展开”状态），选择或关闭后回到 data-close 画面。
  *   <html data-lang> 控制页头页脚的双语文字，钱包按钮文字与画面目录链接随语言改写。
- * - 页头固定在顶部（position: sticky）；页面滚动后 <html class="scrolled"> 给页头加底色。 */
+ * - 页头固定在顶部（position: sticky）；页面滚动后 <html class="scrolled"> 给页头加底色。
+ * - 画面目录（评审工具，参照面客端）：按构建写入的 window.DISC_DEMO（_shared/演示身份.json）渲染。
+ *   演示身份（公众／资金方／未匹配到账户／资格暂时无法确认）跨页面保持：地址参数 ?who=，跨页面链接点击时带上。
+ *   页头导航、页面内链接、页面入口按当前身份进入同一页面的对应画面（variants）；某身份没有单独画面时进入公众画面，页头仍显示已连接地址，
+ *   点地址打开该身份的当前钱包面板（panels），关闭后回到原画面。连接、断开、核实结果等弹层里的操作以目标画面的身份为准。
+ *   从目录选画面时身份切到该画面的身份（与身份无关的画面保持当前身份），目录保持展开。 */
 (function () {
   function cur() { return document.querySelector('.screen.on'); }
   function lang() { var s = cur(); return s && s.dataset.screen.indexOf('zh/') === 0 ? 'zh' : 'en'; }
   function base(id) { return id.replace(/^zh\//, ''); }
   function inLang(id, l) { return (l || lang()) === 'zh' ? 'zh/' + base(id) : base(id); }
-  /* 本页没有该画面时（如企业页未连接时的“连接钱包”默认弹窗在首页），按构建写入的 DISC_ROUTES 跳到对应页面。 */
+  function has(id) { return !!document.querySelector('.screen[data-screen="' + id + '"]'); }
+  /* ---------- 演示身份（画面目录评审工具） ---------- */
+  var D = window.DISC_DEMO || { identities: [], variants: {}, panels: {}, pages: [], flow: [], screens: [] };
+  var META = {}, VAR_OF = {}, WHO_NAME = {};
+  D.screens.forEach(function (x) { META[x[0]] = { title: x[1], group: x[2], mod: x[3], who: x[4] }; });
+  Object.keys(D.variants).forEach(function (k) { Object.keys(D.variants[k]).forEach(function (w) { VAR_OF[D.variants[k][w]] = k; }); });
+  D.identities.forEach(function (x) { WHO_NAME[x[0]] = x; });
+  /* 画面所在页面：同页面各身份画面表的键；不在表中的按目录分组找同组的页面（如 token-fail → token） */
+  var GROUP_KEY = {};
+  Object.keys(D.variants).forEach(function (k) { var m = META[D.variants[k].public]; if (m && !GROUP_KEY[m.group]) GROUP_KEY[m.group] = k; });
+  function pageKey(id) { id = base(id); return VAR_OF[id] || GROUP_KEY[(META[id] || {}).group] || id; }
+  var qs = new URLSearchParams(location.search);
+  var who = WHO_NAME[qs.get('who')] ? qs.get('who') : null;
+  var keepCat = qs.get('cat') === '1';
+  var panelReturn = null;   // [面板画面, 关闭后回到的画面]
+  function whoOf(id) { var m = META[base(id)]; return m ? m.who : null; }
+  function setWho(w) {
+    if (!WHO_NAME[w]) return;
+    who = w;
+    var u = new URL(location.href); u.searchParams.set('who', w); u.searchParams.delete('cat');
+    if (u.href !== location.href) history.replaceState(history.state, '', u.href);
+  }
+  function adopt(id) { var w = whoOf(id); if (w) setWho(w); }
+  /* 同一页面按当前身份取画面；该身份没有单独画面时取公众画面 */
+  function resolve(id) {
+    var k = VAR_OF[base(id)]; if (!k) return id;
+    var v = D.variants[k][who] || D.variants[k].public || base(id);
+    return id.indexOf('zh/') === 0 ? 'zh/' + v : v;
+  }
+  function isModal(s) { return !!(s && s.dataset.bg && !s.hasAttribute('data-lang-open')); }
+  /* 本页没有该画面时（如企业页未连接时的“连接钱包”默认弹窗在首页），按构建写入的 DISC_ROUTES 跳到对应页面，并带上当前身份。 */
+  function hrefOf(id, cat) {
+    if (has(id)) return '#/' + id;
+    var r = (window.DISC_ROUTES || {})[id];
+    return r ? r + '?who=' + (who || 'public') + (cat ? '&cat=1' : '') + '#/' + id : '#/' + id;
+  }
   function go(id) {
-    var r = window.DISC_ROUTES || {};
-    if (!document.querySelector('.screen[data-screen="' + id + '"]') && r[id]) { location.href = r[id] + '#/' + id; return; }
-    location.hash = '#/' + id;
+    if (has(id)) { location.hash = '#/' + id; return; }
+    if ((window.DISC_ROUTES || {})[id]) location.href = hrefOf(id);
+  }
+  /* 弹层关闭或其中的链接：以目标画面的身份为准；从“与身份无关的画面”打开的当前钱包面板，关闭后回到原画面 */
+  function leave(s, id) {
+    if (panelReturn && panelReturn[0] === s.dataset.screen && base(id) === base(s.dataset.close || '')) { var r = panelReturn[1]; panelReturn = null; return r; }
+    if (isModal(s)) adopt(id);
+    return id;
+  }
+  function walletTarget(s) {
+    if (s.dataset.wallet) return s.dataset.walletPanel || 'wallet';
+    if (who && who !== 'public') {
+      var m = (META[base(s.dataset.screen)] || {}).mod, p = (D.panels[m] || {})[who] || (D.panels['P1-首页'] || {})[who];
+      if (p) { p = inLang(p); panelReturn = [p, s.dataset.screen]; return p; }
+    }
+    return s.dataset.connect || 'connect';
   }
   var LANG_KEY = 'disc-lang';
   function saved() { try { var v = localStorage.getItem(LANG_KEY); return v === 'zh' || v === 'en' ? v : null; } catch (e) { return null; } }
@@ -65,40 +118,98 @@
     }
     if (menu() && !menu().hidden && !e.target.closest('[data-lang-wrap]') && !e.target.closest('#catalogue')) { closeMenu(); return; }
     if (e.target.closest('[data-wallet-btn]')) {
-      go(inLang(s.dataset.wallet ? (s.dataset.walletPanel || 'wallet') : (s.dataset.connect || 'connect')));
+      go(inLang(walletTarget(s)));
       return;
     }
     var pop = s.querySelector('.wpop');
-    if (pop && s.dataset.close && !pop.contains(e.target) && !e.target.closest('#catalogue') && !e.target.closest('[data-lang-wrap]')) go(s.dataset.close);
+    if (pop && s.dataset.close && !pop.contains(e.target) && !e.target.closest('#catalogue') && !e.target.closest('[data-lang-wrap]')) go(leave(s, s.dataset.close));
   });
   document.addEventListener('keydown', function (e) {
     var s = cur();
     if (e.key === 'Escape' && menu() && !menu().hidden) { closeMenu(); var b = document.querySelector('[data-lang-btn]'); if (b) b.focus(); return; }
-    if (e.key === 'Escape' && s && s.dataset.close && s.querySelector('.scrim,.wpop,.viewer')) go(s.dataset.close);
+    if (e.key === 'Escape' && s && s.dataset.close && s.querySelector('.scrim,.wpop,.viewer')) go(leave(s, s.dataset.close));
   });
+  /* 页面内链接（含页头导航、页脚）：点击时按当前身份改写目标；弹层里的链接以目标画面的身份为准。画面目录自己处理。 */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('#catalogue')) return;
+    var m = a.getAttribute('href').match(/^(?:\.\.\/[^?#]+(?:\?[^#]*)?)?#\/(.+)$/); if (!m) return;
+    var s = cur(), id = decodeURIComponent(m[1]);
+    id = s && isModal(s) ? leave(s, id) : resolve(id);
+    a.setAttribute('href', hrefOf(id));
+  }, true);
+  /* ---------- 画面目录 ---------- */
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderCatalogue() {
+    var box = document.querySelector('#catalogue .cat'), s = cur(); if (!box || !s) return;
+    var id = base(s.dataset.screen), meta = META[id] || {}, mod = meta.mod;
+    var flowAt = D.flow.indexOf(id), next = flowAt >= 0 ? D.flow[flowAt + 1] : null;
+    var pageNow = pageKey(id);
+    var h = ['<p class="cat-top"><b>画面目录</b><span>评审工具 · 演示数据</span></p>'];
+    h.push('<p class="cat-g">演示身份</p><p class="cat-chips" role="group" aria-label="演示身份">');
+    D.identities.forEach(function (x) {
+      h.push('<button type="button" class="cat-chip" data-who-set="' + x[0] + '"' + (who === x[0] ? ' aria-current="true"' : '') + '>' + esc(x[1]) + '</button>');
+    });
+    h.push('</p><p class="cat-g">页面</p><p class="cat-chips" role="group" aria-label="页面">');
+    D.pages.forEach(function (x) {
+      h.push('<a class="cat-chip" href="' + esc(hrefOf(inLang(resolve(x[1])), true)) + '" data-cat-page="' + x[1] + '"' + (pageNow === x[1] ? ' aria-current="true"' : '') + '>' + esc(x[0]) + '</a>');
+    });
+    h.push('</p>');
+    if (next) h.push('<a class="cat-next" href="' + esc(hrefOf(inLang(next), true)) + '" data-cat-go="' + next + '">主流程下一屏：' + esc(META[next] ? META[next].group + ' · ' + META[next].title : next) + '</a>');
+    h.push('<p class="cat-g cat-sep">本页画面</p>');
+    var groups = [], by = {};
+    D.screens.forEach(function (x) { if (mod && x[3] !== mod) return; if (!by[x[2]]) { by[x[2]] = []; groups.push(x[2]); } by[x[2]].push(x); });
+    groups.forEach(function (g) {
+      h.push('<h4>' + esc(g) + '</h4>');
+      by[g].forEach(function (x) {
+        var tag = x[4] && WHO_NAME[x[4]] ? '<small>' + esc(WHO_NAME[x[4]][2]) + '</small>' : '';
+        h.push('<a href="' + esc(hrefOf(inLang(x[0]), true)) + '" data-cat-go="' + x[0] + '"' + (x[0] === id ? ' aria-current="true"' : '') + '><span>' + esc(x[1]) + '</span>' + tag + '</a>');
+      });
+    });
+    box.innerHTML = h.join('');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('#catalogue [data-who-set], #catalogue [data-cat-go], #catalogue [data-cat-page]'); if (!t) return;
+    var s = cur(); keepCat = true;
+    if (t.dataset.whoSet) {
+      setWho(t.dataset.whoSet);
+      var target = isModal(s) ? s.dataset.close : s.dataset.screen;
+      /* 当前画面只属于另一身份（如资金方的读取失败画面）时，回到该页面在新身份下的画面 */
+      var w = whoOf(target);
+      if (w && w !== who && D.variants[pageKey(target)]) target = inLang(pageKey(target));
+      target = resolve(target);
+      if (target === s.dataset.screen) { sync(); return; }
+      go(target); return;
+    }
+    if (t.dataset.catGo) adopt(t.dataset.catGo);
+    var id = t.dataset.catGo ? inLang(t.dataset.catGo) : inLang(resolve(t.dataset.catPage));
+    t.setAttribute('href', hrefOf(id, true));
+  }, true);
   function sync() {
     var s = cur(); if (!s) return;
     var l = lang();
     document.documentElement.dataset.lang = l;
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     var btn = document.querySelector('[data-wallet-btn]');
-    if (btn && !s.dataset.wallet) btn.textContent = l === 'zh' ? '连接钱包' : 'Connect wallet';
+    if (btn && !s.dataset.wallet) btn.textContent = who && who !== 'public' && D.wallet ? D.wallet : (l === 'zh' ? '连接钱包' : 'Connect wallet');
     var lb = document.querySelector('[data-lang-btn]');
     if (lb) lb.setAttribute('aria-label', l === 'zh' ? '语言：简体中文' : 'Language: English');
     document.querySelectorAll('[data-lang-to]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.langTo === l ? 'true' : 'false'); });
     setMenu(s.hasAttribute('data-lang-open'));
-    document.querySelectorAll('#catalogue a').forEach(function (a) {
-      if (!a.dataset.base) a.dataset.base = a.getAttribute('href');
-      var m = a.dataset.base.match(/^(.*#\/)(.+)$/);
-      if (m) a.setAttribute('href', m[1] + inLang(m[2], l));
-      if (a.getAttribute('href') === '#/' + s.dataset.screen) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
+    if (panelReturn && panelReturn[0] !== s.dataset.screen) panelReturn = null;
+    renderCatalogue();
+    var cat = document.getElementById('catalogue');
+    if (cat && keepCat) { cat.open = true; keepCat = false; }
     if (keepY !== null) { var y = keepY; keepY = null; window.scrollTo(0, y); }
     var d = s.querySelector('.dlg,.wpop,.viewer');
     if (d) setTimeout(function () { d.focus({ preventScroll: true }); }, 0);
   }
+  function init() {
+    if (!who) { var s = cur(); setWho((s && whoOf(s.dataset.screen)) || 'public'); }
+    else { var u = new URL(location.href); if (u.searchParams.has('cat')) { u.searchParams.delete('cat'); history.replaceState(history.state, '', u.href); } }
+    sync();
+  }
   window.addEventListener('hashchange', sync);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   function scrolled() { document.documentElement.classList.toggle('scrolled', window.scrollY > 4); }
   window.addEventListener('scroll', scrolled, { passive: true }); scrolled();
 })();

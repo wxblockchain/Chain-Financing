@@ -5,14 +5,15 @@
   python3 _shared/build.py <输出.html>    同时导出全站单文件离线件（三页全部画面在同一文件内互通，内联样式、脚本、字体）
   python3 _shared/build.py --strict       有缺译文时报错退出
   python3 _shared/build.py --only P1-首页 <输出.html>
-                                          只导出一个模块页面的单文件离线件（评审本模块用）：画面目录只留本模块画面，
-                                          指向其他模块页面的入口点击后提示“不在本离线件中”，不跳转
+                                          只导出一个模块页面的单文件离线件（评审本模块用）：画面目录列本模块画面，
+                                          指向其他模块页面的入口（含目录里的页面入口）点击后提示“不在本离线件中”，不跳转
 
 目录约定（与 PRD/信息披露端/ 的模块目录同名）：
   _shared/frame.html        页头、页脚、全局 SVG 定义；<!--@screens--> 放画面，<!--@catalogue--> 生成画面目录，<!--@module--> 写页面名
   _shared/site.css, site.js 三页共用样式与交互，构建时内联
   _shared/公共框架.html     连接钱包、当前钱包、文件预览与下载（公共规则）；按画面的 data-nav 归入首页或代币详情
   _shared/parts/*.html      跨模块共用片段（发行企业卡）
+  _shared/演示身份.json     画面目录（评审工具）的演示身份、同页面各身份画面、页面快捷入口与主流程；构建时校验画面 ID 并写入各页面
   P?-*/src/生成.py          页面生成器（首页、企业信息、代币详情）：构建前先运行，写出同目录 画面.html
   P?-*/src/画面.html        该模块全部画面；每个画面以 <div class="screen" …> 开始、以 </div><!--/screen--> 结束
   P?-*/src/parts/*.html     该模块片段；<!--@include parts/xxx.html--> 先在本模块 src/ 下找，找不到再到 _shared/ 下找
@@ -29,7 +30,9 @@
   和中文版（画面 ID 前加 zh/，链接与 data-bg 等同步加前缀）。页头“中文／English”在两版之间切换，停留在同一画面与位置。
   元素写 data-en="英文 HTML" 时，英文版整段替换该元素内容（同一中文在不同位置译法不同时用），中文版去掉该属性。
   译文.json：{"exact": {"中文": "English"}, "patterns": [["正则", "替换"]]}；来源原值（企业名、代币名、网络名、文件名）写成与原文相同。
-  缺译文的文字在英文版中保留中文，构建结束时按模块列出数量。画面目录只列英文版画面，脚本按当前语言改写目录链接。
+  缺译文的文字在英文版中保留中文，构建结束时按模块列出数量。
+画面目录（评审工具，默认收起）：由 site.js 按 window.DISC_DEMO 渲染，参照面客端——演示身份切换、页面快捷入口、主流程下一屏、
+  本页画面（按 data-group 分组）；身份跨页面保持（地址参数 ?who=），从目录选画面后目录保持展开。链接按当前语言指向英文或 zh/ 画面。
 构建会检查：画面 ID 重复、DOM id 重复、链接或 data-close 等指向不存在的画面、弹层背景与关闭目标跨模块。
 """
 import html, json, pathlib, re, subprocess, sys
@@ -154,6 +157,50 @@ def collect():
     return screens, inner, owner
 
 
+def load_demo():
+    return json.loads((SHARED / '演示身份.json').read_text(encoding='utf-8'))
+
+
+def screen_who(sid, tags, demo, depth=0):
+    """画面所属的演示身份：同页面各身份画面表中的身份；否则按页头地址打开的面板推断；已连接但无法推断的为资金方；未连接为 None（与身份无关）。"""
+    for v in demo['variants'].values():
+        for w, s in v.items():
+            if s == sid:
+                return w
+    for m in demo['panels'].values():
+        for w, s in m.items():
+            if s == sid:
+                return w
+    t = tags[sid]
+    panel = attr(t, 'data-wallet-panel')
+    if panel and panel != sid and depth < 2:
+        w = screen_who(panel, tags, demo, depth + 1)
+        if w:
+            return w
+    if attr(t, 'data-wallet') and panel != sid:
+        return 'funder'
+    return None
+
+
+def demo_data(screens, owner, mod):
+    demo = load_demo()
+    tags = {attr(t, 'data-screen'): t for t, _ in screens}
+    ids = [i for i in tags if not i.startswith('zh/')]
+    used = [s for v in demo['variants'].values() for s in v.values()] + [s for m in demo['panels'].values() for s in m.values()] \
+        + [p[1] for p in demo['pages']] + demo['flow']
+    bad = sorted({s for s in used if s not in tags})
+    if bad:
+        sys.exit(f'演示身份.json 引用了不存在的画面：{bad}')
+    wallet = next((attr(tags[s], 'data-wallet') for s in ids if attr(tags[s], 'data-wallet')), '')
+    return {
+        'mod': mod, 'wallet': wallet,
+        'identities': demo['identities'], 'variants': demo['variants'], 'panels': demo['panels'],
+        'pages': demo['pages'], 'flow': demo['flow'],
+        # [画面 ID, 目录名称, 分组, 模块, 身份]
+        'screens': [[i, attr(tags[i], 'data-title') or i, attr(tags[i], 'data-group') or '其他', owner[i], screen_who(i, tags, demo)] for i in ids],
+    }
+
+
 def strip_ids(t):
     return re.sub(r'\s(id|aria-labelledby|aria-describedby)="[^"]*"', '', t)
 
@@ -189,26 +236,16 @@ def render(title, screens, inner, owner, mod=None):
             content = content + f'<div class="bg" inert aria-hidden="true">{strip_ids(inner[bg])}</div>'
         out.append(f'{tag}{relink(content)}</div>')
 
-    # 画面目录：全站画面，按模块、再按 data-group 首次出现的顺序分组；其他模块的画面链到对应页面
-    groups = {}
-    for tag, _ in screens:
-        if attr(tag, 'data-screen').startswith('zh/'):
-            continue
-        groups.setdefault(attr(tag, 'data-group') or '其他', []).append(attr(tag, 'data-screen'))
-    cat = ['<details id="catalogue"><summary>画面目录 · 演示数据</summary><div>']
-    for g, ids in groups.items():
-        cat.append(f'<h4>{html.escape(g)}</h4>')
-        for sid in ids:
-            t = next(t for t, _ in screens if attr(t, 'data-screen') == sid)
-            cat.append(f'<a href="{href(sid)}">{html.escape(attr(t, "data-title") or sid)}</a>')
-    cat.append('</div></details>')
+    # 画面目录：容器由构建写出，内容由 site.js 按 DISC_DEMO 渲染（演示身份、页面入口、主流程、本页画面）
+    cat = ['<details id="catalogue"><summary>画面目录 · 演示数据</summary><div class="cat"></div></details>']
 
-    # 页头钱包按钮等脚本跳转用：本页没有的画面在哪个页面
+    # 页头钱包按钮、画面目录等脚本跳转用：本页没有的画面在哪个页面
     routes = {} if mod is None else {sid: f'../{FILE[o]}' for sid, o in owner.items() if o != mod}
+    demo = demo_data(screens, owner, mod)
 
     frame = (SHARED / 'frame.html').read_text(encoding='utf-8')
     frame = re.sub(r'<!--@style ([^ ]+?)-->', lambda m: '<style>\n' + (SHARED / m.group(1)).read_text(encoding='utf-8') + '</style>', frame)
-    frame = re.sub(r'<!--@script ([^ ]+?)-->', lambda m: f'<script>window.DISC_ROUTES={json.dumps(routes, ensure_ascii=False)};</script>\n<script>\n'
+    frame = re.sub(r'<!--@script ([^ ]+?)-->', lambda m: f'<script>window.DISC_ROUTES={json.dumps(routes, ensure_ascii=False)};\nwindow.DISC_DEMO={json.dumps(demo, ensure_ascii=False)};</script>\n<script>\n'
                    + (SHARED / m.group(1)).read_text(encoding='utf-8') + '</script>', frame)
     frame = relink(frame.replace('<!--@module-->', html.escape(TITLE_EN.get(title, title))))
     doc = frame.replace('<!--@screens-->', '\n'.join(out)).replace('<!--@catalogue-->', '\n'.join(cat))
@@ -260,14 +297,11 @@ OUT_JS = """<style>.out-toast{position:fixed;left:50%;bottom:28px;transform:tran
 
 
 def export_only(mod, out):
-    """单模块离线件：内联该模块页面；画面目录去掉其他模块的分组；跨模块入口改为提示。"""
+    """单模块离线件：内联该模块页面；画面目录本来只列本页画面；跨模块入口（含目录里的页面入口）改为提示。"""
     src = ROOT / FILE[mod]
     out.write_text(src.read_text(encoding='utf-8'), encoding='utf-8')
     subprocess.run([sys.executable, str(SHARED / 'export.py'), str(out), str(out)], check=True)
     doc = out.read_text(encoding='utf-8')
-    i = doc.index('<details id="catalogue">'); j = doc.index('</details>', i)
-    cat = re.sub(r'<h4>[^<]*</h4>\n(?:<a href="\.\./P[^"]*">[^<]*</a>\n?)+', '', doc[i:j])
-    doc = doc[:i] + cat + doc[j:]
     doc = doc.replace('</body>', OUT_JS.replace('__N__', json.dumps(OUT_NAMES, ensure_ascii=False)) + '</body>', 1)
     out.write_text(doc, encoding='utf-8')
     return len(re.findall(r'<div class="screen"', doc))

@@ -156,10 +156,22 @@
 .v-state .state-box{box-shadow:var(--wave-tile-shadow)}
 
 /* ---------- 画面目录（只用于原型） ---------- */
-#catalogue div{max-height:72vh;overflow:auto;min-width:280px}
+/* 参照面客端画面目录：顶部演示身份与页面入口、主流程下一屏，下方只列本页画面；选画面后目录保持展开 */
+#catalogue .cat{max-height:min(78vh,720px);overflow:auto;width:360px;max-width:calc(100vw - 32px);padding:12px}
+#catalogue .cat-top{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;padding:0 4px 10px;border-bottom:1px solid var(--wave-line-soft)}
+#catalogue .cat-top span{margin-left:auto;font-size:12px;color:var(--wave-muted-ink)}
+#catalogue .cat-g{margin:8px 4px 4px;font-size:12px;color:var(--wave-muted-ink);font-weight:700}
+#catalogue .cat-sep{margin-top:12px;padding-top:10px;border-top:1px solid var(--wave-line-soft)}
+#catalogue .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;padding:0 4px}
+#catalogue .cat-chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--wave-line);border-radius:var(--radius-pill);background:var(--wave-card);font:inherit;font-size:13px;color:var(--wave-copy);cursor:pointer}
+#catalogue .cat-chip:hover{background:var(--wave-tile);color:var(--wave-ink)}
+#catalogue .cat-chip[aria-current]{border-color:var(--wave-brand);background:var(--wave-violet-wash);color:var(--wave-brand);font-weight:700}
+#catalogue a.cat-next{display:block;margin:10px 4px 2px;padding:9px 12px;border-radius:var(--radius-pill);background:var(--wave-brand);color:var(--wave-card);font-weight:700;text-align:center}
+#catalogue a.cat-next:hover{background:var(--wave-brand);opacity:.9}
 #catalogue h4{margin:10px 10px 2px;font-size:12px;color:var(--wave-muted-ink);font-weight:700}
-#catalogue h4:first-child{margin-top:2px}
-#catalogue a[aria-current]{background:var(--wave-tile);font-weight:700}
+#catalogue .cat>a:not(.cat-next){display:flex;align-items:baseline;gap:8px}
+#catalogue .cat>a small{margin-left:auto;flex:none;font-size:11px;color:var(--wave-muted-ink)}
+#catalogue .cat>a[aria-current]{background:var(--wave-violet-wash);color:var(--wave-brand);font-weight:700}
 
 /* ---------- 补充 ---------- */
 .has-note .hero{margin-top:0;padding-top:0}

@@ -1,0 +1,32 @@
+{
+  "_说明": "画面目录（评审工具）的演示身份与快捷入口，参照代币发行平台面客端的“端与身份”切换。只用于原型评审，不是产品功能，不代表真实登录、资格或权限。画面 ID 写英文版，中文版自动加 zh/。",
+  "identities": [
+    ["public", "公众 · 未连接钱包", "公众"],
+    ["funder", "资金方 · 可查看全部", "资金方"],
+    ["nomatch", "已连接 · 未匹配到账户", "未匹配"],
+    ["stale", "已连接 · 资格暂时无法确认", "资格待确认"]
+  ],
+  "_variants": "同一页面在不同身份下的画面。页头导航、页面内链接、页面快捷入口按当前身份进入对应画面；某身份没有单独画面时进入 public 画面（内容与公众相同），页头仍显示已连接钱包。",
+  "variants": {
+    "home": {"public": "home", "funder": "home-funder", "nomatch": "home-limited", "stale": "home-revert"},
+    "issuer": {"public": "issuer", "funder": "issuer-funder", "stale": "issuer-revert"},
+    "fin-detail": {"public": "fin-detail-public", "funder": "fin-detail", "stale": "fin-detail-revert"},
+    "ops-detail": {"public": "ops-detail-public", "funder": "ops-detail"},
+    "token": {"public": "token", "funder": "token-funder", "stale": "token-revert"}
+  },
+  "_panels": "已连接身份在没有单独已连接画面的页面（如发行企业列表、代币列表）点页头地址时打开的当前钱包面板；本页没有对应面板时用首页的。关闭面板回到打开它的画面。",
+  "panels": {
+    "P1-首页": {"funder": "wallet", "nomatch": "wallet-nomatch", "stale": "wallet-stale"},
+    "P2-企业信息": {"funder": "issuer-wallet", "stale": "issuer-wallet-stale"},
+    "P3-代币详情": {"funder": "token-wallet", "stale": "token-wallet-stale"}
+  },
+  "pages": [
+    ["首页", "home"],
+    ["发行企业", "issuers"],
+    ["企业页", "issuer"],
+    ["代币列表", "tokens"],
+    ["代币详情", "token"]
+  ],
+  "_flow": "主流程：画面目录顶部“主流程下一屏”按此顺序前进，跨页面时保持身份。",
+  "flow": ["home", "connect", "connect-wallet", "connect-verify", "connect-ok", "home-funder", "issuers", "issuer-funder", "fin-detail", "ops-detail", "tokens-issuer", "token-funder", "file-view"]
+}
