@@ -366,6 +366,9 @@
 .tsec .f b .net-i{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px}
 .tsec .f b small{display:block;margin-top:2px;font-weight:400}
 .tsec .f b .tag{vertical-align:middle}
+/* 代币详情：英文版按词换行，长地址与哈希仍可任意断开 */
+.tsec .f b,.tsec .doc dd{word-break:normal;overflow-wrap:anywhere}
+.tsec .f b.mono,.tsec .f b .mono{word-break:break-all}
 .tsec .f b.mono{font-size:12px}
 .tsec>.panel+.panel{margin-top:20px}
 .stack{display:grid;gap:20px}
@@ -805,8 +808,8 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 <a href="../P3-代币详情/代币详情.html#/token-fail">读取失败：当前持有、质押记录暂时无法取得；单位价值未更新（代表性异常）</a>
 <a href="../P3-代币详情/代币详情.html#/token-burned">已全部销毁 · 无持有、质押与行业资料，分区按已有数据出现</a>
 <a href="../P3-代币详情/代币详情.html#/token-missing">代币不可读（不存在或未纳入披露）</a>
-<h4>代币详情 · 文件只读查看</h4>
-<a href="../P3-代币详情/代币详情.html#/file-view-bl">底层资产业务文件 · 提单原文</a>
+<h4>代币详情 · 文件预览与下载</h4>
+<a href="../P3-代币详情/代币详情.html#/file-view-bl">底层资产业务文件 · 提单原文预览 · 可下载原件</a>
 <h4>代币详情 · 连接钱包</h4>
 <a href="../P3-代币详情/代币详情.html#/token-connect">第 1 步 · 连接钱包</a>
 <a href="../P3-代币详情/代币详情.html#/token-connect-wallet">第 2 步 · 在钱包中确认</a>
