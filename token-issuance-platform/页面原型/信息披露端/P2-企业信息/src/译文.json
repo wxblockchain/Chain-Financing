@@ -1,0 +1,275 @@
+{
+ "exact": {
+  "首页": "Home",
+  "企业": "Issuer",
+  "位置": "Breadcrumb",
+  "企业融资月度统计": "Monthly financing statistics",
+  "企业经营月度统计": "Monthly business statistics",
+  "企业融资月度统计 · 全部明细": "Monthly financing statistics · Full details",
+  "企业经营月度统计 · 全部明细": "Monthly business statistics · Full details",
+  "企业融资月度统计完整表": "Full monthly financing table",
+  "企业经营月度统计完整表": "Full monthly business table",
+  "融资统计全部明细": "Financing details",
+  "经营统计全部明细": "Business details",
+  "查看全部明细 →": "View full details →",
+  "代币与质押": "Tokens & pledges",
+  "统计归原发行企业，代币转让不改变归属": "Attributed to the original issuer; transfers do not change attribution",
+  "本企业作为实际融资企业的项目": "Projects where this company is the borrower",
+  "ISSUER · 原发行企业": "ISSUER · Original issuer",
+  "ENTERPRISE · 实际融资企业": "ENTERPRISE · Borrower",
+  "英文名称": "English name",
+  "注册国家或地区": "Country or region of registration",
+  "注册地址": "Registered address",
+  "企业编号": "Company ID",
+  "企业登记号码": "Registration number",
+  "业务角色": "Business roles",
+  "运营维护": "Operator record",
+  "企业填写": "Self-reported",
+  "企业丁（演示）": "企业丁（演示）",
+  "丁": "丁",
+  "发行企业、融资企业": "发行企业、融资企业",
+  "融资企业": "融资企业",
+  "新加坡示例路 8 号（演示）": "新加坡示例路 8 号（演示）",
+  "香港中环示例道 1 号示例大厦 18 楼（演示）": "香港中环示例道 1 号示例大厦 18 楼（演示）",
+  "全部已有记录 · 含已失效、已全部销毁": "All records · Incl. invalid and fully burned",
+  "连接钱包后查看": "Connect wallet to view",
+  "统计月份": "Months",
+  "按 UTC 自然月": "By UTC calendar month",
+  "本金以 USDT 记账，实际放款按结算币种": "Principal booked in USDT; disbursements by settlement currency",
+  "成功融资本金": "Financed principal",
+  "实际放款金额 · 按结算币种": "Amount disbursed · by settlement currency",
+  "已还本金": "Principal repaid",
+  "已还利息": "Interest repaid",
+  "当月结清": "Settled in month",
+  "月末未偿本金": "Month-end outstanding principal",
+  "月末当前逾期": "Overdue at month-end",
+  "月度成功融资本金与已还本金": "Financed principal and principal repaid by month",
+  "成功融资本金与已还本金，按月，单位 USDT": "Financed principal and principal repaid, by month, in USDT",
+  "企业丁成功融资本金与已还本金，按月，单位 USDT": "企业丁 financed principal and principal repaid, by month, in USDT",
+  "月度业务计数": "Monthly counts",
+  "笔 · 各项分别统计，不相加": "Each count shown separately, not summed",
+  "成功融资本金、实际放款金额、已还本金与利息、月末未偿本金、月末当前逾期、当月结清": "Financed principal, amount disbursed, principal and interest repaid, month-end outstanding principal, overdue at month-end, settled in month",
+  "金额与履约项": "Amounts and repayment items",
+  "月份": "Month",
+  "月份（UTC）": "Month (UTC)",
+  "计数 · 笔": "Counts",
+  "记账 · USDT": "Booked · USDT",
+  "月末当前逾期 · 笔": "Overdue at month-end · count",
+  "月末当前逾期 · 未偿本金": "Overdue at month-end · principal",
+  "当月结清 · 笔": "Settled in month · count",
+  "生成时间（UTC+08:00）": "Generated (UTC+08:00)",
+  "期末": "Period end",
+  "2026-10 的结果已由来源重新提供，显示更正后的值。": "The source re-supplied 2026-10; corrected values are shown.",
+  "来源单据类型": "Source document type",
+  "合同": "Contract",
+  "订单": "Order",
+  "币种": "Currency",
+  "销售与回款": "Sales and collections",
+  "采购与支付": "Purchases and payments",
+  "销售": "Sales",
+  "销售发票": "Sales invoices",
+  "销售回款": "Sales collections",
+  "采购": "Purchases",
+  "采购付款": "Purchase payments",
+  "客户数": "Customers",
+  "供应商数": "Suppliers",
+  "销售 · 笔": "Sales · count",
+  "销售 · 金额": "Sales · amount",
+  "销售发票 · 张": "Sales invoices · count",
+  "销售发票 · 金额": "Sales invoices · amount",
+  "采购 · 笔": "Purchases · count",
+  "采购 · 金额": "Purchases · amount",
+  "往来方 · 家": "Counterparties",
+  "客户数 · 家": "Customers",
+  "供应商数 · 家": "Suppliers",
+  "月度销售与采购金额": "Sales and purchases by month",
+  "USD · 合同 · 原币": "USD · Contract · Original currency",
+  "销售与采购金额，合同，按月，单位 USD": "Sales and purchases, contract, by month, in USD",
+  "月度客户数与供应商数": "Customers and suppliers by month",
+  "家 · 合同 · 按月，不跨月相加": "Contract · Monthly, not summed across months",
+  "客户数与供应商数，合同，按月": "Customers and suppliers, contract, by month",
+  "所选月份含无数据月份（2026-07），不形成期间合计；上方为最近月份的值。": "The selected months include a month with no data (2026-07), so no period total is formed; values above are for the latest month.",
+  "销售、采购的笔数与金额，发票张数与金额，回款与付款金额": "Sales and purchase counts and amounts, invoice counts and amounts, collections and payments",
+  "销售、采购的笔数与金额，发票，回款与付款": "Sales and purchase counts and amounts, invoices, collections and payments",
+  "本企业与直接交易方 · 原币，不折算": "This company and its direct counterparties · Original currency, not converted",
+  "按单据日期所属自然月（UTC+08:00）": "By document-date calendar month (UTC+08:00)",
+  "原币，不折算": "Original currency, not converted",
+  "不适用": "Not applicable",
+  "来源没有该月数据": "No data from source",
+  "无数据": "No data",
+  "覆盖范围内含无数据月份，不形成合计。": "Coverage includes a month with no data, so no total is formed.",
+  "经营统计暂时无法取得": "Business statistics temporarily unavailable",
+  "暂无经营统计结果": "No business statistics yet",
+  "企业代币统计": "Issuer token statistics",
+  "时点未销毁代币笔数": "Unburned tokens at point in time",
+  "可比单位 A": "Comparable unit A",
+  "单位价值 1.00 USD": "Unit value 1.00 USD",
+  "成功铸造数量": "Minted quantity",
+  "成功销毁数量": "Burned quantity",
+  "时点未销毁数量": "Unburned quantity at point in time",
+  "同口径代币价值": "Like-for-like token value",
+  "时点未销毁": "Unburned",
+  "成功销毁": "Burned",
+  "全部已有记录，自 2025-09-12 起": "All records, since 2025-09-12",
+  "已全部销毁 1 笔不计": "Excludes 1 fully burned",
+  "本端没有该企业的成功发行记录": "No successful issuance by this company on this site",
+  "质押摘要": "Pledge summary",
+  "本企业项目中的质押记录 · 按当前去向": "Pledge records in this company's projects · by current status",
+  "本企业项目中质押记录的去向、数量与价值": "Status, quantity and value of pledge records in this company's projects",
+  "已计入有效质押": "Counted as effective pledge",
+  "已质押但不计入有效质押": "Pledged, not counted as effective",
+  "质押上链处理中": "Pledge being recorded on-chain",
+  "解押处理中": "Release in progress",
+  "已解押退回": "Released and returned",
+  "已释放待提取": "Released, awaiting withdrawal",
+  "质押代币笔数": "Pledged tokens",
+  "质押价值 · 计价时点 2026-11-30": "Pledge value · valued 2026-11-30",
+  "1 条记录缺少价值，未计入质押价值。具体质押记录在各代币详情中查看。": "1 record has no value and is excluded from pledge value. See each token's details for pledge records.",
+  "具体质押记录在各代币详情中查看。": "See each token's details for pledge records.",
+  "当前没有已披露的发行企业": "No issuers disclosed yet",
+  "发行企业暂时无法取得": "Issuers temporarily unavailable",
+  "返回首页": "Back to Home",
+  "返回发行企业列表": "Back to issuers",
+  "返回企业页": "Back to issuer page",
+  "该企业当前没有可读的披露内容": "No disclosure is available for this company",
+  "无法阅读该企业": "This company cannot be viewed",
+  "该企业不存在或未纳入披露。": "The company does not exist or is not included in disclosure.",
+  "明细暂时无法取得": "Details temporarily unavailable",
+  "本次读取未成功，可重新读取或返回企业页。": "This read did not succeed. Retry or go back to the issuer page.",
+  "：权限不足": ": Restricted"
+ },
+ "patterns": [
+  [
+   "^(\\d{4}-\\d{2}) — (\\d{4}-\\d{2})（UTC）$",
+   "\\1 — \\2 (UTC)"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) — (\\d{4}-\\d{2})（UTC）▾$",
+   "\\1 — \\2 (UTC) ▾"
+  ],
+  [
+   "^月末未偿本金 · (\\S+)$",
+   "Outstanding principal · \\1"
+  ],
+  [
+   "^(\\d+) (笔|条|张)$",
+   "\\1"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 来源没有该月数据$",
+   "\\1 · No data from source"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) 来源没有该月数据。$",
+   "No data from source for \\1."
+  ],
+  [
+   "^覆盖 (\\S+) — (\\S+)$",
+   "Coverage \\1 — \\2"
+  ],
+  [
+   "^月末当前逾期 (\\d+) 笔$",
+   "Overdue at month-end: \\1"
+  ],
+  [
+   "^更正 (.+)$",
+   "Corrected \\1"
+  ],
+  [
+   "^最近成功取得 (.+)（(UTC[^）]*)）$",
+   "Last retrieved \\1 (\\2)"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 合同 · (\\w+)$",
+   "\\1 · Contract · \\2"
+  ],
+  [
+   "^查看该企业代币（(\\d+)）→$",
+   "View this issuer's tokens (\\1) →"
+  ],
+  [
+   "^共 (\\d+) 家 · 按最近一次成功铸造时间由近到远排列$",
+   "\\1 issuers · Sorted by most recent successful mint"
+  ],
+  [
+   "^合计 (\\S+) — (\\S+)$",
+   "Total \\1 — \\2"
+  ],
+  [
+   "^期间小计 (\\S+) — (\\S+)（UTC）· 月末值取 (\\S+)$",
+   "Period subtotal \\1 — \\2 (UTC) · Month-end values as of \\3"
+  ],
+  [
+   "^按 UTC 自然月 · 覆盖 (\\S+) — (\\S+) · 生成 (.+)（(UTC[^）]*)）$",
+   "By UTC calendar month · Coverage \\1 — \\2 · Generated \\3 (\\4)"
+  ],
+  [
+   "^按 UTC 自然月 · 覆盖 (\\S+) — (\\S+) ·$",
+   "By UTC calendar month · Coverage \\1 — \\2 ·"
+  ],
+  [
+   "^本企业与直接交易方 · 按单据日期所属自然月（(UTC[^）]*)）· 原币，不折算 · 覆盖 (\\S+) — (\\S+)$",
+   "This company and its direct counterparties · By document-date calendar month (\\1) · Original currency, not converted · Coverage \\2 — \\3"
+  ],
+  [
+   "^可比单位 A：时点未销毁 ([\\d,\\.]+)，成功销毁 ([\\d,\\.]+)$",
+   "Comparable unit A: unburned \\1, burned \\2"
+  ],
+  [
+   "^时点未销毁 ([\\d,\\.]+)$",
+   "Unburned \\1"
+  ],
+  [
+   "^成功销毁 ([\\d,\\.]+)$",
+   "Burned \\1"
+  ],
+  [
+   "^业务时点 (.+)（UTC）$",
+   "As at \\1 (UTC)"
+  ],
+  [
+   "^企业融资月度统计本次同步未成功，以下融资数据为最近一次成功取得的结果：(.+)（(UTC[^）]*)）。$",
+   "Monthly financing statistics did not sync this time. Financing data below is from the last successful retrieval: \\1 (\\2)."
+  ],
+  [
+   "^← 返回 (.+)$",
+   "← Back to \\1"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 成功融资本金 (.+)$",
+   "\\1 · Financed principal \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 已还本金 (.+)$",
+   "\\1 · Principal repaid \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 销售 (.+)$",
+   "\\1 · Sales \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 采购 (.+)$",
+   "\\1 · Purchases \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 已成立项目数 (.+)$",
+   "\\1 · Projects established \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 已发布需求数 (.+)$",
+   "\\1 · Requests published \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 成功融资笔数 (.+)$",
+   "\\1 · Successful financings \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 客户数 (\\d+) 家$",
+   "\\1 · Customers \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 供应商数 (\\d+) 家$",
+   "\\1 · Suppliers \\2"
+  ]
+ ]
+}

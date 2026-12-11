@@ -374,3 +374,4 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 .v-bar .pill .ic{width:16px;height:16px}
 .pill[disabled]{opacity:.45;cursor:not-allowed}
 .ov-cells.c4w{grid-template-columns:repeat(3,minmax(0,.8fr)) minmax(0,1.6fr)}
+.ops-grp .ctiles.c3 .kv b small{display:block;margin:2px 0 0}

@@ -5,11 +5,11 @@
 
 画面（data-screen）：
   issuers / issuers-empty / issuers-fail                       发行企业列表
-  issuer / issuer-funder / issuer-revert / issuer-stale / issuer-fail / issuer-empty / issuer-missing / issuer-nonissuer   企业页
+  issuer / issuer-funder / issuer-revert / issuer-stale / issuer-fail / issuer-empty / issuer-missing / issuer-nonissuer-funder   企业页
   issuer-connect* / issuer-wallet / issuer-wallet-stale         从企业页连接钱包、当前钱包（由 _shared/公共框架.html 的同名画面复制，背景换成企业页）
   fin-detail / fin-detail-public / fin-detail-revert            企业融资月度统计 · 完整月度统计表
   ops-detail / ops-detail-public / detail-fail                  企业经营月度统计 · 完整月度统计表、明细读取失败
-页面数据均为演示数据。规则、校验与异常分支以 PRD v2.0 P2-企业信息 为准。
+页面数据均为演示数据。规则、校验与异常分支以 PRD v2.2 P2-企业信息 为准（提交 136de4ba）。
 """
 import pathlib, re
 
@@ -100,7 +100,7 @@ def crumbs(*items):
     return '<nav class="crumbs" aria-label="位置">' + ''.join(out) + '</nav>'
 
 def short(m):
-    return m[5:] + '月'
+    return m[5:]   # 月份刻度只写两位月份，中英文通用
 
 # ======================= 图表 =======================
 def nice_max(v):
@@ -233,9 +233,10 @@ OPS_RANGE = f'{OPS_M[0]} — {OPS_M[-1]}'
 def hero(funder=True, stale_fin=False, name='企业甲（演示）', av='甲', eyebrow='ISSUER · 原发行企业', fields=None, kpis=None):
     if fields is None:
         fields = [('英文名称', 'Enterprise A (Demo) Limited'), ('注册国家或地区', '中国香港'),
-                  ('州／省', '<span class="src-none">来源未提供</span>'), ('注册地址', '香港中环示例道 1 号示例大厦 18 楼（演示）')]
-        if funder:
-            fields.append(('企业登记号码', '<span class="mask">HK-•••••821</span>'))
+                  ('注册地址', '香港中环示例道 1 号示例大厦 18 楼（演示）')]   # 州／省来源未提供，不展示
+        if funder:   # 企业编号、企业登记号码按企业内部标识脱敏，保留后 4 位；业务角色为来源原值
+            fields += [('企业编号', '<span class="mask">********3821</span>'), ('企业登记号码', '<span class="mask">*****5521</span>'),
+                       ('业务角色', '发行企业、融资企业')]
     f = ''.join(f'<div><span>{k}</span><b>{v}</b></div>' for k, v in fields)
     if kpis is None:
         old = f'<span class="flag stale">未更新</span> ' if stale_fin else ''
@@ -304,12 +305,11 @@ def ops_section(funder=True, fail=False, lock_href='#/issuer-connect', lock_btn=
             + f'<p class="note">2026-07 来源没有该月数据。</p></div>')
     if funder:
         tiles = (f'<div class="ops-grp"><h3>销售与回款 <small>{OPS_M[last]} · 合同 · USD</small></h3><div class="ctiles c3">'
-                 f'<div class="kv"><span>销售</span><b>{d["sc"][last]} 笔<small>{money(d["sa"][last])} USD</small></b></div>'
-                 f'<div class="kv"><span>销售发票</span><b>{d["ic"][last]} 张<small>{money(d["ia"][last])} USD</small></b></div>'
+                 f'<div class="kv"><span>销售</span><b data-en="{d["sc"][last]} documents<small>{money(d["sa"][last])} USD</small>">{d["sc"][last]} 笔<small>{money(d["sa"][last])} USD</small></b></div>'
+                 f'<div class="kv"><span>销售发票</span><b data-en="{d["ic"][last]} invoices<small>{money(d["ia"][last])} USD</small>">{d["ic"][last]} 张<small>{money(d["ia"][last])} USD</small></b></div>'
                  f'<div class="kv"><span>销售回款</span><b>{money(d["rc"][last])}<small>USD</small></b></div></div></div>'
-                 f'<div class="ops-grp"><h3>采购与支付 <small>{OPS_M[last]} · 合同 · USD</small></h3><div class="ctiles c3">'
-                 f'<div class="kv"><span>采购</span><b>{d["pc"][last]} 笔<small>{money(d["pa"][last])} USD</small></b></div>'
-                 f'<div class="kv"><span>采购发票</span><b class="src-none">来源未提供</b></div>'
+                 f'<div class="ops-grp"><h3>采购与支付 <small>{OPS_M[last]} · 合同 · USD</small></h3><div class="ctiles c3">'   # 采购发票来源未提供，不展示
+                 f'<div class="kv"><span>采购</span><b data-en="{d["pc"][last]} documents<small>{money(d["pa"][last])} USD</small>">{d["pc"][last]} 笔<small>{money(d["pa"][last])} USD</small></b></div>'
                  f'<div class="kv"><span>采购付款</span><b>{money(d["pp"][last])}<small>USD</small></b></div></div></div>')
         chart = (f'<div class="chart-box"><div class="chart-h"><b>月度销售与采购金额</b>' + legend(('销售', 's1'), ('采购', 's2'))
                  + '<span class="unit">USD · 合同 · 原币</span></div>'
@@ -334,7 +334,7 @@ def token_section(funder=True, nonissuer=False, lock_href='#/issuer-connect', lo
                '<div class="ctiles c2 flat"><div class="kv"><span>成功铸造数量</span><b>2,030,000.000001</b></div>'
                '<div class="kv"><span>成功销毁数量</span><b>280,000.000000</b></div>'
                '<div class="kv"><span>时点未销毁数量</span><b>1,750,000.000001</b></div>'
-               '<div class="kv"><span>同口径代币价值</span><b>1,750,000.00<small>USD</small></b></div></div>'
+               '<div class="kv"><span>同口径代币价值</span><b>1,750,000.000001<small>USD</small></b></div></div>'
                '<div class="segbar" role="img" aria-label="可比单位 A：时点未销毁 1,750,000.000001，成功销毁 280,000.000000">'
                '<i class="s1" style="flex:1750000"><title>时点未销毁 1,750,000.000001</title></i><i class="s2" style="flex:280000"><title>成功销毁 280,000.000000</title></i></div>'
                + legend(('时点未销毁', 's1'), ('成功销毁', 's2')) + '</div></div>')
@@ -406,25 +406,14 @@ S.append(screen('issuer-missing', '企业页', '企业不可读（不存在或�
 
 # 从代币详情质押分区进入的实际融资企业（本端无成功发行记录），定位到融资统计
 nd_fields = [('英文名称', 'Enterprise D Trading Co. <span class="src">运营维护</span><br>Enterprise D Trading Company Ltd. <span class="src">企业填写</span>'),
-             ('注册国家或地区', '新加坡'), ('州／省', '<span class="src-none">来源未提供</span>'), ('注册地址', '新加坡示例路 8 号（演示）')]
-nd_kpis = ('<div class="hk"><span>成功发行笔数</span><b>0<small>笔</small></b><em>本端没有该企业的成功发行记录</em></div>'
-           '<div class="hk"><span>成功融资笔数</span><b>2<small>笔</small></b><em>2026-06 — 2026-11（UTC）</em></div>'
-           f'<div class="hk"><span>成功融资本金</span>{LOCK}<em>2026-06 — 2026-11（UTC）</em></div>'
-           f'<div class="hk"><span>月末未偿本金 · 2026-11</span>{LOCK}<em>连接钱包后查看</em></div>')
+             ('注册国家或地区', '新加坡'), ('注册地址', '新加坡示例路 8 号（演示）')]
 nd_counts = ('<div class="panel"><div class="chart-h"><b>月度业务计数</b><span class="unit">笔 · 各项分别统计，不相加</span></div>'
              + mini_counts(FIN_M, [('已成立项目数', [0, 1, 0, 0, 0, 0]), ('已发布需求数', [1, 0, 0, 1, 0, 0]), ('成功融资笔数', [0, 1, 0, 0, 1, 0])]) + '</div>')
 nd_meta = f'按 UTC 自然月 · 覆盖 {FIN_RANGE} · 生成 {FIN["gen"][-1]}{TZ8}'
 nd_link = '<a class="link" href="#/fin-detail-public">查看全部明细 →</a>'
-nd_fin = (f'<section class="sec">{sec_head("01 · FINANCING", "企业融资月度统计", nd_meta, nd_link)}'
-          f'<div class="pbar"><span>统计月份</span><button class="fchip" type="button" aria-current="true">{FIN_RANGE}（UTC）▾</button></div>'
-          '<div class="g2"><div class="panel">' + lock_panel('成功融资本金、实际放款金额、已还本金与利息、月末未偿本金、月末当前逾期、当月结清') + f'</div>{nd_counts}</div></section>')
 nd_ops = (f'<section class="sec">{sec_head("02 · OPERATIONS", "企业经营月度统计", "本企业与直接交易方 · 原币，不折算")}'
           + state_box('暂无经营统计结果', '', empty=True) + '</section>')
-S.append(screen('issuer-nonissuer', '企业页', '从代币详情进入的实际融资企业 · 无发行记录 · 公众',
-                page('<a class="back" href="#/token">← 返回 示例应收代币 A</a>'
-                     + hero(funder=False, name='企业丁（演示）', av='丁', eyebrow='ENTERPRISE · 实际融资企业', fields=nd_fields, kpis=nd_kpis)
-                     + nd_fin + nd_ops + token_section(False, nonissuer=True),
-                     [('代币', 'tokens'), ('示例应收代币 A', 'token'), ('企业丁（演示）', '')]), connect='issuer-connect'))
+# v2.2：转到企业融资月度统计（DISC-04-F10）只向资金方提供，公众无法到达无发行记录的实际融资企业，只保留资金方画面 issuer-nonissuer-funder
 
 # 阶段 3（WS-760）：资金方从代币详情质押分区“查看 企业丁 企业融资月度统计”进入，同一企业的资金方画面
 ND = {'loan': [0, 1, 0, 0, 1, 0], 'prin': [0, 450000, 0, 0, 500000, 0], 'rp': [0, 0, 0, 90000, 90000, 90000],
@@ -460,7 +449,7 @@ nd_pledge = ('<section class="sec">' + sec_head('03 · TOKENS &amp; PLEDGE', '�
 S.append(screen('issuer-nonissuer-funder', '企业页', '从代币详情进入的实际融资企业 · 无发行记录 · 已连接',
                 page('<a class="back" href="#/token-funder">← 返回 示例应收代币 A</a>'
                      + hero(funder=True, name='企业丁（演示）', av='丁', eyebrow='ENTERPRISE · 实际融资企业',
-                            fields=nd_fields + [('企业登记号码', '<span class="mask">SG-•••••417</span>')], kpis=nd_kpis_f)
+                            fields=nd_fields + [('企业编号', '<span class="mask">********0417</span>'), ('企业登记号码', '<span class="mask">*****7732</span>'), ('业务角色', '融资企业')], kpis=nd_kpis_f)
                      + nd_fin_f + nd_ops + nd_pledge,
                      [('代币', 'tokens'), ('示例应收代币 A', 'token-funder'), ('企业丁（演示）', '')]),
                 wallet=WALLET, wallet_panel='issuer-wallet'))
@@ -549,7 +538,7 @@ def detail_page(kind, funder, back, top='', note=''):
         title = '企业经营月度统计 · 全部明细'
         meta = (f'<span>企业甲（演示）</span><span>覆盖 {OPS_RANGE}</span><span>按单据日期所属自然月（UTC+08:00）</span><span>原币，不折算</span>')
         table = ops_table(funder)
-        foot = '采购发票来源未提供任何月份的结果，表中不列。覆盖范围内含无数据月份，不形成合计。' if funder else '覆盖范围内含无数据月份，不形成合计。'
+        foot = '覆盖范围内含无数据月份，不形成合计。'
         crumb = '经营统计全部明细'
     lockbar = ''
     if not funder:
