@@ -61,7 +61,7 @@ def na(text='暂时无法取得'):
 def mask(v):
     return f'<span class="mask">{v}</span>'
 
-def last4(v):   # 企业内部标识、交易流水号等：只显示后 4 位，其余以 * 代替（DISC-05-F05）
+def last4(v):   # 平台内部编号只显示后 4 位，其余以 * 代替；合同号、订单号、发票号、提单号、清关单号、保单号、VIN 显示原值（PRD v2.3 编号的保护）
     return mask('****' + v[-4:])
 
 def state_box(title, text='', acts='', empty=False):
@@ -193,6 +193,43 @@ def tcard(t, fail=None):
             f'    <div><span>成功铸造时间</span><b>{minted}{TZ8}</b></div>\n  </div>\n'
             f'  <div class="t-tags">{vt}{bt}</div>\n</article>')
 
+def trow(t, fail=None):
+    """列表视图的一行：与代币卡同一组字段；整行进入代币详情，原发行企业单独进入企业页"""
+    s, iss, net, qty, val, valid, burn, std, slot, tid, minted = t
+    fail = fail or {}
+    href = DETAIL.get(s, 'token')
+    burned = burn == '全部销毁'
+    gray = ' style="filter:grayscale(1);opacity:.55"' if burned else ''
+    q = na() if 'qty' in fail else f'{qty}<small>DEMO-{s}</small>'
+    if burned:
+        v = '<span class="muted-v">不形成</span>'
+    elif 'val' in fail or 'qty' in fail:
+        v = '<span class="muted-v">—</span>'
+    else:
+        v = f'{val}<small>USD</small>'
+    vt = na() if 'valid' in fail else tag(valid, 'ok' if valid == '有效' else 'warn')
+    bt = '' if 'qty' in fail else tag(burn, 'info' if burn == '部分销毁' else 'neutral')
+    sl = f'{slot} · {tid}' if slot else f'— · {tid}'
+    return (f'<tr data-href="#/{href}">'
+            f'<td><span class="tt-net">{net_ic(net)}{net}</span></td>'
+            f'<td><div class="tt-tok"><span class="t-ico sm" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"{gray}><use href="#coin"/></svg></span>'
+            f'<div><a class="tt-name" href="#/{href}">示例应收代币 {s}</a><small>DEMO-{s} · {std}</small></div></div></td>'
+            f'<td><a class="t-iss" href="#/{ISSUER_HREF.get(iss, "issuer")}">{iss}</a></td>'
+            f'<td class="tn">{sl}</td>'
+            f'<td class="r">{q}</td><td class="r">{v}</td>'
+            f'<td><div class="tt-tags">{vt}{bt}</div></td>'
+            f'<td class="tn">{minted[:10]}<small>{minted[11:]}</small></td></tr>')
+
+TT_HEAD = ('<thead><tr><th scope="col">网络</th><th scope="col">代币名称<small>符号 · 标准</small></th><th scope="col">原发行企业</th>'
+           '<th scope="col">资产槽位<small>链上代币 ID</small></th><th scope="col" class="r">未销毁数量</th><th scope="col" class="r">代币价值</th>'
+           f'<th scope="col">有效性<small>销毁情况</small></th><th scope="col">成功铸造时间<small>{TZ8}</small></th></tr></thead>')
+
+GRID_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>'
+LIST_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.8" cy="6" r="1.2"/><circle cx="4.8" cy="12" r="1.2"/><circle cx="4.8" cy="18" r="1.2"/></svg>'
+VIEW_TOGGLE = ('<div class="vt" role="group" aria-label="展示方式">'
+               f'<button type="button" data-tview="cards" aria-pressed="true" title="卡片" aria-label="卡片">{GRID_I}</button>'
+               f'<button type="button" data-tview="table" aria-pressed="false" title="列表" aria-label="列表">{LIST_I}</button></div>')
+
 ISSUERS = [('企业甲（演示）', 'tokens-issuer', 5), ('企业乙（演示）', 'tokens', 4), ('企业丙（演示）', 'tokens', 3)]
 
 def dd(key, label, value, base, open_=None, menu=''):
@@ -227,7 +264,7 @@ def fbar(iss='全部', net='全部', valid='全部', base='tokens', open_=None, 
             + dd('issuer', '原发行企业', '全部企业' if iss == '全部' else iss, base, open_, menu_issuer(iss))
             + dd('net', '网络', nv, base, open_, menu_net(net))
             + dd('valid', '有效性', valid, base, open_, menu_valid(valid))
-            + clr + TIME_LINE + '</div>')
+            + clr + TIME_LINE + VIEW_TOGGLE + '</div>')
 
 BATCH = 9  # 每次加载 9 枚（三列卡片的整行数）
 
@@ -247,7 +284,8 @@ def list_page(body, head_note, top='', back=''):
     return f'<div class="wrap page">{back}{top}{head}{body}</div>'
 
 def grid(ts, fail=None, state=None):
-    """滚动加载：先显示前 BATCH 枚，其余随滚动到底加载（原型中预置为隐藏卡片，由 site.js 显示）"""
+    """卡片与列表两种展示，同一批数据；切换由 site.js 记住，跨画面保持。
+    滚动加载：先显示前 BATCH 枚，其余随滚动到底加载（原型中预置为隐藏项，由 site.js 显示）"""
     fail = fail or {}
     if state is None:
         state = 'more' if len(ts) > BATCH else 'end'
@@ -255,21 +293,27 @@ def grid(ts, fail=None, state=None):
     more = ts[BATCH:] if state == 'more' else []
     cards = ''.join(tcard(t, fail.get(t[0])) for t in shown)
     cards += ''.join(tcard(t, fail.get(t[0])).replace('<article class="tcard">', '<article class="tcard" data-more hidden>', 1) for t in more)
-    return '<div class="tokens whole">' + cards + '</div>' + load_row(len(ts), state)
+    rows = ''.join(trow(t, fail.get(t[0])) for t in shown)
+    rows += ''.join(trow(t, fail.get(t[0])).replace('<tr data-href=', '<tr data-more hidden data-href=', 1) for t in more)
+    table = f'<div class="ttable"><table class="tt">{TT_HEAD}<tbody>{rows}</tbody></table></div>'
+    return '<div class="tokens whole">' + cards + '</div>' + table + load_row(len(ts), state)
 
 TIME_LINE = f'<p class="sec-time">未销毁数量与代币价值时点 <b>{SYNC_OK}</b>{TZ8}</p>'
 NOTE = '按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。'
 
 S = ['<!-- 代币列表与代币详情（DISC-01、DISC-02、DISC-03、DISC-04、DISC-07）：阶段 3（WS-760）。本文件由 src/生成.py 生成，请改生成器，勿手改。 -->']
 
-def all_list(sid, title, state=None, open_=None):
+def all_list(sid, title, state=None, open_=None, tview=None):
     attrs = {'close': 'tokens'} if open_ else {}
+    if tview:
+        attrs['tview'] = tview   # 进入该画面时切到列表展示
     S.append(screen(sid, '代币列表', title, list_page(fbar(open_=open_) + grid(TOKENS, state=state), NOTE), **attrs))
 
 all_list('tokens', '默认 · 全部，先显示 9 枚，滚动到底自动加载（公众与已连接相同）')
 all_list('tokens-dd-issuer', '原发行企业下拉展开 · 单选，可输入搜索', open_='issuer')
 all_list('tokens-dd-net', '网络下拉展开 · 带网络图标', open_='net')
 all_list('tokens-dd-valid', '有效性下拉展开', open_='valid')
+all_list('tokens-table', '列表展示 · 与卡片切换，滚动到底自动加载', tview='table')
 all_list('tokens-more', '滚动加载 · 已全部加载', state='end')
 all_list('tokens-more-fail', '滚动加载 · 下一批加载失败（可重新加载）', state='fail')
 
@@ -477,7 +521,7 @@ def sec_files(funder, burned=False):
 
 def sec_locked():
     groups = [('代币信息', ['成功发行凭据、到账地址与发行时金额', '当前持有与有效性依据', '销毁进度与销毁凭据', '初始单位价值与变动记录', '发行文件']),
-              ('底层资产', ['底层可信资产', '有效确权申请', '合同与发票', '本笔应收回款', '上游采购与付款', '下游销售与收款', '行业资料', '提单航程与到港', '底层资产业务文件']),
+              ('底层资产', ['底层可信资产', '有效确权申请', '合同与发票', '本笔应收回款', '上游采购与付款', '下游销售与收款', '业务资料', '提单航程与到港', '底层资产业务文件']),
               ('融资', ['准入与当前融资占用', '质押记录', '融资项目'])]
     cols = ''.join(f'<div class="lk-g"><h4>{g}</h4><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for g, xs in groups)
     body = (f'<div class="lock-panel tall">{ic("i-lock", "ic lk")}<div><b>权限不足</b><p>以下内容需连接钱包，确认资格后查看。</p><div class="lk-cols">{cols}</div></div>'
@@ -487,7 +531,7 @@ def sec_locked():
 # ----- 底层可信资产（资金方） -----
 def sec_asset(burned=False):
     if burned:
-        rcv = fgrid(f('应收编号', last4('RCV-2026-000341')), f('主发票', last4('INV-2026-0528')), f('应收账款类型', '一般商品贸易应收'),
+        rcv = fgrid(f('应收编号', last4('RCV-2026-000341')), f('主发票', 'INV-2026-0528'), f('应收账款类型', '一般商品贸易应收'),
                     f('债权人', '企业甲（演示）<small>中国香港</small>'), f('债务人', '示例买方 Q（演示）<small>阿联酋</small>'),
                     f('原始金额', '918,125.00 AED'), f('已有 USD 参考值', '250,000.00 USD<small>汇率 3.6725 · 生效 2026-05-28</small>'),
                     f('应收账款日期与账期', '2026-05-28 · 180 天'), f('到期', '已到期<small>到期日 2026-11-28 · 适用 2026-12-10</small>'), cols='c3')
@@ -499,7 +543,7 @@ def sec_asset(burned=False):
                    panel(sub('应收'), rcv)
                    + panel(sub('有效确权申请'), cfm)
                    + panel(sub('本笔应收回款', '美元已收 250,000.00 USD · 待收 0.00 USD · 回款比率 100.00% · 已收清 · 适用 2026-11-26'), pay))
-    rcv = fgrid(f('应收编号', last4('RCV-2026-000588')), f('主发票', last4('INV-2026-0731') + '<small>与本笔应收一一对应</small>'), f('应收账款类型', '跨境贸易应收'),
+    rcv = fgrid(f('应收编号', last4('RCV-2026-000588')), f('主发票', 'INV-2026-0731' + '<small>与本笔应收一一对应</small>'), f('应收账款类型', '跨境贸易应收'),
                 f('权利摘要', '一般贸易 · T/T 180 天 · 转让已登记'),
                 f('债权人', '企业甲（演示）<small>中国香港</small>'), f('债务人', '示例买方 K（演示）<small>阿联酋</small>'),
                 f('原始金额', '3,672,500.00 AED'), f('已有 USD 参考值', '1,000,000.00 USD<small>汇率 3.6725 · 生效 2026-07-31</small>'),
@@ -515,12 +559,12 @@ def sec_asset(burned=False):
     p2 = panel(sub('有效确权申请'), cfm, sub('审核当次依据与存证'), basis,
                sub('原始核心资料与当前资料', '各自保留，不互相替换'), table(['项目', '原始核心资料', '当前资料'], cmp_rows))
 
-    up = [doc('外采合同', last4('PC-2026-0620'), [('采购主体', '企业甲（演示）'), ('供应商', '示例车企 S（演示）'), ('日期', '2026-06-20'), ('金额', '6,480,000.00 CNY'), ('车辆', '12 辆'), ('交货', '2026-07-08')]),
-          doc('外采发票', last4('PI-2026-0705'), [('日期', '2026-07-05'), ('金额', '6,480,000.00 CNY'), ('所属合同', last4('PC-2026-0620'))]),
+    up = [doc('外采合同', 'PC-2026-0620', [('采购主体', '企业甲（演示）'), ('供应商', '示例车企 S（演示）'), ('日期', '2026-06-20'), ('金额', '6,480,000.00 CNY'), ('车辆', '12 辆'), ('交货', '2026-07-08')]),
+          doc('外采发票', 'PI-2026-0705', [('日期', '2026-07-05'), ('金额', '6,480,000.00 CNY'), ('所属合同', 'PC-2026-0620')]),
           doc('实际付款', '2026-07-10', [('付款方 → 收款方', '企业甲（演示）→ 示例车企 S（演示）'), ('原始整笔', '6,480,000.00 CNY'), ('已有美元值', '900,000.00 USD<small> · 汇率 7.2000 · 2026-07-10</small>'), ('流水号', last4('TX20263307'))])]
-    mid = [doc('主合同', last4('SC-2026-0715'), [('买卖双方', '企业甲（演示）→ 示例买方 K（演示）'), ('日期', '2026-07-05'), ('金额', '3,672,500.00 AED'), ('价格条款', 'CIF 杰贝阿里'), ('付款条件', 'T/T 180 天'), ('关联', '主发票 1 张 · 车辆 12 辆 · 提单 2 份 · 保单 1 张')]),
-           doc('主发票', last4('INV-2026-0731'), [('所属合同', last4('SC-2026-0715')), ('日期、金额与账期', '见上方应收')])]
-    down = [doc('外销合同 · 批售', last4('DS-2026-0918'), [('销售主体', '示例买方 K（演示）'), ('客户', '示例经销商 R（演示）'), ('日期', '2026-09-18'), ('金额', '1,150,000.00 USD'), ('车辆', '12 辆')]),
+    mid = [doc('主合同', 'SC-2026-0715', [('买卖双方', '企业甲（演示）→ 示例买方 K（演示）'), ('日期', '2026-07-05'), ('金额', '3,672,500.00 AED'), ('价格条款', 'CIF 杰贝阿里'), ('付款条件', 'T/T 180 天'), ('关联', '主发票 1 张 · 车辆 12 辆 · 提单 2 份 · 保单 1 张')]),
+           doc('主发票', 'INV-2026-0731', [('所属合同', 'SC-2026-0715'), ('日期、金额与账期', '见上方应收')])]
+    down = [doc('外销合同 · 批售', 'DS-2026-0918', [('销售主体', '示例买方 K（演示）'), ('客户', '示例经销商 R（演示）'), ('日期', '2026-09-18'), ('金额', '1,150,000.00 USD'), ('车辆', '12 辆')]),
             doc('出库', '2026-09-25', [('车辆', '12 辆'), ('出库单', last4('OUT-2026-0925'))]),
             doc('实际收款', '2026-10-20', [('付款方 → 收款方', '示例经销商 R（演示）→ 示例买方 K（演示）'), ('原始整笔', '690,000.00 USD'), ('本笔分摊', '来源未提供'), ('流水号', last4('TX20268812'))])]
     flow = ('<div class="flow3">'
@@ -540,8 +584,8 @@ def sec_asset(burned=False):
                 num=(2, 3))
     p4 = panel(sub('本笔应收回款', '主发票原始收款与计入本笔分别列示 · 计入汇总 2,653,500.00 AED（含暂计 450,000.00 AED）'), rk, pay)
 
-    bf = [('主合同.pdf', '合同 · ' + last4('SC-2026-0715') + ' · 企业甲（演示）提供 · 2026-08-10', '0x1d7e…c840', file_act('btn')),
-          ('主发票.pdf', '发票 · ' + last4('INV-2026-0731') + ' · 企业甲（演示）提供 · 2026-08-10', '0x88a2…f017', file_act('btn')),
+    bf = [('主合同.pdf', '合同 · ' + 'SC-2026-0715' + ' · 企业甲（演示）提供 · 2026-08-10', '0x1d7e…c840', file_act('btn')),
+          ('主发票.pdf', '发票 · ' + 'INV-2026-0731' + ' · 企业甲（演示）提供 · 2026-08-10', '0x88a2…f017', file_act('btn')),
           ('收款凭证_2026-10-30.pdf', '收付款凭证 · 2026-10-30 收款 · 企业甲（演示）提供 · 2026-11-02', '0x5b04…9e21', file_act('btn')),
           ('确权申请书.pdf', '确权申请文件 · ' + last4('CA-2026-000821') + ' · 企业甲（演示）提供 · 2026-08-10', '', file_act('btn')),
           ('审核当次依据清单', '审核当次依据文件 · ' + last4('CA-2026-000821') + ' · 资产可信平台运营提供 · 2026-08-20', '0xd4e8…c210', '<span class="muted">无原件</span>'),
@@ -555,10 +599,10 @@ def sec_asset(burned=False):
 
 def sec_industry():
     veh = table(['VIN', '品牌车型', '外饰颜色', '外采价', '主发票价', '外销价', '提单'],
-                [(last4('LSVAU2180N2180417'), '示例品牌 M7（演示）', '珍珠白', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
-                 (last4('LSVAU2180N2180418'), '示例品牌 M7（演示）', '曜石黑', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
-                 (last4('LSVAU2180N2180419'), '示例品牌 M7（演示）', '星河灰', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
-                 (last4('LSVAU2180N2180526'), '示例品牌 M5（演示）', '珍珠白', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608002')], num=(3, 4, 5))
+                [('LSVAU2180N2180417', '示例品牌 M7（演示）', '珍珠白', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
+                 ('LSVAU2180N2180418', '示例品牌 M7（演示）', '曜石黑', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
+                 ('LSVAU2180N2180419', '示例品牌 M7（演示）', '星河灰', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
+                 ('LSVAU2180N2180526', '示例品牌 M5（演示）', '珍珠白', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608002')], num=(3, 4, 5))
     p1 = panel(sub('车辆及价格', '12 辆 · 各价格分别列示，不相加', '<button class="pill" type="button" style="margin-left:auto;height:32px;font-size:13px">显示全部 12 辆</button>'), veh)
     nodes = [('外采交货', '2026-07-08', '交货单'), ('初始装船', '2026-08-03', '上海港'), ('转运', '2026-08-21', '新加坡'), ('到港', '2026-09-12', '杰贝阿里 · 履约记录'),
              ('清关', '2026-09-16', '清关单'), ('入库', '2026-09-17', '入库单'), ('外销出库', '2026-09-25', '出库单 12 辆')]
@@ -594,7 +638,7 @@ def sec_industry():
                 f('保险金额', '4,039,700.00 AED<small>已有美元金额 1,100,000.00 USD</small>'), f('覆盖率', '110%'), f('逐车保险金额', '91,666.67 USD／辆'),
                 f('关联', '提单 2 份 · 车辆 12 辆'), cols='c4')
     p4 = panel(sub('清关单'), cd, sub('保单', '整张保单金额不分摊到应收；保险覆盖不代表赔付'), pol)
-    return sec('industry', 'B2 · INDUSTRY', '行业资料', '汽车跨境贸易 · ' + got(SYNC_OK), p1 + p2 + p3 + p4)
+    return sec('industry', 'B2 · BUSINESS DATA', '业务资料', '汽车跨境贸易 · ' + got(SYNC_OK), p1 + p2 + p3 + p4)
 
 def sec_pledge(fail=False):
     adm = fgrid(f('当前准入', '已通过<small>第 2 次提交 · 结论 2026-10-08 16:00（UTC+08:00）</small>'),
@@ -673,9 +717,9 @@ S.append(screen('token-fail', '代币详情', '读取失败：当前持有、质
 burned_body = ('<div class="wrap page">' + BACK + thead(True, burned=True)
                + seg('token-burned', True, asset_files=False)
                + g_token(True, burned=True)
-               + grp('g-asset', 'B · UNDERLYING ASSET', '底层资产', '本币没有行业资料与底层资产业务文件', sec_asset(burned=True))
+               + grp('g-asset', 'B · UNDERLYING ASSET', '底层资产', '本币没有业务资料与底层资产业务文件', sec_asset(burned=True))
                + grp('g-fin', 'C · FINANCING', '融资', '本币没有准入记录与质押记录 · ' + got(SYNC_OK), sec_occupy_only()) + '</div>')
-S.append(screen('token-burned', '代币详情', '已全部销毁 · 无持有、质押与行业资料，分区按已有数据出现', burned_body, wallet=WALLET, wallet_panel='token-wallet'))
+S.append(screen('token-burned', '代币详情', '已全部销毁 · 无持有、质押与业务资料，分区按已有数据出现', burned_body, wallet=WALLET, wallet_panel='token-wallet'))
 
 S.append(screen('token-missing', '代币详情', '代币不可读（不存在或未纳入披露）',
                 '<div class="wrap page"><div class="page-head"><div><h1>代币</h1></div></div>'

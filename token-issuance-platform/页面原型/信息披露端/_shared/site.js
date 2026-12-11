@@ -296,3 +296,29 @@
   window.addEventListener('load', function () { setTimeout(arm, 0); });
   arm();
 })();
+
+/* WS-760：代币列表卡片 / 列表切换。所选方式记在本次会话中，跨画面保持（含滚动加载、筛选下拉）；
+ * 画面带 data-tview 时进入即切到该方式（画面目录中的“列表展示”）。列表视图整行进入代币详情，行内链接各自生效。 */
+(function () {
+  var KEY = 'disclosure.tview';
+  function set(v) {
+    v = v === 'table' ? 'table' : 'cards';
+    document.documentElement.setAttribute('data-tview', v);
+    try { sessionStorage.setItem(KEY, v); } catch (x) { /* 隐私模式不记忆 */ }
+    document.querySelectorAll('[data-tview]').forEach(function (b) { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.tview === v)); });
+  }
+  var saved = 'cards'; try { saved = sessionStorage.getItem(KEY) || 'cards'; } catch (x) {}
+  set(saved);
+  function fromScreen() {
+    var s = document.querySelector('.screen.on');
+    if (s && s.dataset.tview) set(s.dataset.tview);
+  }
+  window.addEventListener('hashchange', function () { setTimeout(fromScreen, 0); });
+  window.addEventListener('load', function () { setTimeout(fromScreen, 0); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-tview]');
+    if (b) { set(b.dataset.tview); return; }
+    var tr = e.target.closest('.tt tr[data-href]');
+    if (tr && !e.target.closest('a,button')) { var a = tr.querySelector('a.tt-name'); if (a) location.hash = a.getAttribute('href').replace(/^#/, ''); }
+  });
+})();
