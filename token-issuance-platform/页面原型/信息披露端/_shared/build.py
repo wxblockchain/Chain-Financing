@@ -4,6 +4,9 @@
   python3 _shared/build.py                生成 P1-首页/首页.html、P2-企业信息/企业信息.html、P3-代币详情/代币详情.html
   python3 _shared/build.py <输出.html>    同时导出全站单文件离线件（三页全部画面在同一文件内互通，内联样式、脚本、字体）
   python3 _shared/build.py --strict       有缺译文时报错退出
+  python3 _shared/build.py --only P1-首页 <输出.html>
+                                          只导出一个模块页面的单文件离线件（评审本模块用）：画面目录只留本模块画面，
+                                          指向其他模块页面的入口点击后提示“不在本离线件中”，不跳转
 
 目录约定（与 PRD/信息披露端/ 的模块目录同名）：
   _shared/frame.html        页头、页脚、全局 SVG 定义；<!--@screens--> 放画面，<!--@catalogue--> 生成画面目录，<!--@module--> 写页面名
@@ -236,10 +239,48 @@ def build():
     return screens, inner, owner
 
 
+OUT_NAMES = {'P2-企业信息': ('企业信息', 'Issuers'), 'P3-代币详情': ('代币详情', 'Tokens')}
+OUT_JS = """<style>.out-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;max-width:560px;padding:12px 18px;border-radius:12px;background:var(--wave-ink);color:var(--wave-card);font-size:14px;line-height:1.5;box-shadow:var(--wave-card-shadow)}.out-toast[hidden]{display:none}</style>
+<div class="out-toast" role="status" hidden></div>
+<script>/* 单模块离线件：指向其他模块页面的入口不跳转，只提示 */
+(function () {
+  var N = __N__, t = document.querySelector('.out-toast'), h;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (!a) return;
+    var m = a.getAttribute('href').match(/^\\.\\.\\/(P[^/]+)\\/[^#]+#/); if (!m) return;
+    e.preventDefault(); e.stopPropagation();
+    var n = N[m[1]] || [m[1], m[1]], zh = document.documentElement.dataset.lang === 'zh';
+    t.textContent = zh ? '该入口进入「' + n[0] + '」页面，不在本模块离线件中，请在对应模块的原型中查看。'
+                       : 'This opens the ' + n[1] + ' page, which is not included in this module file.';
+    t.hidden = false; clearTimeout(h); h = setTimeout(function () { t.hidden = true; }, 2600);
+  }, true);
+})();
+</script>
+"""
+
+
+def export_only(mod, out):
+    """单模块离线件：内联该模块页面；画面目录去掉其他模块的分组；跨模块入口改为提示。"""
+    src = ROOT / FILE[mod]
+    out.write_text(src.read_text(encoding='utf-8'), encoding='utf-8')
+    subprocess.run([sys.executable, str(SHARED / 'export.py'), str(out), str(out)], check=True)
+    doc = out.read_text(encoding='utf-8')
+    i = doc.index('<details id="catalogue">'); j = doc.index('</details>', i)
+    cat = re.sub(r'<h4>[^<]*</h4>\n(?:<a href="\.\./P[^"]*">[^<]*</a>\n?)+', '', doc[i:j])
+    doc = doc[:i] + cat + doc[j:]
+    doc = doc.replace('</body>', OUT_JS.replace('__N__', json.dumps(OUT_NAMES, ensure_ascii=False)) + '</body>', 1)
+    out.write_text(doc, encoding='utf-8')
+    return len(re.findall(r'<div class="screen"', doc))
+
+
 if __name__ == '__main__':
     screens, inner, owner = build()
     args = [a for a in sys.argv[1:] if a.endswith('.html')]
-    if args:
+    if '--only' in sys.argv and args:
+        mod = sys.argv[sys.argv.index('--only') + 1]
+        n = export_only(mod, pathlib.Path(args[0]).resolve())
+        print(f'{mod} 单模块离线件：{args[0]}（{n} 屏）')
+    elif args:
         out = pathlib.Path(args[0]).resolve()
         doc, n, _ = render('全站', screens, inner, owner)
         out.write_text(doc, encoding='utf-8')
