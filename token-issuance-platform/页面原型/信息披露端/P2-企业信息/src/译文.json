@@ -57,7 +57,6 @@
   "月末当前逾期 · 笔": "Overdue at month-end · count",
   "月末当前逾期 · 未偿本金": "Overdue at month-end · principal",
   "当月结清 · 笔": "Settled in month · count",
-  "生成时间（UTC+08:00）": "Generated (UTC+08:00)",
   "期末": "Period end",
   "2026-10 的结果已由来源重新提供，显示更正后的值。": "The source re-supplied 2026-10; corrected values are shown.",
   "来源单据类型": "Source document type",
@@ -179,7 +178,9 @@
   "来源单据类型：主合同、外销订单 · 金额为原币": "Source document types: Main contract, Export sales order · Amounts in original currency",
   "来源单据类型：主发票、外采发票 · 金额为原币": "Source document types: Main invoice, Purchase invoice · Amounts in original currency",
   "来源单据类型：主发票付款、外采付款 · 金额为原币": "Source document types: Main invoice payment, Outsourced purchase payment · Amounts in original currency",
-  "来源单据类型：主合同、外采订单 · 金额为原币": "Source document types: Main contract, Outsourced purchase order · Amounts in original currency"
+  "来源单据类型：主合同、外采订单 · 金额为原币": "Source document types: Main contract, Outsourced purchase order · Amounts in original currency",
+  "履约计数 · 笔": "Performance counts · No.",
+  "已更正": "Corrected"
  },
  "patterns": [
   [
@@ -283,8 +284,8 @@
    "Period subtotal \\1 — \\2 (UTC) · Month-end values as of \\3"
   ],
   [
-   "^按 UTC 自然月 · 覆盖 (\\S+) — (\\S+) · 生成 (.+)（(UTC[^）]*)）$",
-   "By UTC calendar month · Coverage \\1 — \\2 · Generated \\3 (\\4)"
+   "^按 UTC 自然月 · 覆盖 (\\S+) — (\\S+)$",
+   "By UTC calendar month · Coverage \\1 — \\2"
   ],
   [
    "^按 UTC 自然月 · 覆盖 (\\S+) — (\\S+) ·$",

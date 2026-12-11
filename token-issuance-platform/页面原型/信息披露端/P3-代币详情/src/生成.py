@@ -95,9 +95,9 @@ def short(v):
 
 def hx(v, kind='addr'):
     """kind：addr 链上地址（复制）；contract 合约地址、tx 交易哈希（复制 + 区块链浏览器）"""
-    label = {'addr': '复制完整地址', 'contract': '复制完整合约地址', 'tx': '复制完整交易哈希'}[kind]
+    label = {'addr': '复制完整地址', 'contract': '复制完整合约地址', 'tx': '复制完整交易哈希', 'hash': '复制完整文件哈希'}[kind]
     acts = f'<button class="hx-b" type="button" data-copy="{v}" title="{label}" aria-label="{label}">{COPY_I}</button>'
-    if kind != 'addr':
+    if kind in ('contract', 'tx'):
         acts += f'<button class="hx-b" type="button" data-explorer="{kind}" title="在区块链浏览器中打开" aria-label="在区块链浏览器中打开">{EXT_I}</button>'
     return f'<span class="hx"><span class="mono" title="{v}">{short(v)}</span>{acts}</span>'
 
@@ -275,7 +275,7 @@ def load_row(total, state='more', retry='tokens-more'):
         return end
     if state == 'fail':
         return (f'<div class="ld fail" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg>'
-                f'<span>更多代币暂时无法加载</span><a class="pill" href="#/{retry}">重新加载</a></div>')
+                f'<span>更多代币暂时无法取得</span><a class="pill" href="#/{retry}">重新加载</a></div>')
     return (f'<div class="ld" data-autoload role="status"><span class="spin" aria-hidden="true"></span><span>正在加载更多代币…</span></div>'
             + end.replace('<p class="ld-end">', '<p class="ld-end" hidden>'))
 
@@ -296,7 +296,7 @@ def grid(ts, fail=None, state=None):
     rows = ''.join(trow(t, fail.get(t[0])) for t in shown)
     rows += ''.join(trow(t, fail.get(t[0])).replace('<tr data-href=', '<tr data-more hidden data-href=', 1) for t in more)
     table = f'<div class="ttable"><table class="tt">{TT_HEAD}<tbody>{rows}</tbody></table></div>'
-    return '<div class="tokens whole">' + cards + '</div>' + table + load_row(len(ts), state)
+    return '<div class="tokens whole tv-cards">' + cards + '</div>' + table + load_row(len(ts), state)
 
 NOTE = '展示全部代币，包括已失效和已全部销毁的，按成功铸造时间由近到远排列。'
 
@@ -459,7 +459,7 @@ def sec_value(funder, burned=False, stale=False):
                     f('代币价值', f'{flag}800,000.000001 USD<small>未销毁数量 800,000.000001 DEMO-A × 当前有效单位价值 · 数量时点 {SYNC_OK}</small>'), cols='')
         hist = [(f'2026-09-15 14:20（UTC+08:00）{INIT}', '—', '1.00 USD', '1,000,000.000001 USD', hx(MINT_TX, 'tx')),
                 ('2026-10-20 10:00（UTC+08:00）', '1.00 USD', '0.98 USD', '980,000.000001 USD', hx('0x6e12a4f9c07d3b85e2a61f0c94d7b3e28a5c1f06d9e4b72a3c8f15e0d6a2b4c8', 'tx')),
-                (f'2026-11-25 11:00（UTC+08:00）{CUR}', '0.98 USD', '1.00 USD', '800,000.000001 USD', hx(VALUE_TX, 'tx'))]
+                (f'2026-11-25 11:00（UTC+08:00）{CUR}', '0.98 USD', '1.00 USD', '850,000.000001 USD', hx(VALUE_TX, 'tx'))]
     meta = f'单位：USD · 链上成功生效值 · 最近成功取得 {SYNC_OK}{TZ8}'
     if stale:
         meta = f'单位：USD · <span class="flag stale">未更新</span> 最近成功取得 {SYNC_OLD}{TZ8}'
@@ -478,8 +478,20 @@ FILES = [  # 类别, 名称, 所属, 提供方及类型, 提供时间, 哈希, �
     ('相关托管／法律／审计材料', '法律意见书（初稿）.pdf', '发行申请 ' + last4('AP-2026-000915'), '示例律师事务所（演示）· 法律机构', '2026-09-05', '0x0be6a3…77f1', 'void'),
 ]
 
+KNOWN_HASH = {'0x9f3c2a…5d6e': '0x9f3c2a7d51e8b04c6a1f2e93d7b58c40a6e1d2f39b7c84a05e6d1f2a3b4c5d6e',
+              '0x3f61…b7d2': '0x3f61a9d0c27e84b51f6d3a02e9c8b7f45d1a6e30c9b28f7d4e15a0c6b3f9b7d2'}
+
+def full_hash(abbr):
+    """演示数据：目录中的文件哈希为缩写，补成完整 32 字节值，可复制完整值（DISC-01-AC45）；与预览侧栏已有的完整值一致。"""
+    if abbr in KNOWN_HASH:
+        return KNOWN_HASH[abbr]
+    import hashlib
+    head, tail = abbr.split('…')
+    mid = hashlib.sha256(abbr.encode()).hexdigest()
+    return (head + mid)[:66 - len(tail)] + tail
+
 def frow(name, meta, hashv, act, void=False):
-    h = f'<span class="mono">哈希 {hashv}</span>' if hashv else ''
+    h = f'<span class="fh">哈希 {hx(full_hash(hashv), "hash")}</span>' if hashv else ''
     return (f'<div class="frow{" void" if void else ""}">{ic("i-file")}<div class="fn"><b>{name}</b><span>{meta}</span>{h}</div>'
             f'<div class="fa">{act}</div></div>')
 
@@ -523,7 +535,7 @@ def sec_locked():
               ('底层资产', ['底层可信资产', '有效确权申请', '合同与发票', '本笔应收回款', '上游采购与付款', '下游销售与收款', '业务资料', '提单航程与到港', '底层资产业务文件']),
               ('融资', ['准入与当前融资占用', '质押记录', '融资项目'])]
     cols = ''.join(f'<div class="lk-g"><h4>{g}</h4><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for g, xs in groups)
-    body = (f'<div class="lock-panel tall">{ic("i-lock", "ic lk")}<div><b>权限不足</b><p>以下内容需连接钱包，确认资格后查看。</p><div class="lk-cols">{cols}</div></div>'
+    body = (f'<div class="lock-panel tall">{ic("i-lock", "ic lk")}<div><b>权限不足</b><p>以下内容登录后查看。</p><div class="lk-cols">{cols}</div></div>'
             '<a class="pill solid" href="#/token-connect">连接钱包</a></div>')
     return f'<section class="sec tsec" data-sec="locked">{body}</section>'
 
@@ -562,9 +574,9 @@ def sec_asset(burned=False):
           doc('外采发票', 'PI-2026-0705', [('日期', '2026-07-05'), ('金额', '6,480,000.00 CNY'), ('所属合同', 'PC-2026-0620')]),
           doc('实际付款', '2026-07-10', [('付款方 → 收款方', '企业甲（演示）→ 示例车企 S（演示）'), ('原始整笔', '6,480,000.00 CNY'), ('已有美元值', '900,000.00 USD<small> · 汇率 7.2000 · 2026-07-10</small>'), ('流水号', last4('TX20263307'))])]
     mid = [doc('主合同', 'SC-2026-0715', [('买卖双方', '企业甲（演示）→ 示例买方 K（演示）'), ('日期', '2026-07-05'), ('金额', '3,672,500.00 AED'), ('价格条款', 'CIF 杰贝阿里'), ('付款条件', 'T/T 180 天'), ('关联', '主发票 1 张 · 车辆 12 辆 · 提单 2 份 · 保单 1 张')]),
-           doc('主发票', 'INV-2026-0731', [('所属合同', 'SC-2026-0715'), ('日期、金额与账期', '见上方应收')])]
+           doc('主发票', 'INV-2026-0731', [('所属合同', 'SC-2026-0715'), ('日期', '2026-07-31'), ('金额', '3,672,500.00 AED')])]
     down = [doc('外销合同 · 批售', 'DS-2026-0918', [('销售主体', '示例买方 K（演示）'), ('客户', '示例经销商 R（演示）'), ('日期', '2026-09-18'), ('金额', '1,150,000.00 USD'), ('车辆', '12 辆')]),
-            doc('出库', '2026-09-25', [('车辆', '12 辆'), ('出库单', last4('OUT-2026-0925'))]),
+            doc('出库', '2026-09-25', [('车辆', '12 辆'), ('出库单', 'OUT-2026-0925')]),
             doc('实际收款', '2026-10-20', [('付款方 → 收款方', '示例经销商 R（演示）→ 示例买方 K（演示）'), ('原始整笔', '690,000.00 USD'), ('本笔分摊', '来源未提供'), ('流水号', last4('TX20268812'))])]
     flow = ('<div class="flow3">'
             f'<div class="fcol"><h4>上游采购与付款 {tag("上游", "neutral")}</h4>{"".join(up)}</div>'
@@ -577,7 +589,7 @@ def sec_asset(burned=False):
           '<div class="kv"><span>美元待收</span><b>400,000.00<small>USD</small></b></div>'
           '<div class="kv"><span>回款比率</span><b>60.00%</b></div>'
           '<div class="kv"><span>回款结论</span><b>部分回款<small>适用 2026-12-08</small></b></div></div>')
-    pay = table(['收款日期', '付款方 → 收款方', '原币整笔', '计入本笔', '折算', '凭证'],
+    pay = table(['收款日期', '付款方 → 收款方', '原币整笔', '计入本笔', '折算', '流水号'],
                 [('2026-10-30', '示例买方 K（演示）→ 企业甲（演示）', '2,203,500.00 AED', '2,203,500.00 AED', '600,000.00 USD<small>汇率 3.6725 · 生效 2026-10-30</small>', last4('TX20261030')),
                  ('2026-12-05', '示例买方 K（演示）→ 企业甲（演示）', '900,000.00 AED<small>共享收款，关联 2 笔应收</small>', '暂计 450,000.00 AED<small>暂计，待来源确认</small>', '尚无美元结果', last4('TX20261205'))],
                 num=(2, 3))
@@ -667,7 +679,7 @@ def sec_pledge(fail=False):
                 f('质押价值', '500,000.00 USD<small>计价时点 2026-12-10 08:30（UTC+08:00）</small>'),
                 f('质押成功时间', '2026-11-22 10:15（UTC+08:00）'), fx('质押前地址', '0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc')],
                project('示例融资项目 P2（演示）', 'PRJ-2026-1002', '企业丁（演示）', 'issuer-nonissuer-funder', '融资中', '', c1))
-    r1 = pcard('PL-2026-000409', tag('已解押退回', 'neutral') + tag('执行 明确成功', 'neutral'),
+    r1 = pcard('PL-2026-000409', tag('已解押退回 · 不计入有效质押', 'neutral') + tag('执行 明确成功', 'neutral'),
                [f('质押主体', '企业甲（演示）'), f('质押数量', '申请 300,000.000000 DEMO-A<small>成功 300,000.000000 DEMO-A</small>'),
                 f('已退回数量', '300,000.000000 DEMO-A'), f('质押成功时间', '2026-10-12 09:40（UTC+08:00）'),
                 f('业务释放时间', '2026-11-18 17:00（UTC+08:00）'), f('转回成功时间', '2026-11-19 10:05（UTC+08:00）'),
@@ -703,9 +715,9 @@ def detail(sid, funder, top='', fail=False, stale=False):
 
 S.append(screen('token', '代币详情', '默认 · 公众', detail('token', False), connect='token-connect'))
 S.append(screen('token-funder', '代币详情', '已连接 · 可查看全部', detail('token-funder', True), wallet=WALLET, wallet_panel='token-wallet'))
-revert = (f'<div class="revert" role="status">{ic("i-alert")}<span><b>当前资格暂时无法确认，现在仅显示公开内容。</b>'
-          f'身份资料本次同步未成功，最近成功取得 {SYNC_OLD}{TZ8}。</span><a class="pill" href="#/token-wallet-stale">查看当前身份</a></div>')
-S.append(screen('token-revert', '代币详情', '资格暂时无法确认 · 回到公开内容',
+revert = (f'<div class="revert" role="status">{ic("i-alert")}<span><b>暂时无法确认可查看的内容，现在仅显示公开内容。</b>'
+          f'身份资料最近成功取得 {SYNC_OLD}{TZ8}。</span><a class="pill" href="#/token-wallet-stale">查看当前身份</a></div>')
+S.append(screen('token-revert', '代币详情', '暂时无法确认可查看的内容 · 仅显示公开内容',
                 detail('token-revert', False, top=revert).replace('href="#/token-connect"', 'href="#/token-wallet-stale"').replace('>连接钱包</a>', '>查看当前身份</a>'),
                 wallet=WALLET, wallet_panel='token-wallet-stale'))
 stale = (f'<div class="stale"><b>数据未更新</b><span>单位价值本次同步未成功，单位价值与代币价值为最近一次成功取得的结果：{SYNC_OLD}{TZ8}。</span>'
@@ -716,8 +728,8 @@ S.append(screen('token-fail', '代币详情', '读取失败：当前持有、质
 burned_body = ('<div class="wrap page">' + BACK + thead(True, burned=True)
                + seg('token-burned', True, asset_files=False)
                + g_token(True, burned=True)
-               + grp('g-asset', 'B · UNDERLYING ASSET', '底层资产', '本币没有业务资料与底层资产业务文件', sec_asset(burned=True))
-               + grp('g-fin', 'C · FINANCING', '融资', '本币没有准入记录与质押记录 · ' + got(SYNC_OK), sec_occupy_only()) + '</div>')
+               + grp('g-asset', 'B · UNDERLYING ASSET', '底层资产', got(SYNC_OK), sec_asset(burned=True))
+               + grp('g-fin', 'C · FINANCING', '融资', got(SYNC_OK), sec_occupy_only()) + '</div>')
 S.append(screen('token-burned', '代币详情', '已全部销毁 · 无持有、质押与业务资料，分区按已有数据出现', burned_body, wallet=WALLET, wallet_panel='token-wallet'))
 
 S.append(screen('token-missing', '代币详情', '代币不可读（不存在或未纳入披露）',

@@ -5,7 +5,7 @@
 首页内容对公众与资金方相同：没有融资统计、页面内连接钱包按钮、权限说明与排序说明（PRD 首页 1.2 设计约束）。
 
 画面（data-screen）：
-  home / home-funder / home-limited / home-revert       公众；已连接的资金方、未获得资金方阅读范围、当前资格暂时无法确认（首页内容相同，页头钱包面板不同）
+  home / home-funder / home-limited / home-revert       公众；已连接的资金方、未获得阅读范围、暂时无法确认可查看的内容（首页内容相同，页头钱包面板不同）
   home-empty / home-partial / home-stale / home-fail     空、不完整、数据未更新（保留旧值）、读取失败
 发行企业卡取自 ../../_shared/parts/issuer-cards.html，首页改为整卡可点击（whole_card：去掉箭头，卡片覆盖一个进入企业页的链接，
 “查看 N 枚代币”在覆盖层之上单独进入代币列表），写出 parts/home-issuers.html；缺口版本 parts/home-issuers-gap.html 同样处理。
@@ -120,10 +120,12 @@ def tcard(t, stale=False):
     slot_row = (f'<div><span>资产槽位 · 链上代币 ID</span><b>{slot} · {tid}</b></div>' if slot
                 else f'<div><span>链上代币 ID</span><b>{tid}</b></div>')
     burn_cls = 'info' if burn == '部分销毁' else 'neutral'
+    # 整卡进入代币详情（DISC-09-F03），原发行企业名称单独进入企业页，叠在整卡链接之上（与代币列表卡片相同）
     return f'''<article class="tcard">
+  <a class="tc-cover" href="#/token" aria-label="查看 示例应收代币 {s} 详情"></a>
   <div class="t-top">
     <span class="t-ico" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"><use href="#coin"/></svg></span>
-    <div class="t-id"><a class="t-name" href="#/token">示例应收代币 {s}</a><a class="t-iss" href="#/issuer">{iss}</a></div>
+    <div class="t-id"><span class="t-name">示例应收代币 {s}</span><a class="t-iss" href="#/issuer">{iss}</a></div>
     <span class="t-net"><svg class="net-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg>{net}</span>
   </div>
   <div class="t-metrics">
@@ -142,7 +144,7 @@ def tcard(t, stale=False):
 def tokens_sec(stale=False):
     head = ('<div class="sec-head"><div><span class="idx">02 · TOKENS</span><h2>代币</h2></div>'
             '<a class="link" href="#/tokens">查看全部代币 →</a></div>')
-    return (f'<section class="block home-tokens"><div class="wrap">\n{head}\n<div class="tokens">'
+    return (f'<section class="block home-tokens"><div class="wrap">\n{head}\n<div class="tokens whole">'
             + ''.join(tcard(t, stale) for t in TOKENS) + '</div>\n</div></section>\n')
 
 
@@ -191,14 +193,14 @@ BODY = HERO + ISSUERS + TOKENS_INC + TRACE
 out.append(screen('home', '默认 · 公众', BODY))
 # 已连接：首页内容与公众相同，只有页头显示钱包地址、钱包面板不同
 out.append(screen('home-funder', '已连接 · 资金方（首页内容与公众相同）', BODY, W + ' data-wallet-panel="wallet"'))
-out.append(screen('home-limited', '已连接 · 未获得资金方阅读范围（首页内容不变）', BODY, W + ' data-wallet-panel="wallet-nomatch"'))
-out.append(screen('home-revert', '已连接 · 当前资格暂时无法确认（首页内容不变）', BODY, W + ' data-wallet-panel="wallet-stale"'))
+out.append(screen('home-limited', '已连接 · 未获得阅读范围（首页内容不变）', BODY, W + ' data-wallet-panel="wallet-nomatch"'))
+out.append(screen('home-revert', '已连接 · 暂时无法确认可查看的内容（首页内容不变）', BODY, W + ' data-wallet-panel="wallet-stale"'))
 
 # 空：没有发行企业和代币；主视觉不放代币卡片
 empty_i = state_sec('01 · ISSUERS', '发行企业', f'<div class="state-box empty">{FILE}<div><b>当前没有可展示的发行企业</b></div></div>')
 empty_t = state_sec('02 · TOKENS', '代币', f'<div class="state-box empty">{FILE}<div><b>当前没有可展示的代币</b><p>可在代币列表中查看全部代币。</p></div>'
                     '<div class="acts"><a class="pill" href="#/tokens">进入代币列表</a></div></div>', '<a class="link" href="#/tokens">查看全部代币 →</a>')
-out.append(screen('home-empty', '空 · 尚无发行企业与代币', hero(chips=False, iss='0', tok='0', val='0.00') + empty_i + empty_t + TRACE))
+out.append(screen('home-empty', '空 · 尚无发行企业与代币', hero(chips=False, iss='0', tok='0', val='0') + empty_i + empty_t + TRACE))
 
 # 不完整：一枚代币缺初始单位价值；发行企业卡上企业丙 2026-08 无数据（卡片字段按发行企业列表定义）
 out.append(screen('home-partial', '数据不完整 · 缺初始单位价值与企业缺月',

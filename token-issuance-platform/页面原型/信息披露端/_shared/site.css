@@ -426,6 +426,9 @@ html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filte
 .ihero p,.ihero .hk span,.ihero .hk em,.ihero .hk b small,.ihero .ih-f span,.ihero .ih-f .src-none{color:var(--on-blue-soft)}
 .ihero .hk b,.ihero .hk b.locked,.ihero .ih-f b,.ihero .who{color:var(--on-blue)!important}
 .ihero .who,.ihero .ih-f .src{border-color:var(--on-blue-line);color:var(--on-blue)}
+/* 企业页整页一个最近成功取得时间（DISC-06-A49） */
+.ih-time{font-size:13px;white-space:nowrap;padding-top:6px}
+.ihero .ih-time{color:var(--on-blue-soft)}
 .ihero .hkpis{border-top-color:var(--on-blue-line)}
 .ihero .hk{border-right-color:var(--on-blue-line)}
 .ihero .hk:last-child{border-right:0}
@@ -548,7 +551,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .vt button[aria-pressed="true"]{background:var(--wave-card);color:var(--wave-brand);box-shadow:0 1px 3px rgba(22,22,22,.12)}
 .vt button:focus-visible{outline:2px solid var(--wave-brand);outline-offset:1px}
 .ttable{background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);overflow-x:auto}
-html:not([data-tview="cards"]) .tokens.whole{display:none}
+html:not([data-tview="cards"]) .tokens.tv-cards{display:none}
 html[data-tview="cards"] .ttable{display:none}
 .tt{width:100%;border-collapse:collapse;font-size:14px;min-width:1060px}
 .tt th{padding:14px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--wave-muted-ink);border-bottom:1px solid var(--wave-line-soft);vertical-align:bottom}
