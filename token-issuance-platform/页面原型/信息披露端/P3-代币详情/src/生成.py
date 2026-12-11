@@ -76,13 +76,6 @@ def screen(sid, group, title, body, nav='tokens', **attrs):
     return (f'<div class="screen" data-screen="{sid}" data-nav="{nav}" data-group="{group}" data-title="{title}"{extra}>\n'
             f'{body}\n</div><!--/screen-->')
 
-def crumbs(*items):
-    out = ['<a href="#/home">首页</a>']
-    for label, href in items[:-1]:
-        out.append(f'<i>/</i><a href="#/{href}">{label}</a>')
-    out.append(f'<i>/</i><span aria-current="page">{items[-1][0]}</span>')
-    return '<nav class="crumbs" aria-label="位置">' + ''.join(out) + '</nav>'
-
 def f(label, value, cls=''):
     c = f' class="f {cls}"' if cls else ' class="f"'
     return f'<div{c}><span>{label}</span><b>{value}</b></div>'
@@ -258,9 +251,9 @@ def pager(total, page=1, size=9, base='tokens', open_=None):
     return (f'<nav class="pg" aria-label="分页"><span class="pg-sum">共 {total} 枚 · 第 {page} / {pages} 页</span>'
             f'<div class="pg-nums">{prev}{"".join(nums)}{nxt}</div><div class="pg-r">{size_dd}{jump}</div></nav>')
 
-def list_page(body, crumb, head_note, top='', back=''):
+def list_page(body, head_note, top='', back=''):
     head = f'<div class="page-head"><div><h1>代币</h1><p>{head_note}</p></div></div>'
-    return f'<div class="wrap page">{crumbs(*crumb)}{back}{top}{head}{body}</div>'
+    return f'<div class="wrap page">{back}{top}{head}{body}</div>'
 
 def grid(ts, fail=None):
     fail = fail or {}
@@ -275,7 +268,7 @@ def all_list(sid, title, page=1, size=9, open_=None):
     ts = TOKENS[:9] if (size == 9 and page == 1) else (TOKENS[9:] if page == 2 else TOKENS)
     attrs = {'close': 'tokens'} if open_ else {}
     S.append(screen(sid, '代币列表', title,
-                    list_page(fbar(open_=open_) + grid(ts) + pager(len(TOKENS), page, size, open_=open_), [('代币', '')], NOTE), **attrs))
+                    list_page(fbar(open_=open_) + grid(ts) + pager(len(TOKENS), page, size, open_=open_), NOTE), **attrs))
 
 all_list('tokens', '默认 · 全部，第 1 页（公众与已连接相同）')
 all_list('tokens-dd-issuer', '原发行企业下拉展开 · 单选，可输入搜索', open_='issuer')
@@ -287,23 +280,19 @@ all_list('tokens-s18', '每页 18 条 · 共 1 页', size=18)
 
 jia = [t for t in TOKENS if t[1] == '企业甲（演示）']
 S.append(screen('tokens-issuer', '代币列表', '按原发行企业筛选 · 企业甲（从企业页进入）',
-                list_page(fbar(iss='企业甲（演示）', base='tokens-issuer', clear=True) + grid(jia) + pager(len(jia), base='tokens-issuer'),
-                          [('发行企业', 'issuers'), ('企业甲（演示）', 'issuer'), ('代币', '')], NOTE,
+                list_page(fbar(iss='企业甲（演示）', base='tokens-issuer', clear=True) + grid(jia) + pager(len(jia), base='tokens-issuer'), NOTE,
                           back='<a class="back" href="#/issuer">← 返回 企业甲（演示）</a>')))
 
 S.append(screen('tokens-empty', '代币列表', '空 · 当前筛选条件下没有代币',
                 list_page(fbar(iss='企业丙（演示）', net=NET_B, base='tokens-empty', clear=True)
-                          + state_box('当前筛选条件下没有代币', '', '<a class="pill solid" href="#/tokens">清除筛选</a>', empty=True),
-                          [('代币', '')], NOTE)))
+                          + state_box('当前筛选条件下没有代币', '', '<a class="pill solid" href="#/tokens">清除筛选</a>', empty=True), NOTE)))
 
 S.append(screen('tokens-fail', '代币列表', '读取失败（代表性异常）',
-                list_page(fbar(base='tokens-fail').replace(TIME_LINE, '') + state_box('代币列表暂时无法取得', '本次读取未成功，可重新读取。', '<button class="pill solid" type="button">重新读取</button>'),
-                          [('代币', '')], NOTE)))
+                list_page(fbar(base='tokens-fail').replace(TIME_LINE, '') + state_box('代币列表暂时无法取得', '本次读取未成功，可重新读取。', '<button class="pill solid" type="button">重新读取</button>'), NOTE)))
 
 part_fail = {'C': {'qty'}, 'B': {'valid'}, 'H': {'val'}}
 S.append(screen('tokens-partial', '代币列表', '单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值',
-                list_page(fbar(base='tokens-partial') + grid(TOKENS[:9], part_fail) + pager(len(TOKENS), base='tokens-partial'),
-                          [('代币', '')], NOTE)))
+                list_page(fbar(base='tokens-partial') + grid(TOKENS[:9], part_fail) + pager(len(TOKENS), base='tokens-partial'), NOTE)))
 
 # ======================= 代币详情：分区片段 =======================
 def thead(funder, burned=False, stale_val=False):
@@ -655,7 +644,6 @@ def sec_occupy_only():
 
 # ======================= 代币详情：页面 =======================
 BACK = '<a class="back" href="#/tokens-issuer">← 返回代币列表</a>'
-CRUMB_A = [('代币', 'tokens'), ('示例应收代币 A', '')]
 
 G_FIN = '只展示本币的质押记录及其所属项目，不展示放款、还款等融资金额 · ' + got(SYNC_OK)
 
@@ -666,7 +654,7 @@ def g_token(funder, burned=False, fail=False, stale=False):
     return grp('g-token', 'A · TOKEN', '代币信息', '', body)
 
 def detail(sid, funder, top='', fail=False, stale=False):
-    body = [crumbs(*CRUMB_A), BACK, top, thead(funder, stale_val=stale), seg(sid, funder), g_token(funder, fail=fail, stale=stale)]
+    body = [BACK, top, thead(funder, stale_val=stale), seg(sid, funder), g_token(funder, fail=fail, stale=stale)]
     if funder:
         asset = sec_asset()
         body += [grp('g-asset', 'B · UNDERLYING ASSET', '底层资产', '', asset + sec_industry() + ASSET_FILES),
@@ -687,7 +675,7 @@ stale = (f'<div class="stale"><b>数据未更新</b><span>单位价值本次同�
 S.append(screen('token-fail', '代币详情', '读取失败：当前持有、质押记录暂时无法取得；单位价值未更新（代表性异常）',
                 detail('token-fail', True, top=stale, fail=True, stale=True), wallet=WALLET, wallet_panel='token-wallet'))
 
-burned_body = ('<div class="wrap page">' + crumbs(('代币', 'tokens'), ('示例应收代币 G', '')) + BACK + thead(True, burned=True)
+burned_body = ('<div class="wrap page">' + BACK + thead(True, burned=True)
                + seg('token-burned', True, asset_files=False)
                + g_token(True, burned=True)
                + grp('g-asset', 'B · UNDERLYING ASSET', '底层资产', '本币没有行业资料与底层资产业务文件', sec_asset(burned=True))
@@ -695,7 +683,7 @@ burned_body = ('<div class="wrap page">' + crumbs(('代币', 'tokens'), ('示例
 S.append(screen('token-burned', '代币详情', '已全部销毁 · 无持有、质押与行业资料，分区按已有数据出现', burned_body, wallet=WALLET, wallet_panel='token-wallet'))
 
 S.append(screen('token-missing', '代币详情', '代币不可读（不存在或未纳入披露）',
-                '<div class="wrap page">' + crumbs(('代币', 'tokens'), ('代币', '')) + '<div class="page-head"><div><h1>代币</h1></div></div>'
+                '<div class="wrap page"><div class="page-head"><div><h1>代币</h1></div></div>'
                 + state_box('无法阅读该代币', '该代币不存在或未纳入披露。', '<a class="pill" href="#/tokens">返回代币列表</a>') + '</div>'))
 
 # ======================= 底层资产业务文件原文（提单） =======================
