@@ -403,3 +403,21 @@ html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filte
 .issuers.whole .ec-foot{z-index:2}
 .ec-id span.ec-name{font-weight:700;font-size:17px;color:var(--on-blue)}
 .trace .step p:last-child{margin-bottom:0;min-height:0}
+
+/* ---------- WS-759 修订：企业页头与发行企业卡同色（蓝色渐变），统计月份为只读下拉样式，经营统计发票项为主 ---------- */
+.ihero{background:linear-gradient(150deg,var(--issuer-a) 0%,var(--issuer-b) 55%,var(--issuer-c) 100%);color:var(--on-blue);box-shadow:0 18px 40px rgba(36,66,214,.22)}
+.ihero::before{background:repeating-conic-gradient(from 0deg,var(--on-blue-line) 0 .5deg,transparent .5deg 3deg);opacity:.8}
+.ihero::after{border:0;right:60px;top:-90px;width:320px;height:320px;background:radial-gradient(closest-side,var(--issuer-glow),transparent)}
+.ihero .i-avatar.inv{background:var(--on-blue);color:var(--issuer-b)}
+.ihero .eyebrow-d{color:var(--on-blue-soft)}
+.ihero h1{color:var(--on-blue)}
+.ihero p,.ihero .hk span,.ihero .hk em,.ihero .hk b small,.ihero .ih-f span,.ihero .ih-f .src-none{color:var(--on-blue-soft)}
+.ihero .hk b,.ihero .hk b.locked,.ihero .ih-f b,.ihero .who{color:var(--on-blue)!important}
+.ihero .who,.ihero .ih-f .src{border-color:var(--on-blue-line);color:var(--on-blue)}
+.ihero .hkpis{border-top-color:var(--on-blue-line)}
+.ihero .hk{border-right-color:var(--on-blue-line)}
+.ihero .hk:last-child{border-right:0}
+.pselect{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 34px 0 12px;border:1.5px solid var(--wave-line);border-radius:var(--radius-ctrl);background:var(--wave-card);font-size:13px;font-weight:700;color:var(--wave-copy);cursor:default;user-select:none;white-space:nowrap}
+.pselect::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.5px solid var(--wave-muted-ink);border-bottom:1.5px solid var(--wave-muted-ink);transform:rotate(45deg)}
+.ops-grp .kv.core{background:var(--wave-card);box-shadow:inset 0 0 0 1.5px var(--issuer-b)}
+.ops-grp .kv.core span{color:var(--issuer-b);font-weight:700}

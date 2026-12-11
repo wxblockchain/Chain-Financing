@@ -136,7 +136,14 @@
   "该企业不存在或未纳入披露。": "The company does not exist or is not included in disclosure.",
   "明细暂时无法取得": "Details temporarily unavailable",
   "本次读取未成功，可重新读取或返回企业页。": "This read did not succeed. Retry or go back to the issuer page.",
-  "：权限不足": ": Restricted"
+  "：权限不足": ": Restricted",
+  "发票、回款与付款，销售与采购的笔数与金额": "Invoices, collections and payments, sales and purchase counts and amounts",
+  "月度销售发票与采购发票金额": "Monthly sales and purchase invoice amounts",
+  "采购发票": "Purchase invoices",
+  "采购发票 · 张": "Purchase invoices · count",
+  "采购发票 · 金额": "Purchase invoices · amount",
+  "销售发票与采购发票的张数与金额，回款与付款金额，销售与采购的笔数与金额": "Sales and purchase invoice counts and amounts, collection and payment amounts, sales and purchase counts and amounts",
+  "销售发票与采购发票金额，合同，按月，单位 USD": "Sales and purchase invoice amounts, contracts, by month, in USD"
  },
  "patterns": [
   [
@@ -270,6 +277,14 @@
   [
    "^(\\d{4}-\\d{2}) · 供应商数 (\\d+) 家$",
    "\\1 · Suppliers \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 销售发票 (.+)$",
+   "\\1 · Sales invoices \\2"
+  ],
+  [
+   "^(\\d{4}-\\d{2}) · 采购发票 (.+)$",
+   "\\1 · Purchase invoices \\2"
   ]
  ]
 }

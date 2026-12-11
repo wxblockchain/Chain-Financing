@@ -40,20 +40,21 @@ OPS_M = ['2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026
 OPS_GAP = 3   # 2026-07 来源没有该月数据
 def _g(v):  # 在缺口月份插入 GAP
     return v[:OPS_GAP] + [GAP] + v[OPS_GAP:]
-OPS = {  # (来源单据类型, 币种) → 各统计项；采购发票来源从未提供
+OPS = {  # (来源单据类型, 币种) → 各统计项；订单没有发票层，发票项为“不适用”
     ('合同', 'USD'): dict(sc=_g([2, 3, 2, 3, 2, 4, 3]), sa=_g([380000, 420000, 350000, 510000, 300000, 560000, 470000]),
                          ic=_g([2, 2, 2, 3, 2, 3, 3]), ia=_g([350000, 400000, 330000, 480000, 290000, 520000, 450000]),
                          rc=_g([300000, 360000, 410000, 390000, 420000, 300000, 520000]),
                          pc=_g([1, 2, 2, 2, 1, 3, 2]), pa=_g([260000, 310000, 240000, 330000, 190000, 400000, 350000]),
-                         pp=_g([200000, 280000, 260000, 300000, 210000, 330000, 360000])),
+                         pp=_g([200000, 280000, 260000, 300000, 210000, 330000, 360000]),
+                         pic=_g([1, 2, 2, 2, 1, 2, 2]), pia=_g([240000, 300000, 240000, 310000, 190000, 380000, 340000])),
     ('合同', 'CNY'): dict(sc=_g([0, 1, 0, 0, 1, 0, 1]), sa=_g([0, 850000, 0, 0, 620000, 0, 900000]),
                          ic=_g([0, 1, 0, 0, 1, 0, 1]), ia=_g([0, 850000, 0, 0, 620000, 0, 900000]),
                          rc=_g([0, 0, 850000, 0, 0, 620000, 0]),
-                         pc=_g([0] * 7), pa=_g([0] * 7), pp=_g([0] * 7)),
+                         pc=_g([0] * 7), pa=_g([0] * 7), pp=_g([0] * 7), pic=_g([0] * 7), pia=_g([0] * 7)),
     ('订单', 'USD'): dict(sc=_g([1, 0, 1, 2, 1, 0, 1]), sa=_g([45000, 0, 38000, 82000, 41000, 0, 52000]),
                          ic=[NA] * 8, ia=[NA] * 8,
                          rc=_g([45000, 0, 38000, 0, 82000, 41000, 0]),
-                         pc=_g([0] * 7), pa=_g([0] * 7), pp=_g([0] * 7)),
+                         pc=_g([0] * 7), pa=_g([0] * 7), pp=_g([0] * 7), pic=[NA] * 8, pia=[NA] * 8),
 }
 CUST = {'合同': (_g([4, 5, 4, 6, 4, 6, 5]), _g([2, 3, 3, 3, 2, 4, 3])),   # (客户数, 供应商数)，按 月份 × 来源单据类型
         '订单': (_g([1, 0, 1, 2, 1, 0, 1]), _g([0, 0, 0, 0, 0, 0, 0]))}
@@ -261,7 +262,7 @@ def fin_section(funder=True, stale=False, href_detail='#/fin-detail', lock_href=
     if stale:
         meta = f'按 UTC 自然月 · 覆盖 {FIN_RANGE} · <span class="flag stale">未更新</span> 最近成功取得 {SYNC_OLD}{TZ8}'
     link = f'<a class="link" href="{href_detail}">查看全部明细 →</a>'
-    period = f'<div class="pbar"><span>统计月份</span><button class="fchip" type="button" aria-current="true">{FIN_RANGE}（UTC）▾</button></div>'
+    period = f'<div class="pbar"><span>统计月份</span><span class="pselect">{FIN_RANGE}（UTC）</span></div>'
     counts = (f'<div class="panel"><div class="chart-h"><b>月度业务计数</b><span class="unit">笔 · 各项分别统计，不相加</span></div>'
               + mini_counts(FIN_M, [('已成立项目数', FIN['proj']), ('已发布需求数', FIN['dem']), ('成功融资笔数', FIN['loan'])]) + '</div>')
     if funder:
@@ -290,8 +291,8 @@ def ops_section(funder=True, fail=False, lock_href='#/issuer-connect', lock_btn=
     if fail:
         return (f'<section class="sec">{sec_head("02 · OPERATIONS", "企业经营月度统计", "本企业与直接交易方 · 原币，不折算")}'
                 + state_box('经营统计暂时无法取得', '本次读取未成功，可重新读取。', '<button class="pill solid" type="button">重新读取</button>') + '</section>')
-    chips = ('<div class="pbar"><span>统计月份</span><button class="fchip" type="button" aria-current="true">'
-             f'{OPS_RANGE} ▾</button><span class="pbar-sep"></span><span>来源单据类型</span>'
+    chips = ('<div class="pbar"><span>统计月份</span><span class="pselect">'
+             f'{OPS_RANGE}</span><span class="pbar-sep"></span><span>来源单据类型</span>'
              '<button class="fchip" type="button" aria-pressed="true">合同</button><button class="fchip" type="button" aria-pressed="false">订单</button>')
     if funder:
         chips += '<span class="pbar-sep"></span><span>币种</span><button class="fchip" type="button" aria-pressed="true">USD</button><button class="fchip" type="button" aria-pressed="false">CNY</button>'
@@ -304,19 +305,24 @@ def ops_section(funder=True, fail=False, lock_href='#/issuer-connect', lock_btn=
             + line_chart(OPS_M, [('客户数', 's1', CUST['合同'][0]), ('供应商数', 's2', CUST['合同'][1])], '客户数与供应商数，合同，按月', '家')
             + f'<p class="note">2026-07 来源没有该月数据。</p></div>')
     if funder:
+        def inv(cnt, amt):
+            return f'<b data-en="{cnt} invoices<small>{money(amt)} USD</small>">{cnt} 张<small>{money(amt)} USD</small></b>'
+        def doc(cnt, amt):
+            return f'<b data-en="{cnt} documents<small>{money(amt)} USD</small>">{cnt} 笔<small>{money(amt)} USD</small></b>'
         tiles = (f'<div class="ops-grp"><h3>销售与回款 <small>{OPS_M[last]} · 合同 · USD</small></h3><div class="ctiles c3">'
-                 f'<div class="kv"><span>销售</span><b data-en="{d["sc"][last]} documents<small>{money(d["sa"][last])} USD</small>">{d["sc"][last]} 笔<small>{money(d["sa"][last])} USD</small></b></div>'
-                 f'<div class="kv"><span>销售发票</span><b data-en="{d["ic"][last]} invoices<small>{money(d["ia"][last])} USD</small>">{d["ic"][last]} 张<small>{money(d["ia"][last])} USD</small></b></div>'
-                 f'<div class="kv"><span>销售回款</span><b>{money(d["rc"][last])}<small>USD</small></b></div></div></div>'
-                 f'<div class="ops-grp"><h3>采购与支付 <small>{OPS_M[last]} · 合同 · USD</small></h3><div class="ctiles c3">'   # 采购发票来源未提供，不展示
-                 f'<div class="kv"><span>采购</span><b data-en="{d["pc"][last]} documents<small>{money(d["pa"][last])} USD</small>">{d["pc"][last]} 笔<small>{money(d["pa"][last])} USD</small></b></div>'
-                 f'<div class="kv"><span>采购付款</span><b>{money(d["pp"][last])}<small>USD</small></b></div></div></div>')
-        chart = (f'<div class="chart-box"><div class="chart-h"><b>月度销售与采购金额</b>' + legend(('销售', 's1'), ('采购', 's2'))
+                 f'<div class="kv core"><span>销售发票</span>{inv(d["ic"][last], d["ia"][last])}</div>'
+                 f'<div class="kv"><span>销售回款</span><b>{money(d["rc"][last])}<small>USD</small></b></div>'
+                 f'<div class="kv"><span>销售</span>{doc(d["sc"][last], d["sa"][last])}</div></div></div>'
+                 f'<div class="ops-grp"><h3>采购与支付 <small>{OPS_M[last]} · 合同 · USD</small></h3><div class="ctiles c3">'
+                 f'<div class="kv core"><span>采购发票</span>{inv(d["pic"][last], d["pia"][last])}</div>'
+                 f'<div class="kv"><span>采购付款</span><b>{money(d["pp"][last])}<small>USD</small></b></div>'
+                 f'<div class="kv"><span>采购</span>{doc(d["pc"][last], d["pa"][last])}</div></div></div>')
+        chart = (f'<div class="chart-box"><div class="chart-h"><b>月度销售发票与采购发票金额</b>' + legend(('销售发票', 's1'), ('采购发票', 's2'))
                  + '<span class="unit">USD · 合同 · 原币</span></div>'
-                 + bar_chart(OPS_M, [('销售', 's1', d['sa']), ('采购', 's2', d['pa'])], '销售与采购金额，合同，按月，单位 USD', 'USD') + '</div>')
+                 + bar_chart(OPS_M, [('销售发票', 's1', d['ia']), ('采购发票', 's2', d['pia'])], '销售发票与采购发票金额，合同，按月，单位 USD', 'USD') + '</div>')
         left = f'<div class="panel">{tiles}<p class="note">所选月份含无数据月份（2026-07），不形成期间合计；上方为最近月份的值。</p>{chart}</div>'
     else:
-        left = '<div class="panel">' + lock_panel('销售、采购的笔数与金额，发票张数与金额，回款与付款金额', lock_href, lock_btn) + '</div>'
+        left = '<div class="panel">' + lock_panel('销售发票与采购发票的张数与金额，回款与付款金额，销售与采购的笔数与金额', lock_href, lock_btn) + '</div>'
     return (f'<section class="sec">{sec_head("02 · OPERATIONS", "企业经营月度统计", meta, link)}{chips}'
             f'<div class="g2">{left}{cust}</div></section>')
 
@@ -357,7 +363,8 @@ def token_section(funder=True, nonissuer=False, lock_href='#/issuer-connect', lo
             f'<div class="g2 even">{tok}{pledge}</div></section>')
 
 def page(body, crumb_items, top=''):
-    return f'{top}<div class="wrap page">{crumbs(*crumb_items)}{body}</div>'
+    nav = crumbs(*crumb_items) if crumb_items else ''   # 一级导航页（发行企业列表）不展示面包屑
+    return f'{top}<div class="wrap page">{nav}{body}</div>'
 
 ISSUER_CRUMB = [('发行企业', 'issuers'), ('企业甲（演示）', '')]
 
@@ -366,13 +373,13 @@ S = []
 S.append('<!-- 企业信息（DISC-06）：阶段 2（WS-759）。本文件由 src/生成.py 生成，请改生成器，勿手改。 -->')
 list_head = '<div class="page-head"><div><h1>发行企业</h1><p>共 3 家 · 按最近一次成功铸造时间由近到远排列</p></div></div>'
 S.append(screen('issuers', '发行企业列表', '默认（公众与已连接相同）',
-                page(list_head + '<div class="issuers"><!--@include parts/issuer-cards.html--></div>', [('发行企业', '')])))
+                page(list_head + '<div class="issuers whole"><!--@include parts/issuer-cards.html--></div>', [])))
 S.append(screen('issuers-empty', '发行企业列表', '空 · 尚无已披露的发行企业',
                 page('<div class="page-head"><div><h1>发行企业</h1></div></div>'
-                     + state_box('当前没有已披露的发行企业', '', '<a class="pill" href="#/home">返回首页</a>', empty=True), [('发行企业', '')])))
+                     + state_box('当前没有已披露的发行企业', '', '<a class="pill" href="#/home">返回首页</a>', empty=True), [])))
 S.append(screen('issuers-fail', '发行企业列表', '读取失败（代表性异常）',
                 page('<div class="page-head"><div><h1>发行企业</h1></div></div>'
-                     + state_box('发行企业暂时无法取得', '本次读取未成功，可重新读取。', '<button class="pill solid" type="button">重新读取</button>'), [('发行企业', '')])))
+                     + state_box('发行企业暂时无法取得', '本次读取未成功，可重新读取。', '<button class="pill solid" type="button">重新读取</button>'), [])))
 
 # ======================= 企业页 =======================
 def issuer_body(funder, **kw):
@@ -435,7 +442,7 @@ nd_chart = ('<div class="chart-box"><div class="chart-h"><b>月度成功融资�
             + '<span class="unit">USDT</span></div>'
             + bar_chart(FIN_M, [('成功融资本金', 's1', ND['prin']), ('已还本金', 's2', ND['rp'])], '企业丁成功融资本金与已还本金，按月，单位 USDT', 'USDT') + '</div>')
 nd_fin_f = (f'<section class="sec">{sec_head("01 · FINANCING", "企业融资月度统计", nd_meta, nd_link.replace("fin-detail-public", "fin-detail"))}'
-            f'<div class="pbar"><span>统计月份</span><button class="fchip" type="button" aria-current="true">{FIN_RANGE}（UTC）▾</button></div>'
+            f'<div class="pbar"><span>统计月份</span><span class="pselect">{FIN_RANGE}（UTC）</span></div>'
             f'<div class="g2"><div class="panel">{nd_tiles}{nd_chart}</div>{nd_counts}</div></section>')
 nd_pledge = ('<section class="sec">' + sec_head('03 · TOKENS &amp; PLEDGE', '代币与质押', '本企业作为实际融资企业的项目')
              + '<div class="g2 even"><div class="panel"><div class="chart-h"><b>企业代币统计</b></div>'
@@ -447,8 +454,7 @@ nd_pledge = ('<section class="sec">' + sec_head('03 · TOKENS &amp; PLEDGE', '�
              + '<div class="kv"><span>质押价值 · 计价时点 2026-11-30</span><b>1,240,000.00<small>USD</small></b></div></div>'
              + '<p class="note">具体质押记录在各代币详情中查看。</p></div></div></section>')
 S.append(screen('issuer-nonissuer-funder', '企业页', '从代币详情进入的实际融资企业 · 无发行记录 · 已连接',
-                page('<a class="back" href="#/token-funder">← 返回 示例应收代币 A</a>'
-                     + hero(funder=True, name='企业丁（演示）', av='丁', eyebrow='ENTERPRISE · 实际融资企业',
+                page(hero(funder=True, name='企业丁（演示）', av='丁', eyebrow='ENTERPRISE · 实际融资企业',
                             fields=nd_fields + [('企业编号', '<span class="mask">********0417</span>'), ('企业登记号码', '<span class="mask">*****7732</span>'), ('业务角色', '融资企业')], kpis=nd_kpis_f)
                      + nd_fin_f + nd_ops + nd_pledge,
                      [('代币', 'tokens'), ('示例应收代币 A', 'token-funder'), ('企业丁（演示）', '')]),
@@ -490,10 +496,10 @@ def fin_table(funder):
 def ops_table(funder):
     if funder:
         hdr1 = ('<tr><th rowspan="2" class="stick">月份</th><th rowspan="2">来源单据类型</th><th rowspan="2">币种</th>'
-                '<th colspan="5" class="grp">销售与回款</th><th colspan="3" class="grp">采购与支付</th><th colspan="2" class="grp">往来方 · 家</th><th rowspan="2">生成时间（UTC+08:00）</th></tr>')
-        hdr2 = ('<tr><th>销售 · 笔</th><th>销售 · 金额</th><th>销售发票 · 张</th><th>销售发票 · 金额</th><th>销售回款</th>'
-                '<th>采购 · 笔</th><th>采购 · 金额</th><th>采购付款</th><th>客户数</th><th>供应商数</th></tr>')
-        ncol = 14
+                '<th colspan="5" class="grp">销售与回款</th><th colspan="5" class="grp">采购与支付</th><th colspan="2" class="grp">往来方 · 家</th><th rowspan="2">生成时间（UTC+08:00）</th></tr>')
+        hdr2 = ('<tr><th>销售发票 · 张</th><th>销售发票 · 金额</th><th>销售回款</th><th>销售 · 笔</th><th>销售 · 金额</th>'
+                '<th>采购发票 · 张</th><th>采购发票 · 金额</th><th>采购付款</th><th>采购 · 笔</th><th>采购 · 金额</th><th>客户数</th><th>供应商数</th></tr>')
+        ncol = 16
     else:
         hdr1 = '<tr><th class="stick">月份</th><th>来源单据类型</th><th>客户数 · 家</th><th>供应商数 · 家</th><th>生成时间（UTC+08:00）</th></tr>'
         hdr2 = ''
@@ -516,8 +522,8 @@ def ops_table(funder):
             th = f'<th class="stick" rowspan="{len(keys)}">{m}</th>' if j == 0 else ''
             def val(v, f=money):
                 return '<span class="na-t">不适用</span>' if v == NA else f(v)
-            c = (f'<td class="l">{t}</td><td class="l">{cur}</td><td>{val(d["sc"][i], str)}</td><td>{val(d["sa"][i])}</td><td>{val(d["ic"][i], str)}</td><td>{val(d["ia"][i])}</td><td>{money(d["rc"][i])}</td>'
-                 f'<td>{d["pc"][i]}</td><td>{money(d["pa"][i])}</td><td>{money(d["pp"][i])}</td>')
+            c = (f'<td class="l">{t}</td><td class="l">{cur}</td><td>{val(d["ic"][i], str)}</td><td>{val(d["ia"][i])}</td><td>{money(d["rc"][i])}</td><td>{val(d["sc"][i], str)}</td><td>{val(d["sa"][i])}</td>'
+                 f'<td>{val(d["pic"][i], str)}</td><td>{val(d["pia"][i])}</td><td>{money(d["pp"][i])}</td><td>{d["pc"][i]}</td><td>{money(d["pa"][i])}</td>')
             # 客户数、供应商数按 月份 × 来源单据类型，不按币种拆分
             if (t, cur) == ('合同', 'USD'):
                 c += f'<td rowspan="2">{CUST["合同"][0][i]}</td><td rowspan="2">{CUST["合同"][1][i]}</td>'
@@ -542,11 +548,10 @@ def detail_page(kind, funder, back, top='', note=''):
         crumb = '经营统计全部明细'
     lockbar = ''
     if not funder:
-        what = '金额与履约项' if kind == 'fin' else '销售、采购的笔数与金额，发票，回款与付款'
+        what = '金额与履约项' if kind == 'fin' else '发票、回款与付款，销售与采购的笔数与金额'
         lockbar = (f'<div class="lock-bar">{ic("i-lock", "ic lk")}<span><b>{what}</b>：权限不足</span>'
                    f'<a class="pill solid" href="{note or "#/issuer-connect"}">{"查看当前身份" if note else "连接钱包"}</a></div>')
-    body = (f'<a class="back" href="#/{back}">← 返回 企业甲（演示）</a>'
-            f'<div class="page-head"><div><h1>{title}</h1><p class="d-meta">{meta}</p></div></div>'
+    body = (f'<div class="page-head"><div><h1>{title}</h1><p class="d-meta">{meta}</p></div></div>'
             f'{lockbar}<div class="panel tbl-panel">{table}<p class="note">{foot}</p></div>')
     return top + f'<div class="wrap page">{crumbs(("发行企业", "issuers"), ("企业甲（演示）", back), (crumb, ""))}{body}</div>'
 
@@ -561,7 +566,7 @@ S.append(screen('ops-detail', '企业经营月度统计 · 全部明细', '已�
 S.append(screen('ops-detail-public', '企业经营月度统计 · 全部明细', '公众 · 只含客户数与供应商数', detail_page('ops', False, 'issuer'), connect='issuer-connect'))
 S.append(screen('detail-fail', '企业经营月度统计 · 全部明细', '明细读取失败（代表性异常）',
                 f'<div class="wrap page">{crumbs(("发行企业", "issuers"), ("企业甲（演示）", "issuer-funder"), ("经营统计全部明细", ""))}'
-                '<a class="back" href="#/issuer-funder">← 返回 企业甲（演示）</a><div class="page-head"><div><h1>企业经营月度统计 · 全部明细</h1></div></div>'
+                '<div class="page-head"><div><h1>企业经营月度统计 · 全部明细</h1></div></div>'
                 + state_box('明细暂时无法取得', '本次读取未成功，可重新读取或返回企业页。',
                             '<a class="pill" href="#/issuer-funder">返回企业页</a><button class="pill solid" type="button">重新读取</button>') + '</div>',
                 wallet=WALLET, wallet_panel='issuer-wallet'))
