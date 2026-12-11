@@ -114,3 +114,38 @@
     if (nav) nav.querySelectorAll('a').forEach(function (x) { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
   });
 })();
+/* WS-760：代币列表筛选下拉（展开态为独立画面，带 data-close）：点下拉外部或 Esc 回到收起态；原发行企业下拉可输入搜索。
+ * 链上地址、合约地址、交易哈希：[data-copy] 复制完整值并短暂提示；[data-explorer] 打开区块链浏览器（原型不跳转，地址由网络配置提供）。 */
+(function () {
+  function cur() { return document.querySelector('.screen.on'); }
+  function copy(btn) {
+    var v = btn.dataset.copy;
+    function done() { btn.classList.add('copied'); setTimeout(function () { btn.classList.remove('copied'); }, 1200); }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = v; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (x) { /* 浏览器不允许时只给提示 */ } t.remove(); done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copy]');
+    if (c) { e.preventDefault(); copy(c); return; }
+    if (e.target.closest('[data-explorer]')) { e.preventDefault(); return; }
+    var s = cur(); if (!s || !s.dataset.close) return;
+    var m = s.querySelector('.dd.open');
+    if (m && !m.contains(e.target) && !e.target.closest('#catalogue') && !e.target.closest('[data-lang-wrap]') && !e.target.closest('a[href]')) location.hash = '#/' + s.dataset.close;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var s = cur(); if (s && s.dataset.close && s.querySelector('.dd.open')) location.hash = '#/' + s.dataset.close;
+  });
+  document.addEventListener('input', function (e) {
+    var i = e.target.closest('[data-dd-search]'); if (!i) return;
+    var q = i.value.trim().toLowerCase(), m = i.closest('.ddm'), n = 0;
+    m.querySelectorAll('[role="option"]').forEach(function (o) { var hit = !q || o.textContent.toLowerCase().indexOf(q) >= 0; o.hidden = !hit; if (hit) n++; });
+    var em = m.querySelector('.dd-empty'); if (em) em.hidden = n > 0;
+  });
+  window.addEventListener('hashchange', function () {
+    setTimeout(function () { var s = cur(), i = s && s.querySelector('.dd.open [data-dd-search]'); if (i) i.focus(); }, 0);
+  });
+})();

@@ -25,7 +25,7 @@
   data-close   弹层关闭（×、Esc、点面板外）后回到的画面
 源文件里一律写 href="#/画面ID"；目标在其他模块时，构建改写为 ../模块/页面.html#/画面ID。
 中英文界面（DISC-08-F04，默认语言跟随浏览器，切换结果保存在当前浏览器；见 site.js）：
-  源文字写中文。构建为每个画面生成英文版（画面 ID 不变，按 _shared/译文.json 与各模块 src/译文.json 翻译文字与 aria-label、title）
+  源文字写中文。构建为每个画面生成英文版（画面 ID 不变，按 _shared/译文.json 与各模块 src/译文.json 翻译文字与 aria-label、title、alt、placeholder）
   和中文版（画面 ID 前加 zh/，链接与 data-bg 等同步加前缀）。页头“中文／English”在两版之间切换，停留在同一画面与位置。
   元素写 data-en="英文 HTML" 时，英文版整段替换该元素内容（同一中文在不同位置译法不同时用），中文版去掉该属性。
   译文.json：{"exact": {"中文": "English"}, "patterns": [["正则", "替换"]]}；来源原值（企业名、代币名、网络名、文件名）写成与原文相同。
@@ -91,7 +91,7 @@ def make_tr(exact, patterns, missing):
         content = re.sub(r'<(\w+)([^>]*?)\sdata-en="([^"]*)"([^>]*)>(.*?)</\1>',
                          lambda m: f'<{m.group(1)}{m.group(2)}{m.group(4)}>{html.unescape(m.group(3))}</{m.group(1)}>', content, flags=re.S)
         content = re.sub(r'>([^<>]+)<', lambda m: '>' + one(m.group(1), mod) + '<', content)
-        return re.sub(r'\s(aria-label|title|alt)="([^"]*)"', lambda m: f' {m.group(1)}="{html.escape(one(html.unescape(m.group(2)), mod), quote=True)}"', content)
+        return re.sub(r'\s(aria-label|title|alt|placeholder)="([^"]*)"', lambda m: f' {m.group(1)}="{html.escape(one(html.unescape(m.group(2)), mod), quote=True)}"', content)
     return tr
 
 
