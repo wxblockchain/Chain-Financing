@@ -307,15 +307,29 @@ S.append(screen('tokens-partial', '代币列表', '单项暂时无法取得：�
 
 # ======================= 代币详情：分区片段 =======================
 def thead(funder, burned=False, stale_val=False):
-    """页头只做辨认：名称、有效性与销毁标签、符号 · 标准 · 类型、网络 · 链 ID、原发行企业。数量与价值在 A2—A4 各出现一次。"""
-    name, sym, burn = ('示例应收代币 G', 'DEMO-G', '全部销毁') if burned else ('示例应收代币 A', 'DEMO-A', '部分销毁')
+    """页头：辨认信息 + 成功铸造数量、未销毁数量、代币价值三项关键数字（评审要求保留）。
+    代币价值 = 未销毁数量 × 当前有效单位价值（USD），与代币列表、首页代币卡同值。"""
+    if burned:
+        name, sym, burn = '示例应收代币 G', 'DEMO-G', '全部销毁'
+        kp = [('成功铸造数量', '250,000.000000<small>DEMO-G</small>', ''),
+              ('未销毁数量', '0.000000<small>DEMO-G</small>', f'时点 {SYNC_OK}'),
+              ('代币价值', '<span class="kv-s">不形成</span>', '已全部销毁')]
+    else:
+        name, sym, burn = '示例应收代币 A', 'DEMO-A', '部分销毁'
+        val_note = (f'<span class="flag stale">未更新</span> 单位价值适用 {SYNC_OLD}' if stale_val
+                    else f'按当前有效单位价值<br>时点 {SYNC_OK}')
+        kp = [('成功铸造数量', '1,000,000.000001<small>DEMO-A</small>', '精度 6 位小数'),
+              ('未销毁数量', '800,000.000001<small>DEMO-A</small>', f'时点 {SYNC_OK}'),
+              ('代币价值', '800,000.000001<small>USD</small>', val_note)]
     gray = ' style="filter:grayscale(1);opacity:.55"' if burned else ''
     iss_href = 'issuer-funder' if funder else 'issuer'
-    return (f'<section class="thead slim"><div class="th-id">'
+    k = ''.join(f'<div class="kv"><span>{a}</span><b>{b}</b>{f"<em>{c}</em>" if c else ""}</div>' for a, b, c in kp)
+    return (f'<section class="thead"><div class="th-id">'
             f'<span class="t-ico xl" aria-hidden="true"><svg class="t-icon" viewBox="0 0 200 200"{gray}><use href="#coin"/></svg><svg class="net-badge" viewBox="0 0 24 24"><use href="#net"/></svg></span>'
             f'<div><div class="th-title"><h1>{name}</h1>{tag("有效", "ok")}{tag(burn, "neutral" if burned else "info")}</div>'
-            f'<p class="t-sub"><span class="sym">{sym}</span> · ERC-3525 · 应收账款代币 · {net_ic(NET)}{NET} · 链 ID 31337</p>'
-            f'<p class="th-iss">原发行企业　<a href="#/{iss_href}">企业甲（演示）</a><span class="meta">中国香港</span></p></div></div></section>')
+            f'<p class="t-sub"><span class="sym">{sym}</span> · ERC-3525 · 应收账款代币 · <span class="nw">{net_ic(NET)}{NET} · 链 ID 31337</span></p>'
+            f'<p class="th-iss">原发行企业　<a href="#/{iss_href}">企业甲（演示）</a><span class="meta">中国香港</span></p></div></div>'
+            f'<div class="th-kpis">{k}</div></section>')
 
 def seg(sid, funder, asset_files=True):
     """两种身份同一套分组；公众的受限分组都定位到同一个“权限不足”区块，不随本币是否有该类记录变化"""
