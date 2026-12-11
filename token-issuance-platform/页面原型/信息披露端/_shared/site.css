@@ -358,6 +358,9 @@
 .tsec .f b .net-i{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px}
 .tsec .f b small{display:block;margin-top:2px;font-weight:400}
 .tsec .f b .tag{vertical-align:middle}
+/* 代币详情：英文版按词换行，长地址与哈希仍可任意断开 */
+.tsec .f b,.tsec .doc dd{word-break:normal;overflow-wrap:anywhere}
+.tsec .f b.mono,.tsec .f b .mono{word-break:break-all}
 .tsec .f b.mono{font-size:12px}
 .tsec>.panel+.panel{margin-top:20px}
 .stack{display:grid;gap:20px}
