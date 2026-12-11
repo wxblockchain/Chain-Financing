@@ -378,3 +378,28 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 .pill[disabled]{opacity:.45;cursor:not-allowed}
 .ov-cells.c4w{grid-template-columns:repeat(3,minmax(0,.8fr)) minmax(0,1.6fr)}
 .ops-grp .ctiles.c3 .kv b small{display:block;margin:2px 0 0}
+/* ---------- WS-758 · PRD v2.3：固定页头、语言下拉、首页整卡进入企业页 ---------- */
+.site-head{position:sticky;top:0;z-index:20;transition:background-color .2s,box-shadow .2s}
+html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--wave-line-soft),0 8px 24px rgba(22,22,22,.05)}
+.wanchor{position:sticky;top:88px}
+.seg{top:100px}
+.tsec{scroll-margin-top:164px}
+.lang{position:relative}
+.lang-btn{min-width:0;gap:6px;padding:0 12px 0 14px;border-color:var(--wave-line);letter-spacing:.04em}
+.lang-btn:hover,.lang-btn[aria-expanded="true"]{border-color:var(--wave-ink)}
+.lang-btn .chev{width:14px;height:14px;transition:transform .15s}
+.lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:25;min-width:188px;padding:8px;background:var(--wave-card);border-radius:14px;box-shadow:var(--wave-card-shadow);display:grid;gap:2px}
+.lang-menu[hidden]{display:none}
+.lm-h{padding:8px 12px 6px;font-size:12px;color:var(--wave-muted-ink)}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;color:var(--wave-ink);text-align:left;cursor:pointer}
+.lang-menu button:hover{background:var(--wave-bg)}
+.lang-menu button[aria-pressed="true"]{background:var(--wave-violet-wash);color:var(--wave-brand);font-weight:700}
+.lang-menu button[aria-pressed="true"]::after{content:"✓";font-size:13px}
+.ecard>.ec-cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.ecard>.ec-cover:focus-visible{outline:3px solid var(--on-blue);outline-offset:-6px}
+.issuers.whole .ecard{transition:transform .2s,box-shadow .2s}
+.issuers.whole .ecard:hover{transform:translateY(-3px)}
+.issuers.whole .ec-foot{z-index:2}
+.ec-id span.ec-name{font-weight:700;font-size:17px;color:var(--on-blue)}
+.trace .step p:last-child{margin-bottom:0;min-height:0}

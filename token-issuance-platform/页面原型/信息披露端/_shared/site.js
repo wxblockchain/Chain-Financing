@@ -2,8 +2,11 @@
  * - 页头钱包按钮：画面写了 data-wallet-panel 时打开该面板画面；未连接时打开连接弹窗（data-connect，默认 connect）。
  * - 弹层：带 data-close 的画面按 Esc、点 × 或点钱包面板以外区域，回到 data-close 指定的画面。
  * - 打开弹层时焦点移入；画面目录高亮当前画面。
- * - 中英文（DISC-08-F04）：画面 ID 以 zh/ 开头为中文版，否则为英文版（默认）。页头 [data-lang-btn] 切到另一语言的同一画面并保持滚动位置；
- *   <html data-lang> 控制页头页脚的双语文字，钱包按钮文字与画面目录链接随语言改写。 */
+ * - 中英文（DISC-08-F04）：画面 ID 以 zh/ 开头为中文版，否则为英文版（默认）。页头语言入口 [data-lang-btn] 显示当前语言缩写，
+ *   点击展开下拉浮层 #lang-menu（English／简体中文，当前项标为已选）；选择后切到该语言的同一画面并保持滚动位置。
+ *   画面带 data-lang-open 时浮层默认展开（画面目录中的“下拉展开”状态），选择或关闭后回到 data-close 画面。
+ *   <html data-lang> 控制页头页脚的双语文字，钱包按钮文字与画面目录链接随语言改写。
+ * - 页头固定在顶部（position: sticky）；页面滚动后 <html class="scrolled"> 给页头加底色。 */
 (function () {
   function cur() { return document.querySelector('.screen.on'); }
   function lang() { var s = cur(); return s && s.dataset.screen.indexOf('zh/') === 0 ? 'zh' : 'en'; }
@@ -16,22 +19,41 @@
     location.hash = '#/' + id;
   }
   var keepY = null;
+  function menu() { return document.getElementById('lang-menu'); }
+  function setMenu(open) {
+    var m = menu(), b = document.querySelector('[data-lang-btn]'); if (!m || !b) return;
+    m.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function closeMenu() {
+    var s = cur();
+    if (s && s.hasAttribute('data-lang-open') && s.dataset.close) { go(s.dataset.close); return; }
+    setMenu(false);
+  }
   document.addEventListener('click', function (e) {
     var s = cur(); if (!s) return;
-    if (e.target.closest('[data-lang-btn]')) {
+    var to = e.target.closest('[data-lang-to]');
+    if (to) {
+      var target = s.hasAttribute('data-lang-open') && s.dataset.close ? s.dataset.close : s.dataset.screen;
+      setMenu(false);
       keepY = window.scrollY;
-      go(inLang(s.dataset.screen, lang() === 'zh' ? 'en' : 'zh'));
+      go(inLang(target, to.dataset.langTo));
       return;
     }
+    if (e.target.closest('[data-lang-btn]')) {
+      if (menu().hidden) setMenu(true); else closeMenu();
+      return;
+    }
+    if (menu() && !menu().hidden && !e.target.closest('[data-lang-wrap]') && !e.target.closest('#catalogue')) { closeMenu(); return; }
     if (e.target.closest('[data-wallet-btn]')) {
       go(inLang(s.dataset.wallet ? (s.dataset.walletPanel || 'wallet') : (s.dataset.connect || 'connect')));
       return;
     }
     var pop = s.querySelector('.wpop');
-    if (pop && s.dataset.close && !pop.contains(e.target) && !e.target.closest('#catalogue')) go(s.dataset.close);
+    if (pop && s.dataset.close && !pop.contains(e.target) && !e.target.closest('#catalogue') && !e.target.closest('[data-lang-wrap]')) go(s.dataset.close);
   });
   document.addEventListener('keydown', function (e) {
     var s = cur();
+    if (e.key === 'Escape' && menu() && !menu().hidden) { closeMenu(); var b = document.querySelector('[data-lang-btn]'); if (b) b.focus(); return; }
     if (e.key === 'Escape' && s && s.dataset.close && s.querySelector('.scrim,.wpop,.viewer')) go(s.dataset.close);
   });
   function sync() {
@@ -41,6 +63,10 @@
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     var btn = document.querySelector('[data-wallet-btn]');
     if (btn && !s.dataset.wallet) btn.textContent = l === 'zh' ? '连接钱包' : 'Connect wallet';
+    var lb = document.querySelector('[data-lang-btn]');
+    if (lb) lb.setAttribute('aria-label', l === 'zh' ? '语言：简体中文' : 'Language: English');
+    document.querySelectorAll('[data-lang-to]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.langTo === l ? 'true' : 'false'); });
+    setMenu(s.hasAttribute('data-lang-open'));
     document.querySelectorAll('#catalogue a').forEach(function (a) {
       if (!a.dataset.base) a.dataset.base = a.getAttribute('href');
       var m = a.dataset.base.match(/^(.*#\/)(.+)$/);
@@ -53,6 +79,8 @@
   }
   window.addEventListener('hashchange', sync);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+  function scrolled() { document.documentElement.classList.toggle('scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', scrolled, { passive: true }); scrolled();
 })();
 /* 阶段 3（WS-760）：代币详情分段导航，页面内定位到同一画面中的分区（[data-jump] → [data-sec]），不切换画面。 */
 (function () {

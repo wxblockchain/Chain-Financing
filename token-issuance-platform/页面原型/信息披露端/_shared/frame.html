@@ -66,6 +66,8 @@
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
   </defs>
 </svg>
@@ -80,7 +82,14 @@
     </nav>
     <div class="head-tools">
       <span class="demo-tag"><span data-l="en">Demo data</span><span data-l="zh">演示数据</span></span>
-      <button class="pill lang-btn" type="button" data-lang-btn><span data-l="en" lang="zh-CN">中文</span><span data-l="zh" lang="en">English</span></button>
+      <div class="lang" data-lang-wrap>
+        <button class="pill lang-btn" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><span data-l="en">EN</span><span data-l="zh">中文</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="lang-menu" id="lang-menu" hidden>
+          <span class="lm-h"><span data-l="en">Language</span><span data-l="zh">语言</span></span>
+          <button type="button" data-lang-to="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang-to="zh" lang="zh-CN" aria-pressed="false">简体中文</button>
+        </div>
+      </div>
       <button class="pill solid" type="button" data-wallet-btn>Connect wallet</button>
     </div>
   </div>
