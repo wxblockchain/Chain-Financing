@@ -227,8 +227,8 @@ TT_HEAD = ('<thead><tr><th scope="col">网络</th><th scope="col">代币名称<s
 GRID_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>'
 LIST_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.8" cy="6" r="1.2"/><circle cx="4.8" cy="12" r="1.2"/><circle cx="4.8" cy="18" r="1.2"/></svg>'
 VIEW_TOGGLE = ('<div class="vt" role="group" aria-label="展示方式">'
-               f'<button type="button" data-tview="cards" aria-pressed="true" title="卡片" aria-label="卡片">{GRID_I}</button>'
-               f'<button type="button" data-tview="table" aria-pressed="false" title="列表" aria-label="列表">{LIST_I}</button></div>')
+               f'<button type="button" data-tview="cards" aria-pressed="false" title="卡片" aria-label="卡片">{GRID_I}</button>'
+               f'<button type="button" data-tview="table" aria-pressed="true" title="列表" aria-label="列表">{LIST_I}</button></div>')
 
 ISSUERS = [('企业甲（演示）', 'tokens-issuer', 5), ('企业乙（演示）', 'tokens', 4), ('企业丙（演示）', 'tokens', 3)]
 
@@ -264,7 +264,7 @@ def fbar(iss='全部', net='全部', valid='全部', base='tokens', open_=None, 
             + dd('issuer', '原发行企业', '全部企业' if iss == '全部' else iss, base, open_, menu_issuer(iss))
             + dd('net', '网络', nv, base, open_, menu_net(net))
             + dd('valid', '有效性', valid, base, open_, menu_valid(valid))
-            + clr + TIME_LINE + VIEW_TOGGLE + '</div>')
+            + clr + VIEW_TOGGLE + '</div>')
 
 BATCH = 9  # 每次加载 9 枚（三列卡片的整行数）
 
@@ -298,22 +298,21 @@ def grid(ts, fail=None, state=None):
     table = f'<div class="ttable"><table class="tt">{TT_HEAD}<tbody>{rows}</tbody></table></div>'
     return '<div class="tokens whole">' + cards + '</div>' + table + load_row(len(ts), state)
 
-TIME_LINE = f'<p class="sec-time">未销毁数量与代币价值时点 <b>{SYNC_OK}</b>{TZ8}</p>'
-NOTE = '按成功铸造时间由近到远排列，滚动到底自动加载更多；点击代币卡查看代币详情。'
+NOTE = '展示全部代币，包括已失效和已全部销毁的，按成功铸造时间由近到远排列。'
 
 S = ['<!-- 代币列表与代币详情（DISC-01、DISC-02、DISC-03、DISC-04、DISC-07）：阶段 3（WS-760）。本文件由 src/生成.py 生成，请改生成器，勿手改。 -->']
 
 def all_list(sid, title, state=None, open_=None, tview=None):
     attrs = {'close': 'tokens'} if open_ else {}
     if tview:
-        attrs['tview'] = tview   # 进入该画面时切到列表展示
+        attrs['tview'] = tview   # 进入该画面时切到指定展示方式
     S.append(screen(sid, '代币列表', title, list_page(fbar(open_=open_) + grid(TOKENS, state=state), NOTE), **attrs))
 
-all_list('tokens', '默认 · 全部，先显示 9 枚，滚动到底自动加载（公众与已连接相同）')
+all_list('tokens', '默认 · 列表展示，全部代币（含已失效、已全部销毁），先显示 9 枚，滚动到底自动加载（公众与已连接相同）')
 all_list('tokens-dd-issuer', '原发行企业下拉展开 · 单选，可输入搜索', open_='issuer')
 all_list('tokens-dd-net', '网络下拉展开 · 带网络图标', open_='net')
 all_list('tokens-dd-valid', '有效性下拉展开', open_='valid')
-all_list('tokens-table', '列表展示 · 与卡片切换，滚动到底自动加载', tview='table')
+all_list('tokens-cards', '卡片展示 · 与列表切换，滚动到底自动加载', tview='cards')
 all_list('tokens-more', '滚动加载 · 已全部加载', state='end')
 all_list('tokens-more-fail', '滚动加载 · 下一批加载失败（可重新加载）', state='fail')
 
@@ -327,7 +326,7 @@ S.append(screen('tokens-empty', '代币列表', '空 · 当前筛选条件下没
                           + state_box('当前筛选条件下没有代币', '', '<a class="pill solid" href="#/tokens">清除筛选</a>', empty=True), NOTE)))
 
 S.append(screen('tokens-fail', '代币列表', '读取失败（代表性异常）',
-                list_page(fbar(base='tokens-fail').replace(TIME_LINE, '') + state_box('代币列表暂时无法取得', '本次读取未成功，可重新读取。', '<button class="pill solid" type="button">重新读取</button>'), NOTE)))
+                list_page(fbar(base='tokens-fail') + state_box('代币列表暂时无法取得', '本次读取未成功，可重新读取。', '<button class="pill solid" type="button">重新读取</button>'), NOTE)))
 
 part_fail = {'C': {'qty'}, 'B': {'valid'}, 'H': {'val'}}
 S.append(screen('tokens-partial', '代币列表', '单项暂时无法取得：未销毁数量、有效性；单位价值缺失不展示代币价值',

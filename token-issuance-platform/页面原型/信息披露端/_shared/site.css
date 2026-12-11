@@ -540,16 +540,16 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .hnet-v .chip.c1{left:auto;right:0;top:91%;bottom:auto;transform:translateY(-50%);z-index:2}
 .hnet-v .chip .hn-l{font-size:12px}
 .hero:has(.hnet-v) .hero-bg{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-/* WS-760：代币列表卡片 / 列表切换（参照资产广场代币清单）。默认卡片；html[data-tview="table"] 时显示列表 */
-.vt{display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-ctrl);background:var(--wave-tile);margin-left:6px}
+/* WS-760：代币列表卡片 / 列表切换（参照资产广场代币清单）。默认列表；html[data-tview="cards"] 时显示卡片 */
+.vt{display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-ctrl);background:var(--wave-tile);margin-left:auto}
 .vt button{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--wave-muted-ink);cursor:pointer}
 .vt button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .vt button svg circle{fill:currentColor;stroke:none}
 .vt button[aria-pressed="true"]{background:var(--wave-card);color:var(--wave-brand);box-shadow:0 1px 3px rgba(22,22,22,.12)}
 .vt button:focus-visible{outline:2px solid var(--wave-brand);outline-offset:1px}
-.ttable{display:none;background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);overflow-x:auto}
-html[data-tview="table"] .tokens.whole{display:none}
-html[data-tview="table"] .ttable{display:block}
+.ttable{background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);overflow-x:auto}
+html:not([data-tview="cards"]) .tokens.whole{display:none}
+html[data-tview="cards"] .ttable{display:none}
 .tt{width:100%;border-collapse:collapse;font-size:14px;min-width:1060px}
 .tt th{padding:14px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--wave-muted-ink);border-bottom:1px solid var(--wave-line-soft);vertical-align:bottom}
 .tt th.r{text-align:right}
