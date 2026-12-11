@@ -5,7 +5,7 @@
 首页内容对公众与资金方相同：没有融资统计、页面内连接钱包按钮、权限说明与排序说明（PRD 首页 1.2 设计约束）。
 
 画面（data-screen）：
-  home / home-funder / home-limited / home-revert       公众；已连接的资金方、未匹配、资格暂时无法确认（首页内容相同，页头钱包面板不同）
+  home / home-funder / home-limited / home-revert       公众；已连接的资金方、未获得资金方阅读范围、当前资格暂时无法确认（首页内容相同，页头钱包面板不同）
   home-empty / home-partial / home-stale / home-fail     空、不完整、数据未更新（保留旧值）、读取失败
 发行企业卡取自 ../../_shared/parts/issuer-cards.html，首页改为整卡可点击（whole_card：去掉箭头，卡片覆盖一个进入企业页的链接，
 “查看 N 枚代币”在覆盖层之上单独进入代币列表），写出 parts/home-issuers.html；缺口版本 parts/home-issuers-gap.html 同样处理。
@@ -199,8 +199,8 @@ BODY = HERO + OV + ISSUERS + TOKENS_INC + TRACE
 out.append(screen('home', '默认 · 公众', BODY))
 # 已连接：首页内容与公众相同，只有页头显示钱包地址、钱包面板不同
 out.append(screen('home-funder', '已连接 · 资金方（首页内容与公众相同）', BODY, W + ' data-wallet-panel="wallet"'))
-out.append(screen('home-limited', '已连接 · 未匹配到账户（首页内容不变）', BODY, W + ' data-wallet-panel="wallet-nomatch"'))
-out.append(screen('home-revert', '已连接 · 资格暂时无法确认（首页内容不变）', BODY, W + ' data-wallet-panel="wallet-stale"'))
+out.append(screen('home-limited', '已连接 · 未获得资金方阅读范围（首页内容不变）', BODY, W + ' data-wallet-panel="wallet-nomatch"'))
+out.append(screen('home-revert', '已连接 · 当前资格暂时无法确认（首页内容不变）', BODY, W + ' data-wallet-panel="wallet-stale"'))
 
 # 空：没有发行企业和代币；主视觉不放代币卡片
 ISS0 = [stat('发行企业数', '0', '家'), stat('代币数', '0', '笔', '含已失效、已全部销毁'), stat('未销毁代币笔数', '0', '笔'), stat('累计发行价值', '0.00', 'USD', amt=True)]

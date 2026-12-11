@@ -129,7 +129,14 @@
   "当前资格暂时无法确认，不能继续预览或下载，现在仅显示公开内容。身份资料最近成功取得 2026-12-09 09:00（UTC+08:00）。": "Eligibility can't be confirmed right now, so preview and download have stopped and only public content is shown. Identity data last retrieved 2026-12-09 09:00 (UTC+08:00).",
   "查看当前身份": "View current identity",
   "当前资格暂时无法确认，现在仅显示公开内容。": "Eligibility can't be confirmed right now. Only public content is shown.",
-  "身份资料本次同步未成功，最近成功取得 2026-12-09 09:00（UTC+08:00）。": "The latest identity data sync failed. Last retrieved 2026-12-09 09:00 (UTC+08:00)."
+  "身份资料本次同步未成功，最近成功取得 2026-12-09 09:00（UTC+08:00）。": "The latest identity data sync failed. Last retrieved 2026-12-09 09:00 (UTC+08:00).",
+  "钱包已连接": "Wallet connected",
+  "未获得资金方阅读范围": "Funder access not granted",
+  "现在按公众阅读，看到的内容与未连接钱包时相同。": "You're reading as the public and see the same content as without a wallet.",
+  "现在按公众阅读，看到的内容与未连接钱包时相同。身份资料同步恢复后会自动重新判断。": "You're reading as the public and see the same content as without a wallet. Eligibility is checked again automatically once identity data syncs.",
+  "身份资料最近成功取得": "Identity data last retrieved",
+  "未获得资金方阅读范围，按公众阅读。": "Funder access not granted. Reading as the public.",
+  "当前资格暂时无法确认，按公众阅读。": "Eligibility can't be confirmed right now. Reading as the public."
  },
  "patterns": [
   [
