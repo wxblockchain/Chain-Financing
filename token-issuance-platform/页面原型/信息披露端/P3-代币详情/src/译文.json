@@ -111,11 +111,8 @@
   "共 0 枚": "0 tokens",
   "共 12 枚": "12 tokens",
   "共 12 枚 · 第 2 页": "12 tokens · Page 2",
-  "共 2 份 · 可预览原文、下载原件 · 取得 2026-12-10 09:00（UTC+08:00）": "2 documents · Preview and download originals · Retrieved 2026-12-10 09:00 (UTC+08:00)",
   "共 2 条 · 按质押成功时间由近到远": "2 records · Newest pledge first",
   "共 5 枚": "5 tokens",
-  "共 6 份，其中 1 份已被替代 · 可预览原文、下载原件 · 取得 2026-12-10 09:00（UTC+08:00）": "6 documents, 1 superseded · Preview and download originals · Retrieved 2026-12-10 09:00 (UTC+08:00)",
-  "共 8 份 · 可预览原文、下载原件": "8 documents · Preview and download originals",
   "共享收款，关联 2 笔应收": "Shared collection across 2 receivables",
   "关联": "Linked",
   "关联单据": "Linked documents",
@@ -455,7 +452,6 @@
   "代币的身份、发行、持有、销毁与价值，以及发行文件": "Identity, issuance, holding, burns and value of the token, plus issuance documents",
   "全部企业": "All issuers",
   "全部网络": "All networks",
-  "共 8 份 · 合同、发票、收付款凭证、确权与审核依据、提单、清关单、保单 · 可预览原文、下载原件 · 取得 2026-12-10 09:00（UTC+08:00）": "8 documents · Contracts, invoices, payment proofs, confirmation and review basis, bills of lading, customs declarations, insurance policies · Preview and download originals · Retrieved 2026-12-10 09:00 (UTC+08:00)",
   "在区块链浏览器中打开": "Open in block explorer",
   "复制完整交易哈希": "Copy full transaction hash",
   "复制完整合约地址": "Copy full contract address",
@@ -474,9 +470,6 @@
   "一般商品贸易 · 取得 2026-12-10 09:00（UTC+08:00）": "General goods trade · Retrieved 2026-12-10 09:00 (UTC+08:00)",
   "主发票日期起算": "From main invoice date",
   "企业融资月度统计 →": "Monthly financing statistics →",
-  "共 2 份 · 取得 2026-12-10 09:00（UTC+08:00）": "2 documents · Retrieved 2026-12-10 09:00 (UTC+08:00)",
-  "共 6 份，其中 1 份已被替代 · 取得 2026-12-10 09:00（UTC+08:00）": "6 documents, 1 superseded · Retrieved 2026-12-10 09:00 (UTC+08:00)",
-  "共 8 份 · 取得 2026-12-10 09:00（UTC+08:00）": "8 documents · Retrieved 2026-12-10 09:00 (UTC+08:00)",
   "初始": "Initial",
   "当前有效": "Current",
   "初始单位价值与变动记录": "Initial unit value and changes",
@@ -504,7 +497,9 @@
   "哈希": "Hash",
   "复制完整文件哈希": "Copy full file hash",
   "已解押退回 · 不计入有效质押": "Released and returned · Not counted as effective pledge",
-  "更多代币暂时无法取得": "More tokens can't be retrieved right now"
+  "更多代币暂时无法取得": "More tokens can't be retrieved right now",
+  "银行账号": "Bank account",
+  "依据：出库单 OUT-2026-0925 · 2026-09-25": "Basis: outbound note OUT-2026-0925 · 2026-09-25"
  },
  "patterns": [
   [

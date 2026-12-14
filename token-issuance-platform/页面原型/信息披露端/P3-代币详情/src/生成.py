@@ -512,7 +512,7 @@ def sec_files(funder, burned=False):
     if burned:
         rows = [frow('铸造依据确认书_DEMO-G.pdf', '本笔铸造依据 · 发行申请 ' + last4('AP-2026-000707') + ' · 企业甲（演示）· 发行企业 · 提供 2026-07-28', '0x44be07…91ac', file_act('btn')),
                 frow('持有人权利协议.pdf', '实际发行或持有人权利文件 · 示例律师事务所（演示）· 法律机构 · 提供 2026-07-26', '0x6d1f3a…b250', file_act('btn'))]
-        return sec('files', 'A5 · ISSUE FILES', '发行文件', '共 2 份 · ' + got(SYNC_OK), panel('<div class="flist">' + ''.join(rows) + '</div>'))
+        return sec('files', 'A5 · ISSUE FILES', '发行文件', got(SYNC_OK), panel('<div class="flist">' + ''.join(rows) + '</div>'))
     groups = {}
     for c, n, own, prov, t, h, k in FILES:
         groups.setdefault(c, []).append((n, own, prov, t, h, k))
@@ -527,7 +527,7 @@ def sec_files(funder, burned=False):
             else:
                 rs.append(frow(n, meta, h, file_act(k)))
         out.append(f'<div class="fcat"><h4>{c}</h4>{"".join(rs)}</div>')
-    return sec('files', 'A5 · ISSUE FILES', '发行文件', f'共 {len(FILES)} 份，其中 1 份已被替代 · ' + got(SYNC_OK),
+    return sec('files', 'A5 · ISSUE FILES', '发行文件', got(SYNC_OK),
                panel('<div class="flist">' + ''.join(out) + '</div>'))
 
 def sec_locked():
@@ -572,12 +572,12 @@ def sec_asset(burned=False):
 
     up = [doc('外采合同', 'PC-2026-0620', [('采购主体', '企业甲（演示）'), ('供应商', '示例车企 S（演示）'), ('日期', '2026-06-20'), ('金额', '6,480,000.00 CNY'), ('车辆', '12 辆'), ('交货', '2026-07-08')]),
           doc('外采发票', 'PI-2026-0705', [('日期', '2026-07-05'), ('金额', '6,480,000.00 CNY'), ('所属合同', 'PC-2026-0620')]),
-          doc('实际付款', '2026-07-10', [('付款方 → 收款方', '企业甲（演示）→ 示例车企 S（演示）'), ('原始整笔', '6,480,000.00 CNY'), ('已有美元值', '900,000.00 USD<small> · 汇率 7.2000 · 2026-07-10</small>'), ('流水号', last4('TX20263307'))])]
+          doc('实际付款', '2026-07-10', [('付款方 → 收款方', '企业甲（演示）→ 示例车企 S（演示）'), ('原始整笔', '6,480,000.00 CNY'), ('已有美元值', '900,000.00 USD<small> · 汇率 7.2000 · 2026-07-10</small>'), ('流水号', last4('TX20263307')), ('银行账号', last4('6217002310088203'))])]
     mid = [doc('主合同', 'SC-2026-0715', [('买卖双方', '企业甲（演示）→ 示例买方 K（演示）'), ('日期', '2026-07-05'), ('金额', '3,672,500.00 AED'), ('价格条款', 'CIF 杰贝阿里'), ('付款条件', 'T/T 180 天'), ('关联', '主发票 1 张 · 车辆 12 辆 · 提单 2 份 · 保单 1 张')]),
            doc('主发票', 'INV-2026-0731', [('所属合同', 'SC-2026-0715'), ('日期', '2026-07-31'), ('金额', '3,672,500.00 AED')])]
     down = [doc('外销合同 · 批售', 'DS-2026-0918', [('销售主体', '示例买方 K（演示）'), ('客户', '示例经销商 R（演示）'), ('日期', '2026-09-18'), ('金额', '1,150,000.00 USD'), ('车辆', '12 辆')]),
             doc('出库', '2026-09-25', [('车辆', '12 辆'), ('出库单', 'OUT-2026-0925')]),
-            doc('实际收款', '2026-10-20', [('付款方 → 收款方', '示例经销商 R（演示）→ 示例买方 K（演示）'), ('原始整笔', '690,000.00 USD'), ('本笔分摊', '来源未提供'), ('流水号', last4('TX20268812'))])]
+            doc('实际收款', '2026-10-20', [('付款方 → 收款方', '示例经销商 R（演示）→ 示例买方 K（演示）'), ('原始整笔', '690,000.00 USD'), ('本笔分摊', '来源未提供'), ('流水号', last4('TX20268812')), ('银行账号', last4('AE070331234567890123456'))])]
     flow = ('<div class="flow3">'
             f'<div class="fcol"><h4>上游采购与付款 {tag("上游", "neutral")}</h4>{"".join(up)}</div>'
             f'<div class="fcol"><h4>本笔应收：主合同与主发票 {tag("本笔", "info")}</h4>{"".join(mid)}</div>'
@@ -589,9 +589,9 @@ def sec_asset(burned=False):
           '<div class="kv"><span>美元待收</span><b>400,000.00<small>USD</small></b></div>'
           '<div class="kv"><span>回款比率</span><b>60.00%</b></div>'
           '<div class="kv"><span>回款结论</span><b>部分回款<small>适用 2026-12-08</small></b></div></div>')
-    pay = table(['收款日期', '付款方 → 收款方', '原币整笔', '计入本笔', '折算', '流水号'],
-                [('2026-10-30', '示例买方 K（演示）→ 企业甲（演示）', '2,203,500.00 AED', '2,203,500.00 AED', '600,000.00 USD<small>汇率 3.6725 · 生效 2026-10-30</small>', last4('TX20261030')),
-                 ('2026-12-05', '示例买方 K（演示）→ 企业甲（演示）', '900,000.00 AED<small>共享收款，关联 2 笔应收</small>', '暂计 450,000.00 AED<small>暂计，待来源确认</small>', '尚无美元结果', last4('TX20261205'))],
+    pay = table(['收款日期', '付款方 → 收款方', '原币整笔', '计入本笔', '折算', '流水号', '银行账号'],
+                [('2026-10-30', '示例买方 K（演示）→ 企业甲（演示）', '2,203,500.00 AED', '2,203,500.00 AED', '600,000.00 USD<small>汇率 3.6725 · 生效 2026-10-30</small>', last4('TX20261030'), last4('AE460260001014523678901')),
+                 ('2026-12-05', '示例买方 K（演示）→ 企业甲（演示）', '900,000.00 AED<small>共享收款，关联 2 笔应收</small>', '暂计 450,000.00 AED<small>暂计，待来源确认</small>', '尚无美元结果', last4('TX20261205'), last4('AE460260001014523678901'))],
                 num=(2, 3))
     p4 = panel(sub('本笔应收回款', '主发票原始收款与计入本笔分别列示 · 计入汇总 2,653,500.00 AED（含暂计 450,000.00 AED）'), rk, pay)
 
@@ -604,7 +604,7 @@ def sec_asset(burned=False):
           ('清关单_CD-2026-0916.pdf', '清关单 · 示例买方 K（演示）提供 · 2026-09-17', '0x7cc9…10ab', file_act('btn')),
           ('保单_POL-2026-0802.pdf', '保单 · 企业甲（演示）提供 · 2026-08-02', '0xa2f5…6e93', file_act('btn'))]
     global ASSET_FILES
-    ASSET_FILES = sec('asset-files', 'B3 · ASSET FILES', '底层资产业务文件', f'共 {len(bf)} 份 · ' + got(SYNC_OK),
+    ASSET_FILES = sec('asset-files', 'B3 · ASSET FILES', '底层资产业务文件', got(SYNC_OK),
                       panel('<div class="flist">' + ''.join(frow(n, m, h, a) for n, m, h, a in bf) + '</div>'))
     return sec('asset', 'B1 · TRUSTED ASSET', '底层可信资产', '本币对应 1 笔可信资产 · ' + got(SYNC_OK), p1 + p2 + p3 + p4)
 
@@ -618,7 +618,7 @@ def sec_industry():
     nodes = [('外采交货', '2026-07-08', '交货单'), ('初始装船', '2026-08-03', '上海港'), ('转运', '2026-08-21', '新加坡'), ('到港', '2026-09-12', '杰贝阿里 · 履约记录'),
              ('清关', '2026-09-16', '清关单'), ('入库', '2026-09-17', '入库单'), ('外销出库', '2026-09-25', '出库单 12 辆')]
     tl = '<ol class="tl">' + ''.join(f'<li><b>{a}</b>{b}<span>{c}</span></li>' for a, b, c in nodes) + '</ol>'
-    cur = fgrid(f('当前物流节点', '已外销出库<small>依据：出库单 ' + last4('OUT-2026-0925') + ' · 2026-09-25</small>'), f('在库情况', '在库 0 辆<small>依据：库存记录 · 2026-12-09</small>'), cols='')
+    cur = fgrid(f('当前物流节点', '已外销出库<small>依据：出库单 OUT-2026-0925 · 2026-09-25</small>'), f('在库情况', '在库 0 辆<small>依据：库存记录 · 2026-12-09</small>'), cols='')
     p2 = panel(sub('履约与出入库'), tl, cur)
 
     def bl(no, n_veh, cont, status, kind, arrive, eta, upd, ship_dyn, box_dyn):
