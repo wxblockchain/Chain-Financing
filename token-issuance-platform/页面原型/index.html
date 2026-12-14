@@ -10,6 +10,7 @@
 .preview-ends .card+.card{margin-top:0}
 .preview-ends .demo-chips{padding:var(--card-pad);gap:var(--sp-3)}
 .preview-ends .btn{text-decoration:none}
+.preview-site{margin-top:var(--sp-4)}
 .preview-foot{margin-top:var(--sp-5);color:var(--faint);font-size:var(--fs-12)}
 </style>
 </head><body class="ready">
@@ -20,6 +21,13 @@
     <p class="page-desc">选择端与身份进入。进入后用侧栏菜单在模块间切换；右下角「画面目录」可再次切换端与身份。画面中的数据均为演示数据。</p>
   </div></div>
   <div class="preview-ends" id="ends"></div>
+  <!-- 信息披露端是独立的官网型站点，不进入企业端、管理端的壳层与画面目录切换；这里只给评审入口。 -->
+  <div class="preview-ends preview-site">
+    <section class="card"><div class="card-head"><h2>信息披露端</h2></div><div class="card-b demo-chips">
+      <a class="btn sm" href="信息披露端/P1-首页/首页.html?who=public">公众 · 未连接钱包</a>
+      <a class="btn sm" href="信息披露端/P1-首页/首页.html?who=funder">资金方 · 可查看全部</a>
+    </div></section>
+  </div>
   <p class="preview-foot">规则、校验与异常分支以 PRD 为准。需要完整同步 <span class="mono">页面原型/</span> 目录；双击打开即可，无需启动服务。</p>
 </main>
 <script src="_shared/navigation.js" data-local-only></script>
