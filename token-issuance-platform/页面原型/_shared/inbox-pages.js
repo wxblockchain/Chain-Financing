@@ -117,9 +117,10 @@
       var st = stateOf(m, o.gated), no = o.no + String(i+1).padStart(2,'0'), ref = m.ref ? ' · '+m.ref[0][1].replace(/\{[td]:(\d{4}-\d\d-\d\d)[^}]*\}/g,'$1') : '';
       var name = m.t[0]+ref+' · '+STATE[st];
       copy[name] = m.t[1]+ref+' · '+STATE_EN[st];
-      var id = o.prefix + m.id;
+      var id = o.prefix + m.id, back = o.next && o.next[m.id];
+      /* 面包屑回列表：主流程这条回到“从详情返回”画面（原筛选与位置保留、刚读的原地变为已读），其余回本身份的列表。 */
       html += '<section data-screen id="'+id+'" data-no="'+no+'" data-group="'+o.group+'" data-name="'+esc(name)+'" data-layout="app" data-who="'+o.who+'" data-nav=""'+
-        ' data-crumb="消息通知/消息详情" data-crumb-targets="'+o.list+'/"'+(o.next && o.next[m.id]?' data-next="'+o.next[m.id]+'"':'')+
+        ' data-crumb="消息通知/消息详情" data-crumb-targets="'+(back||o.list)+'/"'+(back?' data-next="'+back+'"':'')+
         ' data-unread="'+(base-(m.read?0:1))+'">'+detail(m, {gated:o.gated})+'</section>';
     });
     TP.addCopy(copy);
