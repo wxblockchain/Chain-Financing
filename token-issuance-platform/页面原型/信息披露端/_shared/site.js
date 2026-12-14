@@ -7,7 +7,7 @@
  *   点击展开下拉浮层 #lang-menu（English／简体中文，当前项标为已选）；选择后切到该语言的同一画面并保持滚动位置。
  *   画面带 data-lang-open 时浮层默认展开（画面目录中的“下拉展开”状态），选择或关闭后回到 data-close 画面。
  *   <html data-lang> 控制页头页脚的双语文字，钱包按钮文字与画面目录链接随语言改写。
- * - 页头固定在顶部（position: sticky）；页面滚动后 <html class="scrolled"> 给页头加底色。
+ * - 模态弹层内循环键盘焦点，关闭后恢复到仍可见的入口。
  * - 画面目录（评审工具，参照面客端）：按构建写入的 window.DISC_DEMO（_shared/演示身份.json）渲染。
  *   演示身份（公众／资金方／未匹配到账户／暂时无法确认可查看的内容）跨页面保持：地址参数 ?who=，跨页面链接点击时带上。
  *   页头导航、页面内链接、页面入口按当前身份进入同一页面的对应画面（variants）；某身份没有单独画面时进入公众画面，页头仍显示已连接地址，
@@ -33,6 +33,7 @@
   var who = WHO_NAME[qs.get('who')] ? qs.get('who') : null;
   var keepCat = qs.get('cat') === '1';
   var panelReturn = null;   // [面板画面, 关闭后回到的画面]
+  var activeOverlay = null, overlayOpener = null, lastControl = null;
   function whoOf(id) { var m = META[base(id)]; return m ? m.who : null; }
   function setWho(w) {
     if (!WHO_NAME[w]) return;
@@ -126,14 +127,25 @@
   });
   document.addEventListener('keydown', function (e) {
     var s = cur();
+    var dialog = activeOverlay;
+    if (e.key === 'Tab' && dialog && dialog.getAttribute('aria-modal') === 'true' && dialog.contains(document.activeElement)) {
+      var controls = Array.from(dialog.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), [tabindex="0"]'))
+        .filter(function (control) { return control.getClientRects().length && control.tabIndex >= 0; });
+      var first = controls[0], last = controls[controls.length - 1];
+      var atBoundary = e.shiftKey ? document.activeElement === first || document.activeElement === dialog : document.activeElement === last;
+      if (!first || atBoundary) {
+        e.preventDefault();
+        (e.shiftKey ? last || dialog : first || dialog).focus();
+      }
+    }
     if (e.key === 'Escape' && menu() && !menu().hidden) { closeMenu(); var b = document.querySelector('[data-lang-btn]'); if (b) b.focus(); return; }
     if (e.key === 'Escape' && s && s.dataset.close && s.querySelector('.scrim,.wpop,.viewer')) go(leave(s, s.dataset.close));
   });
-  /* 页面内链接（含页头导航、页脚）：点击时按当前身份改写目标；弹层里的链接以目标画面的身份为准。画面目录自己处理。 */
+  /* 页面内链接（含页头导航、页脚）沿用当前语言与身份。弹层内链接以目标画面的身份为准。画面目录自己处理。 */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('#catalogue')) return;
     var m = a.getAttribute('href').match(/^(?:\.\.\/[^?#]+(?:\?[^#]*)?)?#\/(.+)$/); if (!m) return;
-    var s = cur(), id = decodeURIComponent(m[1]);
+    var s = cur(), id = inLang(decodeURIComponent(m[1]));
     id = s && isModal(s) ? leave(s, id) : resolve(id);
     a.setAttribute('href', hrefOf(id));
   }, true);
@@ -184,6 +196,9 @@
     var id = t.dataset.catGo ? inLang(t.dataset.catGo) : inLang(resolve(t.dataset.catPage));
     t.setAttribute('href', hrefOf(id, true));
   }, true);
+  document.addEventListener('click', function (e) {
+    if (!activeOverlay) lastControl = e.target.closest('a[href],button');
+  }, true);
   function sync() {
     var s = cur(); if (!s) return;
     var l = lang();
@@ -201,7 +216,15 @@
     if (cat && keepCat) { cat.open = true; keepCat = false; }
     if (keepY !== null) { var y = keepY; keepY = null; window.scrollTo(0, y); }
     var d = s.querySelector('.dlg,.wpop,.viewer');
-    if (d) setTimeout(function () { d.focus({ preventScroll: true }); }, 0);
+    if (d && !activeOverlay) overlayOpener = lastControl || document.activeElement;
+    if (d) {
+      setTimeout(function () { if (activeOverlay === d) d.focus({ preventScroll: true }); }, 0);
+    } else if (activeOverlay) {
+      if (overlayOpener && overlayOpener.getClientRects().length) overlayOpener.focus();
+      overlayOpener = null;
+    }
+    activeOverlay = d;
+    lastControl = null;
   }
   function init() {
     if (!who) { var s = cur(); setWho((s && whoOf(s.dataset.screen)) || 'public'); }
@@ -210,8 +233,6 @@
   }
   window.addEventListener('hashchange', sync);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  function scrolled() { document.documentElement.classList.toggle('scrolled', window.scrollY > 4); }
-  window.addEventListener('scroll', scrolled, { passive: true }); scrolled();
 })();
 /* 阶段 3（WS-760）：代币详情分段导航，页面内定位到同一画面中的分区（[data-jump] → [data-sec]），不切换画面。 */
 (function () {

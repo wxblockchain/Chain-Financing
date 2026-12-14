@@ -45,68 +45,44 @@ STALE = '<span class="flag stale">未更新</span>'
 PART = '<span class="flag part">不完整</span>'
 
 
-# ---------------- 主视觉：页面唯一的“最近成功取得”时间 + 区块链网络构图（v2.6） ----------------
-# 中央代币（取首页第一枚代币）上方是其网络圆形图标（只显示图标，不显示链 ID；网络名称放在无障碍名称与悬停提示里），
-# 周围三个节点为平台统计：发行企业数、代币数、累计发行价值（原主视觉下方的“发行”统计卡已删除；未销毁代币笔数按 PRD 由设计决定，本版不展示）。
-def hnode(cls, label, val, unit, sub='', flag='', amt=False):
-    s = f'<span class="hn-sub">{sub}</span>' if sub else ''
-    b = '<b class="amt">' if amt else '<b>'
-    return (f'<div class="hnode {cls}"><svg class="hn-coin" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>'
-            f'<div class="hn-t"><span class="hn-l">{label}{flag}</span>{b}{val}<small>{unit}</small></b>{s}</div></div>')
+# 主视觉保留区块链网络、首页第一枚代币的成功铸造数量与三项发行统计。
+def hnode(label, value, unit, sub='', flag=''):
+    note = f'<span class="hn-sub">{sub}</span>' if sub else ''
+    unit = f' <small>{unit}</small>' if unit else ''
+    return f'<div class="hnode"><span class="hn-l">{label}{flag}</span><b>{value}{unit}</b>{note}</div>'
 
 
 def hero(time=NOW, chips=True, stale=False, iss='3', tok='12', val='9,850,000.000001', val_sub='', val_flag=''):
     t = TOKENS[0]
     flag = STALE if stale else ''
-    stats = (hnode('n1', '发行企业数', iss, '家', flag=flag)
-             + hnode('n2', '代币数', tok, '笔', '含已失效、已全部销毁', flag=flag)
-             + hnode('n3', '累计发行价值', val, 'USD', val_sub, flag + val_flag, amt=True))
-    token = ''
+    stats = (hnode('发行企业数', iss, '家', flag=flag)
+             + hnode('代币数', tok, '笔', '含已失效、已全部销毁', flag=flag)
+             + hnode('累计发行价值', val, 'USD', val_sub, flag + val_flag))
+    network = ''
     if chips:
-        token = (f'<span class="hnet" role="img" aria-label="网络 · {t[2]}" title="{t[2]}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span>'
-                 f'<div class="chip c1"><span class="hn-l">成功铸造数量{flag}</span><b>{MINTED_F} DEMO-{t[0]}</b></div>')
-    to_chip = '<line x1="50" y1="48" x2="82" y2="91"/>' if chips else ''
-    links = ('<line x1="50" y1="9" x2="50" y2="48"/><line x1="50" y1="9" x2="18" y2="22"/><line x1="50" y1="9" x2="80" y2="22"/>'
-             if chips else '')
+        network = (f'<span class="hnet" role="img" aria-label="网络 · {t[2]}" title="{t[2]}">'
+                   '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#net"/></svg></span>\n        ')
+        stats += hnode('成功铸造数量', MINTED_F, f'DEMO-{t[0]}', flag=flag)
     sync = ''
     if time:
         dot = 'dot warn' if stale else 'dot'
         sync = f'<div class="sync"><span class="{dot}"></span>数据定时同步 · 最近成功取得 <b>{time}</b>{TZ8}</div>'
     return f'''<section class="hero" aria-label="信息披露">
-  <div class="hero-bg" aria-hidden="true">
-    <svg viewBox="0 0 1180 1180">
-      <rect width="1180" height="1180" fill="url(#blocks)" mask="url(#m-fade)"/>
-      <circle cx="590" cy="590" r="300" fill="url(#halo)"/>
-      <g class="orbit-spin" fill="none" stroke="var(--wave-brand)">
-        <circle cx="590" cy="590" r="250" stroke-opacity=".22" stroke-width="10" stroke-dasharray="1.5 6"/>
-        <circle cx="590" cy="590" r="330" stroke-opacity=".14" stroke-width="1.2"/>
-        <circle cx="590" cy="590" r="420" stroke-opacity=".10" stroke-width="18" stroke-dasharray="1.2 9"/>
-        <circle cx="590" cy="590" r="500" stroke-opacity=".10" stroke-width="1" stroke-dasharray="6 8"/>
-        <circle cx="590" cy="590" r="570" stroke-opacity=".07" stroke-width="1.2"/>
-        <circle cx="920" cy="590" r="5" fill="var(--wave-brand)" fill-opacity=".5" stroke="none"/>
-        <circle cx="380" cy="300" r="4" fill="var(--wave-brand)" fill-opacity=".4" stroke="none"/>
-        <circle cx="300" cy="905" r="6" fill="var(--wave-sky)" stroke="none"/>
-      </g>
-    </svg>
-  </div>
   <div class="wrap">
-    <div>
-      <span class="eyebrow"><i></i>INFORMATION DISCLOSURE</span>
-      <h1 data-en="Every &lt;em&gt;token&lt;/em&gt;,&lt;br&gt;traceable to &lt;em&gt;real assets&lt;/em&gt;">每一枚<em>代币</em>，<br>都能追溯到<em>真实资产</em></h1>
+    <div class="hero-copy">
+      <h1 data-en="Every &lt;em&gt;token&lt;/em&gt;,&lt;br&gt;traceable to&lt;br&gt;&lt;em&gt;real assets&lt;/em&gt;">每一枚<em>代币</em>，<br>都能追溯到<em>真实资产</em></h1>
       <p class="lead">先看哪些企业发行了代币，再查阅每枚代币的发行、链上身份、有效性与销毁情况，并追溯发行文件、底层资产与融资项目。</p>
       <div class="hero-actions">
-        <a class="pill solid lg" href="#/issuers">查看发行企业</a>
+        <a class="pill solid lg" href="#/issuers">查看发行企业 <span aria-hidden="true">→</span></a>
         <a class="pill lg" href="#/tokens">浏览代币</a>
       </div>
       {sync}
     </div>
     <div class="hero-visual hnet-v" role="group" aria-label="平台统计">
-      <svg class="hn-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {links}<line x1="50" y1="48" x2="18" y2="22"/><line x1="50" y1="48" x2="80" y2="22"/><line x1="50" y1="48" x2="28" y2="77"/>{to_chip}
-      </svg>
-      <svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
-      <div class="ground" aria-hidden="true"></div>
-      {token}{stats}
+      <div class="hn-diagram">
+        {network}<svg class="coin-main" viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg>
+      </div>
+      <div class="hn-stats">{stats}</div>
     </div>
   </div>
 </section>
