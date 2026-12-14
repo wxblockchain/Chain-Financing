@@ -309,8 +309,6 @@
 .tbl-x{overflow-x:auto}
 /* 文件目录 */
 .flist{display:grid;gap:10px}
-.fcat{display:grid;gap:8px}
-.fcat>h4{margin:6px 0 0;font-size:13px;color:var(--wave-muted-ink);font-weight:700}
 .frow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--wave-tile);border-radius:var(--radius-ctrl);padding:12px 16px}
 .frow>.ic{width:22px;height:22px;color:var(--wave-brand)}
 .frow .fn{display:grid;gap:4px;min-width:0}
@@ -600,6 +598,19 @@ html[data-tview="cards"] .ttable{display:none}
 .pl-t .pl-v+.pl-miss{margin-top:6px}
 .pl-sum{display:flex;align-items:baseline;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--wave-line-faint);font-size:13px;color:var(--wave-copy)}
 .pl-sum b{font:700 17px/1.25 var(--wave-sans);color:var(--wave-ink)}
+/* WS-760：业务资料按车辆（VIN）逐车展示履约：表格给每车当前物流节点，展开看该车履约记录 */
+.vtable td{vertical-align:middle}
+.vtable th,.vtable td{padding-left:10px;padding-right:10px}
+.vtable .tag{white-space:nowrap}
+.vtable .vr td{border-bottom:1px solid var(--wave-line-faint)}
+.vtable .vx td{background:var(--wave-tile);padding:18px 20px 16px}
+.vtable .vx[hidden]{display:none}
+.vx-b{display:grid;gap:14px}
+.vx-b .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vx-t{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 0;font:700 13px/1 var(--wave-sans);color:var(--wave-brand);cursor:pointer;white-space:nowrap}
+.vx-t .chev{width:14px;height:14px;transition:transform .15s}
+.vx-t[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.vx-t:focus-visible{outline:2px solid var(--wave-brand);outline-offset:2px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -10289,6 +10300,15 @@ window.DISC_DEMO={"mod": "P1-首页", "wallet": "0x8A…3F21", "identities": [["
     box.querySelectorAll('[data-pane-id]').forEach(function (p) { p.hidden = p.getAttribute('data-pane-id') !== b.getAttribute('data-pane'); });
   });
 })();
+
+/* WS-760：业务资料车辆表，“履约记录”展开或收起该车的履约记录（紧随其后的一行）。 */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.vx-t'); if (!b) return;
+  var row = b.closest('tr'), x = row && row.nextElementSibling;
+  if (!x || !x.classList.contains('vx')) return;
+  var open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(open)); x.hidden = !open;
+});
 </script>
 </body>
 </html>
