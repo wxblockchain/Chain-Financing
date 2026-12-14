@@ -10279,6 +10279,16 @@ window.DISC_DEMO={"mod": "P1-首页", "wallet": "0x8A…3F21", "identities": [["
     if (tr && !e.target.closest('a,button')) { var a = tr.querySelector('a.tt-name'); if (a) location.hash = a.getAttribute('href').replace(/^#/, ''); }
   });
 })();
+
+/* 图表内切换（如企业经营统计的来源单据类型）：[data-panes] 内的 [data-pane] 按钮显示同名 [data-pane-id] 图表，其余隐藏 */
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-panes] [data-pane]'); if (!b) return;
+    var box = b.closest('[data-panes]');
+    box.querySelectorAll('[data-pane]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    box.querySelectorAll('[data-pane-id]').forEach(function (p) { p.hidden = p.getAttribute('data-pane-id') !== b.getAttribute('data-pane'); });
+  });
+})();
 </script>
 </body>
 </html>

@@ -27,11 +27,9 @@
   "企业填写": "Self-reported",
   "企业丁（演示）": "企业丁（演示）",
   "丁": "丁",
-  "发行企业、融资企业": "发行企业、融资企业",
   "融资企业": "融资企业",
   "新加坡示例路 8 号（演示）": "新加坡示例路 8 号（演示）",
   "香港中环示例道 1 号示例大厦 18 楼（演示）": "香港中环示例道 1 号示例大厦 18 楼（演示）",
-  "全部已有记录 · 含已失效、已全部销毁": "All records · Incl. invalid and fully burned",
   "连接钱包后查看": "Connect wallet to view",
   "统计月份": "Months",
   "按 UTC 自然月": "By UTC calendar month",
@@ -109,7 +107,6 @@
   "同口径代币价值": "Like-for-like token value",
   "时点未销毁": "Unburned",
   "成功销毁": "Burned",
-  "全部已有记录，自 2025-09-12 起": "All records, since 2025-09-12",
   "已全部销毁 1 笔不计": "Excludes 1 fully burned",
   "本端没有该企业的成功发行记录": "No successful issuance by this company on this site",
   "质押摘要": "Pledge summary",
@@ -145,11 +142,11 @@
   "2026-05 销售发票缺少 NGN 汇率，该月不形成折算 USD；原币见全部明细。": "2026-05 sales invoices: no NGN rate, so no converted USD for that month. See full details for original-currency amounts.",
   "主发票付款": "Main invoice payment",
   "主发票收款": "Main invoice collection",
-  "外采付款": "Outsourced purchase payment",
-  "外采订单": "Outsourced purchase order",
+  "外采付款": "External purchase payment",
+  "外采订单": "External purchase order",
   "外销收款": "Export sales collection",
   "外销订单": "Export sales order",
-  "外销订单 · 外采订单": "Export sales order · Outsourced purchase order",
+  "外销订单 · 外采订单": "Export sales order · External purchase order",
   "取不到汇率": "No rate available",
   "各项为同一统计项全部来源单据类型的合计，金额为折算 USD；所选月份含无数据月份（2026-07），不形成期间合计，上方为最近月份的值。": "Each item totals all source document types of that item; amounts are converted USD. The selected months include a month without data (2026-07), so no period total is formed; values above are for the latest month.",
   "客户数与供应商数": "Customers and suppliers",
@@ -175,12 +172,17 @@
   "来源单据类型：主发票收款、外销收款 · 金额为原币": "Source document types: Main invoice collection, Export sales collection · Amounts in original currency",
   "来源单据类型：主合同、外销订单 · 金额为原币": "Source document types: Main contract, Export sales order · Amounts in original currency",
   "来源单据类型：主发票、外采发票 · 金额为原币": "Source document types: Main invoice, Purchase invoice · Amounts in original currency",
-  "来源单据类型：主发票付款、外采付款 · 金额为原币": "Source document types: Main invoice payment, Outsourced purchase payment · Amounts in original currency",
-  "来源单据类型：主合同、外采订单 · 金额为原币": "Source document types: Main contract, Outsourced purchase order · Amounts in original currency",
+  "来源单据类型：主发票付款、外采付款 · 金额为原币": "Source document types: Main invoice payment, External purchase payment · Amounts in original currency",
+  "来源单据类型：主合同、外采订单 · 金额为原币": "Source document types: Main contract, External purchase order · Amounts in original currency",
   "履约计数 · 笔": "Performance counts · No.",
   "已更正": "Corrected",
   "当前去向": "Current status",
-  "记录": "Records"
+  "记录": "Records",
+  "企业融资月度统计本次同步未成功，以下融资数据为上次成功取得的结果。": "The latest sync of monthly financing statistics failed. The financing data below is from the last successful retrieval.",
+  "客户数（外销订单）与供应商数（外采订单），按月": "Customers (export sales orders) and suppliers (external purchase orders), by month",
+  "家 · 客户数取外销订单，供应商数取外采订单 · 按月，不跨月、不跨来源单据类型相加": "Companies · Customers from export sales orders, suppliers from external purchase orders · Monthly, not summed across months or source document types",
+  "累计值自 2025-09-12 起 · 时点值 2026-11-30 23:59:59（UTC）": "Cumulative values since 2025-09-12 · Point-in-time values as of 2026-11-30 23:59:59 (UTC)",
+  "自 2025-09-12 起 · 含已失效、已全部销毁": "Since 2025-09-12 · Incl. invalid and fully burned"
  },
  "patterns": [
   [
@@ -312,10 +314,6 @@
    "As at \\1 (UTC)"
   ],
   [
-   "^企业融资月度统计本次同步未成功，以下融资数据为最近一次成功取得的结果：(.+)（(UTC[^）]*)）。$",
-   "Monthly financing statistics did not sync this time. Financing data below is from the last successful retrieval: \\1 (\\2)."
-  ],
-  [
    "^← 返回 (.+)$",
    "← Back to \\1"
   ],
@@ -370,6 +368,10 @@
   [
    "^([A-Z]{3}) · 计价时点 (\\d{4}-\\d{2}-\\d{2})$",
    "\\1 · valued \\2"
+  ],
+  [
+   "^已更正 · (\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2})（(UTC[^）]*)）$",
+   "Corrected · \\1 (\\2)"
   ]
  ]
 }

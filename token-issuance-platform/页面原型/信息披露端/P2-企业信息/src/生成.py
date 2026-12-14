@@ -294,13 +294,13 @@ def hero(funder=True, stale_fin=False, name='企业甲（演示）', av='甲', e
     if fields is None:
         fields = [('英文名称', 'Enterprise A (Demo) Limited'), ('注册国家或地区', '中国香港'),
                   ('注册地址', '香港中环示例道 1 号示例大厦 18 楼（演示）')]   # 州／省来源未提供，不展示
-        if funder:   # 企业编号、企业登记号码按企业内部标识脱敏，保留后 4 位；业务角色为来源原值
+        if funder:   # 企业编号、企业登记号码按企业内部标识脱敏，保留后 4 位；业务角色为来源企业档案的枚举值（债权人、债务人），随界面语言显示
             fields += [('企业编号', '<span class="mask">********3821</span>'), ('企业登记号码', '<span class="mask">*****5521</span>'),
-                       ('业务角色', '发行企业、融资企业')]
+                       ('业务角色', '债权人')]
     f = ''.join(f'<div><span>{k}</span><b>{v}</b></div>' for k, v in fields)
     if kpis is None:
         old = f'<span class="flag stale">未更新</span> ' if stale_fin else ''
-        k = [f'<div class="hk"><span>成功发行笔数</span><b>5<small>笔</small></b><em>全部已有记录 · 含已失效、已全部销毁</em></div>',
+        k = [f'<div class="hk"><span>成功发行笔数</span><b>5<small>笔</small></b><em>自 2025-09-12 起 · 含已失效、已全部销毁</em></div>',
              f'<div class="hk"><span>成功融资笔数</span><b>{sum(FIN["loan"])}<small>笔</small></b><em>{old}{FIN_RANGE}{"" if stale_fin else "（UTC）"}</em></div>']
         if funder:
             k += [f'<div class="hk"><span>成功融资本金</span><b>{money(sum(FIN["prin"]))}<small>USDT</small></b><em>{old}{FIN_RANGE}{"" if stale_fin else "（UTC）"}</em></div>',
@@ -315,7 +315,8 @@ def hero(funder=True, stale_fin=False, name='企业甲（演示）', av='甲', e
             f'<div class="ih-f">{f}</div><div class="hkpis">{kpis}</div></section>')
 
 def sec_head(idx, title, meta, link=''):
-    return (f'<div class="sec-t"><div><span class="idx">{idx}</span><h2>{title}</h2><p class="sec-meta">{meta}</p></div>{link}</div>')
+    meta = f'<p class="sec-meta">{meta}</p>' if meta else ''
+    return (f'<div class="sec-t"><div><span class="idx">{idx}</span><h2>{title}</h2>{meta}</div>{link}</div>')
 
 def fin_section(funder=True, stale=False, href_detail='#/fin-detail', lock_href='#/issuer-connect', lock_btn='连接钱包'):
     meta = f'按 UTC 自然月 · 覆盖 {FIN_RANGE}'
@@ -357,11 +358,16 @@ def ops_section(funder=True, fail=False, lock_href='#/issuer-connect', lock_btn=
                 + state_box('经营统计暂时无法取得', '本次读取未成功，可重新读取。', '<button class="pill solid" type="button">重新读取</button>') + '</section>')
     chips = f'<div class="pbar"><span>统计月份</span><span class="pselect">{OPS_RANGE}</span></div>'
     last = len(OPS_M) - 1
-    cust = (f'<div class="panel"><div class="chart-h"><b>月度客户数与供应商数</b>' + legend(('客户数', 's1'), ('供应商数', 's2')) + '</div>'
-            '<div class="pbar in"><span>来源单据类型</span><button class="fchip" type="button" aria-pressed="true">主合同</button>'
-            '<button class="fchip" type="button" aria-pressed="false">外销订单 · 外采订单</button></div>'
-            '<p class="unit-l">家 · 主合同 · 按月，不跨月、不跨来源单据类型相加</p>'
+    cust = (f'<div class="panel" data-panes><div class="chart-h"><b>月度客户数与供应商数</b>' + legend(('客户数', 's1'), ('供应商数', 's2')) + '</div>'
+            '<div class="pbar in" role="group" aria-label="来源单据类型"><span>来源单据类型</span>'
+            '<button class="fchip" type="button" aria-pressed="true" data-pane="main">主合同</button>'
+            '<button class="fchip" type="button" aria-pressed="false" data-pane="pair">外销订单 · 外采订单</button></div>'
+            # 两种选择各一张图：主合同；客户数取外销订单、供应商数取外采订单（每条线仍只对应一种来源单据类型，不相加）
+            '<div data-pane-id="main"><p class="unit-l">家 · 主合同 · 按月，不跨月、不跨来源单据类型相加</p>'
             + line_chart(OPS_M, [('客户数', 's1', CUST['客户数'][0][1]), ('供应商数', 's2', CUST['供应商数'][0][1])], '客户数与供应商数，主合同，按月', '家')
+            + '</div><div data-pane-id="pair" hidden><p class="unit-l">家 · 客户数取外销订单，供应商数取外采订单 · 按月，不跨月、不跨来源单据类型相加</p>'
+            + line_chart(OPS_M, [('客户数', 's1', CUST['客户数'][1][1]), ('供应商数', 's2', CUST['供应商数'][1][1])], '客户数（外销订单）与供应商数（外采订单），按月', '家')
+            + '</div>'
             + '<p class="note">2026-07 来源没有该月数据。</p></div>')
     if funder:
         def tile(stat, core=False):
@@ -398,8 +404,9 @@ def token_section(funder=True, nonissuer=False, lock_href='#/issuer-connect', lo
         link = ''
     else:
         link = '<a class="link" href="#/tokens-issuer">查看该企业代币（5）→</a>'
-        tok = ('<div class="panel"><div class="chart-h"><b>企业代币统计</b><span class="unit">业务时点 2026-11-30 23:59:59（UTC）</span></div>'
-               '<div class="ctiles c2"><div class="kv"><span>成功发行笔数</span><b>5 笔<small>全部已有记录，自 2025-09-12 起</small></b></div>'
+        tok = ('<div class="panel"><div class="chart-h"><b>企业代币统计</b><span class="unit">累计值自 2025-09-12 起 · 时点值 2026-11-30 23:59:59（UTC）</span></div>'
+               '<p class="unit-l">统计归原发行企业，代币转让不改变归属</p>'
+               '<div class="ctiles c2"><div class="kv"><span>成功发行笔数</span><b>5 笔<small>含已失效、已全部销毁</small></b></div>'
                '<div class="kv"><span>时点未销毁代币笔数</span><b>4 笔<small>已全部销毁 1 笔不计</small></b></div></div>'
                '<div class="unit-blk"><div class="ub-h"><b>可比单位 A</b><span>单位价值 1.00 USD</span></div>'
                '<div class="ctiles c2 flat"><div class="kv"><span>成功铸造数量</span><b>2,030,000.000001</b></div>'
@@ -419,7 +426,7 @@ def token_section(funder=True, nonissuer=False, lock_href='#/issuer-connect', lo
     if nonissuer and not funder:
         pledge = ('<div class="panel"><div class="chart-h"><b>质押摘要</b></div>'
                   + lock_panel('本企业项目中质押记录的去向、数量与价值', lock_href, lock_btn) + '</div>')
-    return (f'<section class="sec">{sec_head("03 · TOKENS & PLEDGE", "代币与质押", "统计归原发行企业，代币转让不改变归属" if not nonissuer else "本企业作为实际融资企业的项目", link)}'
+    return (f'<section class="sec">{sec_head("03 · TOKENS & PLEDGE", "代币与质押", "" if not nonissuer else "本企业作为实际融资企业的项目", link)}'
             f'<div class="g2 even">{tok}{pledge}</div></section>')
 
 # 质押摘要（DISC-06-F04、A20，企业信息 v2.6）：六类当前去向分别呈现记录数与质押价值；
@@ -479,7 +486,7 @@ revert = (f'<div class="revert" role="status">{ic("i-alert")}<span><b>暂时无�
 S.append(screen('issuer-revert', '企业页', '暂时无法确认可查看的内容 · 仅显示公开内容',
                 page(revert + issuer_body(False, lock_href='#/issuer-wallet-stale', lock_btn='查看当前身份'), ISSUER_CRUMB),
                 wallet=WALLET, wallet_panel='issuer-wallet-stale'))
-stale = (f'<div class="stale"><b>数据未更新</b><span>企业融资月度统计本次同步未成功，以下融资数据为最近一次成功取得的结果：{SYNC_OLD}{TZ8}。</span>'
+stale = (f'<div class="stale"><b>数据未更新</b><span>企业融资月度统计本次同步未成功，以下融资数据为上次成功取得的结果。</span>'
          '<button class="pill" type="button">重新读取</button></div>')
 S.append(screen('issuer-stale', '企业页', '数据未更新 · 融资统计保留旧值', page(stale + issuer_body(True, stale=True), ISSUER_CRUMB),
                 wallet=WALLET, wallet_panel='issuer-wallet'))
@@ -558,7 +565,7 @@ def fin_table(funder):
             c += (f'<td>{money(FIN["prin"][i])}</td><td>{money(FIN["rp"][i])}</td><td>{money(FIN["ri"][i])}</td><td>{money(FIN["out"][i])}</td>'
                   f'<td>{money(a)}</td><td>{n}</td><td>{FIN["clr"][i]}</td>'
                   f'<td>{money(FIN["disb"]["USDT"][i])}</td><td>{money(FIN["disb"]["USDC"][i])}</td>')
-        fix = '<span class="fix">已更正</span>' if i in FIN['fix'] else ''   # 生成时间不展示；更正过的结果仍标明已更正
+        fix = f'<span class="fix">已更正 · {FIN["fix"][i]}{TZ8}</span>' if i in FIN['fix'] else ''   # 生成时间不展示；更正结果附来源给出的更正时间（P-06）
         rows.append(f'<tr><th class="stick">{m}{fix}</th>{c}</tr>')
     rows.reverse()
     rows.insert(0, f'<tr class="pend"><th class="stick">2026-12</th><td colspan="{ncol - 1}">尚未形成</td></tr>')
@@ -664,13 +671,13 @@ def ops_detail_body(funder):
 def detail_page(kind, funder, back, top='', note=''):
     if kind == 'fin':
         title = '企业融资月度统计 · 全部明细'
-        meta = (f'<span>企业甲（演示）</span><span>覆盖 {FIN_RANGE}</span><span>按 UTC 自然月</span><span>本金以 USDT 记账，实际放款按结算币种</span><span>最近成功取得 {SYNC_OK}{TZ8}</span>')
+        meta = (f'<span>企业甲（演示）</span><span>覆盖 {FIN_RANGE}</span><span>按 UTC 自然月</span><span>本金以 USDT 记账，实际放款按结算币种</span>')
         table = fin_table(funder)
         foot = '2026-10 的结果已由来源重新提供，显示更正后的值。'
         crumb = '融资统计全部明细'
     else:
         title = '企业经营月度统计 · 全部明细'
-        meta = (f'<span>企业甲（演示）</span><span>覆盖 {OPS_RANGE}</span><span>按单据日期所属自然月（UTC+08:00）</span><span>最近成功取得 {SYNC_OK}{TZ8}</span>'
+        meta = (f'<span>企业甲（演示）</span><span>覆盖 {OPS_RANGE}</span><span>按单据日期所属自然月（UTC+08:00）</span>'
                 + (f'<span>金额为原币，折算 USD 按月末汇率</span>' if funder else ''))
         table = None
         foot = '覆盖范围内含无数据月份，不形成合计。'
