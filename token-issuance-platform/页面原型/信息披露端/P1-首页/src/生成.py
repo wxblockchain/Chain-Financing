@@ -161,6 +161,8 @@ ISSUERS = '<!--@include parts/home-issuers.html-->'
 TOKENS_INC = '<!--@include parts/home-tokens.html-->'
 TRACE = '<!--@include parts/home-trace-a.html-->\n<!--@include parts/home-trace-z.html-->'
 W = f' data-wallet="{ADDR}"'
+# 首页发行企业展示数量 N = 6（H-08，设计决定）：按企业最近一次成功铸造时间由近到远取前 6 家（3 列 × 2 行，与代币区最多 6 枚一致），
+# 不足 6 家全部展示；其余经“全部企业 →”在发行企业列表阅读。演示只有 3 家，不新增样本。
 ISSUER_HEAD = ('<section class="block"><div class="wrap">\n<div class="sec-head"><div><span class="idx">01 · ISSUERS</span><h2>发行企业</h2></div>'
                '<a class="link" href="#/issuers">全部企业 →</a></div>\n')
 
