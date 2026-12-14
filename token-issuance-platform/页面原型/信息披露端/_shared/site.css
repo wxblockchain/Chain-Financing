@@ -301,8 +301,6 @@
 .tbl-x{overflow-x:auto}
 /* 文件目录 */
 .flist{display:grid;gap:10px}
-.fcat{display:grid;gap:8px}
-.fcat>h4{margin:6px 0 0;font-size:13px;color:var(--wave-muted-ink);font-weight:700}
 .frow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--wave-tile);border-radius:var(--radius-ctrl);padding:12px 16px}
 .frow>.ic{width:22px;height:22px;color:var(--wave-brand)}
 .frow .fn{display:grid;gap:4px;min-width:0}

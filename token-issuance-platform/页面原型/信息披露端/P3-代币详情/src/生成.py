@@ -513,22 +513,17 @@ def sec_files(funder, burned=False):
         rows = [frow('铸造依据确认书_DEMO-G.pdf', '本笔铸造依据 · 发行申请 ' + last4('AP-2026-000707') + ' · 企业甲（演示）· 发行企业 · 提供 2026-07-28', '0x44be07…91ac', file_act('btn')),
                 frow('持有人权利协议.pdf', '实际发行或持有人权利文件 · 示例律师事务所（演示）· 法律机构 · 提供 2026-07-26', '0x6d1f3a…b250', file_act('btn'))]
         return sec('files', 'A5 · ISSUE FILES', '发行文件', got(SYNC_OK), panel('<div class="flist">' + ''.join(rows) + '</div>'))
-    groups = {}
+    # 与底层资产业务文件一致：不分小标题，逐份列出；文件类别写在每份文件的说明行开头
+    rs = []
     for c, n, own, prov, t, h, k in FILES:
-        groups.setdefault(c, []).append((n, own, prov, t, h, k))
-    out = []
-    for c, items in groups.items():
-        rs = []
-        for n, own, prov, t, h, k in items:
-            meta = (f'{own} · ' if not own.startswith('示例应收代币') else '') + f'{prov} · 提供 {t}（UTC+08:00）'
-            if k == 'void':
-                meta += ' · 已被替代（2026-09-10 16:00（UTC+08:00））'
-                rs.append(frow(n, meta, h, tag("已被替代", "warn") + file_act('btn'), void=True))
-            else:
-                rs.append(frow(n, meta, h, file_act(k)))
-        out.append(f'<div class="fcat"><h4>{c}</h4>{"".join(rs)}</div>')
+        meta = f'{c} · ' + (f'{own} · ' if not own.startswith('示例应收代币') else '') + f'{prov} · 提供 {t}（UTC+08:00）'
+        if k == 'void':
+            meta += ' · 已被替代（2026-09-10 16:00（UTC+08:00））'
+            rs.append(frow(n, meta, h, tag("已被替代", "warn") + file_act('btn'), void=True))
+        else:
+            rs.append(frow(n, meta, h, file_act(k)))
     return sec('files', 'A5 · ISSUE FILES', '发行文件', got(SYNC_OK),
-               panel('<div class="flist">' + ''.join(out) + '</div>'))
+               panel('<div class="flist">' + ''.join(rs) + '</div>'))
 
 def sec_locked():
     groups = [('代币信息', ['成功发行凭据、到账地址与发行时金额', '当前持有与有效性依据', '销毁进度与销毁凭据', '初始单位价值与变动记录', '发行文件']),
