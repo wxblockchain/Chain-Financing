@@ -8,6 +8,7 @@
  *   画面带 data-lang-open 时浮层默认展开（画面目录中的“下拉展开”状态），选择或关闭后回到 data-close 画面。
  *   <html data-lang> 控制页头页脚的双语文字，钱包按钮文字与画面目录链接随语言改写。
  * - 模态弹层内循环键盘焦点，关闭后恢复到仍可见的入口。
+ * - 页头固定在顶部，滚动后加底色。
  * - 画面目录（评审工具，参照面客端）：按构建写入的 window.DISC_DEMO（_shared/演示身份.json）渲染。
  *   演示身份（公众／资金方／未匹配到账户／暂时无法确认可查看的内容）跨页面保持：地址参数 ?who=，跨页面链接点击时带上。
  *   页头导航、页面内链接、页面入口按当前身份进入同一页面的对应画面（variants）；某身份没有单独画面时进入公众画面，页头仍显示已连接地址，
@@ -233,6 +234,8 @@
   }
   window.addEventListener('hashchange', sync);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function scrolled() { document.documentElement.classList.toggle('scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', scrolled, { passive: true }); scrolled();
 })();
 /* 阶段 3（WS-760）：代币详情分段导航，页面内定位到同一画面中的分区（[data-jump] → [data-sec]），不切换画面。 */
 (function () {

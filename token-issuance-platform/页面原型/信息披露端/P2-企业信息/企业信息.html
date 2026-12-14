@@ -7,33 +7,17 @@
 <link rel="stylesheet" href="../_shared/disclosure.css">
 <style>
 /* 信息披露端 · 三个页面模块共用样式（WS-758 起；首页、企业信息、代币详情各段在下方分节）
- * 继承 disclosure.css 的颜色和字体 token；构建时内联进各模块页面。
+ * 只引用 ../_shared/disclosure.css 已有变量，不新增色值；构建时内联进各模块页面。
  * 分节：通用图标与数据状态 → 页面占位 → 首页 → 连接钱包弹窗 → 当前钱包面板 → 文件查看 → 画面目录。 */
-
-/* ---------- 信息披露页面的共享排版 ---------- */
-:root{--site-head-height:72px;--section-nav-height:56px}
-body{background:var(--wave-tile)}
-.page{padding-top:32px}
-.page-head{padding-bottom:22px;margin-bottom:20px;border-bottom:1px solid var(--wave-line-soft)}
-.page-head h1{font-size:44px}
-.page-head p{font-size:16px;line-height:1.55}
-section.block{padding-top:64px}
-.sec-head{gap:24px;margin-bottom:24px}
-.sec-head h2{margin:0;font-size:34px}
-.sec-t h2{margin:0;font-size:28px}
-.sec .sec-meta{line-height:1.5}
-.screen .idx{display:none}
-.crumbs{margin:0 0 18px}
-.back{margin-bottom:16px}
-.link:hover,.crumbs a:hover,.back:hover,.th-iss a:hover{text-decoration:underline;text-underline-offset:.2em}
 
 /* ---------- 通用图标 ---------- */
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.link:hover,.link:focus-visible,.crumbs a:hover,.back:hover{text-decoration:underline;text-underline-offset:.2em}
 
 /* ---------- 数据状态（三页通用） ----------
  * .flag.stale 未更新；.flag.part 不完整；.na 行内“暂时无法取得”；.prot 行内“信息受保护”；
  * .locked（disclosure.css）行内“权限不足”；.state-box 区块级“暂时无法取得”／空；.stale（disclosure.css）数据未更新横幅 */
-.flag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--radius-pill);font:700 11px/1 var(--wave-sans);letter-spacing:.04em;white-space:nowrap;vertical-align:middle}
+.flag{display:inline-flex;align-items:center;height:20px;margin:0;padding:0 8px;border-radius:var(--radius-pill);font:700 11px/1 var(--wave-sans);letter-spacing:.04em;white-space:nowrap;vertical-align:middle}
 .flag.stale{background:var(--wave-c-warn-bg);color:var(--wave-c-warn)}
 .flag.part{border:1px solid var(--wave-line);color:var(--wave-copy)}
 .na,.prot{display:inline-flex;align-items:center;gap:6px;font:700 14px/1.4 var(--wave-sans);color:var(--wave-c-warn)}
@@ -57,17 +41,11 @@ section.block{padding-top:64px}
 .ph-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 
 /* ---------- 首页 ---------- */
-.hero{margin:0;padding:32px 0 0}
-.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,5vw,80px);min-height:0}
-.hero-copy{padding:20px 0}
-.hero h1{font-size:clamp(49px,4.4vw,67px);line-height:1.08;letter-spacing:-.025em;margin:0 0 22px}
-.hero h1 em{background:none;color:var(--wave-brand)}
-.hero .lead{line-height:1.65;margin-bottom:26px}
-.hero .sync{margin-top:28px;padding-top:17px;border-top:1px solid var(--wave-line);font-variant-numeric:tabular-nums}
-.hero .sync .dot{flex:none}
-.hero-actions .lg{height:48px;padding:0 20px}
-.hero-actions .solid{background:var(--wave-brand);border-color:var(--wave-brand);gap:16px}
-.hero-actions .solid:hover{background:var(--wave-ink);border-color:var(--wave-ink)}
+.hero .wrap{min-height:600px}
+.hero-visual{height:560px}
+.hero .sync{font-variant-numeric:tabular-nums}
+.hero-actions .pill:not(.solid):hover,.dlg .pill:not(.solid):hover{background:var(--wave-violet-wash);color:var(--wave-brand)}
+.hero-actions .pill.solid:hover,.dlg .pill.solid:hover{background:var(--wave-brand);border-color:var(--wave-brand)}
 /* 平台概览：两行，发行类与融资类分别标注取值时点 */
 .ov{position:relative;z-index:2;margin-top:-20px}
 .ov-card{background:var(--wave-ink);color:var(--wave-on-ink);border-radius:var(--radius-card);overflow:hidden;position:relative}
@@ -103,32 +81,10 @@ section.block{padding-top:64px}
 .ov-fail{display:flex;align-items:center;gap:14px;padding:6px 32px 26px;color:var(--wave-on-ink);font-size:14px}
 .ov-fail .ic{width:20px;height:20px;color:var(--wave-c-warn-bg)}
 .ov-fail .pill{margin-left:auto;height:34px;font-size:13px;border-color:var(--wave-on-ink);color:var(--wave-card)}
-/* 发行企业卡：首页和企业列表使用同一浅色卡片与蓝色图区。 */
-.issuers.whole .ecard{
-  background:var(--wave-card);color:var(--wave-ink);border:1px solid var(--wave-line-soft);
-  border-radius:var(--radius-card);box-shadow:none;padding:22px;gap:16px
-}
-.issuers.whole .ecard::before,.issuers.whole .ecard::after{content:none}
-.issuers.whole .ecard:hover{transform:none;border-color:var(--wave-brand);box-shadow:var(--wave-tile-shadow)}
-.issuers.whole .ecard .ec-cover:focus-visible{outline-color:var(--wave-brand)}
-.issuers.whole .ec-av{background:var(--wave-violet-wash);color:var(--wave-brand);border-radius:10px}
-.issuers.whole .ec-name,.issuers.whole .ec-v,.issuers.whole .ec-nums b{color:var(--wave-ink)}
-.issuers.whole .ec-id span:not(.ec-name),.issuers.whole .ec-l,.issuers.whole .ec-v small,
-.issuers.whole .ec-fin-c span,.issuers.whole .ec-nums span,.issuers.whole .ec-foot{color:var(--wave-muted-ink)}
-.issuers.whole .ec-l{font-size:12px;letter-spacing:0}
-.issuers.whole .ec-fin{background:var(--wave-violet-wash);border-radius:var(--radius-ctrl)}
-.issuers.whole .ec-fin .ec-v{font-size:29px;color:var(--wave-brand)}
-.issuers.whole .ec-fin-c i{background:var(--wave-line)}
-.issuers.whole .ec-fin-c i.on{background:var(--wave-violet-2)}
-.issuers.whole .ec-fin-c i.gap{background:transparent;border:1px dashed var(--wave-muted-ink);height:34px}
-.issuers.whole .ec-nums{border:0;border-top:1px solid var(--wave-line-soft);border-radius:0;padding:14px 0 0}
-.issuers.whole .ec-nums div{border-right-color:var(--wave-line-soft);text-align:center}
-.issuers.whole .ec-nums b{font:700 21px/1 var(--wave-sans);font-variant-numeric:tabular-nums}
-.issuers.whole .ec-foot a{color:var(--wave-brand)}
-.issuers.whole .ec-foot a:hover{text-decoration:underline}
-.issuers.whole .coins-row svg{box-shadow:0 0 0 2px var(--wave-card)}
-.ec-fin-h .ec-gap,.ec-asof{font-size:12px;color:var(--wave-muted-ink)}
-.ec-asof{margin-top:-8px;text-align:right}
+/* 发行企业卡：近 6 月缺口与截至月份 */
+.ec-fin-c i.gap{background:transparent;border:1px dashed var(--on-blue-soft);height:34px;border-radius:4px}
+.ec-fin-h .ec-gap{font-size:12px;color:var(--on-blue-soft)}
+.ec-asof{font-size:11px;color:var(--on-blue-soft);margin-top:-10px;text-align:right;letter-spacing:.02em}
 /* 首页代币卡：只放代币列表定义的字段 */
 .home-tokens .tcard{gap:18px}
 .t-metrics .flag{margin-left:6px}
@@ -137,17 +93,17 @@ section.block{padding-top:64px}
 .bg{pointer-events:none;user-select:none}
 .scrim{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px}
 .scrim::before{content:"";position:absolute;inset:0;background:var(--wave-ink);opacity:.5}
-.dlg{position:relative;width:520px;max-width:100%;background:var(--wave-card);border:1px solid var(--wave-line);border-radius:var(--radius-card);box-shadow:var(--wave-card-shadow);padding:28px;display:grid;gap:18px;max-height:100%;overflow:auto}
+.dlg{position:relative;width:520px;max-width:100%;max-height:100%;overflow:auto;background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-card-shadow);padding:28px 28px 24px;display:grid;gap:16px}
 .dlg:focus,.wpop:focus,.viewer:focus{outline:none}
 .dx{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--wave-muted-ink)}
 .dx:hover{background:var(--wave-tile);color:var(--wave-ink)}
-.dsteps{list-style:none;margin:0;padding:0 40px 14px 0;display:flex;gap:18px;font-size:12px;color:var(--wave-muted-ink);border-bottom:1px solid var(--wave-line-soft)}
+.dsteps{list-style:none;margin:0;padding:0 40px 14px 0;display:flex;gap:18px;font-size:12px;color:var(--wave-muted-ink);border-bottom:1px solid var(--wave-line-faint)}
 .dsteps li{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .dsteps i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--wave-line);font-size:11px;font-weight:700}
 .dsteps li.done{color:var(--wave-copy)}
 .dsteps li.done i{background:var(--wave-tile);border-color:var(--wave-tile)}
 .dsteps li.on{color:var(--wave-ink);font-weight:700}
-.dsteps li.on i{background:var(--wave-brand);border-color:var(--wave-brand);color:var(--wave-card)}
+.dsteps li.on i{background:var(--wave-ink);border-color:var(--wave-ink);color:var(--wave-card)}
 .dh{display:flex;align-items:center;gap:12px}
 .dh h2{margin:0;font:700 22px/1.25 var(--wave-sans)}
 .rmark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;font:700 17px var(--wave-display);background:var(--wave-c-neutral-bg);color:var(--wave-c-neutral)}
@@ -205,12 +161,7 @@ section.block{padding-top:64px}
 .v-page i.m{width:84%}
 .v-page .pno{margin-top:auto;justify-self:center;font-size:12px;color:var(--wave-muted)}
 .v-side{display:grid;gap:12px;align-content:start}
-.v-side .fgrid{
-  grid-template-columns:1fr;gap:0;padding:6px 16px;background:var(--wave-card);
-  border:1px solid var(--wave-line-soft);border-radius:var(--radius-ctrl)
-}
-.v-side .f{background:none;border-radius:0;padding:12px 0}
-.v-side .f+.f{border-top:1px solid var(--wave-line-soft)}
+.v-side .fgrid{grid-template-columns:1fr}
 .v-side .f b.mono{font-size:12px}
 .v-note{font-size:12px;color:var(--wave-muted-ink);line-height:1.6;margin:0}
 .v-state{align-self:start;width:min(100%,680px);justify-self:center}
@@ -291,9 +242,8 @@ section.block{padding-top:64px}
 .tbl-wrap:focus-visible{outline-offset:-3px}
 .mtable{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 .mtable th,.mtable td{padding:10px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--wave-line-faint)}
-.mtable thead th{font-size:12px;font-weight:700;color:var(--wave-copy);background:var(--wave-tile);vertical-align:bottom}
+.mtable thead th{font-size:12px;font-weight:700;color:var(--wave-copy);background:var(--wave-card);vertical-align:bottom}
 .mtable thead th.grp{text-align:center;color:var(--wave-ink);border-bottom:1px solid var(--wave-line)}
-.mtable thead .stick{background:var(--wave-tile)}
 .mtable tbody th,.mtable tfoot th{text-align:left;font-weight:700;color:var(--wave-ink)}
 .mtable td.l{text-align:left}
 .mtable .stick{position:sticky;left:0;background:var(--wave-card);z-index:1}
@@ -329,19 +279,11 @@ section.block{padding-top:64px}
 .thead .th-iss .meta{margin-left:8px;color:var(--wave-muted-ink)}
 .thead .th-kpis .kv b small{display:block}
 .thead .th-kpis .kv em{display:block;margin-top:4px;font-style:normal;font-size:11px;color:var(--wave-muted-ink)}
-.seg{
-  width:100%;max-width:100%;min-height:var(--section-nav-height);overflow-x:auto;
-  padding:0 6px;margin:16px 0 0;border-radius:0;border-bottom:1px solid var(--wave-line);
-  gap:8px;background:var(--wave-tile);box-shadow:none
-}
-.seg a{
-  display:inline-flex;align-items:center;white-space:nowrap;padding:0 15px;
-  border-radius:0;border-bottom:3px solid transparent
-}
-.seg a:hover{background:var(--wave-card);color:var(--wave-brand)}
-.seg a:focus-visible{outline-offset:-4px}
-.seg a[aria-current]{background:transparent;border-bottom-color:var(--wave-brand);color:var(--wave-brand)}
-.tsec,.grp{scroll-margin-top:calc(var(--site-head-height) + var(--section-nav-height) + 20px)}
+.seg{max-width:100%;overflow-x:auto}
+.seg a{white-space:nowrap}
+.seg a:not([aria-current]):hover{background:var(--wave-violet-wash);color:var(--wave-brand)}
+.seg a:focus-visible{outline-offset:-3px}
+.tsec{scroll-margin-top:76px}
 .tsec .sec-t .sec-meta{max-width:760px}
 .sub-h{display:flex;align-items:baseline;gap:10px;margin:0}
 .sub-h b{font-size:15px}
@@ -460,20 +402,12 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 .pill[disabled]{opacity:.45;cursor:not-allowed}
 .ov-cells.c4w{grid-template-columns:repeat(3,minmax(0,.8fr)) minmax(0,1.6fr)}
 .ops-grp .ctiles.c3 .kv b small{display:block;margin:2px 0 0}
-/* ---------- 页头固定，钱包面板与代币分区使用同一偏移 ---------- */
-.site-head{position:sticky;top:0;z-index:20;background:var(--wave-card);border-bottom:1px solid var(--wave-line-soft)}
-.site-head .wrap{height:calc(var(--site-head-height) - 1px);gap:36px}
-.site-head .nav{align-self:stretch;gap:18px;letter-spacing:0}
-.site-head .nav a{display:flex;align-items:center;padding:0 9px}
-.site-head .nav a:hover,.site-head .nav a[aria-current]{color:var(--wave-brand)}
-.site-head .nav a[aria-current]::after{left:9px;right:9px;border-radius:0}
-.site-head .demo-tag{border-style:solid;letter-spacing:0}
-.pill{border-width:1px;font-family:inherit;letter-spacing:0;cursor:pointer}
-.pill:not(.solid,:disabled):hover{background:var(--wave-violet-wash);color:var(--wave-brand);border-color:var(--wave-brand)}
-.pill.solid:not(:disabled):hover{background:var(--wave-brand);border-color:var(--wave-brand)}
-.pill:active:not(:disabled){translate:0 1px}
-.wanchor{position:sticky;top:var(--site-head-height)}
-.seg{top:var(--site-head-height)}
+/* ---------- WS-758 · PRD v2.3：固定页头、语言下拉、首页整卡进入企业页 ---------- */
+.site-head{position:sticky;top:0;z-index:20;transition:background-color .2s,box-shadow .2s}
+html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--wave-line-soft),0 8px 24px rgba(22,22,22,.05)}
+.wanchor{position:sticky;top:88px}
+.seg{top:100px}
+.tsec{scroll-margin-top:164px}
 .lang{position:relative}
 .lang-btn{min-width:0;gap:6px;padding:0 12px 0 14px;border-color:var(--wave-line);letter-spacing:.04em}
 .lang-btn:hover,.lang-btn[aria-expanded="true"]{border-color:var(--wave-ink)}
@@ -487,20 +421,20 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 .lang-menu button[aria-pressed="true"]{background:var(--wave-violet-wash);color:var(--wave-brand);font-weight:700}
 .lang-menu button[aria-pressed="true"]::after{content:"✓";font-size:13px}
 .ecard>.ec-cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
-.ecard>.ec-cover:focus-visible{outline:3px solid var(--wave-brand);outline-offset:-6px}
+.ecard>.ec-cover:focus-visible{outline:3px solid var(--on-blue);outline-offset:-6px}
+.issuers.whole .ecard::after{opacity:.68}
+.issuers.whole .ecard{transition:transform .2s,box-shadow .2s}
+.issuers.whole .ecard:hover{transform:translateY(-3px)}
 .issuers.whole .ec-foot{z-index:2}
+.issuers.whole .ec-foot a:hover{text-decoration:underline;text-underline-offset:.2em}
+.issuers.whole .ec-foot a:focus-visible,.ihero :focus-visible{outline-color:var(--on-blue)}
 .ec-id span.ec-name{font-weight:700;font-size:17px;color:var(--on-blue)}
 .trace .step p:last-child{margin-bottom:0;min-height:0}
 
-/* ---------- 企业档案页头与统计 ---------- */
-.ihero{background:var(--wave-brand);color:var(--on-blue);border-radius:var(--radius-card);padding:30px 32px}
-.ihero::before,.ihero::after{content:none}
-.ihero h1{font-size:34px}
-.ihero :focus-visible{outline-color:var(--wave-card)}
-.ihero .eyebrow-d,.ihero .hk span{letter-spacing:0}
-.ihero .hk b{font-family:var(--wave-sans);font-variant-numeric:tabular-nums}
-.ih-f{padding-top:18px;border-top:1px solid var(--on-blue-line)}
-.ihero .hkpis{margin-top:22px}
+/* ---------- WS-759 修订：企业页头与发行企业卡同色（蓝色渐变），统计月份为只读下拉样式，经营统计发票项为主 ---------- */
+.ihero{background:linear-gradient(150deg,var(--issuer-a) 0%,var(--issuer-b) 55%,var(--issuer-c) 100%);color:var(--on-blue);box-shadow:0 18px 40px rgba(36,66,214,.22)}
+.ihero::before{background:repeating-conic-gradient(from 0deg,var(--on-blue-line) 0 .5deg,transparent .5deg 3deg);opacity:.8}
+.ihero::after{border:0;right:60px;top:-90px;width:320px;height:320px;background:radial-gradient(closest-side,var(--issuer-glow),transparent);opacity:.68}
 .ihero .i-avatar.inv{background:var(--on-blue);color:var(--issuer-b)}
 .ihero .eyebrow-d{color:var(--on-blue-soft)}
 .ihero h1{color:var(--on-blue)}
@@ -512,17 +446,18 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 .ihero .ih-time{color:var(--on-blue-soft)}
 .ihero .hkpis{border-top-color:var(--on-blue-line)}
 .ihero .hk{border-right-color:var(--on-blue-line)}
+.ihero .hk b,.ihero .ih-time{font-variant-numeric:tabular-nums}
 .ihero .hk:last-child{border-right:0}
 .pselect{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 34px 0 12px;border:1.5px solid var(--wave-line);border-radius:var(--radius-ctrl);background:var(--wave-card);font-size:13px;font-weight:700;color:var(--wave-copy);cursor:default;user-select:none;white-space:nowrap}
 .pselect::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.5px solid var(--wave-muted-ink);border-bottom:1.5px solid var(--wave-muted-ink);transform:rotate(45deg)}
 .ops-grp .kv.core{background:var(--wave-card);box-shadow:inset 0 0 0 1.5px var(--issuer-b)}
 .ops-grp .kv.core span{color:var(--issuer-b);font-weight:700}
 /* ---------- WS-760 · 代币列表下拉筛选、分页、整卡进入详情；链上值缩写与复制；代币详情三组信息 ---------- */
-.fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0;margin-bottom:16px}
+.fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);padding:14px 18px;margin-bottom:20px}
 .fbar .clear{font-size:13px;font-weight:700;color:var(--wave-brand);margin-left:4px}
 .fbar .sec-time{margin:0 0 0 auto}
 .dd{position:relative}
-.dd-btn{height:42px;display:inline-flex;align-items:center;gap:8px;padding:0 12px 0 16px;border:1px solid var(--wave-line);border-radius:var(--radius-ctrl);background:var(--wave-card);font-size:14px;color:var(--wave-ink);white-space:nowrap}
+.dd-btn{height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 12px 0 16px;border:1.5px solid var(--wave-line);border-radius:var(--radius-pill);background:var(--wave-card);font-size:14px;color:var(--wave-ink);white-space:nowrap}
 .dd-btn:hover,.dd.open .dd-btn{border-color:var(--wave-ink)}
 .dd-l{font-size:12px;color:var(--wave-muted-ink)}
 .dd-btn b{display:inline-flex;align-items:center;gap:6px;font-weight:700}
@@ -544,12 +479,8 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 .dd-opts .net-i{width:18px;height:18px;flex:none}
 .dd-empty{margin:4px 12px 8px;font-size:13px;color:var(--wave-muted-ink)}
 .net-b{color:#0f7b6c}
-.tokens.whole .tcard{border:1px solid var(--wave-line-soft);box-shadow:none}
-.tokens.whole .tcard::before{content:none}
-.tokens.whole .tcard:hover{border-color:var(--wave-brand)}
-.tokens.whole .tcard .t-metrics span{letter-spacing:0}
-.tokens.whole .tcard .t-rows div{gap:8px}
-.tokens.whole .tcard .t-rows b{text-align:right}
+.tokens.whole .tcard{transition:transform .2s,box-shadow .2s}
+.tokens.whole .tcard:hover{transform:translateY(-3px)}
 .tcard>.tc-cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
 .tcard>.tc-cover:focus-visible{outline:3px solid var(--wave-brand);outline-offset:-6px}
 .tcard .t-iss{position:relative;z-index:2}
@@ -558,37 +489,23 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 .hx{display:inline-flex;align-items:center;gap:2px;max-width:100%;vertical-align:middle}
 .hx .mono{font-size:13px;white-space:nowrap}
 .hx-b{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:var(--wave-muted-ink);cursor:pointer;position:relative;flex:none}
-.hx-b:hover{background:var(--wave-bg);color:var(--wave-ink)}
+.hx-b:hover,.hx-b:focus-visible{background:var(--wave-violet-wash);color:var(--wave-brand)}
 .hx-b .ic{width:15px;height:15px}
 .hx-b.copied{color:var(--wave-brand)}
 .hx-b.copied::after{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:6px;background:var(--wave-ink);color:var(--wave-card);font-size:11px;white-space:nowrap;content:"Copied"}
 html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .tsec .f b .hx .mono,.ltable .hx .mono{word-break:normal;font-size:13px}
-.grp{margin-top:44px}
-.grp-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding-bottom:14px;border-bottom:1px solid var(--wave-line)}
+.grp{margin-top:56px;scroll-margin-top:164px}
+.grp-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding-bottom:14px;border-bottom:2px solid var(--wave-ink)}
+.grp-h .idx{flex-basis:100%}
 .grp-h h2{font:700 34px/1.15 var(--wave-display);margin:0}
 .grp-h p{margin:0;font-size:14px;color:var(--wave-copy)}
-.grp .sec-t h3{font:700 23px/1.25 var(--wave-sans);margin:0}
+.grp .sec-t h3{font:700 22px/1.2 var(--wave-display);margin:6px 0 0}
 .seg a .ic{width:13px;height:13px;margin-right:6px;vertical-align:-1px;opacity:.6}
 .lk-cols{display:grid;grid-template-columns:1fr 2fr 1fr;gap:16px 24px;margin-top:12px}
 .lk-g h4{margin:0 0 8px;font-size:13px;color:var(--wave-ink)}
 .lk-g ul{margin:0}
-/* 代币详情使用独立的识别区与一条数值带。 */
-.thead{border:1px solid var(--wave-line-soft);box-shadow:none;padding:27px}
-.thead::before{content:none}
-.thead .th-id{gap:16px;min-width:0}
-.thead .th-title{flex-wrap:wrap;gap:5px 9px}
-.thead h1{width:100%;font-size:32px;margin-bottom:4px}
-.thead .t-sub,.thead .th-iss{line-height:1.5}
-.th-kpis{gap:0;background:var(--wave-violet-wash);border-radius:var(--radius-ctrl);padding:12px 0}
-.th-kpis .kv{background:transparent;min-width:0;border-radius:0;padding:6px 14px}
-.th-kpis .kv+.kv{border-left:1px solid var(--wave-line-soft)}
-.th-kpis .kv b{font-size:17px;word-break:normal;overflow-wrap:anywhere;line-height:1.25}
-.th-kpis .kv em{line-height:1.4}
-.tsec .panel{border:1px solid var(--wave-line-soft);box-shadow:none}
-.tsec .panel>.fgrid{gap:0 22px}
-.tsec .panel>.fgrid>.f{background:none;border-radius:0;border-bottom:1px solid var(--wave-line-soft);padding:12px 0}
-.tsec .frow{background:var(--wave-card);border:1px solid var(--wave-line-soft)}
+/* WS-760：代币详情页头副标题网络图标；质押记录卡标题为编号 */
 
 .thead .t-sub .net-i{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
 .thead .t-sub .nw{white-space:nowrap}
@@ -619,36 +536,30 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 /* WS-758 · 公共规则 v2.5：签名登录与退出登录 */
 .wpop .wp-foot{margin:-4px 0 0;font-size:12px;line-height:1.5;color:var(--wave-muted-ink)}
 .wpop .wp-a .pill.solid:only-child{margin-left:auto}
-/* 首页：深蓝网络图与固定网格上的原有发行数据。 */
-.hnet-v{height:auto;border-radius:var(--radius-card);overflow:hidden;background:var(--wave-brand);color:var(--wave-card)}
-.hn-diagram{
-  position:relative;display:grid;place-items:center;height:236px;
-  background-image:linear-gradient(var(--wave-ink-line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--wave-ink-line) 1px,transparent 1px);
-  background-size:24px 24px;background-position:center center
-}
-.hn-diagram::before,.hn-diagram::after{
-  content:"";width:176px;aspect-ratio:1;border:1px solid var(--wave-ink-line-strong);
-  border-radius:50%;position:absolute;top:50%;left:50%;translate:-50% -50%
-}
-.hn-diagram::after{width:222px;border-style:dashed}
-.hnet-v .coin-main{width:132px;height:132px;transform:translate(-50%,-50%);z-index:1}
-.hnet{
-  position:absolute;left:calc(50% + 84px);top:28%;width:38px;height:38px;
-  border-radius:50%;z-index:2;box-shadow:0 0 0 3px var(--wave-brand-on-ink)
-}
+/* WS-758 · 首页 v2.6：主视觉改为区块链网络构图——上方网络圆形图标、中央代币、周围平台统计（原“发行”统计卡删除） */
+.hnet-v .coin-main{width:170px;height:170px;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-8deg);z-index:1}
+.hnet-v .ground{bottom:auto;top:calc(48% + 94px);width:160px;height:18px;transform:translateX(-50%)}
+.hn-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hn-links line{stroke:var(--wave-brand);stroke-opacity:.38;stroke-width:1.5;stroke-dasharray:4 6;vector-effect:non-scaling-stroke}
+.hnet{position:absolute;left:50%;top:9%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
+  box-shadow:0 0 0 8px var(--wave-violet-wash),var(--wave-card-shadow)}
 .hnet svg{display:block;width:100%;height:100%}
-.hn-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--wave-ink-line-strong)}
-.hnode{display:grid;align-content:start;gap:5px;min-width:0;padding:15px 22px}
-.hnode:nth-child(even){border-left:1px solid var(--wave-ink-line-strong)}
-.hnode:nth-child(n+3){border-top:1px solid var(--wave-ink-line-strong)}
-.hnode:last-child:nth-child(odd){grid-column:1/-1}
-.hn-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--on-blue-soft)}
-.hn-l .flag{margin:0}
-.hn-l .part{border-color:var(--wave-ink-line-strong);color:var(--wave-card)}
-.hnode b{font:700 clamp(20px,1.75vw,27px)/1.2 var(--wave-sans);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.hnode b small{margin-left:7px;font:700 12px/1.2 var(--wave-sans);white-space:nowrap;color:var(--on-blue-soft)}
-.hn-sub{font-size:12px;color:var(--on-blue-soft)}
+.hnode{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;background:var(--wave-card);border-radius:16px;
+  box-shadow:var(--wave-card-shadow);padding:12px 18px 12px 12px;max-width:62%}
+.hn-coin{width:44px;height:44px;flex:none}
+.hn-t{display:grid;gap:2px;min-width:0}
+.hn-l{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
+.hnode b{font:700 24px/1.2 var(--wave-display);font-variant-numeric:tabular-nums;color:var(--wave-ink);white-space:nowrap}
+.hnode b.amt{font-size:20px}
+.hnode b small{margin-left:6px;font:700 12px/1 var(--wave-sans);color:var(--wave-muted-ink)}
+.hn-sub{font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
+.hnode.n1{left:0;top:22%;transform:translateY(-50%)}
+.hnode.n2{right:0;top:24%;transform:translateY(-50%)}
+.hnode.n3{left:3%;top:77%;transform:translateY(-50%)}
+.hnet-v .chip.c1{left:auto;right:0;top:91%;bottom:auto;transform:translateY(-50%);z-index:2}
+.hnet-v .chip .hn-l{font-size:12px}
+.hnet-v .chip b{font-variant-numeric:tabular-nums}
+.hero:has(.hnet-v) .hero-bg{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 /* WS-760：代币列表卡片 / 列表切换（参照资产广场代币清单）。默认列表；html[data-tview="cards"] 时显示卡片 */
 .vt{display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-ctrl);background:var(--wave-tile);margin-left:auto}
 .vt button{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--wave-muted-ink);cursor:pointer}
@@ -656,18 +567,19 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .vt button svg circle{fill:currentColor;stroke:none}
 .vt button[aria-pressed="true"]{background:var(--wave-card);color:var(--wave-brand);box-shadow:0 1px 3px rgba(22,22,22,.12)}
 .vt button:focus-visible{outline:2px solid var(--wave-brand);outline-offset:1px}
-.ttable{background:var(--wave-card);border:1px solid var(--wave-line);border-radius:var(--radius-card);overflow-x:auto}
+.ttable{background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);overflow-x:auto}
 html:not([data-tview="cards"]) .tokens.tv-cards{display:none}
 html[data-tview="cards"] .ttable{display:none}
 .tt{width:100%;border-collapse:collapse;font-size:14px;min-width:1060px}
-.tt th{padding:14px 12px;text-align:left;font-size:13px;font-weight:700;color:var(--wave-copy);background:var(--wave-violet-wash);border-bottom:1px solid var(--wave-line-soft);vertical-align:bottom}
+.tt th{padding:14px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--wave-copy);border-bottom:1px solid var(--wave-line-soft);vertical-align:bottom}
 .tt th.r{text-align:right}
 .tt th small{display:block;font-weight:400;margin-top:2px}
 .tt td{padding:14px 12px;border-bottom:1px solid var(--wave-line-faint);vertical-align:middle;color:var(--wave-ink)}
 .tt tbody tr:last-child td{border-bottom:0}
-.tt tbody tr{cursor:pointer}
+.tt tbody tr{cursor:pointer;transition:background .15s}
 .tt tbody tr:hover,.tt tbody tr:focus-within{background:var(--wave-tile)}
-.tt tbody tr:hover .tt-name{color:var(--wave-brand)}
+.tt tbody tr:hover .tt-name,.tt-name:focus-visible{color:var(--wave-brand)}
+.tt-name:focus-visible{text-decoration:underline;text-underline-offset:.2em}
 .tt tr[hidden]{display:none}
 .tt .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
 .tt .r small{margin-left:4px;font-size:11px;font-weight:700;color:var(--wave-muted-ink);letter-spacing:.02em}
@@ -679,8 +591,7 @@ html[data-tview="cards"] .ttable{display:none}
 .tt-net .net-i{width:18px;height:18px}
 .tt-tok{display:flex;align-items:center;gap:10px}
 .tt-tok .t-ico.sm,.tt-tok .t-ico.sm .t-icon{width:32px;height:32px}
-.tt-name{display:block;font-weight:700;color:var(--wave-brand);white-space:nowrap}
-.tt-name:hover,.tt-name:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+.tt-name{display:block;font-weight:700;color:var(--wave-ink);white-space:nowrap}
 .tt-tok small{display:block;font-size:12px;color:var(--wave-muted-ink);white-space:nowrap}
 .tt .t-iss{white-space:nowrap;font-size:14px;color:var(--wave-copy)}
 .tt-tags{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
@@ -1093,6 +1004,7 @@ window.DISC_DEMO={"mod": "P2-企业信息", "wallet": "0x8A…3F21", "identities
  *   画面带 data-lang-open 时浮层默认展开（画面目录中的“下拉展开”状态），选择或关闭后回到 data-close 画面。
  *   <html data-lang> 控制页头页脚的双语文字，钱包按钮文字与画面目录链接随语言改写。
  * - 模态弹层内循环键盘焦点，关闭后恢复到仍可见的入口。
+ * - 页头固定在顶部，滚动后加底色。
  * - 画面目录（评审工具，参照面客端）：按构建写入的 window.DISC_DEMO（_shared/演示身份.json）渲染。
  *   演示身份（公众／资金方／未匹配到账户／暂时无法确认可查看的内容）跨页面保持：地址参数 ?who=，跨页面链接点击时带上。
  *   页头导航、页面内链接、页面入口按当前身份进入同一页面的对应画面（variants）；某身份没有单独画面时进入公众画面，页头仍显示已连接地址，
@@ -1318,6 +1230,8 @@ window.DISC_DEMO={"mod": "P2-企业信息", "wallet": "0x8A…3F21", "identities
   }
   window.addEventListener('hashchange', sync);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function scrolled() { document.documentElement.classList.toggle('scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', scrolled, { passive: true }); scrolled();
 })();
 /* 阶段 3（WS-760）：代币详情分段导航，页面内定位到同一画面中的分区（[data-jump] → [data-sec]），不切换画面。 */
 (function () {
