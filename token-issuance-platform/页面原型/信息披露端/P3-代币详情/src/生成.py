@@ -576,7 +576,7 @@ def sec_asset(burned=False):
     mid = [doc('主合同', 'SC-2026-0715', [('买卖双方', '企业甲（演示）→ 示例买方 K（演示）'), ('日期', '2026-07-05'), ('金额', '3,672,500.00 AED'), ('价格条款', 'CIF 杰贝阿里'), ('付款条件', 'T/T 180 天'), ('关联', '主发票 1 张 · 车辆 12 辆 · 提单 2 份 · 保单 1 张')]),
            doc('主发票', 'INV-2026-0731', [('所属合同', 'SC-2026-0715'), ('日期', '2026-07-31'), ('金额', '3,672,500.00 AED')])]
     down = [doc('外销合同 · 批售', 'DS-2026-0918', [('销售主体', '示例买方 K（演示）'), ('客户', '示例经销商 R（演示）'), ('日期', '2026-09-18'), ('金额', '1,150,000.00 USD'), ('车辆', '12 辆')]),
-            doc('出库', '2026-09-25', [('车辆', '12 辆'), ('出库单', 'OUT-2026-0925')]),
+            doc('出库', '2026-09-25', [('车辆', '8 辆 · 提单 SHAJEA2608001 所载'), ('出库单', 'OUT-2026-0925')]),
             doc('实际收款', '2026-10-20', [('付款方 → 收款方', '示例经销商 R（演示）→ 示例买方 K（演示）'), ('原始整笔', '690,000.00 USD'), ('本笔分摊', '来源未提供'), ('流水号', last4('TX20268812')), ('银行账号', last4('AE070331234567890123456'))])]
     flow = ('<div class="flow3">'
             f'<div class="fcol"><h4>上游采购与付款 {tag("上游", "neutral")}</h4>{"".join(up)}</div>'
@@ -609,17 +609,38 @@ def sec_asset(burned=False):
     return sec('asset', 'B1 · TRUSTED ASSET', '底层可信资产', '本币对应 1 笔可信资产 · ' + got(SYNC_OK), p1 + p2 + p3 + p4)
 
 def sec_industry():
-    veh = table(['VIN', '品牌车型', '外饰颜色', '外采价', '主发票价', '外销价', '提单'],
-                [('LSVAU2180N2180417', '示例品牌 M7（演示）', '珍珠白', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
-                 ('LSVAU2180N2180418', '示例品牌 M7（演示）', '曜石黑', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
-                 ('LSVAU2180N2180419', '示例品牌 M7（演示）', '星河灰', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608001'),
-                 ('LSVAU2180N2180526', '示例品牌 M5（演示）', '珍珠白', '540,000.00 CNY', '306,041.67 AED', '95,833.33 USD', 'SHAJEA2608002')], num=(3, 4, 5))
-    p1 = panel(sub('车辆及价格', '12 辆 · 各价格分别列示，不相加', '<button class="pill" type="button" style="margin-left:auto;height:32px;font-size:13px">显示全部 12 辆</button>'), veh)
-    nodes = [('外采交货', '2026-07-08', '交货单'), ('初始装船', '2026-08-03', '上海港'), ('转运', '2026-08-21', '新加坡'), ('到港', '2026-09-12', '杰贝阿里 · 履约记录'),
-             ('清关', '2026-09-16', '清关单'), ('入库', '2026-09-17', '入库单'), ('外销出库', '2026-09-25', '出库单 12 辆')]
-    tl = '<ol class="tl">' + ''.join(f'<li><b>{a}</b>{b}<span>{c}</span></li>' for a, b, c in nodes) + '</ol>'
-    cur = fgrid(f('当前物流节点', '已外销出库<small>依据：出库单 OUT-2026-0925 · 2026-09-25</small>'), f('在库情况', '在库 0 辆<small>依据：库存记录 · 2026-12-09</small>'), cols='')
-    p2 = panel(sub('履约与出入库'), tl, cur)
+    # 履约以每辆车（VIN）为单位：来源按 VIN 生成物流记录，当前物流节点取该车最新一条（资产可信平台 M5 车辆履约）。
+    # 同一笔代币的车辆可能分属不同提单、进度不同，因此逐车展示当前物流节点，展开看该车的履约记录，不合成一条整批进度。
+    nodes_bl1 = [('外采交货', '2026-07-08', '外采合同 PC-2026-0620'), ('初始装船', '2026-08-03', '提单 SHAJEA2608001 · 上海'),
+                 ('转运', '2026-08-21', '新加坡'), ('到港', '2026-09-12', '杰贝阿里 · 履约记录'), ('清关', '2026-09-16', '清关单 CD-2026-0916'),
+                 ('入库', '2026-09-17', '入库单'), ('外销出库', '2026-09-25', '出库单 OUT-2026-0925')]
+    nodes_bl2 = [('外采交货', '2026-07-08', '外采合同 PC-2026-0620'), ('初始装船', '2026-08-03', '提单 SHAJEA2608002 · 上海'),
+                 ('到港', '2026-09-20', '杰贝阿里 · 履约记录')]
+    out_cur = ('已外销出库', '出库单 OUT-2026-0925 · 2026-09-25', '不在库', '库存记录 · 2026-12-09')
+    arr_cur = ('已到港', '履约记录 · 2026-09-20', '不在库', '库存记录 · 2026-12-09')
+    vehicles = [('LSVAU2180N2180417', '示例品牌 M7（演示）', '珍珠白', 'SHAJEA2608001', nodes_bl1, out_cur),
+                ('LSVAU2180N2180418', '示例品牌 M7（演示）', '曜石黑', 'SHAJEA2608001', nodes_bl1, out_cur),
+                ('LSVAU2180N2180419', '示例品牌 M7（演示）', '星河灰', 'SHAJEA2608001', nodes_bl1, out_cur),
+                ('LSVAU2180N2180526', '示例品牌 M5（演示）', '珍珠白', 'SHAJEA2608002', nodes_bl2, arr_cur)]
+    head = ''.join((f'<th class="n">{x}</th>' if i in (3, 4, 5) else f'<th>{x}</th>')
+                   for i, x in enumerate(['VIN', '品牌车型', '外饰颜色', '外采价', '主发票价', '外销价', '提单', '当前物流节点', '']))
+    rows = []
+    for i, (vin, model, color, blno, nodes, (node, node_by, stock, stock_by)) in enumerate(vehicles):
+        opened = i == 0
+        tl = '<ol class="tl">' + ''.join(f'<li><b>{x}</b>{y}<span>{z}</span></li>' for x, y, z in nodes) + '</ol>'
+        cur = fgrid(f('当前物流节点', f'{node}<small>依据：{node_by}</small>'), f('在库情况', f'{stock}<small>依据：{stock_by}</small>'), cols='')
+        kind = 'ok' if node == '已外销出库' else 'info'
+        exp = 'true' if opened else 'false'
+        hid = '' if opened else ' hidden'
+        rows.append(f'<tr class="vr"><td>{vin}</td><td>{model}</td><td>{color}</td>'
+                    '<td class="n">540,000.00 CNY</td><td class="n">306,041.67 AED</td><td class="n">95,833.33 USD</td>'
+                    f'<td>{blno}</td><td>{tag(node, kind)}</td>'
+                    f'<td><button class="vx-t" type="button" aria-expanded="{exp}">履约记录{CHEV}</button></td></tr>'
+                    f'<tr class="vx"{hid}><td colspan="9"><div class="vx-b">{tl}{cur}</div></td></tr>')
+    veh = f'<div class="tbl-x"><table class="ltable vtable"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    p1 = panel(sub('车辆、价格与履约', '12 辆 · 各价格分别列示，不相加；每辆车的履约进度各自展示',
+                   '<button class="pill" type="button" style="margin-left:auto;height:32px;font-size:13px">显示全部 12 辆</button>'), veh)
+    p2 = ''
 
     def bl(no, n_veh, cont, status, kind, arrive, eta, upd, ship_dyn, box_dyn):
         head = (f'<div class="bl-h"><b>提单</b><span class="mono">{no}</span><span class="hist">示例航运（演示）· DEMO STAR / 026W · {n_veh} 辆 · 集装箱 {cont} 个</span>'

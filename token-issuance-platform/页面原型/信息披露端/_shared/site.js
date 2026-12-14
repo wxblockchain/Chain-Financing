@@ -332,3 +332,12 @@
     box.querySelectorAll('[data-pane-id]').forEach(function (p) { p.hidden = p.getAttribute('data-pane-id') !== b.getAttribute('data-pane'); });
   });
 })();
+
+/* WS-760：业务资料车辆表，“履约记录”展开或收起该车的履约记录（紧随其后的一行）。 */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.vx-t'); if (!b) return;
+  var row = b.closest('tr'), x = row && row.nextElementSibling;
+  if (!x || !x.classList.contains('vx')) return;
+  var open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(open)); x.hidden = !open;
+});

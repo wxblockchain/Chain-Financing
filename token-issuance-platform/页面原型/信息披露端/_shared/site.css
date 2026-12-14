@@ -592,3 +592,16 @@ html[data-tview="cards"] .ttable{display:none}
 .pl-t .pl-v+.pl-miss{margin-top:6px}
 .pl-sum{display:flex;align-items:baseline;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--wave-line-faint);font-size:13px;color:var(--wave-copy)}
 .pl-sum b{font:700 17px/1.25 var(--wave-sans);color:var(--wave-ink)}
+/* WS-760：业务资料按车辆（VIN）逐车展示履约：表格给每车当前物流节点，展开看该车履约记录 */
+.vtable td{vertical-align:middle}
+.vtable th,.vtable td{padding-left:10px;padding-right:10px}
+.vtable .tag{white-space:nowrap}
+.vtable .vr td{border-bottom:1px solid var(--wave-line-faint)}
+.vtable .vx td{background:var(--wave-tile);padding:18px 20px 16px}
+.vtable .vx[hidden]{display:none}
+.vx-b{display:grid;gap:14px}
+.vx-b .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vx-t{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 0;font:700 13px/1 var(--wave-sans);color:var(--wave-brand);cursor:pointer;white-space:nowrap}
+.vx-t .chev{width:14px;height:14px;transition:transform .15s}
+.vx-t[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.vx-t:focus-visible{outline:2px solid var(--wave-brand);outline-offset:2px;border-radius:4px}
