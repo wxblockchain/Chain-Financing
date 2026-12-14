@@ -122,8 +122,6 @@
   "已解押退回": "Released and returned",
   "已释放待提取": "Released, awaiting withdrawal",
   "质押代币笔数": "Pledged tokens",
-  "质押价值 · 计价时点 2026-11-30": "Pledge value · valued 2026-11-30",
-  "1 条记录缺少价值，未计入质押价值。具体质押记录在各代币详情中查看。": "1 record has no value and is excluded from pledge value. See each token's details for pledge records.",
   "具体质押记录在各代币详情中查看。": "See each token's details for pledge records.",
   "当前没有已披露的发行企业": "No issuers disclosed yet",
   "发行企业暂时无法取得": "Issuers temporarily unavailable",
@@ -180,7 +178,9 @@
   "来源单据类型：主发票付款、外采付款 · 金额为原币": "Source document types: Main invoice payment, Outsourced purchase payment · Amounts in original currency",
   "来源单据类型：主合同、外采订单 · 金额为原币": "Source document types: Main contract, Outsourced purchase order · Amounts in original currency",
   "履约计数 · 笔": "Performance counts · No.",
-  "已更正": "Corrected"
+  "已更正": "Corrected",
+  "当前去向": "Current status",
+  "记录": "Records"
  },
  "patterns": [
   [
@@ -362,6 +362,14 @@
   [
    "^(\\d{4}-\\d{2}) · 采购发票 (.+)$",
    "\\1 · Purchase invoices \\2"
+  ],
+  [
+   "^(\\d+) 条缺少价值$",
+   "Value missing for \\1"
+  ],
+  [
+   "^([A-Z]{3}) · 计价时点 (\\d{4}-\\d{2}-\\d{2})$",
+   "\\1 · valued \\2"
   ]
  ]
 }

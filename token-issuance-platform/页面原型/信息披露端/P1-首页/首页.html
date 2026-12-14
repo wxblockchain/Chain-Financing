@@ -589,6 +589,17 @@ html[data-tview="cards"] .ttable{display:none}
 .tt th:first-child,.tt td:first-child{padding-left:22px}
 .tt th:last-child,.tt td:last-child{padding-right:22px}
 .tt-tags .na{font-size:12px}
+/* 企业质押摘要（DISC-06-F04、A20）：六类当前去向 × 记录数 × 质押价值（每类内按币种 · 计价时点分列，不形成跨去向总值） */
+.pl-t td:first-child{color:var(--wave-copy)}
+.pl-t td.n{font-weight:700;color:var(--wave-ink)}
+.pl-t tr.void td,.pl-t tr.void td.n{font-weight:400;color:var(--wave-muted-ink)}
+.pl-t .pl-v{display:block}
+.pl-t .pl-v+.pl-v{margin-top:6px}
+.pl-t .pl-v small{font-weight:400}
+.pl-t .pl-miss{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--radius-pill);border:1px solid var(--wave-line);font:700 11px/1 var(--wave-sans);color:var(--wave-copy);white-space:nowrap}
+.pl-t .pl-v+.pl-miss{margin-top:6px}
+.pl-sum{display:flex;align-items:baseline;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--wave-line-faint);font-size:13px;color:var(--wave-copy)}
+.pl-sum b{font:700 17px/1.25 var(--wave-sans);color:var(--wave-ink)}
 </style>
 </head>
 <body>

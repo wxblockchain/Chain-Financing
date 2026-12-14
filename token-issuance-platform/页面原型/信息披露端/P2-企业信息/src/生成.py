@@ -410,14 +410,9 @@ def token_section(funder=True, nonissuer=False, lock_href='#/issuer-connect', lo
                '<i class="s1" style="flex:1750000"><title>时点未销毁 1,750,000.000001</title></i><i class="s2" style="flex:280000"><title>成功销毁 280,000.000000</title></i></div>'
                + legend(('时点未销毁', 's1'), ('成功销毁', 's2')) + '</div></div>')
     if funder:
-        rows = [('已计入有效质押', 4), ('已质押但不计入有效质押', 1), ('质押上链处理中', 0), ('解押处理中', 0), ('已解押退回', 1), ('已释放待提取', 0)]
-        mx = max(n for _, n in rows)
-        pl = ''.join(f'<div class="pl-r"><span>{n}</span><i><b style="width:{round(100 * c / mx)}%"></b></i><em>{c} 条</em></div>' for n, c in rows)
-        pledge = ('<div class="panel"><div class="chart-h"><b>质押摘要</b><span class="unit">本企业项目中的质押记录 · 按当前去向</span></div>'
-                  f'<div class="pl">{pl}</div>'
-                  '<div class="ctiles c2 flat"><div class="kv"><span>质押代币笔数</span><b>3 笔</b></div>'
-                  '<div class="kv"><span>质押价值 · 计价时点 2026-11-30</span><b>1,180,000.00<small>USD</small></b></div></div>'
-                  '<p class="note">1 条记录缺少价值，未计入质押价值。具体质押记录在各代币详情中查看。</p></div>')
+        # 甲：6 条记录拆到各去向（原合计 1,180,000.00 USD · 2026-11-30；已解押退回那条即代币详情 A 中缺少价值的 PL-…0409）
+        pledge = pledge_panel([0, (4, [('1,000,000.00', 'USD', '2026-11-30')]), (1, [('180,000.00', 'USD', '2026-11-30')]),
+                               0, (1, [], 1), 0], tokens=3)
     else:
         pledge = ('<div class="panel"><div class="chart-h"><b>质押摘要</b></div>'
                   + lock_panel('本企业项目中质押记录的去向、数量与价值', lock_href, lock_btn) + '</div>')
@@ -426,6 +421,28 @@ def token_section(funder=True, nonissuer=False, lock_href='#/issuer-connect', lo
                   + lock_panel('本企业项目中质押记录的去向、数量与价值', lock_href, lock_btn) + '</div>')
     return (f'<section class="sec">{sec_head("03 · TOKENS & PLEDGE", "代币与质押", "统计归原发行企业，代币转让不改变归属" if not nonissuer else "本企业作为实际融资企业的项目", link)}'
             f'<div class="g2 even">{tok}{pledge}</div></section>')
+
+# 质押摘要（DISC-06-F04、A20，企业信息 v2.6）：六类当前去向分别呈现记录数与质押价值；
+# 每类去向内按币种 × 计价时点分列，不形成跨去向的总值；缺少价值的记录不补算，在该去向中标明。
+PL_DEST = ['质押上链处理中', '已计入有效质押', '已质押但不计入有效质押', '解押处理中', '已解押退回', '已释放待提取']
+
+def pledge_panel(rows, tokens):
+    """rows 与 PL_DEST 一一对应：0 表示没有记录；否则 (记录数, [(金额, 币种, 计价时点), …], 缺少价值的记录数)"""
+    trs = []
+    for name, r in zip(PL_DEST, rows):
+        if not r:
+            trs.append(f'<tr class="void"><td>{name}</td><td class="n">0 条</td><td class="n">—</td></tr>')
+            continue
+        n, vals, miss = (r + (0,))[:3]
+        cell = ''.join(f'<span class="pl-v">{a}<small>{c} · 计价时点 {d}</small></span>' for a, c, d in vals)
+        if miss:
+            cell += f'<span class="pl-miss">{miss} 条缺少价值</span>'
+        trs.append(f'<tr><td>{name}</td><td class="n">{n} 条</td><td class="n">{cell}</td></tr>')
+    return ('<div class="panel"><div class="chart-h"><b>质押摘要</b><span class="unit">本企业项目中的质押记录 · 按当前去向</span></div>'
+            '<div class="tbl-x"><table class="ltable pl-t"><thead><tr><th>当前去向</th><th class="n">记录</th><th class="n">质押价值</th></tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table></div>'
+            f'<p class="pl-sum"><span>质押代币笔数</span><b>{tokens} 笔</b></p>'
+            '<p class="note">具体质押记录在各代币详情中查看。</p></div>')
 
 def page(body, crumb_items, top=''):
     nav = crumbs(*crumb_items) if crumb_items else ''   # 一级导航页（发行企业列表）不展示面包屑
@@ -512,12 +529,9 @@ nd_fin_f = (f'<section class="sec">{sec_head("01 · FINANCING", "企业融资月
 nd_pledge = ('<section class="sec">' + sec_head('03 · TOKENS &amp; PLEDGE', '代币与质押', '本企业作为实际融资企业的项目')
              + '<div class="g2 even"><div class="panel"><div class="chart-h"><b>企业代币统计</b></div>'
              + state_box('本端没有该企业的成功发行记录', '', empty=True) + '</div>'
-             + '<div class="panel"><div class="chart-h"><b>质押摘要</b><span class="unit">本企业项目中的质押记录 · 按当前去向</span></div>'
-             + '<div class="pl"><div class="pl-r"><span>已计入有效质押</span><i><b style="width:100%"></b></i><em>3 条</em></div>'
-             + '<div class="pl-r"><span>质押上链处理中</span><i><b style="width:34%"></b></i><em>1 条</em></div></div>'
-             + '<div class="ctiles c2 flat"><div class="kv"><span>质押代币笔数</span><b>3 笔</b></div>'
-             + '<div class="kv"><span>质押价值 · 计价时点 2026-11-30</span><b>1,240,000.00<small>USD</small></b></div></div>'
-             + '<p class="note">具体质押记录在各代币详情中查看。</p></div></div></section>')
+             # 丁：4 条记录拆到各去向（原合计 1,240,000.00 USD · 2026-11-30）
+             + pledge_panel([(1, [('240,000.00', 'USD', '2026-11-30')]), (3, [('1,000,000.00', 'USD', '2026-11-30')]), 0, 0, 0, 0], tokens=3)
+             + '</div></section>')
 S.append(screen('issuer-nonissuer-funder', '企业页', '从代币详情进入的实际融资企业 · 无发行记录 · 已连接',
                 page(hero(funder=True, name='企业丁（演示）', av='丁', eyebrow='ENTERPRISE · 实际融资企业',
                             fields=nd_fields + [('企业编号', '<span class="mask">********0417</span>'), ('企业登记号码', '<span class="mask">*****7732</span>'), ('业务角色', '融资企业')], kpis=nd_kpis_f)
