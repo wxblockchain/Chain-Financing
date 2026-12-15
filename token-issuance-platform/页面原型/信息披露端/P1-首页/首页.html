@@ -623,6 +623,11 @@ html[data-tview="cards"] .ttable{display:none}
 .vx-t .chev{width:14px;height:14px;transition:transform .15s}
 .vx-t[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .vx-t:focus-visible{outline:2px solid var(--wave-brand);outline-offset:2px;border-radius:4px}
+/* WS-760：文件哈希按完整值展示（不缩写），长值可换行，复制按钮跟在末尾 */
+.hx.full{display:inline;max-width:none}
+.hx.full .mono{white-space:normal;word-break:break-all;font-size:12px}
+.hx.full .hx-b{vertical-align:middle}
+.fh{display:block;overflow-wrap:anywhere}
 </style>
 </head>
 <body>

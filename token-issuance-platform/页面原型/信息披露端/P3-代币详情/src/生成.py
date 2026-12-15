@@ -94,11 +94,13 @@ def short(v):
     return f'{v[:6]}…{v[-4:]}'
 
 def hx(v, kind='addr'):
-    """kind：addr 链上地址（复制）；contract 合约地址、tx 交易哈希（复制 + 区块链浏览器）"""
+    """kind：addr 链上地址（缩写 + 复制）；contract 合约地址、tx 交易哈希（缩写 + 复制 + 区块链浏览器）；hash 文件哈希（完整值 + 复制）"""
     label = {'addr': '复制完整地址', 'contract': '复制完整合约地址', 'tx': '复制完整交易哈希', 'hash': '复制完整文件哈希'}[kind]
     acts = f'<button class="hx-b" type="button" data-copy="{v}" title="{label}" aria-label="{label}">{COPY_I}</button>'
     if kind in ('contract', 'tx'):
         acts += f'<button class="hx-b" type="button" data-explorer="{kind}" title="在区块链浏览器中打开" aria-label="在区块链浏览器中打开">{EXT_I}</button>'
+    if kind == 'hash':   # 文件哈希不是链上地址：按完整值展示，可复制，无区块链浏览器入口（PRD DISC-01-AC45）
+        return f'<span class="hx full"><span class="mono">{v}</span>{acts}</span>'
     return f'<span class="hx"><span class="mono" title="{v}">{short(v)}</span>{acts}</span>'
 
 def fx(label, v, kind='addr', cls=''):
