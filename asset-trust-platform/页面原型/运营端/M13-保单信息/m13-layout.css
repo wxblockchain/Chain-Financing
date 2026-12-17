@@ -9,7 +9,7 @@
   overflow-wrap:anywhere;
   word-break:normal;
 }
-/* 2026-11-30 R1 一列一个字段：保险公司、被保险人各一列（沿用 --policy-col-insurer / insured），关联提单数、车辆数各一列。 */
+/* 2026-11-30 R1 一列一个字段：保险公司、被保险人各一列（沿用 --policy-col-insurer / insured），关联提单数、覆盖车辆数各一列。 */
 [data-module="ops-policies"] .policy-list col.pol-col-bls,
 [data-module="ops-policies"] .policy-list col.pol-col-vehicles { width:88px; }
 [data-module="ops-policies"] .policy-list-card table.tbl.policy-list {

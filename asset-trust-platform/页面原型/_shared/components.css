@@ -2297,7 +2297,7 @@ table.tbl.policy-list{min-width:var(--policy-table-min)}
 /* A71 保单详情（.policy-detail，与 A18 .receivable-detail 共用全宽、标题层级与明细表规则）：概要 → 保障核对 → 明细（车辆清单、关联提单、附件）。
    概要复用 A24：左侧保险金额（原币为大号，非美元时下方一行“保险金额（美元）+ 折算 + 所用汇率浮层”），关键字段为保险公司、投保人、被保险人、保单日期；
    右侧关联预警（未处理 / 已处理数量可进入风控预警；都没有时“无关联预警”）。
-   保障核对 .coverage-metrics 四项并列（保险金额（美元）、保险货值（美元）、保险覆盖率、覆盖车辆），值 20 px 等宽数字，不能计算时为“无法计算”并在下方注明原因。 */
+   保障核对 .coverage-metrics 四项并列（保险金额（美元）、保险货值（美元）、保险覆盖率、覆盖车辆数），值 20 px 等宽数字，不能计算时为“无法计算”并在下方注明原因。 */
 .policy-summary .policy-usd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);margin-top:var(--sp-1);font-size:var(--fs-13);color:var(--muted)}
 .policy-summary .policy-usd .cell-sub{margin-top:0}
 .coverage-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:var(--sp-2) var(--sp-2) var(--sp-4)}
