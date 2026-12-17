@@ -541,7 +541,7 @@
 | 列表 F-M13-02／详情 F-M13-03 | 被保险人 | ERP 直取 | INS | INS.insured_party | 原值完整展示，不遮盖 | ✅ 有值 | — |
 | 列表 F-M13-02／保障核对 F-M13-04 | 保险金额（美元） | 平台计算 | INS＋平台·M11 | INS.sum_insured＋INS.currency_number | 保险金额原币按 M11 当前汇率折算（NGN 用 1 USD＝R NGN，CNY 用 1 USD＝R CNY）；USD 取原值；其他币种无法折算；无汇率为无可用汇率 | ✅ 有值 | — |
 | 列表 F-M13-02 | 关联提单数 | 平台计算 | INS | INS.bls.bl_id | 关联提单张数，未采信提单也计入 | ✅ 有值 | — |
-| 列表 F-M13-02／保障核对 F-M13-04 | 车辆数（覆盖车辆数） | 平台计算 | INS＋BL | INS.bls.bl_id→BL.vehicles.vin | 已采信关联提单上的 VIN 去重计数，未采信提单车辆不计 | ✅ 有值 | — |
+| 列表 F-M13-02／保障核对 F-M13-04 | 覆盖车辆数 | 平台计算 | INS＋BL | INS.bls.bl_id→BL.vehicles.vin | 已采信关联提单上的 VIN 去重计数，未采信提单车辆不计 | ✅ 有值 | — |
 | 列表 F-M13-02 | 预警 | 平台生成 | 平台·M8 | — | M8 提供本保单未处理关联预警条数；没有时“无” | 🔷 平台生成 | — |
 | 详情 F-M13-03 | 投保人 | ERP 直取 | INS | INS.policy_holder | 原值完整展示，不遮盖 | ✅ 有值 | — |
 | 详情 F-M13-03 | 币种 | ERP 直取 | INS | INS.currency_number | — | ✅ 有值 | — |
