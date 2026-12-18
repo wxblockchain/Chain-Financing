@@ -244,6 +244,10 @@ def render(title, screens, inner, owner, mod=None):
     demo = demo_data(screens, owner, mod)
 
     frame = (SHARED / 'frame.html').read_text(encoding='utf-8')
+    # 首页资源只在首页与全站离线件中内联一次，其他模块不加载城市插图。
+    has_home = mod is None or mod == NAV_TO_MOD['home']
+    frame = frame.replace('<!--@home-style-->', '\n<!--@style home.css-->' if has_home else '')
+    frame = frame.replace('<!--@home-art-->', (SHARED / 'parts/home-art.svg').read_text(encoding='utf-8') if has_home else '')
     frame = re.sub(r'<!--@style ([^ ]+?)-->', lambda m: '<style>\n' + (SHARED / m.group(1)).read_text(encoding='utf-8') + '</style>', frame)
     frame = re.sub(r'<!--@script ([^ ]+?)-->', lambda m: f'<script>window.DISC_ROUTES={json.dumps(routes, ensure_ascii=False)};\nwindow.DISC_DEMO={json.dumps(demo, ensure_ascii=False)};</script>\n<script>\n'
                    + (SHARED / m.group(1)).read_text(encoding='utf-8') + '</script>', frame)
