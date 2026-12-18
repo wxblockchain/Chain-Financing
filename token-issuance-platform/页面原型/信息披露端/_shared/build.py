@@ -244,7 +244,7 @@ def render(title, screens, inner, owner, mod=None):
     demo = demo_data(screens, owner, mod)
 
     frame = (SHARED / 'frame.html').read_text(encoding='utf-8')
-    # 首页单独加载主视觉，首页与企业信息共用地区插图。全站离线件各内联一次。
+    # 首页单独加载主视觉，首页与企业信息共用通用波纹。全站离线件各内联一次。
     has_home = mod is None or mod == NAV_TO_MOD['home']
     frame = frame.replace('<!--@home-style-->', '\n<!--@style home.css-->' if has_home else '')
     frame = frame.replace('<!--@home-art-->', (SHARED / 'parts/home-art.svg').read_text(encoding='utf-8') if has_home else '')

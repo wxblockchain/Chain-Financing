@@ -325,9 +325,7 @@ def hero(funder=True, stale_fin=False, name='企业甲（演示）', av='甲', e
             k += [f'<div class="hk"><span>成功融资本金</span>{LOCK.replace("<b class=", "<b class=", 1)}<em>{FIN_RANGE}（UTC）</em></div>',
                   f'<div class="hk"><span>月末未偿本金 · {FIN_M[-1]}</span>{LOCK}<em>登录后查看</em></div>']
         kpis = ''.join(k)
-    scene = {'中国香港': 'hk', '新加坡': 'sg', '阿联酋': 'ae'}.get(dict(fields).get('注册国家或地区'))
-    art = (f'<svg class="panorama" aria-hidden="true" viewBox="0 0 280 116"><use href="#scene-{scene}"/></svg>' if scene else '')
-    return (f'<section class="ihero"><div class="ih-top">{art}<div class="ih-id"><span class="i-avatar xl inv" aria-hidden="true">{av}</span>'
+    return (f'<section class="ihero"><div class="ih-top"><svg class="issuer-art" aria-hidden="true"><use href="#issuer-wave"/></svg><div class="ih-id"><span class="i-avatar xl inv" aria-hidden="true">{av}</span>'
             f'<div><span class="eyebrow-d">{eyebrow}</span><h1>{name}</h1></div></div>'
             f'<span class="ih-time">最近成功取得 {got}{TZ8}</span></div>'
             f'<div class="ih-f">{f}</div><div class="hkpis">{kpis}</div></section>')
