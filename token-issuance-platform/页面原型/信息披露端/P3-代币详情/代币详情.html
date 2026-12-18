@@ -7,8 +7,50 @@
 <link rel="stylesheet" href="../_shared/disclosure.css">
 <style>
 /* 信息披露端 · 三个页面模块共用样式（WS-758 起；首页、企业信息、代币详情各段在下方分节）
- * 只引用 ../_shared/disclosure.css 已有变量，不新增色值；构建时内联进各模块页面。
+ * 在 disclosure.css 的 WAVE 变量上定义三页共用的浅色主题；构建时内联进各模块页面。
  * 分节：通用图标与数据状态 → 页面占位 → 首页 → 连接钱包弹窗 → 当前钱包面板 → 文件查看 → 画面目录。 */
+
+/* ---------- 三页共用的披露端主题 ---------- */
+:root{
+  --paper:#f5f7fc;
+  --paper-blue:#edf2ff;
+  --slate:#52617a;
+  --midnight:#101936;
+  --mist:#dce6ff;
+  --surface-line:rgba(29,58,135,.10);
+  --surface-shadow:0 8px 24px rgba(22,46,116,.05),0 1px 3px rgba(22,46,116,.05);
+  --float-shadow:0 14px 32px -8px rgba(36,66,180,.20),0 3px 8px rgba(36,66,180,.04);
+  --card-edge:#dce5f4;
+  --card-x:clamp(22px,1.85vw,28px);
+  --card-blue:#204ddc;
+  --card-text:#122243;
+  --card-sub:#526582;
+  --city-sky:#d8ecff;
+  --city-ice:#eff6ff;
+  --card-zero:#9eafcb;
+  --card-rule:#e4ebf5;
+  --card-shadow:0 1px 2px #18306405,0 8px 22px -10px #2b518020;
+  --sky-fade:linear-gradient(110deg,#f6faff 4%,var(--city-ice) 41%,var(--city-sky));
+  --chart-1:var(--issuer-b);--chart-2:#00837e;
+  --wave-bg:var(--paper);--wave-ink:var(--midnight);--wave-muted-ink:var(--slate);
+  --wave-tile-shadow:var(--surface-shadow);--wave-line-faint:var(--surface-line);
+  --wave-tile:var(--paper-blue);--wave-copy:#384962;--wave-brand:var(--card-blue);--wave-violet-wash:var(--paper-blue)
+}
+body{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+.brand,.f-brand{gap:9px}
+.brand svg,.f-brand svg{width:32px;height:32px}
+.pill.solid,.dsteps li.on i{background:var(--card-blue);border-color:var(--card-blue);color:var(--wave-card)}
+.pill.solid:hover:not([disabled]){background:var(--issuer-c);border-color:var(--issuer-c)}
+.seg a[aria-current],.fchip[aria-current],.pager span,.pbar .fchip[aria-pressed="true"]{background:var(--paper-blue);border-color:var(--card-blue);color:var(--card-blue)}
+footer{background:linear-gradient(112deg,#f1f6ff,#e5efff);border-top:1px solid var(--card-edge);color:var(--card-text)}
+footer .ring{stroke:var(--issuer-b);opacity:.32;pointer-events:none}
+.f-brand,.f-cols a{color:var(--card-text)}
+.f-slogan{color:var(--wave-copy);border-color:var(--card-edge)}
+.f-bottom{color:var(--slate);border-color:var(--card-edge)}
+.f-cols a:hover{color:var(--card-blue);text-decoration:underline;text-underline-offset:4px}
+.page-head h1{font-size:36px}
+.idx{color:var(--issuer-b);font:700 12px/1.4 var(--wave-sans);letter-spacing:.16em}
 
 /* ---------- 通用图标 ---------- */
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -45,7 +87,6 @@
 .hero-visual{height:560px}
 .hero .sync{font-variant-numeric:tabular-nums}
 .hero-actions .pill:not(.solid):hover,.dlg .pill:not(.solid):hover{background:var(--wave-violet-wash);color:var(--wave-brand)}
-.hero-actions .pill.solid:hover,.dlg .pill.solid:hover{background:var(--wave-brand);border-color:var(--wave-brand)}
 /* 平台概览：两行，发行类与融资类分别标注取值时点 */
 .ov{position:relative;z-index:2;margin-top:-20px}
 .ov-card{background:var(--wave-ink);color:var(--wave-on-ink);border-radius:var(--radius-card);overflow:hidden;position:relative}
@@ -81,12 +122,73 @@
 .ov-fail{display:flex;align-items:center;gap:14px;padding:6px 32px 26px;color:var(--wave-on-ink);font-size:14px}
 .ov-fail .ic{width:20px;height:20px;color:var(--wave-c-warn-bg)}
 .ov-fail .pill{margin-left:auto;height:34px;font-size:13px;border-color:var(--wave-on-ink);color:var(--wave-card)}
-/* 发行企业卡：近 6 月缺口与截至月份 */
-.ec-fin-c i.gap{background:transparent;border:1px dashed var(--on-blue-soft);height:34px;border-radius:4px}
-.ec-fin-h .ec-gap{font-size:12px;color:var(--on-blue-soft)}
-.ec-asof{font-size:11px;color:var(--on-blue-soft);margin-top:-10px;text-align:right;letter-spacing:.02em}
-/* 首页代币卡：只放代币列表定义的字段 */
-.home-tokens .tcard{gap:18px}
+/* 首页与企业列表共用发行企业卡 */
+.issuers.whole{
+  & .ecard{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;
+    grid-row:auto;gap:0; padding:0;position:relative;isolation:isolate;
+    background:var(--wave-card);color:var(--card-text);box-shadow:var(--card-shadow);
+    border-radius:18px;border:1px solid var(--card-edge);
+  }
+  @supports(grid-template-rows:subgrid){
+    & .ecard{grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  }
+  & .ecard::before,& .ecard::after{display:none}
+  & .ec-top,& .ec-nums,& .ec-fin{grid-column:1/-1}
+  & .ec-top{gap:12px;position:relative;isolation:isolate;min-height:106px;padding:21px var(--card-x);background:var(--sky-fade);overflow:hidden}
+  & .panorama{display:block;position:absolute;right:0;bottom:0;width:63%;height:96%;z-index:-1;mask-image:linear-gradient(to right,transparent 6%,#000 45%)}
+  & .ec-id{gap:10px;overflow-wrap:anywhere;max-width:53%}
+  & .ec-id span.ec-name{font-weight:700;color:var(--card-text);font-size:clamp(19px,1.53vw,22px);letter-spacing:-.01em;text-wrap:balance;line-height:1.32}
+  & .ec-id span:last-child{color:var(--card-sub);display:flex;align-items:center;gap:5px;font-size:13px;font-weight:400}
+  & .region-pin{display:block;flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+  & .ec-fin{margin:0 var(--card-x);padding:22px 0 18px;background:none;border-radius:0;gap:14px;align-items:center;display:grid;grid-template-columns:minmax(0,1fr) 58%}
+  & .ec-fin-h{gap:7px}
+  & .ec-fin .ec-l{font-size:13px;font-weight:400;letter-spacing:.01em;line-height:1.45;color:var(--card-sub);text-wrap:balance}
+  & .ec-fin .ec-v{font:700 36px/1 var(--wave-sans);color:var(--card-blue)}
+  & .ec-fin .ec-v small{font:400 13px/1 var(--wave-sans);color:var(--card-sub);margin-left:6px}
+  & .ec-fin-c{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:0;position:relative}
+  & .ec-fin-c::before{content:"";position:absolute;bottom:21px;left:0;right:0;height:1px;background:var(--card-rule)}
+  & .ec-fin-c div{position:relative;display:grid;justify-items:center;gap:5px;align-content:end}
+  & .ec-fin-c span{display:block;color:var(--card-sub);font:400 12px/16px var(--wave-sans);font-variant-numeric:tabular-nums}
+  & .ec-fin-c em{font:700 13px/15px var(--wave-sans);color:var(--card-blue)}
+  & .ec-fin-c i{width:clamp(14px,1.2vw,17px);background:var(--card-zero);border-radius:2px 2px 0 0}
+  & .ec-fin-c i.on{background:linear-gradient(180deg,#2855e6,#629aff);border-radius:4px 4px 0 0}
+  & .ec-fin-c div:has(i:not(.on,.gap)) em{color:var(--card-sub);font-weight:400;font-size:12px}
+  & .ec-fin-c i.gap{height:34px;border:1px dashed var(--card-sub);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--card-edge) 3px 5px)}
+  & .ec-fin-h .ec-gap{font-size:12px;color:var(--wave-c-warn);line-height:1.45}
+  & .ec-nums{border:none;margin:0 var(--card-x);padding:18px 0 19px;border-block:1px solid var(--card-rule);border-radius:0}
+  & .ec-nums div{gap:7px;align-content:start;text-align:center;text-wrap:balance;padding:0 6px;border-color:var(--card-rule)}
+  & .ec-nums b{font:700 23px/1 var(--wave-sans);color:var(--card-text);font-variant-numeric:tabular-nums}
+  & .ec-nums span{color:var(--card-sub);font-size:13px;letter-spacing:0;line-height:1.35}
+  & .ec-asof{margin:0;align-self:center;text-align:left;padding:14px 8px 14px var(--card-x);text-wrap:pretty;font-size:12px;line-height:1.45;letter-spacing:0;color:var(--card-sub);word-break:keep-all;overflow-wrap:anywhere}
+  & .ec-foot{pointer-events:none;display:flex;align-items:center;justify-content:flex-end;border:0;padding:8px var(--card-x) 8px 0}
+  & .ec-foot a{pointer-events:auto;font-weight:700;font-size:13px;letter-spacing:.01em;display:inline-flex;gap:7px;align-items:center;color:var(--card-blue);white-space:nowrap;min-height:36px}
+  & .single-coin{display:block;width:20px;height:20px}
+  & .ecard:hover,& .ecard:focus-within{box-shadow:var(--float-shadow);border-color:#a7c3ff}
+  & .ecard:has(.ec-cover:hover,.ec-cover:focus-visible) .ec-name{color:var(--card-blue)}
+  & .ecard>.ec-cover:focus-visible{outline-color:var(--card-blue);outline-offset:-4px}
+  & .ec-foot a:focus-visible{outline-color:var(--card-blue);outline-offset:2px;border-radius:5px}
+}
+html[data-lang="en"] .issuers.whole .ec-fin{grid-template-columns:minmax(0,1fr) 53%;gap:8px}
+html[data-lang="en"] .issuers.whole .ec-fin .ec-l{font-size:12.5px}
+html[data-lang="en"] .issuers.whole .ec-id{max-width:60%}
+html[data-lang="en"] .issuers.whole .ec-asof{text-wrap:balance}
+@media(prefers-reduced-motion:reduce){
+  .issuers.whole .ecard:hover,.tokens.whole .tcard:hover{transform:none}
+}
+
+/* 首页与代币列表共用代币卡 */
+.tokens.whole .tcard{gap:16px;border:1px solid var(--surface-line)}
+.tokens.whole .tcard::before{display:none}
+.tokens.whole .t-metrics{border:0;border-radius:10px;background:var(--paper);padding:14px 12px;gap:10px}
+.tokens.whole .t-metrics span{font-size:12px;letter-spacing:0}
+.tokens.whole .t-metrics b{font-size:clamp(17px,1.32vw,19px);letter-spacing:-.025em}
+.tokens.whole .t-rows div{gap:8px;line-height:1.5;text-wrap:balance}
+.tokens.whole .t-rows b{text-align:right;font-variant-numeric:tabular-nums}
+.tokens.whole .t-tags{margin-top:auto}
+.tokens.whole .t-net{white-space:normal}
+.tokens.whole .t-net svg{flex:none}
+.tokens.whole .t-top{min-height:48px}
 .t-metrics .flag{margin-left:6px}
 
 /* ---------- 连接钱包弹窗 ---------- */
@@ -103,7 +205,6 @@
 .dsteps li.done{color:var(--wave-copy)}
 .dsteps li.done i{background:var(--wave-tile);border-color:var(--wave-tile)}
 .dsteps li.on{color:var(--wave-ink);font-weight:700}
-.dsteps li.on i{background:var(--wave-ink);border-color:var(--wave-ink);color:var(--wave-card)}
 .dh{display:flex;align-items:center;gap:12px}
 .dh h2{margin:0;font:700 22px/1.25 var(--wave-sans)}
 .rmark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;font:700 17px var(--wave-display);background:var(--wave-c-neutral-bg);color:var(--wave-c-neutral)}
@@ -167,6 +268,10 @@
 .v-state{align-self:start;width:min(100%,680px);justify-self:center}
 .v-state .state-box{box-shadow:var(--wave-tile-shadow)}
 
+#catalogue:not([open]) summary{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--wave-line-soft);padding:0;font-size:0;box-shadow:var(--surface-shadow)}
+#catalogue:not([open]) summary::before{content:"";width:16px;height:16px;background:var(--issuer-b);mask:linear-gradient(#000 0 0) 0 0/7px 7px space}
+#catalogue:not([open]) summary:is(:hover,:focus-visible){width:auto;display:flex;gap:9px;font-size:13px;padding-inline:12px}
+
 /* ---------- 画面目录（只用于原型） ---------- */
 /* 参照面客端画面目录：顶部演示身份与页面入口、主流程下一屏，下方只列本页画面；选画面后目录保持展开 */
 #catalogue .cat{max-height:min(78vh,720px);overflow:auto;width:360px;max-width:calc(100vw - 32px);padding:12px}
@@ -178,7 +283,7 @@
 #catalogue .cat-chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--wave-line);border-radius:var(--radius-pill);background:var(--wave-card);font:inherit;font-size:13px;color:var(--wave-copy);cursor:pointer}
 #catalogue .cat-chip:hover{background:var(--wave-tile);color:var(--wave-ink)}
 #catalogue .cat-chip[aria-current]{border-color:var(--wave-brand);background:var(--wave-violet-wash);color:var(--wave-brand);font-weight:700}
-#catalogue a.cat-next{display:block;margin:10px 4px 2px;padding:9px 12px;border-radius:var(--radius-pill);background:var(--wave-brand);color:var(--wave-card);font-weight:700;text-align:center}
+#catalogue a.cat-next{display:block;margin:10px 4px 2px;padding:9px 12px;border-radius:var(--radius-pill);background:var(--card-blue);color:var(--wave-card);font-weight:700;text-align:center}
 #catalogue a.cat-next:hover{background:var(--wave-brand);opacity:.9}
 #catalogue h4{margin:10px 10px 2px;font-size:12px;color:var(--wave-muted-ink);font-weight:700}
 #catalogue .cat>a:not(.cat-next){display:flex;align-items:baseline;gap:8px}
@@ -198,12 +303,32 @@
 .state-box.lock>.ic{color:var(--wave-c-neutral)}
 
 /* ---------- 企业信息（阶段 2 · WS-759）：企业页、统计图表、完整月度统计表 ---------- */
-.ih-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 28px;margin-top:22px;max-width:1100px}
-.ih-f div{display:grid;gap:4px;min-width:0}
-.ih-f span{font-size:12px;color:var(--wave-on-ink-faint)}
-.ih-f b{font-size:14px;line-height:1.5;color:var(--wave-card);font-weight:700}
-.ih-f .src{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--wave-ink-line-strong);border-radius:var(--radius-pill);font:700 11px/18px var(--wave-sans);color:var(--wave-on-ink)}
-.ih-f .src-none{color:var(--wave-on-ink-faint);font-weight:400}
+/* 识别区沿用企业卡的地区剪影，档案字段和指标放在白底上。 */
+.ihero{padding:0 32px 28px;border:1px solid var(--card-edge);border-radius:var(--radius-card);background:var(--wave-card);color:var(--card-text);box-shadow:var(--card-shadow)}
+.ihero::before,.ihero::after{display:none}
+.ih-top{background:var(--sky-fade);margin:0 -32px;padding:24px 32px;align-items:center;justify-content:start;isolation:isolate;overflow:hidden}
+.ih-top .panorama{position:absolute;z-index:-1;right:16px;bottom:0;height:98%;mask-image:linear-gradient(to right,transparent,#000 32%)}
+.ih-id{gap:16px}
+.ihero h1{color:var(--card-text);font:700 28px/1.25 var(--wave-sans);margin:5px 0 0}
+.ihero .eyebrow-d{color:var(--card-blue);letter-spacing:.09em}
+.ihero .i-avatar.inv{background:var(--wave-card);color:var(--card-blue);box-shadow:var(--surface-shadow)}
+.ih-time{padding-left:24px;border-left:1px solid var(--card-edge);color:var(--card-sub);font-size:13px;line-height:2;font-variant-numeric:tabular-nums}
+.ih-f{display:grid;grid-template-columns:1.2fr .9fr 1.7fr;gap:20px;margin:24px 0}
+.ih-f:has(>div:nth-child(6)){grid-template-columns:1.28fr 1fr 1.6fr .88fr 1fr .72fr;gap:18px}
+.ih-f div{display:grid;align-content:start;gap:6px;min-width:0}
+@supports(grid-template-rows:subgrid){
+  .ih-f div{grid-row:span 2;grid-template-rows:subgrid}
+}
+.ih-f span,.ihero .hk span,.ihero .hk em,.ihero .hk b small{font-size:13px;color:var(--card-sub);letter-spacing:0}
+.ih-f b{font-size:14px;line-height:1.55;color:var(--card-text)}
+.ih-f .mask{color:inherit;font-size:inherit}
+.ih-f .src{display:inline-block;margin-left:6px;padding:0 7px;border-radius:var(--radius-pill);font:700 12px/20px var(--wave-sans);color:var(--card-blue);background:var(--paper-blue)}
+.ih-f .src-none{font-weight:400}
+.ihero .hkpis{margin:0;border-color:var(--card-rule);padding-top:22px}
+.ihero .hk{padding-top:0;border-color:var(--card-rule)}
+.ihero .hk b:not(.locked){color:var(--card-blue);font-family:var(--wave-sans);letter-spacing:-.02em}
+.ihero .hk b.locked{color:var(--slate)!important}
+.ihero .hk em .flag{color:var(--wave-c-warn);font-size:12px}
 .ihero .hk b.locked .ic{width:16px;height:16px}
 .hk em .flag{margin-right:4px}
 .sec-meta{margin:6px 0 0;font-size:13px;color:var(--wave-muted-ink)}
@@ -211,13 +336,73 @@
 .sec .link{white-space:nowrap}
 .pbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;font-size:13px;color:var(--wave-muted-ink)}
 .pbar .fchip{height:32px;padding:0 14px;font-size:13px}
-.pbar .fchip[aria-pressed="true"]{background:var(--wave-ink);border-color:var(--wave-ink);color:var(--wave-card)}
 .pbar-sep{width:1px;height:20px;background:var(--wave-line);margin:0 6px}
 .g2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .ctiles.c2{grid-template-columns:repeat(2,1fr)}
 .ctiles.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ctiles .kv{min-width:0}
-.ctiles .kv b{overflow:hidden;text-overflow:ellipsis}
+.ctiles .kv{min-width:0;background:var(--paper);padding:13px 12px;line-height:1.4}
+.ctiles .kv b{font-size:18px;letter-spacing:-.01em}
+.ctiles .kv b small{letter-spacing:0;font-weight:400;font-size:12px;white-space:normal}
+.ctiles.c4 .kv:nth-child(1),.ctiles.c4 .kv:nth-child(2){background:var(--paper-blue)}
+.ctiles.c4 .kv:first-child b{color:var(--issuer-b)}
+.ctiles.c4 .kv:nth-child(2) b{color:var(--wave-c-ok)}
+.ctiles.c4 .kv>span{display:block;text-wrap:balance}
+html[data-lang="en"] .ctiles.c4 .kv:nth-child(n+5)>span{min-height:2.8em}
+.screen[data-nav="issuers"] .sec{margin-top:44px}
+.screen[data-nav="issuers"] .sec-meta{line-height:1.6}
+.screen[data-nav="issuers"] .sec-t{gap:32px}
+.screen[data-nav="issuers"] .panel{border:1px solid var(--surface-line)}
+.screen[data-nav="issuers"] .note,.unit-l,.cap{line-height:1.65}
+.screen[data-nav="issuers"] .g2:not(.even):has(>.panel:first-child>.lock-panel){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.screen[data-nav="issuers"] .lock-panel{flex-direction:column;justify-content:center;text-align:center;background:var(--paper);border:0}
+.screen[data-nav="issuers"] .lock-panel .lk{width:48px;height:48px;padding:12px;color:var(--slate);background:var(--wave-card);border-radius:50%;box-shadow:var(--surface-shadow)}
+.screen[data-nav="issuers"] .lock-panel p{max-width:24em;line-height:1.7;color:var(--slate);margin-top:8px;text-wrap:balance}
+.screen[data-nav="issuers"] .lock-panel .pill{margin:4px 0 0}
+.screen[data-nav="issuers"] .segbar{height:10px}
+.chart-h{gap:8px 16px}
+.chart-h b{font-size:16px}
+.chart-h .legend{color:var(--slate);font-size:13px}
+.chart-box{gap:18px;margin-top:6px}
+.chart .ax{font-size:13px;font-variant-numeric:tabular-nums}
+.chart .grid{stroke:var(--wave-line);stroke-dasharray:3 5}
+.chart .ln{stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln.s2{stroke-dasharray:6 5}
+.point-values{table-layout:fixed;width:100%;border-collapse:collapse;margin:20px 0 0;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.point-values tr>*{padding:10px 0;border-top:1px solid var(--surface-line)}
+.point-values tr>:first-child{text-align:left;width:96px}
+.point-values thead th{font-size:12px;color:var(--slate)}
+.point-values tbody th{font-size:12px}
+.point-values .missing{color:var(--slate);background:var(--paper)}
+.point-values .is-month{background:var(--paper-blue);font-weight:700;color:var(--issuer-b)}
+.point-values .sw{margin:0 6px 3px 0}
+.panel[data-panes] .sw{height:3px;width:18px}
+.panel[data-panes] .sw.s2{background:repeating-linear-gradient(90deg,var(--chart-2) 0 7px,transparent 7px 11px)}
+.chart path.s1{fill:url(#bar-primary)}
+.chart path.s2{fill:url(#bar-secondary)}
+.chart .zero{fill:var(--slate)}
+.chart>*{pointer-events:none}
+.month-plot{position:relative;isolation:isolate}
+.month-plot svg{cursor:crosshair;scroll-margin-top:116px}
+.month-plot.reading::before{content:"";position:absolute;z-index:-1;inset:1% auto 0 var(--center);width:var(--band);transform:translateX(-50%);background:var(--paper-blue);border-radius:9px}
+.month-tip{position:absolute;top:8%;left:calc(var(--center) + var(--band)/2);z-index:1;pointer-events:none;max-width:43%;width:max-content;font-size:13px;line-height:1.5;color:var(--card-text);border:1px solid var(--card-edge);border-radius:12px;background:var(--wave-card);box-shadow:var(--float-shadow);font-variant-numeric:tabular-nums}
+.month-plot.at-end .month-tip{left:auto;right:calc(100% - var(--center) + var(--band)/2)}
+.month-tip:not(:empty){padding:12px 16px}
+.month-tip b{display:block;color:var(--card-blue)}
+.month-tip span{display:flex;gap:8px;align-items:baseline;margin-top:4px}
+.month-tip :is(.first,.second)::before{content:"";border-radius:2px;width:9px;height:9px;flex:none;background:var(--chart-1)}
+.month-tip .second::before{background:var(--chart-2)}
+.panel[data-panes] .month-plot{max-width:482px;margin:16px auto 0}
+.mcs{grid-template-rows:repeat(3,1fr);gap:10px}
+.mc{background:var(--paper);grid-template-columns:minmax(108px,30%) 1fr;align-items:center;padding:18px 16px}
+.mc-h{gap:8px}
+.mc-h b{font:700 28px/1 var(--wave-sans)}
+.mc-h span{font-size:13px;text-wrap:balance}
+.mc-bars{padding-top:16px;gap:0}
+.mc-col{gap:6px}
+.mc-col i:not(.z){width:clamp(14px,36%,24px);background:linear-gradient(var(--issuer-b),var(--coin-hi))}
+.mc-col span,.mc-col em{font-size:12px;font-variant-numeric:tabular-nums}
+.mc-col em{top:-19px;color:var(--issuer-b)}
+.mc-col:has(.z) em{font-weight:400;color:var(--slate)}
 .kv.multi b+b{margin-top:2px}
 .kv.multi b small{display:inline;margin-left:4px}
 .kv b.kv-s{font-size:14px}
@@ -228,9 +413,9 @@
 .ub-h{display:flex;align-items:baseline;gap:12px}
 .ub-h b{font-size:14px}
 .ub-h span{font-size:12px;color:var(--wave-muted-ink)}
-.chart .gapbox{fill:none;stroke:var(--wave-line);stroke-width:1.5;stroke-dasharray:4 4}
+.chart .gapbox{fill:url(#data-gap);stroke:var(--wave-line);stroke-width:1.5;stroke-dasharray:4 4}
 .chart .pendbox{fill:var(--wave-tile)}
-.chart .gapt{font:11px var(--wave-sans);fill:var(--wave-muted-ink)}
+.chart .gapt{font:700 11px var(--wave-sans);fill:var(--slate);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
 .state-box.empty{box-shadow:none;background:var(--wave-tile)}
 .sec>.state-box{margin-top:4px}
 /* 完整月度统计表 */
@@ -276,12 +461,25 @@
 .t-tags .na{font-size:12px}
 .t-iss.none{color:var(--wave-muted-ink)}
 /* 代币详情：头部 */
+.thead{background:linear-gradient(110deg,var(--city-ice),white 54%);border:1px solid var(--card-edge);box-shadow:var(--card-shadow);grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:24px}
+.thead::before{display:none}
+.thead .net-badge{right:0;bottom:0}
+.th-title{flex-wrap:wrap;gap:8px}
+.th-title h1{font:700 26px/1.3 var(--wave-sans)}
+html[data-lang="en"] .th-title h1{flex-basis:100%}
+.th-title .tag{white-space:nowrap}
+.thead .th-kpis .kv{background:var(--paper);padding:16px 14px}
+.thead .th-kpis .kv:last-child{background:var(--paper-blue)}
+.thead .th-kpis .kv:last-child b{color:var(--card-blue)}
+.thead .th-kpis .kv b{font:700 clamp(17px,1.3vw,19px)/1.35 var(--wave-sans);font-variant-numeric:tabular-nums;word-break:normal}
+.thead .th-kpis .kv b small{margin:3px 0 0}
 .thead .th-iss .meta{margin-left:8px;color:var(--wave-muted-ink)}
 .thead .th-kpis .kv b small{display:block}
 .thead .th-kpis .kv em{display:block;margin-top:4px;font-style:normal;font-size:11px;color:var(--wave-muted-ink)}
 .seg{max-width:100%;overflow-x:auto}
 .seg a{white-space:nowrap}
-.seg a:not([aria-current]):hover{background:var(--wave-violet-wash);color:var(--wave-brand)}
+.seg a[aria-current]{box-shadow:inset 0 0 0 1px var(--card-blue)}
+.seg a:not([aria-current]):hover{background:var(--paper);color:var(--wave-brand)}
 .seg a:focus-visible{outline-offset:-3px}
 .tsec{scroll-margin-top:76px}
 .tsec .sec-t .sec-meta{max-width:760px}
@@ -371,7 +569,10 @@
 .hist{font-size:12px;color:var(--wave-muted-ink)}
 .hist b{color:var(--wave-ink)}
 .panel .state-box{box-shadow:none;background:var(--wave-tile);padding:22px 24px}
-.lock-panel.tall{min-height:240px}
+.lock-panel.tall{min-height:240px;background:var(--city-ice);border:1px solid var(--card-edge);border-radius:var(--radius-card)}
+.lock-panel.tall>.lk{color:var(--card-blue)}
+.tsec .f{background:var(--paper)}
+.tsec .panel{border:1px solid var(--surface-line)}
 .lock-panel ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .lock-panel li{font-size:12px;background:var(--wave-card);border-radius:var(--radius-pill);padding:3px 10px;color:var(--wave-copy)}
 .g2.even>.panel{min-width:0}
@@ -404,7 +605,7 @@ html[data-lang="en"] [data-l="zh"],html[data-lang="zh"] [data-l="en"]{display:no
 .ops-grp .ctiles.c3 .kv b small{display:block;margin:2px 0 0}
 /* ---------- WS-758 · PRD v2.3：固定页头、语言下拉、首页整卡进入企业页 ---------- */
 .site-head{position:sticky;top:0;z-index:20;transition:background-color .2s,box-shadow .2s}
-html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--wave-line-soft),0 8px 24px rgba(22,22,22,.05)}
+html.scrolled .site-head{background:color-mix(in srgb,var(--wave-bg) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--wave-line-soft),0 8px 24px rgba(22,22,22,.05)}
 .wanchor{position:sticky;top:88px}
 .seg{top:100px}
 .tsec{scroll-margin-top:164px}
@@ -421,33 +622,14 @@ html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filte
 .lang-menu button[aria-pressed="true"]{background:var(--wave-violet-wash);color:var(--wave-brand);font-weight:700}
 .lang-menu button[aria-pressed="true"]::after{content:"✓";font-size:13px}
 .ecard>.ec-cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
-.ecard>.ec-cover:focus-visible{outline:3px solid var(--on-blue);outline-offset:-6px}
-.issuers.whole .ecard::after{opacity:.68}
+.ecard>.ec-cover:focus-visible{outline:3px solid var(--card-blue);outline-offset:-6px}
 .issuers.whole .ecard{transition:transform .2s,box-shadow .2s}
 .issuers.whole .ecard:hover{transform:translateY(-3px)}
 .issuers.whole .ec-foot{z-index:2}
 .issuers.whole .ec-foot a:hover{text-decoration:underline;text-underline-offset:.2em}
-.issuers.whole .ec-foot a:focus-visible,.ihero :focus-visible{outline-color:var(--on-blue)}
-.ec-id span.ec-name{font-weight:700;font-size:17px;color:var(--on-blue)}
-.trace .step p:last-child{margin-bottom:0;min-height:0}
+.trace .step p:last-child{margin-bottom:0;min-height:0;text-wrap:balance}
 
-/* ---------- WS-759 修订：企业页头与发行企业卡同色（蓝色渐变），统计月份为只读下拉样式，经营统计发票项为主 ---------- */
-.ihero{background:linear-gradient(150deg,var(--issuer-a) 0%,var(--issuer-b) 55%,var(--issuer-c) 100%);color:var(--on-blue);box-shadow:0 18px 40px rgba(36,66,214,.22)}
-.ihero::before{background:repeating-conic-gradient(from 0deg,var(--on-blue-line) 0 .5deg,transparent .5deg 3deg);opacity:.8}
-.ihero::after{border:0;right:60px;top:-90px;width:320px;height:320px;background:radial-gradient(closest-side,var(--issuer-glow),transparent);opacity:.68}
-.ihero .i-avatar.inv{background:var(--on-blue);color:var(--issuer-b)}
-.ihero .eyebrow-d{color:var(--on-blue-soft)}
-.ihero h1{color:var(--on-blue)}
-.ihero p,.ihero .hk span,.ihero .hk em,.ihero .hk b small,.ihero .ih-f span,.ihero .ih-f .src-none{color:var(--on-blue-soft)}
-.ihero .hk b,.ihero .hk b.locked,.ihero .ih-f b,.ihero .who{color:var(--on-blue)!important}
-.ihero .who,.ihero .ih-f .src{border-color:var(--on-blue-line);color:var(--on-blue)}
-/* 企业页整页一个最近成功取得时间（DISC-06-A49） */
-.ih-time{font-size:13px;white-space:nowrap;padding-top:6px}
-.ihero .ih-time{color:var(--on-blue-soft)}
-.ihero .hkpis{border-top-color:var(--on-blue-line)}
-.ihero .hk{border-right-color:var(--on-blue-line)}
-.ihero .hk b,.ihero .ih-time{font-variant-numeric:tabular-nums}
-.ihero .hk:last-child{border-right:0}
+/* 统计月份为只读下拉样式 */
 .pselect{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 34px 0 12px;border:1.5px solid var(--wave-line);border-radius:var(--radius-ctrl);background:var(--wave-card);font-size:13px;font-weight:700;color:var(--wave-copy);cursor:default;user-select:none;white-space:nowrap}
 .pselect::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.5px solid var(--wave-muted-ink);border-bottom:1.5px solid var(--wave-muted-ink);transform:rotate(45deg)}
 .ops-grp .kv.core{background:var(--wave-card);box-shadow:inset 0 0 0 1.5px var(--issuer-b)}
@@ -492,11 +674,11 @@ html.scrolled .site-head{background:rgba(232,232,232,.94);-webkit-backdrop-filte
 .hx-b:hover,.hx-b:focus-visible{background:var(--wave-violet-wash);color:var(--wave-brand)}
 .hx-b .ic{width:15px;height:15px}
 .hx-b.copied{color:var(--wave-brand)}
-.hx-b.copied::after{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:6px;background:var(--wave-ink);color:var(--wave-card);font-size:11px;white-space:nowrap;content:"Copied"}
+.hx-b.copied::after{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:6px;background:var(--paper-blue);color:var(--card-blue);font-size:12px;white-space:nowrap;content:"Copied"}
 html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .tsec .f b .hx .mono,.ltable .hx .mono{word-break:normal;font-size:13px}
 .grp{margin-top:56px;scroll-margin-top:164px}
-.grp-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding-bottom:14px;border-bottom:2px solid var(--wave-ink)}
+.grp-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding-bottom:14px;border-bottom:1px solid var(--card-edge)}
 .grp-h .idx{flex-basis:100%}
 .grp-h h2{font:700 34px/1.15 var(--wave-display);margin:0}
 .grp-h p{margin:0;font-size:14px;color:var(--wave-copy)}
@@ -511,7 +693,7 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .thead .t-sub .nw{white-space:nowrap}
 .pc-h b.mono{font-size:14px}
 /* WS-759：经营统计按来源单据类型与折算 USD 呈现 */
-.chart .nrbox{fill:none;stroke:var(--wave-c-neutral,#8A8A8A);stroke-width:1.5;stroke-dasharray:3 3}
+.chart .nrbox{fill:var(--wave-c-warn-bg);stroke:var(--wave-c-warn);stroke-width:1.5;stroke-dasharray:3 3}
 .pbar.in{margin:0}
 .unit-l{margin:-6px 0 0;font-size:12px;color:var(--wave-muted-ink)}
 .dstack{display:grid;gap:16px}
@@ -567,11 +749,11 @@ html[data-lang="zh"] .hx-b.copied::after{content:"已复制"}
 .vt button svg circle{fill:currentColor;stroke:none}
 .vt button[aria-pressed="true"]{background:var(--wave-card);color:var(--wave-brand);box-shadow:0 1px 3px rgba(22,22,22,.12)}
 .vt button:focus-visible{outline:2px solid var(--wave-brand);outline-offset:1px}
-.ttable{background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);overflow-x:auto}
+.ttable{border:1px solid var(--card-edge);background:var(--wave-card);border-radius:var(--radius-card);box-shadow:var(--wave-tile-shadow);overflow-x:auto}
 html:not([data-tview="cards"]) .tokens.tv-cards{display:none}
 html[data-tview="cards"] .ttable{display:none}
 .tt{width:100%;border-collapse:collapse;font-size:14px;min-width:1060px}
-.tt th{padding:14px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--wave-copy);border-bottom:1px solid var(--wave-line-soft);vertical-align:bottom}
+.tt th{background:var(--city-ice);padding:14px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--wave-copy);border-bottom:1px solid var(--wave-line-soft);vertical-align:bottom}
 .tt th.r{text-align:right}
 .tt th small{display:block;font-weight:400;margin-top:2px}
 .tt td{padding:14px 12px;border-bottom:1px solid var(--wave-line-faint);vertical-align:middle;color:var(--wave-ink)}
@@ -633,20 +815,16 @@ html[data-tview="cards"] .ttable{display:none}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <radialGradient id="g-face" cx="34%" cy="28%" r="80%">
-      <stop offset="0" stop-color="var(--coin-hi)"/>
-      <stop offset=".45" stop-color="var(--coin-mid)"/>
-      <stop offset="1" stop-color="var(--coin-lo)"/>
-    </radialGradient>
-    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--coin-hi)"/>
-      <stop offset=".5" stop-color="var(--coin-rim)"/>
-      <stop offset="1" stop-color="var(--coin-lo)"/>
+    <linearGradient id="bar-primary" x2="0" y2="1">
+      <stop stop-color="#325bf0"/><stop offset="1" stop-color="#648aff"/>
     </linearGradient>
-    <linearGradient id="g-glint" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--coin-glint)"/>
-      <stop offset=".4" stop-color="var(--coin-glint)" stop-opacity="0"/>
+    <linearGradient id="bar-secondary" x2="0" y2="1">
+      <stop stop-color="#00837e"/><stop offset="1" stop-color="#28b2a8"/>
     </linearGradient>
+    <pattern id="data-gap" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="7" height="7" fill="var(--paper)"/>
+      <path d="M0 0V7" stroke="var(--mist)" stroke-width="2"/>
+    </pattern>
     <!-- 主视觉背景用到的图案，放在全局定义里，供首页各画面共用 -->
     <pattern id="blocks" width="44" height="44" patternUnits="userSpaceOnUse">
       <rect x="1" y="1" width="42" height="42" rx="6" fill="none" stroke="var(--wave-brand)" stroke-opacity=".06"/>
@@ -668,21 +846,32 @@ html[data-tview="cards"] .ttable{display:none}
       <circle cx="100" cy="100" r="5" stroke="none" fill="currentColor"/>
     </g>
     <symbol id="net" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="12" style="fill:var(--wave-ink)"/>
+      <circle cx="12" cy="12" r="12" style="fill:var(--issuer-b)"/>
       <path d="M12 6.5L6.8 15.5H17.2Z" style="fill:none;stroke:var(--wave-sky);stroke-width:1.4;stroke-linejoin:round"/>
       <circle cx="12" cy="6.5" r="2.3" style="fill:var(--wave-card)"/>
       <circle cx="6.8" cy="15.5" r="2.3" style="fill:var(--wave-card)"/>
       <circle cx="17.2" cy="15.5" r="2.3" style="fill:var(--wave-sky)"/>
     </symbol>
+    <!-- 页头、页脚和追溯节点共用浅色标记。代币实物图标在同一立方体外加币缘。 -->
+    <linearGradient id="block-top" x2=".8" y2="1">
+      <stop stop-color="#8bd6ff"/><stop offset="1" stop-color="#4580ff"/>
+    </linearGradient>
+    <linearGradient id="block-side" x2=".4" y2="1">
+      <stop stop-color="#477fff"/><stop offset="1" stop-color="#2451db"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 200 200">
+      <g stroke="#fff" stroke-width="7" stroke-linejoin="round">
+        <path d="M100 4 185 51 100 99 15 51Z" fill="url(#block-top)"/>
+        <path d="M15 51 100 99V196L15 147Z" fill="url(#block-side)"/>
+        <path d="M185 51 100 99V196L185 147Z" fill="var(--issuer-b)"/>
+      </g>
+      <path d="M57 75V111L100 136 143 111V75L100 99Z" fill="#fff" opacity=".23"/>
+    </symbol>
     <symbol id="coin" viewBox="0 0 200 200">
-      <ellipse cx="104" cy="108" rx="92" ry="92" fill="var(--coin-lo)"/>
-      <circle cx="100" cy="100" r="92" fill="url(#g-rim)"/>
-      <circle cx="100" cy="100" r="88" fill="none" stroke="var(--coin-glint)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1.2 3.4"/>
-      <circle cx="100" cy="100" r="80" fill="url(#g-face)"/>
-      <circle cx="100" cy="100" r="68" fill="none" stroke="var(--coin-glint)" stroke-opacity=".28" stroke-width="1.2"/>
-      <circle cx="100" cy="100" r="64" fill="none" stroke="var(--coin-lo)" stroke-opacity=".35" stroke-width="1"/>
-      <use href="#glyph" stroke="var(--coin-glint)" style="color:var(--coin-glint)"/>
-      <path d="M38 72a68 68 0 0 1 60-50" fill="none" stroke="url(#g-glint)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+      <circle cx="100" cy="104" r="94" fill="url(#block-side)"/>
+      <circle cx="100" cy="96" r="91" fill="var(--paper-blue)" stroke="url(#block-top)" stroke-width="7"/>
+      <circle cx="100" cy="96" r="78" fill="var(--wave-card)" stroke="#b5d4ff" stroke-width="4"/>
+      <use href="#mark" x="40" y="36" width="120" height="120"/>
     </symbol>
     <!-- 状态图标：权限不足（锁）、读取失败（感叹）、信息受保护（盾）、文件 -->
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
@@ -697,7 +886,7 @@ html[data-tview="cards"] .ttable{display:none}
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="../P1-首页/首页.html#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></a>
+    <a class="brand" href="../P1-首页/首页.html#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mark"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></a>
     <nav class="nav" aria-label="Main">
       <a href="../P1-首页/首页.html#/home" data-nav="home"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
       <a href="../P2-企业信息/企业信息.html#/issuers" data-nav="issuers"><span data-l="en">Issuers</span><span data-l="zh">发行企业</span></a>
@@ -3684,7 +3873,7 @@ html[data-tview="cards"] .ttable{display:none}
   <div class="wrap">
     <div class="f-top">
       <div>
-        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></div>
+        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mark"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></div>
         <p class="f-slogan"><span data-l="en">Know the issuer, trace every token</span><span data-l="zh">发行企业可查，代币信息可溯</span></p>
       </div>
       <div class="f-cols">
@@ -4066,6 +4255,84 @@ document.addEventListener('click', function (e) {
   var open = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', String(open)); x.hidden = !open;
 });
+
+/* 同月对读。复用图形已有的双语 title，避免金额和异常提示出现第二套格式。 */
+(function () {
+  let dismiss;
+  function hideTip() { if (dismiss) dismiss(); }
+  window.addEventListener('hashchange', hideTip);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-pane]')) hideTip(); });
+  document.querySelectorAll('.screen[data-nav="issuers"] svg.chart').forEach(function (svg) {
+    const ticks = Array.from(svg.querySelectorAll('text[data-month]'));
+    if (ticks.length < 2) return;
+    const series = Array.from(svg.querySelectorAll('title'));
+    const width = svg.viewBox.baseVal.width;
+    const centers = ticks.map(t => Number(t.getAttribute('x')));
+    const step = centers[1] - centers[0];
+    const box = document.createElement('div');
+    box.className = 'month-plot';
+    svg.before(box);
+    const tip = document.createElement('div');
+    tip.className = 'month-tip';
+    tip.setAttribute('role', 'status');
+    tip.setAttribute('aria-atomic', 'true');
+    box.append(svg, tip);
+    if (svg.closest('[inert]')) return;
+    const zh = !!svg.closest('[lang="zh-CN"]');
+    svg.setAttribute('tabindex', '0');
+    svg.setAttribute('aria-description', zh ? '按左右键逐月查看，Esc 收起' : 'Use left and right arrows to inspect months. Escape to close.');
+    let current = -1;
+    function close() {
+      if (dismiss === close) dismiss = null;
+      current = -1;
+      tip.replaceChildren();
+      box.classList.remove('reading');
+      table?.querySelectorAll('.is-month').forEach(c => c.classList.remove('is-month'));
+    }
+    const table = box.nextElementSibling;
+    function read(index) {
+      if (index === current) return;
+      if (index < 0 || index >= ticks.length) return close();
+      const month = ticks[index].dataset.month;
+      const rows = series.filter(t => t.textContent.startsWith(month));
+      if (!rows.length) return close();
+      if (dismiss && dismiss !== close) dismiss();
+      dismiss = close;
+      current = index;
+      if (table?.matches('.point-values')) {
+        table.querySelectorAll('tr > *').forEach(c => c.classList.toggle('is-month', c.cellIndex === index + 1));
+      }
+      const label = document.createElement('b');
+      label.textContent = month;
+      const items = rows.map((t,i) => {
+        const row = document.createElement('span');
+        row.textContent = t.textContent.slice(month.length).replace(/^\s*·\s*/, '');
+        if (rows.length === 2) row.className = i ? 'second' : 'first';
+        return row;
+      });
+      tip.replaceChildren(label, ...items);
+      box.style.setProperty('--center', centers[index] / width * 100 + '%');
+      box.style.setProperty('--band', step / width * 100 + '%');
+      box.classList.toggle('at-end', centers[index] > width / 2);
+      box.classList.add('reading');
+    }
+    svg.addEventListener('pointermove', e => {
+      const r = svg.getBoundingClientRect();
+      read(Math.round(((e.clientX - r.left) * width / r.width - centers[0]) / step));
+    });
+    svg.addEventListener('pointerleave', close);
+    svg.addEventListener('focus', () => { if (svg.matches(':focus-visible')) read(0); });
+    svg.addEventListener('blur', close);
+    svg.addEventListener('keydown', e => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      const last = ticks.length - 1;
+      read(e.key === 'Home' ? 0 : e.key === 'End' ? last :
+        Math.max(0, Math.min(last, current + (e.key === 'ArrowRight' ? 1 : -1))));
+    });
+  });
+})();
 </script>
 </body>
 </html>

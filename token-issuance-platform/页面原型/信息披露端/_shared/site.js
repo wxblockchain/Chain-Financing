@@ -365,3 +365,81 @@ document.addEventListener('click', function (e) {
   var open = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', String(open)); x.hidden = !open;
 });
+
+/* 同月对读。复用图形已有的双语 title，避免金额和异常提示出现第二套格式。 */
+(function () {
+  let dismiss;
+  function hideTip() { if (dismiss) dismiss(); }
+  window.addEventListener('hashchange', hideTip);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-pane]')) hideTip(); });
+  document.querySelectorAll('.screen[data-nav="issuers"] svg.chart').forEach(function (svg) {
+    const ticks = Array.from(svg.querySelectorAll('text[data-month]'));
+    if (ticks.length < 2) return;
+    const series = Array.from(svg.querySelectorAll('title'));
+    const width = svg.viewBox.baseVal.width;
+    const centers = ticks.map(t => Number(t.getAttribute('x')));
+    const step = centers[1] - centers[0];
+    const box = document.createElement('div');
+    box.className = 'month-plot';
+    svg.before(box);
+    const tip = document.createElement('div');
+    tip.className = 'month-tip';
+    tip.setAttribute('role', 'status');
+    tip.setAttribute('aria-atomic', 'true');
+    box.append(svg, tip);
+    if (svg.closest('[inert]')) return;
+    const zh = !!svg.closest('[lang="zh-CN"]');
+    svg.setAttribute('tabindex', '0');
+    svg.setAttribute('aria-description', zh ? '按左右键逐月查看，Esc 收起' : 'Use left and right arrows to inspect months. Escape to close.');
+    let current = -1;
+    function close() {
+      if (dismiss === close) dismiss = null;
+      current = -1;
+      tip.replaceChildren();
+      box.classList.remove('reading');
+      table?.querySelectorAll('.is-month').forEach(c => c.classList.remove('is-month'));
+    }
+    const table = box.nextElementSibling;
+    function read(index) {
+      if (index === current) return;
+      if (index < 0 || index >= ticks.length) return close();
+      const month = ticks[index].dataset.month;
+      const rows = series.filter(t => t.textContent.startsWith(month));
+      if (!rows.length) return close();
+      if (dismiss && dismiss !== close) dismiss();
+      dismiss = close;
+      current = index;
+      if (table?.matches('.point-values')) {
+        table.querySelectorAll('tr > *').forEach(c => c.classList.toggle('is-month', c.cellIndex === index + 1));
+      }
+      const label = document.createElement('b');
+      label.textContent = month;
+      const items = rows.map((t,i) => {
+        const row = document.createElement('span');
+        row.textContent = t.textContent.slice(month.length).replace(/^\s*·\s*/, '');
+        if (rows.length === 2) row.className = i ? 'second' : 'first';
+        return row;
+      });
+      tip.replaceChildren(label, ...items);
+      box.style.setProperty('--center', centers[index] / width * 100 + '%');
+      box.style.setProperty('--band', step / width * 100 + '%');
+      box.classList.toggle('at-end', centers[index] > width / 2);
+      box.classList.add('reading');
+    }
+    svg.addEventListener('pointermove', e => {
+      const r = svg.getBoundingClientRect();
+      read(Math.round(((e.clientX - r.left) * width / r.width - centers[0]) / step));
+    });
+    svg.addEventListener('pointerleave', close);
+    svg.addEventListener('focus', () => { if (svg.matches(':focus-visible')) read(0); });
+    svg.addEventListener('blur', close);
+    svg.addEventListener('keydown', e => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      const last = ticks.length - 1;
+      read(e.key === 'Home' ? 0 : e.key === 'End' ? last :
+        Math.max(0, Math.min(last, current + (e.key === 'ArrowRight' ? 1 : -1))));
+    });
+  });
+})();

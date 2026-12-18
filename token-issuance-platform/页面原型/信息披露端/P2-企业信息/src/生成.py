@@ -193,7 +193,7 @@ def bar_chart(months, series, aria, unit, fmt=money, w=720, h=250):
         o.append(f'<line x1="{L}" x2="{w - R}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/><text x="{L - 8}" y="{y + 4:.1f}" class="ax" text-anchor="end">{tick(v)}</text>')
     n = len(months)
     gw = (w - L - R) / n
-    bw, gap = 16, 2
+    bw, gap = 21, 4
     total = len(series) * bw + (len(series) - 1) * gap
     for i, m in enumerate(months):
         gx = L + gw * i
@@ -219,7 +219,7 @@ def bar_chart(months, series, aria, unit, fmt=money, w=720, h=250):
                     y = sy(v)
                     r = 4
                     o.append(f'<path d="M{x:.1f},{base}V{y + r:.1f}Q{x:.1f},{y:.1f} {x + r:.1f},{y:.1f}H{x + bw - r:.1f}Q{x + bw:.1f},{y:.1f} {x + bw:.1f},{y + r:.1f}V{base}Z" class="{cls}"><title>{m} · {name} {fmt(v)} {unit}</title></path>')
-        o.append(f'<text x="{cx:.1f}" y="{h - 8}" class="ax" text-anchor="middle">{short(m)}</text>')
+        o.append(f'<text x="{cx:.1f}" y="{h - 8}" data-month="{m}" class="ax" text-anchor="middle">{short(m)}</text>')
     o.append(f'<line x1="{L}" x2="{w - R}" y1="{base}" y2="{base}" class="base"/></svg>')
     return ''.join(o)
 
@@ -244,7 +244,7 @@ def line_chart(months, series, aria, unit, w=440, h=300):
             gapst = GAP in st
             o.append(f'<rect x="{gx(i) - cw / 2 + 4:.1f}" y="{T}" width="{cw - 8:.1f}" height="{base - T}" rx="6" class="{"gapbox" if gapst else "pendbox"}"><title>{m} · {"来源没有该月数据" if gapst else "尚未形成"}</title></rect>'
                      f'<text x="{gx(i):.1f}" y="{(T + base) / 2 + 4:.1f}" class="gapt" text-anchor="middle">{"无数据" if gapst else "尚未形成"}</text>')
-        o.append(f'<text x="{gx(i):.1f}" y="{h - 8}" class="ax" text-anchor="middle">{short(m)}</text>')
+        o.append(f'<text x="{gx(i):.1f}" y="{h - 8}" data-month="{m}" class="ax" text-anchor="middle">{short(m)}</text>')
     for name, cls, vs in series:
         seg = []
         segs = []
@@ -262,8 +262,24 @@ def line_chart(months, series, aria, unit, w=440, h=300):
                 o.append(f'<polyline points="{" ".join(s)}" class="ln {cls}"/>')
         for i, v in enumerate(vs):
             if isinstance(v, (int, float)):
-                o.append(f'<circle cx="{gx(i):.1f}" cy="{sy(v):.1f}" r="4.5" class="dot {cls}"><title>{months[i]} · {name} {v} {unit}</title></circle>')
+                # 两个序列同值时外环仍然可见。
+                radius = 6.5 if cls == 's1' and vs[i] == series[1][2][i] else 4.5
+                o.append(f'<circle cx="{gx(i):.1f}" cy="{sy(v):.1f}" r="{radius}" class="dot {cls}"><title>{months[i]} · {name} {v} {unit}</title></circle>')
     o.append(f'<line x1="{L}" x2="{w - R}" y1="{base}" y2="{base}" class="base"/></svg>')
+    # 与折线使用同一数据源，缺月留空，不补 0。表头保留完整月份供读屏。
+    o.append(f'<table class="point-values" aria-label="{aria}"><thead><tr><td></td>')
+    o.extend(f'<th scope="col" aria-label="{m}">{short(m)}</th>' for m in months)
+    o.append('</tr></thead><tbody>')
+    for name, cls, vs in series:
+        o.append(f'<tr><th scope="row"><i class="sw {cls}"></i>{name}</th>')
+        for v in vs:
+            if isinstance(v, (int, float)):
+                o.append(f'<td>{v}</td>')
+            else:
+                state = '无数据' if v == GAP else '尚未形成'
+                o.append(f'<td class="missing" aria-label="{state}">—</td>')
+        o.append('</tr>')
+    o.append('</tbody></table>')
     return ''.join(o)
 
 def mini_counts(months, items):
@@ -274,9 +290,9 @@ def mini_counts(months, items):
         cols = []
         for m, v in zip(months, vs):
             if v == 0:
-                cols.append(f'<div class="mc-col"><i style="height:2px" class="z" title="{m} · {name} 0"></i><em></em><span>{m[5:]}</span></div>')
+                cols.append(f'<div class="mc-col"><i style="height:2px" class="z" title="{m} · {name} 0"></i><em>0</em><span>{m[5:]}</span></div>')
             else:
-                cols.append(f'<div class="mc-col"><i style="height:{max(8, round(60 * v / mx))}px" title="{m} · {name} {v}"></i><em>{v}</em><span>{m[5:]}</span></div>')
+                cols.append(f'<div class="mc-col"><i style="height:{max(8, round(46 * v / mx))}px" title="{m} · {name} {v}"></i><em>{v}</em><span>{m[5:]}</span></div>')
         out.append(f'<div class="mc"><div class="mc-h"><span>{name}</span><b>{sum(vs)}</b></div><div class="mc-bars">{"".join(cols)}</div></div>')
     out.append('</div>')
     return ''.join(out)
@@ -309,7 +325,9 @@ def hero(funder=True, stale_fin=False, name='企业甲（演示）', av='甲', e
             k += [f'<div class="hk"><span>成功融资本金</span>{LOCK.replace("<b class=", "<b class=", 1)}<em>{FIN_RANGE}（UTC）</em></div>',
                   f'<div class="hk"><span>月末未偿本金 · {FIN_M[-1]}</span>{LOCK}<em>登录后查看</em></div>']
         kpis = ''.join(k)
-    return (f'<section class="ihero"><div class="ih-top"><div class="ih-id"><span class="i-avatar xl inv" aria-hidden="true">{av}</span>'
+    scene = {'中国香港': 'hk', '新加坡': 'sg', '阿联酋': 'ae'}.get(dict(fields).get('注册国家或地区'))
+    art = (f'<svg class="panorama" aria-hidden="true" viewBox="0 0 280 116"><use href="#scene-{scene}"/></svg>' if scene else '')
+    return (f'<section class="ihero"><div class="ih-top">{art}<div class="ih-id"><span class="i-avatar xl inv" aria-hidden="true">{av}</span>'
             f'<div><span class="eyebrow-d">{eyebrow}</span><h1>{name}</h1></div></div>'
             f'<span class="ih-time">最近成功取得 {got}{TZ8}</span></div>'
             f'<div class="ih-f">{f}</div><div class="hkpis">{kpis}</div></section>')

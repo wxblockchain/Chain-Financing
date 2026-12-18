@@ -7,14 +7,11 @@
 画面（data-screen）：
   home / home-funder / home-limited / home-revert       公众；已连接的资金方、未获得阅读范围、暂时无法确认可查看的内容（首页内容相同，页头钱包面板不同）
   home-empty / home-partial / home-stale / home-fail     空、不完整、数据未更新（保留旧值）、读取失败
-发行企业卡取自 ../../_shared/parts/issuer-cards.html，首页改为整卡可点击（whole_card：去掉箭头，卡片覆盖一个进入企业页的链接，
-“查看 N 枚代币”在覆盖层之上单独进入代币列表），写出 parts/home-issuers.html；缺月示例读取 parts/issuer-cards-gap.html，按相同规则生成 parts/home-issuers-gap.html。
+发行企业卡与企业列表共用同一片段，缺月示例单独取自 parts/issuer-cards-gap.html。
 """
 import pathlib
-import re
 
 SRC = pathlib.Path(__file__).resolve().parent
-SHARED = SRC.parent.parent / '_shared'
 PARTS = SRC / 'parts'
 TZ8 = '（UTC+08:00）'
 NOW, OLD = '2026-12-10 09:00', '2026-12-09 09:00'
@@ -152,41 +149,13 @@ ISSUER_HEAD = ('<section class="block"><div class="wrap">\n<div class="sec-head"
                '<a class="link" href="#/issuers">全部企业 →</a></div>\n')
 
 
-# 地区插画仅作首页装饰，未配置的地区保留文字和定位图标。
-SCENES = {'阿联酋': 'ae', '中国香港': 'hk', '新加坡': 'sg'}
-
-
-def whole_card(cards):
-    """发行企业卡整卡进入企业页：去掉箭头；企业名改为文字，卡片首个子元素为覆盖整卡的链接。重复运行结果不变。"""
-    def one(m):
-        body = m.group(1)
-        body = re.sub(r'\s*<a class="ec-go" href="[^"]*" aria-label="[^"]*">→</a>', '', body)
-        region = re.search(r'</span><span>([^<]+)</span></div></div>', body)
-        if region:
-            scene = SCENES.get(region[1])
-            art = (f'<svg class="panorama" aria-hidden="true" viewBox="0 0 280 116" preserveAspectRatio="xMaxYMax meet"><use href="#scene-{scene}"/></svg>' if scene else '')
-            body = re.sub(r'<span class="ec-av"[^>]*>.*?</span>', art, body)
-            pin = '<svg class="region-pin" aria-hidden="true" viewBox="0 0 24 24"><use href="#region-pin"/></svg>'
-            body = body.replace(f'<span>{region[1]}</span>', f'<span>{pin}{region[1]}</span>')
-        body = re.sub(r'(<div title="[^"]*成功融资 (\d+) 笔">)(?=<i)', r'\1<em>\2</em>', body)
-        body = re.sub(r'<div class="coins-row".*?</div>(<a [^>]+>)',
-                      r'\1<svg class="single-coin" aria-hidden="true" viewBox="0 0 200 200"><use href="#coin"/></svg>', body)
-        n = re.search(r'<(?:a|span) class="ec-name"(?: href="([^"]*)")?>([^<]+)</(?:a|span)>', body)
-        body = body.replace(n.group(0), f'<span class="ec-name">{n.group(2)}</span>')
-        body = re.sub(r'^\s*<a class="ec-cover"[^>]*></a>', '', body)
-        return f'<article class="ecard">\n  <a class="ec-cover" href="#/issuer" aria-label="进入{n.group(2)}"></a>{body}</article>'
-    return re.sub(r'<article class="ecard">(.*?)</article>', one, cards, flags=re.S)
-
-
 (PARTS / 'home-hero.html').write_text(hero(), encoding='utf-8')
 (PARTS / 'home-tokens.html').write_text(tokens_sec(), encoding='utf-8')
 (PARTS / 'home-tokens-stale.html').write_text(tokens_sec(stale=True), encoding='utf-8')
-(PARTS / 'home-issuers.html').write_text(
-    ISSUER_HEAD + '<div class="issuers whole">' + whole_card((SHARED / 'parts/issuer-cards.html').read_text(encoding='utf-8')) + '</div>\n</div></section>\n',
-    encoding='utf-8')
-gap = (PARTS / 'issuer-cards-gap.html').read_text(encoding='utf-8')
-gap = ISSUER_HEAD + '<div class="issuers whole">' + whole_card(gap) + '</div>\n</div></section>\n'
-(PARTS / 'home-issuers-gap.html').write_text(gap, encoding='utf-8')
+for suffix in ('', '-gap'):
+    cards = f'<!--@include parts/issuer-cards{suffix}.html-->'
+    (PARTS / f'home-issuers{suffix}.html').write_text(
+        ISSUER_HEAD + f'<div class="issuers whole">{cards}</div>\n</div></section>\n', encoding='utf-8')
 
 out = ['<!-- 首页（DISC-09）：主视觉（区块链网络构图 + 平台统计）、发行企业展示、代币展示、追溯说明。由 生成.py 写出，勿手改。 -->\n']
 HERO = '<!--@include parts/home-hero.html-->'

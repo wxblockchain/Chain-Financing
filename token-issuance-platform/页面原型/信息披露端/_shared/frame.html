@@ -9,21 +9,17 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><!--@home-art-->
-    <radialGradient id="g-face" cx="34%" cy="28%" r="80%">
-      <stop offset="0" stop-color="var(--coin-hi)"/>
-      <stop offset=".45" stop-color="var(--coin-mid)"/>
-      <stop offset="1" stop-color="var(--coin-lo)"/>
-    </radialGradient>
-    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--coin-hi)"/>
-      <stop offset=".5" stop-color="var(--coin-rim)"/>
-      <stop offset="1" stop-color="var(--coin-lo)"/>
+  <defs><!--@home-art--><!--@issuer-art-->
+    <linearGradient id="bar-primary" x2="0" y2="1">
+      <stop stop-color="#325bf0"/><stop offset="1" stop-color="#648aff"/>
     </linearGradient>
-    <linearGradient id="g-glint" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--coin-glint)"/>
-      <stop offset=".4" stop-color="var(--coin-glint)" stop-opacity="0"/>
+    <linearGradient id="bar-secondary" x2="0" y2="1">
+      <stop stop-color="#00837e"/><stop offset="1" stop-color="#28b2a8"/>
     </linearGradient>
+    <pattern id="data-gap" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="7" height="7" fill="var(--paper)"/>
+      <path d="M0 0V7" stroke="var(--mist)" stroke-width="2"/>
+    </pattern>
     <!-- 主视觉背景用到的图案，放在全局定义里，供首页各画面共用 -->
     <pattern id="blocks" width="44" height="44" patternUnits="userSpaceOnUse">
       <rect x="1" y="1" width="42" height="42" rx="6" fill="none" stroke="var(--wave-brand)" stroke-opacity=".06"/>
@@ -45,21 +41,32 @@
       <circle cx="100" cy="100" r="5" stroke="none" fill="currentColor"/>
     </g>
     <symbol id="net" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="12" style="fill:var(--wave-ink)"/>
+      <circle cx="12" cy="12" r="12" style="fill:var(--issuer-b)"/>
       <path d="M12 6.5L6.8 15.5H17.2Z" style="fill:none;stroke:var(--wave-sky);stroke-width:1.4;stroke-linejoin:round"/>
       <circle cx="12" cy="6.5" r="2.3" style="fill:var(--wave-card)"/>
       <circle cx="6.8" cy="15.5" r="2.3" style="fill:var(--wave-card)"/>
       <circle cx="17.2" cy="15.5" r="2.3" style="fill:var(--wave-sky)"/>
     </symbol>
+    <!-- 页头、页脚和追溯节点共用浅色标记。代币实物图标在同一立方体外加币缘。 -->
+    <linearGradient id="block-top" x2=".8" y2="1">
+      <stop stop-color="#8bd6ff"/><stop offset="1" stop-color="#4580ff"/>
+    </linearGradient>
+    <linearGradient id="block-side" x2=".4" y2="1">
+      <stop stop-color="#477fff"/><stop offset="1" stop-color="#2451db"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 200 200">
+      <g stroke="#fff" stroke-width="7" stroke-linejoin="round">
+        <path d="M100 4 185 51 100 99 15 51Z" fill="url(#block-top)"/>
+        <path d="M15 51 100 99V196L15 147Z" fill="url(#block-side)"/>
+        <path d="M185 51 100 99V196L185 147Z" fill="var(--issuer-b)"/>
+      </g>
+      <path d="M57 75V111L100 136 143 111V75L100 99Z" fill="#fff" opacity=".23"/>
+    </symbol>
     <symbol id="coin" viewBox="0 0 200 200">
-      <ellipse cx="104" cy="108" rx="92" ry="92" fill="var(--coin-lo)"/>
-      <circle cx="100" cy="100" r="92" fill="url(#g-rim)"/>
-      <circle cx="100" cy="100" r="88" fill="none" stroke="var(--coin-glint)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1.2 3.4"/>
-      <circle cx="100" cy="100" r="80" fill="url(#g-face)"/>
-      <circle cx="100" cy="100" r="68" fill="none" stroke="var(--coin-glint)" stroke-opacity=".28" stroke-width="1.2"/>
-      <circle cx="100" cy="100" r="64" fill="none" stroke="var(--coin-lo)" stroke-opacity=".35" stroke-width="1"/>
-      <use href="#glyph" stroke="var(--coin-glint)" style="color:var(--coin-glint)"/>
-      <path d="M38 72a68 68 0 0 1 60-50" fill="none" stroke="url(#g-glint)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+      <circle cx="100" cy="104" r="94" fill="url(#block-side)"/>
+      <circle cx="100" cy="96" r="91" fill="var(--paper-blue)" stroke="url(#block-top)" stroke-width="7"/>
+      <circle cx="100" cy="96" r="78" fill="var(--wave-card)" stroke="#b5d4ff" stroke-width="4"/>
+      <use href="#mark" x="40" y="36" width="120" height="120"/>
     </symbol>
     <!-- 状态图标：权限不足（锁）、读取失败（感叹）、信息受保护（盾）、文件 -->
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
@@ -74,7 +81,7 @@
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></a>
+    <a class="brand" href="#/home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mark"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#/home" data-nav="home"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
       <a href="#/issuers" data-nav="issuers"><span data-l="en">Issuers</span><span data-l="zh">发行企业</span></a>
@@ -106,7 +113,7 @@
   <div class="wrap">
     <div class="f-top">
       <div>
-        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#coin"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></div>
+        <div class="f-brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mark"/></svg><span data-l="en">Information Disclosure</span><span data-l="zh">信息披露</span></div>
         <p class="f-slogan"><span data-l="en">Know the issuer, trace every token</span><span data-l="zh">发行企业可查，代币信息可溯</span></p>
       </div>
       <div class="f-cols">
